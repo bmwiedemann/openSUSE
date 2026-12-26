@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Fri Dec 25 05:43:09 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 2.1.0:
+  * Missions and agent tools now run in the server itself, no
+    OpenCode plugin; live Mission graph.
+  * Always-on server (agents keep working with the windows closed)
+    and automatic reconnection.
+  * Voice/dictation on phones, voice and files in Direct, push
+    alerts, Telegram/Discord/Slack in Settings > Chat.
+  * Faster opening/cleanup, JSON import, subfolder listings,
+    provider-limit switching.
+  * OpenCode 2.6.7 now required (was 2.4.2 minimum).
+- Drop codenomad-esbuild-plugin-build.patch, node_modules.obscpio
+  and esbuild-0.28.2.tar.gz: upstream removed the OpenCode plugin
+  in 2.1.0 (#3771).
+- Refresh vendored trees (new Rune pin, rusqlite); license
+  re-derived, unchanged.
+- Add codenomad-fixture-deadlines.patch (#3832) and
+  codenomad-suite-fixture-deadlines.patch (#3840): raise suite 5s
+  test poll budgets to 30s after three aarch64 runs each failed a
+  different test; that patch also polls the settled place in the
+  reopen tests after two x86_64 runs failed one variant each.
+
+-------------------------------------------------------------------
 Wed Dec 23 06:48:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 2.0.7:

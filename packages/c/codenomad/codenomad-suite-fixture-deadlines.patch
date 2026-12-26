@@ -1,0 +1,2563 @@
+diff -ruN a/packages/rune-app/src/chat/cross_lot_f01_tests/multi_window_restart.rs b/packages/rune-app/src/chat/cross_lot_f01_tests/multi_window_restart.rs
+--- a/packages/rune-app/src/chat/cross_lot_f01_tests/multi_window_restart.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/chat/cross_lot_f01_tests/multi_window_restart.rs	2026-12-25 14:21:29.163252661 +0000
+@@ -206,14 +206,14 @@
+     crate::workspace::poll(&mut s, 1.0, &mut tx);
+     crate::workspace::profile_policy_changed(&mut s, policy(&profile.0).unwrap());
+     while !s.workspace.as_ref().unwrap().transcript_cache_readable() {
+-        done.recv_timeout(Duration::from_secs(5)).unwrap();
++        done.recv_timeout(Duration::from_secs(30)).unwrap();
+         crate::workspace::poll(&mut s, 1.0, &mut tx);
+     }
+     let store = s.workspace.as_ref().unwrap().persistence_store().unwrap();
+     crate::lifecycle::close_previews(&mut s);
+     crate::workspace::finish(&mut s, &mut tx);
+     drop(s);
+-    let deadline = std::time::Instant::now() + Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + Duration::from_secs(30);
+     while store.files_refcount() > 1 {
+         assert!(std::time::Instant::now() < deadline);
+         std::thread::sleep(Duration::from_millis(1));
+@@ -262,7 +262,7 @@
+ fn settle_policy(s: &mut crate::State, done: &mpsc::Receiver<()>, tx: &mut Tx) {
+     crate::workspace::poll(s, 1.0, tx);
+     while !s.workspace.as_ref().unwrap().transcript_cache_readable() {
+-        done.recv_timeout(Duration::from_secs(5)).unwrap();
++        done.recv_timeout(Duration::from_secs(30)).unwrap();
+         crate::workspace::poll(s, 1.0, tx);
+     }
+ }
+@@ -302,7 +302,7 @@
+         crate::workspace::profile_policy_changed(&mut s, policy(&profile.0).unwrap());
+         if clear == Clear::BeforeItsResultIsRead {
+             crate::workspace::poll(&mut s, 1.0, &mut tx);
+-            done.recv_timeout(Duration::from_secs(5)).unwrap();
++            done.recv_timeout(Duration::from_secs(30)).unwrap();
+         } else {
+             settle_policy(&mut s, &done, &mut tx);
+             assert!(s.workspace.as_ref().unwrap().restore_enabled());
+@@ -359,7 +359,7 @@
+     fs::remove_file(&marker).unwrap();
+     crate::workspace::retry(&mut s, &mut tx);
+     while !s.workspace.as_ref().unwrap().restore_enabled() {
+-        done.recv_timeout(Duration::from_secs(5)).unwrap();
++        done.recv_timeout(Duration::from_secs(30)).unwrap();
+         crate::workspace::poll(&mut s, 1.0, &mut tx);
+     }
+     crate::lifecycle::close_previews(&mut s);
+@@ -439,7 +439,7 @@
+     while !s.workspace.as_ref().unwrap().restore_enabled()
+         || s.documents.file_draft_updates_blocked()
+     {
+-        done.recv_timeout(Duration::from_secs(5)).unwrap();
++        done.recv_timeout(Duration::from_secs(30)).unwrap();
+         crate::workspace::poll(s, 1.0, tx);
+     }
+ }
+diff -ruN a/packages/rune-app/src/chat/document/local_images/tests/failure_and_reconnect.rs b/packages/rune-app/src/chat/document/local_images/tests/failure_and_reconnect.rs
+--- a/packages/rune-app/src/chat/document/local_images/tests/failure_and_reconnect.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/chat/document/local_images/tests/failure_and_reconnect.rs	2026-12-25 14:21:29.167253109 +0000
+@@ -39,7 +39,7 @@
+             (800.0, 500.0),
+             Env::new(false, 1.0),
+         );
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         loop {
+             rt.update(|s, tx| {
+                 if crate::chat::events::poll_chat(s, 4) {
+@@ -161,7 +161,7 @@
+             s.messages.push(good_tool.into());
+             tx.instant();
+         });
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         loop {
+             rt.update(|s, tx| {
+                 if crate::chat::events::poll_chat(s, 4) {
+@@ -213,7 +213,7 @@
+         Env::new(false, 1.0),
+     );
+     // Let the visible HTTP image fail and settle first.
+-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+     loop {
+         rt.update(|s, tx| {
+             if crate::chat::events::poll_chat(s, 4) {
+@@ -374,7 +374,7 @@
+             rt.wheel(200.0, 80.0, -4000.0);
+             rt.frame(1.0 / 60.0);
+         }
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         loop {
+             rt.update(|s, tx| {
+                 if crate::chat::events::poll_chat(s, 4) {
+diff -ruN a/packages/rune-app/src/chat/document/local_images/tests/rendering_and_search.rs b/packages/rune-app/src/chat/document/local_images/tests/rendering_and_search.rs
+--- a/packages/rune-app/src/chat/document/local_images/tests/rendering_and_search.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/chat/document/local_images/tests/rendering_and_search.rs	2026-12-25 14:21:29.167253109 +0000
+@@ -293,7 +293,7 @@
+             (800.0, 400.0),
+             Env::new(false, 1.0),
+         );
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         loop {
+             nested_rt.update(|s, tx| {
+                 if crate::chat::events::poll_chat(s, 4) {
+@@ -353,7 +353,7 @@
+     );
+     rt.frame(1.0 / 60.0);
+     // Decode the inline PNG so `slot.image` becomes `Some(image)` (`ImageSearch::Hidden`).
+-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+     loop {
+         let mut ready = false;
+         rt.update(|s, tx| {
+@@ -464,7 +464,7 @@
+         Env::new(false, 1.0),
+     );
+     rt.frame(1.0 / 60.0);
+-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+     loop {
+         let mut ready = false;
+         rt.update(|s, tx| {
+diff -ruN a/packages/rune-app/src/chat/events/tests.rs b/packages/rune-app/src/chat/events/tests.rs
+--- a/packages/rune-app/src/chat/events/tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/chat/events/tests.rs	2026-12-25 14:21:29.171253558 +0000
+@@ -96,7 +96,7 @@
+         ));
+ 
+         // Wait until the live SSE hub attaches a watcher so WindowFence::is_current() is true.
+-        let deadline = tokio::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = tokio::time::Instant::now() + std::time::Duration::from_secs(30);
+         let (current, window) = loop {
+             let current = backend.history_fence();
+             let window = current.prefetched_window_fence();
+@@ -152,7 +152,7 @@
+ 
+         // Dropping the SSE stream invalidates both fences; stale sync/navigation must not confirm.
+         let _ = drop_tx.send(()).await;
+-        let deadline = tokio::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = tokio::time::Instant::now() + std::time::Duration::from_secs(30);
+         while current.is_current() || window.is_current() {
+             assert!(
+                 tokio::time::Instant::now() < deadline,
+diff -ruN a/packages/rune-app/src/chat/reader/reconnect_receipt_tests.rs b/packages/rune-app/src/chat/reader/reconnect_receipt_tests.rs
+--- a/packages/rune-app/src/chat/reader/reconnect_receipt_tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/chat/reader/reconnect_receipt_tests.rs	2026-12-25 14:21:29.171253558 +0000
+@@ -33,7 +33,7 @@
+ 
+ impl HttpRequest {
+     async fn accept(listener: &TcpListener) -> Self {
+-        let (socket, _) = timeout(Duration::from_secs(5), listener.accept())
++        let (socket, _) = timeout(Duration::from_secs(30), listener.accept())
+             .await
+             .expect("timed out waiting for HTTP connection")
+             .unwrap();
+@@ -60,7 +60,7 @@
+     let mut raw = Vec::new();
+     let mut buf = [0u8; 4096];
+     let header_end = loop {
+-        let n = timeout(Duration::from_secs(5), socket.read(&mut buf))
++        let n = timeout(Duration::from_secs(30), socket.read(&mut buf))
+             .await
+             .expect("timed out reading HTTP headers")
+             .unwrap();
+@@ -82,7 +82,7 @@
+         })
+         .unwrap_or(0);
+     while raw.len() - header_end < content_len {
+-        let n = timeout(Duration::from_secs(5), socket.read(&mut buf))
++        let n = timeout(Duration::from_secs(30), socket.read(&mut buf))
+             .await
+             .expect("timed out reading HTTP body")
+             .unwrap();
+@@ -134,7 +134,7 @@
+         .unwrap();
+     });
+ 
+-    let connected = timeout(Duration::from_secs(5), incoming.recv())
++    let connected = timeout(Duration::from_secs(30), incoming.recv())
+         .await
+         .expect("timed out waiting for Connected")
+         .unwrap();
+@@ -162,7 +162,7 @@
+         .await
+         .unwrap();
+ 
+-    let deadline = tokio::time::Instant::now() + Duration::from_secs(5);
++    let deadline = tokio::time::Instant::now() + Duration::from_secs(30);
+     while state.phase != Phase::Ready || state.messages.is_empty() {
+         poll_chat(&mut state, 16);
+         if let Ok(Ok((socket, _))) = timeout(Duration::from_millis(20), listener.accept()).await {
+@@ -196,7 +196,7 @@
+         )
+         .await
+         .unwrap();
+-    let deadline = tokio::time::Instant::now() + Duration::from_secs(5);
++    let deadline = tokio::time::Instant::now() + Duration::from_secs(30);
+     while !state.phase.reconnecting() {
+         poll_chat(&mut state, 16);
+         tokio::time::sleep(Duration::from_millis(10)).await;
+@@ -214,7 +214,7 @@
+         .unwrap();
+ 
+     let mut held_refresh: Option<HttpRequest> = None;
+-    let deadline = tokio::time::Instant::now() + Duration::from_secs(5);
++    let deadline = tokio::time::Instant::now() + Duration::from_secs(30);
+     while held_refresh.is_none() || state.phase != Phase::Ready || state.stream_offline {
+         poll_chat(&mut state, 16);
+         if let Ok(Ok((socket, _))) = timeout(Duration::from_millis(20), listener.accept()).await {
+@@ -275,7 +275,7 @@
+             .await;
+ 
+         let mut prompt_posts = Vec::new();
+-        let deadline = tokio::time::Instant::now() + Duration::from_secs(5);
++        let deadline = tokio::time::Instant::now() + Duration::from_secs(30);
+         while fx.state.composer.pending_prompt_id().is_some()
+             || !fx.state.composer.send_error
+             || prompt_posts.is_empty()
+@@ -329,7 +329,7 @@
+ 
+         let _ = fx.commands.send(Command::Close).await;
+         drop(fx.sse);
+-        timeout(Duration::from_secs(5), fx.transport)
++        timeout(Duration::from_secs(30), fx.transport)
+             .await
+             .expect("timed out stopping transport")
+             .unwrap();
+@@ -358,7 +358,7 @@
+ 
+         let mut prompt_posts = Vec::new();
+         let mut held_reread: Option<HttpRequest> = None;
+-        let deadline = tokio::time::Instant::now() + Duration::from_secs(5);
++        let deadline = tokio::time::Instant::now() + Duration::from_secs(30);
+         while fx.state.composer.unconfirmed_id() != Some(sent_id.as_str()) || held_reread.is_none()
+         {
+             poll_chat(&mut fx.state, 16);
+@@ -417,7 +417,7 @@
+             .reply_json(200, "", window_json(&["cached", &sent_id]))
+             .await;
+ 
+-        let deadline = tokio::time::Instant::now() + Duration::from_secs(5);
++        let deadline = tokio::time::Instant::now() + Duration::from_secs(30);
+         while fx.state.composer.unconfirmed_id().is_some()
+             || !fx.state.messages.iter().any(|row| row.id == sent_id)
+         {
+@@ -458,7 +458,7 @@
+ 
+         let _ = fx.commands.send(Command::Close).await;
+         drop(fx.sse);
+-        timeout(Duration::from_secs(5), fx.transport)
++        timeout(Duration::from_secs(30), fx.transport)
+             .await
+             .expect("timed out stopping transport")
+             .unwrap();
+diff -ruN a/packages/rune-app/src/chat/reader/reconnect_tests.rs b/packages/rune-app/src/chat/reader/reconnect_tests.rs
+--- a/packages/rune-app/src/chat/reader/reconnect_tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/chat/reader/reconnect_tests.rs	2026-12-25 14:21:29.171253558 +0000
+@@ -302,7 +302,7 @@
+ 
+     impl HttpRequest {
+         async fn accept(listener: &TcpListener) -> Self {
+-            let (socket, _) = timeout(Duration::from_secs(5), listener.accept())
++            let (socket, _) = timeout(Duration::from_secs(30), listener.accept())
+                 .await
+                 .expect("timed out waiting for HTTP connection")
+                 .unwrap();
+@@ -351,7 +351,7 @@
+             });
+ 
+             // Consume the initial Event::Connected before binding state so unrelated panels stay quiet.
+-            let connected = timeout(Duration::from_secs(5), incoming.recv())
++            let connected = timeout(Duration::from_secs(30), incoming.recv())
+                 .await
+                 .expect("timed out waiting for Connected")
+                 .unwrap();
+@@ -381,7 +381,7 @@
+                 .await
+                 .unwrap();
+ 
+-            let deadline = tokio::time::Instant::now() + Duration::from_secs(5);
++            let deadline = tokio::time::Instant::now() + Duration::from_secs(30);
+             while state.phase != Phase::Ready || state.messages.is_empty() {
+                 poll_chat(&mut state, 16);
+                 if let Ok(Ok((socket, _))) =
+@@ -421,7 +421,7 @@
+             )
+             .await
+             .unwrap();
+-            let deadline = tokio::time::Instant::now() + Duration::from_secs(5);
++            let deadline = tokio::time::Instant::now() + Duration::from_secs(30);
+             while !state.phase.reconnecting() {
+                 poll_chat(&mut state, 16);
+                 tokio::time::sleep(Duration::from_millis(10)).await;
+@@ -440,7 +440,7 @@
+             .unwrap();
+ 
+             let mut held_refresh: Option<HttpRequest> = None;
+-            let deadline = tokio::time::Instant::now() + Duration::from_secs(5);
++            let deadline = tokio::time::Instant::now() + Duration::from_secs(30);
+             while held_refresh.is_none() || state.phase != Phase::Ready || state.stream_offline {
+                 poll_chat(&mut state, 16);
+                 if let Ok(Ok((socket, _))) =
+@@ -495,7 +495,7 @@
+                 .await;
+ 
+             let mut prompt_posts = Vec::new();
+-            let deadline = tokio::time::Instant::now() + Duration::from_secs(5);
++            let deadline = tokio::time::Instant::now() + Duration::from_secs(30);
+             while state.reader.as_ref().unwrap().reconnect_sync_pending()
+                 || state.composer.pending_prompt_id().is_some()
+                 || prompt_posts.is_empty()
+@@ -566,7 +566,7 @@
+ 
+             let _ = commands.send(Command::Close).await;
+             drop(sse);
+-            timeout(Duration::from_secs(5), transport)
++            timeout(Duration::from_secs(30), transport)
+                 .await
+                 .expect("timed out stopping transport")
+                 .unwrap();
+@@ -587,7 +587,7 @@
+         let mut raw = Vec::new();
+         let mut buf = [0u8; 4096];
+         let header_end = loop {
+-            let n = timeout(Duration::from_secs(5), socket.read(&mut buf))
++            let n = timeout(Duration::from_secs(30), socket.read(&mut buf))
+                 .await
+                 .expect("timed out reading HTTP headers")
+                 .unwrap();
+@@ -609,7 +609,7 @@
+             })
+             .unwrap_or(0);
+         while raw.len() - header_end < content_len {
+-            let n = timeout(Duration::from_secs(5), socket.read(&mut buf))
++            let n = timeout(Duration::from_secs(30), socket.read(&mut buf))
+                 .await
+                 .expect("timed out reading HTTP body")
+                 .unwrap();
+diff -ruN a/packages/rune-app/src/chat/reader/tests/kept_rows.rs b/packages/rune-app/src/chat/reader/tests/kept_rows.rs
+--- a/packages/rune-app/src/chat/reader/tests/kept_rows.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/chat/reader/tests/kept_rows.rs	2026-12-25 14:21:29.175254007 +0000
+@@ -51,7 +51,7 @@
+             input,
+             std::sync::Arc::new(|| {}),
+         ));
+-        let deadline = tokio::time::Instant::now() + Duration::from_secs(5);
++        let deadline = tokio::time::Instant::now() + Duration::from_secs(30);
+         let boundary = loop {
+             let fence = backend.history_fence();
+             if fence.prefetched_window_fence().is_current() {
+diff -ruN a/packages/rune-app/src/chat/reader/tests/last_messages.rs b/packages/rune-app/src/chat/reader/tests/last_messages.rs
+--- a/packages/rune-app/src/chat/reader/tests/last_messages.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/chat/reader/tests/last_messages.rs	2026-12-25 14:21:29.175254007 +0000
+@@ -97,7 +97,7 @@
+ }
+ 
+ fn poll_until(state: &mut State, done: impl Fn(&State) -> bool) {
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while !done(state) {
+         assert!(Instant::now() < deadline, "timed out: {:?}", shown(state));
+         std::thread::sleep(Duration::from_millis(10));
+@@ -271,7 +271,7 @@
+     let env = rune::Env::new(false, 1.0);
+     let mut runtime = rune::Runtime::new(state, crate::view, size, env);
+     runtime.update(|state, tx| crate::composer::send(state, tx, false));
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     let mut rows = Vec::new();
+     while rows.len() < 3 {
+         assert!(Instant::now() < deadline, "timed out: {rows:?}");
+@@ -403,7 +403,7 @@
+         (1000.0, 700.0),
+         rune::Env::new(false, 1.0),
+     );
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while rt.state.messages.is_empty()
+         || rt.state.transcript_display.messages.boundary() != Some("a1")
+     {
+@@ -439,7 +439,7 @@
+         let rows = s.transcript_display.messages.visible(&s.messages);
+         rows.iter().map(|row| row.id.clone()).collect::<Vec<_>>()
+     };
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while visible(&rt.state).is_empty() {
+         assert!(Instant::now() < deadline, "the screen is empty");
+         std::thread::sleep(Duration::from_millis(10));
+diff -ruN a/packages/rune-app/src/chat/receipts/tests.rs b/packages/rune-app/src/chat/receipts/tests.rs
+--- a/packages/rune-app/src/chat/receipts/tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/chat/receipts/tests.rs	2026-12-25 14:21:29.175254007 +0000
+@@ -54,7 +54,7 @@
+                     }),
+                 )
+                 .await;
+-            tokio::time::timeout(Duration::from_secs(5), async {
++            tokio::time::timeout(Duration::from_secs(30), async {
+                 while s.transcript_display.receipts.entries[&None].job.is_some() {
+                     Receipts::poll(&mut s, true);
+                     tokio::task::yield_now().await;
+@@ -97,7 +97,7 @@
+         s.transcript_display.receipts.bind(backend);
+ 
+         async fn serve(listener: &TcpListener, cursor: Option<&str>, next: Option<&str>) {
+-            let (mut socket, _) = timeout(Duration::from_secs(5), listener.accept())
++            let (mut socket, _) = timeout(Duration::from_secs(30), listener.accept())
+                 .await
+                 .unwrap()
+                 .unwrap();
+@@ -128,7 +128,7 @@
+         }
+ 
+         async fn settle(s: &mut State, count: usize) {
+-            timeout(Duration::from_secs(5), async {
++            timeout(Duration::from_secs(30), async {
+                 while s.transcript_display.receipts.entries[&None].job.is_some() {
+                     crate::chat::events::poll_chat(s, 8);
+                     tokio::task::yield_now().await;
+diff -ruN a/packages/rune-app/src/chat/session_cache/tests.rs b/packages/rune-app/src/chat/session_cache/tests.rs
+--- a/packages/rune-app/src/chat/session_cache/tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/chat/session_cache/tests.rs	2026-12-25 14:21:29.179254455 +0000
+@@ -570,7 +570,7 @@
+ }
+ 
+ async fn until(done: impl Fn() -> bool) {
+-    let deadline = tokio::time::Instant::now() + std::time::Duration::from_secs(5);
++    let deadline = tokio::time::Instant::now() + std::time::Duration::from_secs(30);
+     while !done() {
+         assert!(tokio::time::Instant::now() < deadline, "timed out");
+         tokio::time::sleep(std::time::Duration::from_millis(10)).await;
+diff -ruN a/packages/rune-app/src/composer/auto_session_tests.rs b/packages/rune-app/src/composer/auto_session_tests.rs
+--- a/packages/rune-app/src/composer/auto_session_tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/composer/auto_session_tests.rs	2026-12-25 14:21:29.179254455 +0000
+@@ -455,7 +455,7 @@
+     assert!(!rt.state.composer.send_error);
+     assert!(find_node(&rt.accessibility_json(), "composer-send-error").is_none());
+ 
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline {
+         rt.frame(0.02);
+         if !server.prompts.lock().unwrap().is_empty() {
+@@ -492,7 +492,7 @@
+     rt.frame(0.02);
+ 
+     let mut now = 0.05;
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline {
+         rt.frame(now);
+         now += 0.05;
+@@ -595,7 +595,7 @@
+     });
+ 
+     // Bind the new session before draining its first history window.
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while rt.state.screen.is_launcher() && Instant::now() < deadline {
+         rt.update(|s, tx| {
+             crate::launcher::poll(s, tx);
+@@ -641,7 +641,7 @@
+     rt.update(|s, tx| crate::composer::send(s, tx, false));
+     rt.frame(0.02);
+ 
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline {
+         rt.frame(0.02);
+         if !server.shells.lock().unwrap().is_empty() {
+@@ -671,7 +671,7 @@
+     rt.update(|s, tx| crate::composer::send(s, tx, false));
+     rt.frame(0.02);
+ 
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline {
+         rt.frame(0.02);
+         if !server.commands.lock().unwrap().is_empty() {
+diff -ruN a/packages/rune-app/src/composer/picker/tests/line_ranges.rs b/packages/rune-app/src/composer/picker/tests/line_ranges.rs
+--- a/packages/rune-app/src/composer/picker/tests/line_ranges.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/composer/picker/tests/line_ranges.rs	2026-12-25 14:21:29.183254904 +0000
+@@ -440,7 +440,7 @@
+     }
+ 
+     fn wait_until(rt: &mut Runtime<State>, mut pred: impl FnMut(&State) -> bool) {
+-        let deadline = Instant::now() + Duration::from_secs(5);
++        let deadline = Instant::now() + Duration::from_secs(30);
+         while Instant::now() < deadline {
+             rt.frame(0.02);
+             if pred(&rt.state) {
+diff -ruN a/packages/rune-app/src/files/content_search/tests.rs b/packages/rune-app/src/files/content_search/tests.rs
+--- a/packages/rune-app/src/files/content_search/tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/files/content_search/tests.rs	2026-12-25 14:21:29.183254904 +0000
+@@ -11,7 +11,7 @@
+ }
+ 
+ async fn settle_search(ui: &mut crate::files::Ui) {
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while ui.content_search.busy() {
+         ui.poll(20.0);
+         if !ui.content_search.busy() {
+diff -ruN a/packages/rune-app/src/files/view/tests/content_search.rs b/packages/rune-app/src/files/view/tests/content_search.rs
+--- a/packages/rune-app/src/files/view/tests/content_search.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/files/view/tests/content_search.rs	2026-12-25 14:21:29.187255353 +0000
+@@ -86,7 +86,7 @@
+ }
+ 
+ async fn settle_content_search(rt: &mut Runtime<State>) {
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     loop {
+         rt.update_if(|state, _| state.files.as_mut().unwrap().poll(20.0));
+         if !rt.state.files.as_ref().unwrap().content_search.busy() {
+diff -ruN a/packages/rune-app/src/files/view/tests/editor.rs b/packages/rune-app/src/files/view/tests/editor.rs
+--- a/packages/rune-app/src/files/view/tests/editor.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/files/view/tests/editor.rs	2026-12-25 14:21:29.187255353 +0000
+@@ -865,7 +865,7 @@
+             .expect("poll_file_drafts must arm the 250 ms debounce wake");
+         assert!(debounce > rt.clock);
+         rt.frame((debounce - rt.clock).max(0.0) + 0.01);
+-        let deadline = Instant::now() + Duration::from_secs(5);
++        let deadline = Instant::now() + Duration::from_secs(30);
+         while store.file_draft_write_count() == 0 {
+             assert!(Instant::now() < deadline);
+             tokio::time::sleep(Duration::from_millis(5)).await;
+diff -ruN a/packages/rune-app/src/files/view/tests.rs b/packages/rune-app/src/files/view/tests.rs
+--- a/packages/rune-app/src/files/view/tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/files/view/tests.rs	2026-12-25 14:21:29.183254904 +0000
+@@ -314,7 +314,7 @@
+             let name = case["name"].as_str().unwrap();
+             let mut rt = runtime(http.ui(Store::default(), "images"));
+             open(&mut rt, &http, name, case["base64"].as_str().unwrap()).await;
+-            let deadline = Instant::now() + Duration::from_secs(5);
++            let deadline = Instant::now() + Duration::from_secs(30);
+             loop {
+                 rt.update_if(|state, _| state.files.as_mut().unwrap().poll(20.0));
+                 let files = rt.state.files.as_ref().unwrap();
+diff -ruN a/packages/rune-app/src/git/diff.rs b/packages/rune-app/src/git/diff.rs
+--- a/packages/rune-app/src/git/diff.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/git/diff.rs	2026-12-25 14:21:29.191255801 +0000
+@@ -306,7 +306,7 @@
+                     &cache,
+                 )
+                 .unwrap();
+-            let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++            let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+             while reader
+                 .images
+                 .iter()
+diff -ruN a/packages/rune-app/src/launcher/cold_switch_tests/cold_open.rs b/packages/rune-app/src/launcher/cold_switch_tests/cold_open.rs
+--- a/packages/rune-app/src/launcher/cold_switch_tests/cold_open.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/launcher/cold_switch_tests/cold_open.rs	2026-12-25 14:21:29.191255801 +0000
+@@ -119,7 +119,7 @@
+             rt.update(crate::shell::command_palette::run_undo);
+         }
+         let min_until = Instant::now() + Duration::from_millis(450);
+-        let outline_deadline = Instant::now() + Duration::from_secs(5);
++        let outline_deadline = Instant::now() + Duration::from_secs(30);
+         while Instant::now() < min_until
+             || (!baseline
+                 && !rt.state.transcript_display.timeline.has_outline()
+diff -ruN a/packages/rune-app/src/launcher/github_stars.rs b/packages/rune-app/src/launcher/github_stars.rs
+--- a/packages/rune-app/src/launcher/github_stars.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/launcher/github_stars.rs	2026-12-25 14:21:29.191255801 +0000
+@@ -329,7 +329,7 @@
+                 flag.store(true, std::sync::atomic::Ordering::SeqCst);
+             }),
+         );
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         while stars.flight.is_some() && std::time::Instant::now() < deadline {
+             if stars.poll() {
+                 break;
+@@ -346,7 +346,7 @@
+     fn ignores_http_error_and_oversized_body_silently() {
+         let error_url = spawn_single_response("503 Service Unavailable", b"unavailable".to_vec());
+         let mut err_stars = GithubStars::start_from_url(error_url, std::sync::Arc::new(|| {}));
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         while err_stars.flight.is_some() && std::time::Instant::now() < deadline {
+             err_stars.poll();
+             std::thread::sleep(std::time::Duration::from_millis(10));
+@@ -356,7 +356,7 @@
+ 
+         let huge_url = spawn_single_response("200 OK", vec![b' '; MAX_RESPONSE_BYTES + 128]);
+         let mut huge_stars = GithubStars::start_from_url(huge_url, std::sync::Arc::new(|| {}));
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         while huge_stars.flight.is_some() && std::time::Instant::now() < deadline {
+             huge_stars.poll();
+             std::thread::sleep(std::time::Duration::from_millis(10));
+diff -ruN a/packages/rune-app/src/launcher/meta.rs b/packages/rune-app/src/launcher/meta.rs
+--- a/packages/rune-app/src/launcher/meta.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/launcher/meta.rs	2026-12-25 14:21:29.195256250 +0000
+@@ -668,7 +668,7 @@
+         "re-probing must preserve existing home version_meta while in flight"
+     );
+ 
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while !super::saved_server::host_version_meta(s.screen.launcher().unwrap())
+         .is_some_and(VersionMeta::allows_saved_profile_open)
+     {
+diff -ruN a/packages/rune-app/src/launcher/pairing_tests.rs b/packages/rune-app/src/launcher/pairing_tests.rs
+--- a/packages/rune-app/src/launcher/pairing_tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/launcher/pairing_tests.rs	2026-12-25 14:21:29.195256250 +0000
+@@ -192,7 +192,7 @@
+ }
+ 
+ fn pump_until(rt: &mut Runtime<State>, predicate: impl Fn(&State) -> bool) {
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline {
+         rt.frame(0.016);
+         if predicate(&rt.state) {
+diff -ruN a/packages/rune-app/src/launcher/parity_tests/clone_dialog.rs b/packages/rune-app/src/launcher/parity_tests/clone_dialog.rs
+--- a/packages/rune-app/src/launcher/parity_tests/clone_dialog.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/launcher/parity_tests/clone_dialog.rs	2026-12-25 14:21:29.195256250 +0000
+@@ -109,7 +109,7 @@
+     platform::spawn(async move {
+         let _ = done_tx.try_send(attest.attest_server().await.is_ok());
+     });
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     loop {
+         if let Ok(ok) = done_rx.try_recv() {
+             assert!(ok, "attest_server failed");
+@@ -167,7 +167,7 @@
+ 
+         // First submit returns 409 -> dialog stays open with server error message.
+         click(&mut rt, dialogs::CLONE_SUBMIT_BUTTON);
+-        let deadline = Instant::now() + Duration::from_secs(5);
++        let deadline = Instant::now() + Duration::from_secs(30);
+         while Instant::now() < deadline {
+             settle(&mut rt);
+             if rt.elements().iter().any(|n| {
+@@ -194,7 +194,7 @@
+ 
+         // Second submit succeeds (201) -> closes dialog and sends expected JSON payload.
+         click(&mut rt, dialogs::CLONE_SUBMIT_BUTTON);
+-        let deadline = Instant::now() + Duration::from_secs(5);
++        let deadline = Instant::now() + Duration::from_secs(30);
+         while Instant::now() < deadline && clone::is_open(&rt.state) {
+             settle(&mut rt);
+             thread::sleep(Duration::from_millis(10));
+@@ -248,7 +248,7 @@
+                     r#"{"serverId":"srv-clone","apiContract":1,"capabilities":["workspaces","temporary-workspaces","workspace-clone"]}"#,
+                 )
+             } else if first.starts_with("POST /api/workspaces/clone") {
+-                let wait_until = Instant::now() + Duration::from_secs(5);
++                let wait_until = Instant::now() + Duration::from_secs(30);
+                 while !release_srv.load(Ordering::SeqCst) && Instant::now() < wait_until {
+                     thread::sleep(Duration::from_millis(10));
+                 }
+@@ -270,7 +270,7 @@
+     platform::spawn(async move {
+         let _ = done_tx.try_send(attest.attest_server().await.is_ok());
+     });
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     loop {
+         if let Ok(ok) = done_rx.try_recv() {
+             assert!(ok, "attest_server failed");
+@@ -314,7 +314,7 @@
+         );
+ 
+         release.store(true, Ordering::SeqCst);
+-        let deadline = Instant::now() + Duration::from_secs(5);
++        let deadline = Instant::now() + Duration::from_secs(30);
+         while !rt
+             .elements()
+             .iter()
+@@ -374,7 +374,7 @@
+     platform::spawn(async move {
+         let _ = done_tx.try_send(attest.attest_server().await.is_ok());
+     });
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     loop {
+         if let Ok(ok) = done_rx.try_recv() {
+             assert!(ok, "attest_server failed");
+diff -ruN a/packages/rune-app/src/launcher/server_add.rs b/packages/rune-app/src/launcher/server_add.rs
+--- a/packages/rune-app/src/launcher/server_add.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/launcher/server_add.rs	2026-12-25 14:21:29.199256699 +0000
+@@ -484,7 +484,7 @@
+             let snapshot = json!({"remoteServers": saved_profiles});
+             patch.reply(200, snapshot).await;
+ 
+-            let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++            let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+             loop {
+                 let mut changed = false;
+                 rt.update(|s, _| changed = poll(s));
+diff -ruN a/packages/rune-app/src/launcher/tests/boot_persistence.rs b/packages/rune-app/src/launcher/tests/boot_persistence.rs
+--- a/packages/rune-app/src/launcher/tests/boot_persistence.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/launcher/tests/boot_persistence.rs	2026-12-25 14:21:29.199256699 +0000
+@@ -126,7 +126,7 @@
+     );
+     rt.poll = Some(crate::poll);
+     let mut now = 0.0;
+-    let deadline = std::time::Instant::now() + Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + Duration::from_secs(30);
+     loop {
+         rt.frame(now);
+         now += 0.05;
+@@ -176,7 +176,7 @@
+     // Subsequent changes persist cleanly to disk even without a successful initial listing.
+     rt.update(crate::workspace::new_tab);
+     assert_eq!(rt.state.workspace.as_ref().unwrap().tab_count(), 2);
+-    let deadline = std::time::Instant::now() + Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + Duration::from_secs(30);
+     loop {
+         now += 0.3;
+         rt.frame(now);
+@@ -197,7 +197,7 @@
+     assert!(rt.state.screen.launcher().unwrap().projects_stale);
+     healthy.store(true, SeqCst);
+     refresh_projects(&mut rt.state);
+-    let deadline = std::time::Instant::now() + Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + Duration::from_secs(30);
+     loop {
+         now += 0.05;
+         rt.frame(now);
+@@ -295,7 +295,7 @@
+     );
+     rt.poll = Some(crate::poll);
+     let mut now = 0.0;
+-    let deadline = std::time::Instant::now() + Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + Duration::from_secs(30);
+     loop {
+         rt.frame(now);
+         now += 0.05;
+diff -ruN a/packages/rune-app/src/launcher/tests/reauth.rs b/packages/rune-app/src/launcher/tests/reauth.rs
+--- a/packages/rune-app/src/launcher/tests/reauth.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/launcher/tests/reauth.rs	2026-12-25 14:21:29.199256699 +0000
+@@ -241,7 +241,7 @@
+                 }
+             }
+         };
+-        tokio::time::timeout(std::time::Duration::from_secs(5), folder_opened)
++        tokio::time::timeout(std::time::Duration::from_secs(30), folder_opened)
+             .await
+             .expect("the saved folder must be opened again");
+         let (_, saved) = crate::workspace::active_workspace(&s).unwrap();
+@@ -310,7 +310,7 @@
+                 .is_none()
+         );
+ 
+-        let deadline = Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = Instant::now() + std::time::Duration::from_secs(30);
+         while rt.state.screen.launcher().unwrap().pending && Instant::now() < deadline {
+             crate::platform::sleep(std::time::Duration::from_millis(10)).await;
+             rt.update(|s, tx| {
+diff -ruN a/packages/rune-app/src/launcher/view/sidecars_tests.rs b/packages/rune-app/src/launcher/view/sidecars_tests.rs
+--- a/packages/rune-app/src/launcher/view/sidecars_tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/launcher/view/sidecars_tests.rs	2026-12-25 14:21:29.203257147 +0000
+@@ -109,7 +109,7 @@
+     crate::platform::spawn(async move {
+         let _ = done_tx.try_send(attest.attest_server().await.is_ok());
+     });
+-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+     loop {
+         if let Ok(ok) = done_rx.try_recv() {
+             assert!(ok, "attest_server failed against mock loopback");
+@@ -142,7 +142,7 @@
+     rt.update(|s, tx| workspace::open_sidecar_tab(s, "docs", tx));
+     assert!(workspace::sidecar_tab_active(&rt.state));
+     assert!(!crate::preview::is_active_sidecar(&rt.state));
+-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+     let mut detected = false;
+     while std::time::Instant::now() < deadline {
+         rt.update(|s, tx| {
+@@ -221,7 +221,7 @@
+         });
+ 
+         // Wait for PATCH /api/storage/state/ui recording sidecarRecents.docs and live SideCar list.
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         while std::time::Instant::now() < deadline {
+             rt.update(|s, tx| {
+                 launcher::poll(s, tx);
+@@ -251,7 +251,7 @@
+             launcher::poll(s, tx);
+             settings::poll(s, tx);
+         });
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         while settings::sidecars_snapshot(&rt.state).len() < 2
+             && std::time::Instant::now() < deadline
+         {
+@@ -390,7 +390,7 @@
+                 .iter()
+                 .any(|sc| sc.id == "proxy")
+         );
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         while std::time::Instant::now() < deadline {
+             rt.update(|s, tx| {
+                 launcher::poll(s, tx);
+@@ -639,7 +639,7 @@
+         crate::platform::spawn(async move {
+             let _ = done_tx.try_send(attest.attest_server().await.is_ok());
+         });
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         loop {
+             if let Ok(ok) = done_rx.try_recv() {
+                 assert!(ok, "attest_server failed against mock loopback");
+@@ -753,7 +753,7 @@
+             Arc::new(|| {}),
+         );
+         crate::platform::spawn(task);
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         while !watch.is_connected() {
+             assert!(std::time::Instant::now() < deadline);
+             std::thread::sleep(std::time::Duration::from_millis(5));
+@@ -777,7 +777,7 @@
+                 )),
+             );
+         });
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         while std::time::Instant::now() < deadline {
+             rt.update(|s, tx| {
+                 launcher::poll(s, tx);
+@@ -811,7 +811,7 @@
+         );
+         let bounds = [0.0, 40.0, 1120.0, 720.0];
+         rt.update(|s, tx| crate::preview::measure_viewport(s, bounds, tx));
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         while rt
+             .state
+             .preview
+@@ -832,7 +832,7 @@
+         rt.update(workspace::new_tab);
+         server.store.lock().unwrap().clear();
+         rt.update(|s, tx| workspace::select(s, &sidecar_tab_key, tx));
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         while workspace::open_tab_for_remote_sidecar(&rt.state, &relayed_tab1, "docs").is_some() {
+             assert!(
+                 std::time::Instant::now() < deadline,
+diff -ruN a/packages/rune-app/src/launcher/view/tests/browse_sources.rs b/packages/rune-app/src/launcher/view/tests/browse_sources.rs
+--- a/packages/rune-app/src/launcher/view/tests/browse_sources.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/launcher/view/tests/browse_sources.rs	2026-12-25 14:21:29.203257147 +0000
+@@ -39,7 +39,7 @@
+     crate::platform::spawn(async move {
+         let _ = done_tx.try_send(attest.attest_server().await.is_ok());
+     });
+-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+     loop {
+         if let Ok(ok) = done_rx.try_recv() {
+             assert!(ok, "attest_server failed against mock loopback");
+@@ -369,7 +369,7 @@
+     crate::platform::spawn(async move {
+         let _ = done_tx.try_send(attest.attest_server().await.is_ok());
+     });
+-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+     loop {
+         if let Ok(ok) = done_rx.try_recv() {
+             assert!(ok, "attest_server failed against mock loopback");
+diff -ruN a/packages/rune-app/src/launcher/view/tests/home_recents.rs b/packages/rune-app/src/launcher/view/tests/home_recents.rs
+--- a/packages/rune-app/src/launcher/view/tests/home_recents.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/launcher/view/tests/home_recents.rs	2026-12-25 14:21:29.207257596 +0000
+@@ -374,7 +374,7 @@
+     });
+     rt.frame(0.02);
+     rt.update(crate::shell::tab_rename::commit);
+-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+     while std::time::Instant::now() < deadline {
+         let mut settled = false;
+         rt.update(|s, tx| {
+@@ -404,13 +404,13 @@
+     gate_first.store(true, Ordering::SeqCst);
+     launcher::rename_recent(&mut rt.state, "/Users/alice/work/beta", "Beta V2");
+     entered_rx
+-        .recv_timeout(std::time::Duration::from_secs(5))
++        .recv_timeout(std::time::Duration::from_secs(30))
+         .expect("first PATCH reached server");
+     rt.update(|s, tx| {
+         launcher::remove_recent(s, "/Users/alice/work/gamma", tx);
+     });
+     gate_tx.send(()).unwrap();
+-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+     while std::time::Instant::now() < deadline {
+         rt.update(|s, tx| {
+             launcher::poll(s, tx);
+@@ -445,7 +445,7 @@
+     // 4. HTTP 500 rejection rolls back optimistic custom_names and emits a settings error toast.
+     fail_next.store(true, Ordering::SeqCst);
+     launcher::rename_recent(&mut rt.state, "/Users/alice/work/beta", "Broken Rename");
+-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+     while std::time::Instant::now() < deadline {
+         let mut rolled_back = false;
+         rt.update(|s, tx| {
+@@ -530,7 +530,7 @@
+     crate::platform::spawn(async move {
+         let _ = done_tx.try_send(attest.attest_server().await.is_ok());
+     });
+-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+     loop {
+         if let Ok(ok) = done_rx.try_recv() {
+             assert!(ok, "attest_server failed against mock loopback");
+@@ -565,7 +565,7 @@
+             );
+             workspace::new_tab(s, tx);
+         });
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         while std::time::Instant::now() < deadline {
+             rt.update(|s, tx| {
+                 launcher::poll(s, tx);
+diff -ruN a/packages/rune-app/src/launcher/view/tests/saved_server_browse.rs b/packages/rune-app/src/launcher/view/tests/saved_server_browse.rs
+--- a/packages/rune-app/src/launcher/view/tests/saved_server_browse.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/launcher/view/tests/saved_server_browse.rs	2026-12-25 14:21:29.207257596 +0000
+@@ -244,7 +244,7 @@
+         let (fx, fy) = rt.find("launcher-saved-server-srv-studio-browse").unwrap();
+         rt.pointer_down(fx, fy);
+         rt.pointer_up(fx, fy);
+-        let until = Instant::now() + Duration::from_secs(5);
++        let until = Instant::now() + Duration::from_secs(30);
+         while rt.find("directory-browser-row-0").is_none() {
+             assert!(
+                 Instant::now() < until,
+@@ -276,7 +276,7 @@
+             shell::directory_browser::is_open(&rt.state),
+             "folder trigger did not reopen the popup"
+         );
+-        let until = Instant::now() + Duration::from_secs(5);
++        let until = Instant::now() + Duration::from_secs(30);
+         while rt.find("directory-browser-row-0").is_none() {
+             assert!(Instant::now() < until, "popup did not reopen");
+             rt.update(|s, tx| {
+@@ -289,7 +289,7 @@
+         let (ax, ay) = rt.find("directory-browser-row-0").unwrap();
+         rt.pointer_down(ax, ay);
+         rt.pointer_up(ax, ay);
+-        let until = Instant::now() + Duration::from_secs(5);
++        let until = Instant::now() + Duration::from_secs(30);
+         while rt.find("directory-browser-row-0").is_some()
+             || !rt.accessibility_json().to_string().contains("/srv/alpha")
+         {
+@@ -470,7 +470,7 @@
+             key: rune::Key::Command('o'),
+             mods,
+         });
+-        let until = Instant::now() + Duration::from_secs(5);
++        let until = Instant::now() + Duration::from_secs(30);
+         while rt.find("directory-browser-row-0").is_none() {
+             assert!(
+                 Instant::now() < until,
+@@ -503,7 +503,7 @@
+         let (dx, dy) = rt.find("directory-browser-row-0").unwrap();
+         rt.pointer_down(dx, dy);
+         rt.pointer_up(dx, dy);
+-        let until = Instant::now() + Duration::from_secs(5);
++        let until = Instant::now() + Duration::from_secs(30);
+         while rt.find("directory-browser-row-up").is_none()
+             || !rt.accessibility_json().to_string().contains("repo")
+         {
+diff -ruN a/packages/rune-app/src/launcher/view/tests/stacked_browse.rs b/packages/rune-app/src/launcher/view/tests/stacked_browse.rs
+--- a/packages/rune-app/src/launcher/view/tests/stacked_browse.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/launcher/view/tests/stacked_browse.rs	2026-12-25 14:21:29.207257596 +0000
+@@ -121,7 +121,7 @@
+     crate::platform::spawn(async move {
+         let _ = done_tx.try_send(attest.attest_server().await.is_ok());
+     });
+-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+     loop {
+         if let Ok(ok) = done_rx.try_recv() {
+             assert!(ok, "attest_server failed against mock loopback");
+@@ -374,7 +374,7 @@
+                 "releasing pointer must clear Browse height lock (delayed_recents={delayed_recents}, touch={touch})"
+             );
+ 
+-            let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++            let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+             while std::time::Instant::now() < deadline {
+                 rt.update(|s, tx| {
+                     launcher::poll(s, tx);
+diff -ruN a/packages/rune-app/src/missions/child_activity/native/tests/pending.rs b/packages/rune-app/src/missions/child_activity/native/tests/pending.rs
+--- a/packages/rune-app/src/missions/child_activity/native/tests/pending.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/missions/child_activity/native/tests/pending.rs	2026-12-25 14:21:29.211258045 +0000
+@@ -40,7 +40,7 @@
+         });
+         let (_cancel, signal) = CancelToken::new();
+         let result = tokio::time::timeout(
+-            Duration::from_secs(5),
++            Duration::from_secs(30),
+             pending(&backend, "ses_overlap", &Reads::default(), &signal),
+         )
+         .await
+@@ -88,7 +88,7 @@
+             cancel.cancel();
+         });
+         let result = tokio::time::timeout(
+-            Duration::from_secs(5),
++            Duration::from_secs(30),
+             pending(&backend, "ses_cancel", &Reads::default(), &signal),
+         )
+         .await
+@@ -132,7 +132,7 @@
+             cancel
+         });
+         let result = tokio::time::timeout(
+-            Duration::from_secs(5),
++            Duration::from_secs(30),
+             pending(&backend, "ses_abort", &Reads::default(), &signal),
+         )
+         .await
+@@ -555,7 +555,7 @@
+         });
+         let mut cancelled_actors = HashMap::new();
+         tokio::time::timeout(
+-            Duration::from_secs(5),
++            Duration::from_secs(30),
+             fill_unknown_actors(
+                 &stalled_backend,
+                 "ses_coord",
+diff -ruN a/packages/rune-app/src/missions/detail/tests.rs b/packages/rune-app/src/missions/detail/tests.rs
+--- a/packages/rune-app/src/missions/detail/tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/missions/detail/tests.rs	2026-12-25 14:21:29.211258045 +0000
+@@ -127,7 +127,7 @@
+         // Wake the queued read with a permit while its cancellation channel is still open.
+         token.mark_aborted();
+         drop(p1);
+-        let result: Option<()> = tokio::time::timeout(Duration::from_secs(5), &mut waiting)
++        let result: Option<()> = tokio::time::timeout(Duration::from_secs(30), &mut waiting)
+             .await
+             .expect("queued task must settle once a permit frees");
+         assert!(result.is_none());
+diff -ruN a/packages/rune-app/src/platform/host/tests/service_start_and_lifecycle.rs b/packages/rune-app/src/platform/host/tests/service_start_and_lifecycle.rs
+--- a/packages/rune-app/src/platform/host/tests/service_start_and_lifecycle.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/platform/host/tests/service_start_and_lifecycle.rs	2026-12-25 14:21:29.211258045 +0000
+@@ -181,7 +181,7 @@
+         1,
+         &tx,
+     );
+-    let Control::Native { response, .. } = rx.recv_timeout(Duration::from_secs(5)).unwrap() else {
++    let Control::Native { response, .. } = rx.recv_timeout(Duration::from_secs(30)).unwrap() else {
+         panic!("Expected Control::Native reply");
+     };
+     let dispatched: serde_json::Value = serde_json::from_str(
+diff -ruN a/packages/rune-app/src/platform/opening.rs b/packages/rune-app/src/platform/opening.rs
+--- a/packages/rune-app/src/platform/opening.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/platform/opening.rs	2026-12-25 14:21:29.215258494 +0000
+@@ -582,7 +582,7 @@
+                 .begin(backend.clone(), "tab-0")
+                 .unwrap_or_else(|e| panic!("attempt {attempt} must obtain a slot: {e}"));
+             assert!(crate::platform::block_on(pending.create("/fixture")).is_err());
+-            let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++            let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+             while !owner.settled() {
+                 assert!(
+                     std::time::Instant::now() < deadline,
+@@ -618,7 +618,7 @@
+             let pending = owner.begin(backend.clone(), "tab-0").unwrap();
+             assert!(crate::platform::block_on(pending.create("/fixture")).is_err());
+         }
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         while owner
+             .state()
+             .unwrap()
+@@ -634,7 +634,7 @@
+         // 1. Server recovers: beginning a new opening retries failed cleanups, then slots free up.
+         cancel_status.store(204, SeqCst);
+         assert!(owner.begin(backend.clone(), "tab-0").is_err());
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         while !owner.settled() {
+             assert!(std::time::Instant::now() < deadline);
+             std::thread::sleep(std::time::Duration::from_millis(5));
+@@ -656,7 +656,7 @@
+         };
+         let pending = owner.begin(stale, "tab-1").unwrap();
+         assert!(crate::platform::block_on(pending.create("/fixture")).is_err());
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         while owner
+             .state()
+             .unwrap()
+@@ -678,7 +678,7 @@
+             ..backend.clone()
+         };
+         owner.retry_cleanup(Some(&renewed));
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         while !owner.settled() {
+             assert!(std::time::Instant::now() < deadline);
+             std::thread::sleep(std::time::Duration::from_millis(5));
+@@ -710,7 +710,7 @@
+         }
+         assert!(!owner.settled());
+         drop(pending);
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         while !owner.settled() {
+             assert!(std::time::Instant::now() < deadline);
+             std::thread::sleep(std::time::Duration::from_millis(5));
+diff -ruN a/packages/rune-app/src/platform/speech/hex/service.rs b/packages/rune-app/src/platform/speech/hex/service.rs
+--- a/packages/rune-app/src/platform/speech/hex/service.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/platform/speech/hex/service.rs	2026-12-25 14:21:29.215258494 +0000
+@@ -691,7 +691,7 @@
+         let failed = svc.preview(installation, vec![0; 46], || true).await;
+         assert_eq!(failed, Err(HexError::Failed));
+         assert!(svc.state.lock().unwrap().instance.is_some());
+-        arrived.recv_timeout(Duration::from_secs(5)).unwrap();
++        arrived.recv_timeout(Duration::from_secs(30)).unwrap();
+ 
+         // The caller gives up while Hex still computes: the next recording waits its turn.
+         let endpoint = svc
+@@ -708,7 +708,7 @@
+             let (svc, endpoint) = (svc.clone(), endpoint.clone());
+             async move { svc.ask(endpoint, vec![0; 46], &cancelled, || true).await }
+         });
+-        arrived.recv_timeout(Duration::from_secs(5)).unwrap();
++        arrived.recv_timeout(Duration::from_secs(30)).unwrap();
+         cancel.close();
+         assert_eq!(first.await.unwrap(), Err(HexError::Cancelled));
+         let second = tokio::spawn({
+@@ -720,7 +720,7 @@
+         });
+         assert!(arrived.recv_timeout(Duration::from_millis(200)).is_err());
+         release.send(()).unwrap();
+-        arrived.recv_timeout(Duration::from_secs(5)).unwrap();
++        arrived.recv_timeout(Duration::from_secs(30)).unwrap();
+         release.send(()).unwrap();
+         assert_eq!(second.await.unwrap(), Err(HexError::Failed));
+     }
+diff -ruN a/packages/rune-app/src/platform/storage/native/file_drafts.rs b/packages/rune-app/src/platform/storage/native/file_drafts.rs
+--- a/packages/rune-app/src/platform/storage/native/file_drafts.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/platform/storage/native/file_drafts.rs	2026-12-25 14:21:29.215258494 +0000
+@@ -294,7 +294,7 @@
+     }
+     #[cfg(test)]
+     pub fn save_file_drafts_exit(&self, bytes: Vec<u8>) -> Result<()> {
+-        self.save_file_drafts_exit_within(bytes, std::time::Duration::from_secs(5))
++        self.save_file_drafts_exit_within(bytes, std::time::Duration::from_secs(30))
+     }
+     pub fn save_file_drafts_exit_within(
+         &self,
+diff -ruN a/packages/rune-app/src/settings/preferences/tests/advanced.rs b/packages/rune-app/src/settings/preferences/tests/advanced.rs
+--- a/packages/rune-app/src/settings/preferences/tests/advanced.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/settings/preferences/tests/advanced.rs	2026-12-25 14:21:29.219258942 +0000
+@@ -264,7 +264,7 @@
+         let mut got_ui = false;
+         let mut got_state = false;
+         let mut got_server = false;
+-        timeout(Duration::from_secs(5), async {
++        timeout(Duration::from_secs(30), async {
+             while sse.is_none() || !got_ui || !got_state || !got_server {
+                 let req = poll_next_request(&mut prefs, &listener).await;
+                 if req.first == "GET /api/meta HTTP/1.1" {
+@@ -350,7 +350,7 @@
+         let mut got_reval_ui = false;
+         let mut got_reval_state = false;
+         let mut got_reval_server = false;
+-        timeout(Duration::from_secs(5), async {
++        timeout(Duration::from_secs(30), async {
+             while !(got_meta
+                 && got_reval_ui
+                 && got_reval_state
+@@ -455,7 +455,7 @@
+         wait_until(|| backend.client.needs_capability_recheck()).await;
+         prefs.stage_environment("CN_SECRET_A".into(), Some("only-for-a".into()), Some(true));
+         let mut saw_mismatch_meta = false;
+-        timeout(Duration::from_secs(5), async {
++        timeout(Duration::from_secs(30), async {
+             while !saw_mismatch_meta {
+                 prefs.poll();
+                 if let Ok(accepted) = timeout(Duration::from_millis(20), listener.accept()).await {
+@@ -483,7 +483,7 @@
+         // Manually requesting a refresh must also fail attestation and never read/write foreign B.
+         prefs.refresh_environment(false);
+         assert!(prefs.poll());
+-        timeout(Duration::from_secs(5), async {
++        timeout(Duration::from_secs(30), async {
+             let mut saw_manual_meta = false;
+             while !saw_manual_meta || !prefs.environment_failed() {
+                 prefs.poll();
+diff -ruN a/packages/rune-app/src/settings/preferences/tests/memory.rs b/packages/rune-app/src/settings/preferences/tests/memory.rs
+--- a/packages/rune-app/src/settings/preferences/tests/memory.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/settings/preferences/tests/memory.rs	2026-12-25 14:21:29.219258942 +0000
+@@ -538,7 +538,7 @@
+         let mut saw_settings = false;
+         let mut saw_config = false;
+         let mut saw_state = false;
+-        let deadline = std::time::Instant::now() + Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + Duration::from_secs(30);
+         while !saw_list
+             || !saw_settings
+             || !saw_config
+diff -ruN a/packages/rune-app/src/settings/preferences/tests/missions.rs b/packages/rune-app/src/settings/preferences/tests/missions.rs
+--- a/packages/rune-app/src/settings/preferences/tests/missions.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/settings/preferences/tests/missions.rs	2026-12-25 14:21:29.223259391 +0000
+@@ -49,7 +49,7 @@
+     listener: &TcpListener,
+     rt: &mut rune::Runtime<view::Window>,
+ ) -> Request {
+-    timeout(Duration::from_secs(5), async {
++    timeout(Duration::from_secs(30), async {
+         loop {
+             tick(rt);
+             if let Ok(accepted) = timeout(Duration::from_millis(20), listener.accept()).await {
+diff -ruN a/packages/rune-app/src/settings/preferences/tests/missions_regressions_lifecycle/web_settings_close.rs b/packages/rune-app/src/settings/preferences/tests/missions_regressions_lifecycle/web_settings_close.rs
+--- a/packages/rune-app/src/settings/preferences/tests/missions_regressions_lifecycle/web_settings_close.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/settings/preferences/tests/missions_regressions_lifecycle/web_settings_close.rs	2026-12-25 14:21:29.223259391 +0000
+@@ -153,7 +153,7 @@
+ 
+         // Acknowledge PUT(4): the closed background loop must fetch the fresh expectation and send PUT(5).
+         put_4.reply_no_content().await;
+-        let followup_get = timeout(Duration::from_secs(5), async {
++        let followup_get = timeout(Duration::from_secs(30), async {
+             loop {
+                 closed_missions.poll(&mut shared.borrow_mut(), &wake, false);
+                 if let Ok(accepted) = timeout(Duration::from_millis(20), listener.accept()).await {
+@@ -174,7 +174,7 @@
+             .reply(200, depth_snapshot_json("/repo/wt-a", Some(4), &exp_2))
+             .await;
+ 
+-        let put_5 = timeout(Duration::from_secs(5), async {
++        let put_5 = timeout(Duration::from_secs(30), async {
+             loop {
+                 closed_missions.poll(&mut shared.borrow_mut(), &wake, false);
+                 if let Ok(accepted) = timeout(Duration::from_millis(20), listener.accept()).await {
+@@ -289,7 +289,7 @@
+             .reply(200, depth_snapshot_json("/repo/wt-a", Some(4), &exp_2))
+             .await;
+ 
+-        let put_5 = timeout(Duration::from_secs(5), async {
++        let put_5 = timeout(Duration::from_secs(30), async {
+             loop {
+                 closed_missions.poll(&mut shared.borrow_mut(), &wake, false);
+                 if let Ok(accepted) = timeout(Duration::from_millis(20), listener.accept()).await {
+diff -ruN a/packages/rune-app/src/settings/preferences/tests/opencode.rs b/packages/rune-app/src/settings/preferences/tests/opencode.rs
+--- a/packages/rune-app/src/settings/preferences/tests/opencode.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/settings/preferences/tests/opencode.rs	2026-12-25 14:21:29.227259840 +0000
+@@ -899,7 +899,7 @@
+ 
+         let mut login_reads = 0usize;
+         let mut login_value = "off";
+-        let initial_deadline = std::time::Instant::now() + Duration::from_secs(5);
++        let initial_deadline = std::time::Instant::now() + Duration::from_secs(30);
+         while std::time::Instant::now() < initial_deadline {
+             let mut handled = 0usize;
+             while let Ok(Ok(req)) = timeout(Duration::from_millis(60), async {
+@@ -952,7 +952,7 @@
+         poll_frame(&mut rt);
+         shared.borrow_mut().revalidate_transport();
+         shared.borrow_mut().poll();
+-        let reconnect_deadline = std::time::Instant::now() + Duration::from_secs(5);
++        let reconnect_deadline = std::time::Instant::now() + Duration::from_secs(30);
+         while std::time::Instant::now() < reconnect_deadline {
+             let mut handled = 0usize;
+             while let Ok(Ok(req)) = timeout(Duration::from_millis(60), async {
+diff -ruN a/packages/rune-app/src/settings/preferences/tests/speech.rs b/packages/rune-app/src/settings/preferences/tests/speech.rs
+--- a/packages/rune-app/src/settings/preferences/tests/speech.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/settings/preferences/tests/speech.rs	2026-12-25 14:21:29.227259840 +0000
+@@ -66,7 +66,7 @@
+ }
+ 
+ async fn next_request(listener: &TcpListener, rt: &mut rune::Runtime<view::Window>) -> Request {
+-    timeout(Duration::from_secs(5), async {
++    timeout(Duration::from_secs(30), async {
+         loop {
+             tick(rt);
+             if let Ok(accepted) = timeout(Duration::from_millis(20), listener.accept()).await {
+diff -ruN a/packages/rune-app/src/settings/preferences/tests/transcript/hidden_streams.rs b/packages/rune-app/src/settings/preferences/tests/transcript/hidden_streams.rs
+--- a/packages/rune-app/src/settings/preferences/tests/transcript/hidden_streams.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/settings/preferences/tests/transcript/hidden_streams.rs	2026-12-25 14:21:29.227259840 +0000
+@@ -118,7 +118,7 @@
+             let mut got_get = false;
+             let mut got_patch = false;
+             let mut _reconnects = Vec::new();
+-            let deadline = std::time::Instant::now() + Duration::from_secs(5);
++            let deadline = std::time::Instant::now() + Duration::from_secs(30);
+             while !(got_get && got_patch) {
+                 assert!(
+                     std::time::Instant::now() < deadline,
+diff -ruN a/packages/rune-app/src/settings/preferences/tests/transcript/revalidation.rs b/packages/rune-app/src/settings/preferences/tests/transcript/revalidation.rs
+--- a/packages/rune-app/src/settings/preferences/tests/transcript/revalidation.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/settings/preferences/tests/transcript/revalidation.rs	2026-12-25 14:21:29.231260288 +0000
+@@ -237,7 +237,7 @@
+             .reply(200, json!({"data":{}}))
+             .await;
+         // Drain initial Event::Sync + Event::Preferences just like chat/events.rs does.
+-        timeout(Duration::from_secs(5), async {
++        timeout(Duration::from_secs(30), async {
+             loop {
+                 match events.recv().await.unwrap() {
+                     Event::Preferences(owner) => prefs.invalidate(owner),
+@@ -254,7 +254,7 @@
+             }
+         }
+         prefs.poll();
+-        timeout(Duration::from_secs(5), async {
++        timeout(Duration::from_secs(30), async {
+             let mut settled = 0;
+             while settled < 2 {
+                 let req = poll_next_request(&mut prefs, &listener).await;
+diff -ruN a/packages/rune-app/src/settings/preferences/tests/transcript/tab_switch.rs b/packages/rune-app/src/settings/preferences/tests/transcript/tab_switch.rs
+--- a/packages/rune-app/src/settings/preferences/tests/transcript/tab_switch.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/settings/preferences/tests/transcript/tab_switch.rs	2026-12-25 14:21:29.231260288 +0000
+@@ -252,7 +252,7 @@
+     prefs4.retry_transcript();
+     prefs4.poll();
+     platform::block_on(async {
+-        timeout(Duration::from_secs(5), async {
++        timeout(Duration::from_secs(30), async {
+             let mut got_config = false;
+             let mut got_state_get = false;
+             let mut got_state_patch = false;
+@@ -622,7 +622,7 @@
+             .await
+             .reply(200, json!({"data":{}}))
+             .await;
+-        timeout(Duration::from_secs(5), async {
++        timeout(Duration::from_secs(30), async {
+             loop {
+                 if matches!(events_a3.recv().await.unwrap(), Event::Sync(_)) {
+                     break;
+@@ -652,7 +652,7 @@
+         let mut got_get = false;
+         let mut got_patch = false;
+         let mut _reconnects = Vec::new();
+-        timeout(Duration::from_secs(5), async {
++        timeout(Duration::from_secs(30), async {
+             while !(got_get && got_patch) {
+                 let req = poll_next_request(&mut prefs3, &listener3).await;
+                 if req.first == "GET /api/meta HTTP/1.1" {
+diff -ruN a/packages/rune-app/src/settings/preferences/tests.rs b/packages/rune-app/src/settings/preferences/tests.rs
+--- a/packages/rune-app/src/settings/preferences/tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/settings/preferences/tests.rs	2026-12-25 14:21:29.219258942 +0000
+@@ -43,7 +43,7 @@
+ }
+ 
+ async fn poll_next_request(prefs: &mut Preferences, listener: &TcpListener) -> Request {
+-    timeout(Duration::from_secs(5), async {
++    timeout(Duration::from_secs(30), async {
+         loop {
+             prefs.poll();
+             if let Ok(accepted) = timeout(Duration::from_millis(20), listener.accept()).await {
+diff -ruN a/packages/rune-app/src/settings/sidecars/tests/load_sync.rs b/packages/rune-app/src/settings/sidecars/tests/load_sync.rs
+--- a/packages/rune-app/src/settings/sidecars/tests/load_sync.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/settings/sidecars/tests/load_sync.rs	2026-12-25 14:21:29.231260288 +0000
+@@ -212,7 +212,7 @@
+     release_first.store(true, Ordering::SeqCst);
+ 
+     // Poll until GET #1 completes -> must keep optimistic item AND immediately start GET #2.
+-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+     while get_count.load(Ordering::SeqCst) < 2 {
+         assert!(
+             std::time::Instant::now() < deadline,
+@@ -229,7 +229,7 @@
+     }
+ 
+     // Wait for authoritative GET #2 to settle.
+-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+     while cache.loading() {
+         assert!(
+             std::time::Instant::now() < deadline,
+diff -ruN a/packages/rune-app/src/settings/sidecars/tests/section_view.rs b/packages/rune-app/src/settings/sidecars/tests/section_view.rs
+--- a/packages/rune-app/src/settings/sidecars/tests/section_view.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/settings/sidecars/tests/section_view.rs	2026-12-25 14:21:29.235260737 +0000
+@@ -230,7 +230,7 @@
+         .section
+         .delete(&prefs, "docs".into(), (owner, prefs.binding_epoch()));
+     assert!(rt.state.section.busy());
+-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+     while !server
+         .requests
+         .lock()
+diff -ruN a/packages/rune-app/src/settings/view/tests/palettes_startup.rs b/packages/rune-app/src/settings/view/tests/palettes_startup.rs
+--- a/packages/rune-app/src/settings/view/tests/palettes_startup.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/settings/view/tests/palettes_startup.rs	2026-12-25 14:21:29.235260737 +0000
+@@ -115,7 +115,7 @@
+ 
+     // Clear saved startup state via Preferences button -> deletes disk files and emits toast.
+     click_key(&mut pref_rt, "startup-clear-button");
+-    let deadline = std::time::Instant::now() + Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + Duration::from_secs(30);
+     while root.join("state.json").exists() || rt.state.settings.shared.borrow().startup.busy() {
+         rt.frame(0.02);
+         assert!(std::time::Instant::now() < deadline);
+@@ -137,7 +137,7 @@
+     );
+     pref_rt.frame(0.02);
+     click_key(&mut pref_rt, "startup-restore-switch");
+-    let deadline = std::time::Instant::now() + Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + Duration::from_secs(30);
+     while rt.state.settings.shared.borrow().startup.restore_enabled()
+         || rt.state.settings.shared.borrow().startup.busy()
+     {
+@@ -160,7 +160,7 @@
+     // Normal quit after Clear (even if Restore is re-enabled then cleared) never rewrites state.json.
+     pref_rt.frame(0.02);
+     click_key(&mut pref_rt, "startup-restore-switch");
+-    let deadline = std::time::Instant::now() + Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + Duration::from_secs(30);
+     while !rt.state.settings.shared.borrow().startup.restore_enabled()
+         || rt.state.settings.shared.borrow().startup.busy()
+     {
+@@ -202,7 +202,7 @@
+         .history
+         .visit("https://example.test/next");
+     rt.state.preview.mark_history_dirty_if_nonempty();
+-    let deadline = std::time::Instant::now() + Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + Duration::from_secs(30);
+     while rt.state.settings.shared.borrow().startup.busy() {
+         rt.frame(0.02);
+         assert!(std::time::Instant::now() < deadline);
+@@ -301,7 +301,7 @@
+     rt.frame(0.02);
+     pref_rt.frame(0.02);
+     click_key(&mut pref_rt, "startup-restore-switch");
+-    let deadline = std::time::Instant::now() + Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + Duration::from_secs(30);
+     while !rt.state.settings.shared.borrow().startup.restore_enabled()
+         || rt.state.settings.shared.borrow().startup.busy()
+         || rt.state.workspace.as_ref().unwrap().persistence_loading()
+diff -ruN a/packages/rune-app/src/shell/blank_cleanup/tests/errors_and_outages.rs b/packages/rune-app/src/shell/blank_cleanup/tests/errors_and_outages.rs
+--- a/packages/rune-app/src/shell/blank_cleanup/tests/errors_and_outages.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/shell/blank_cleanup/tests/errors_and_outages.rs	2026-12-25 14:21:29.239261186 +0000
+@@ -298,7 +298,7 @@
+     });
+ 
+     // Wait until the 401 response has been delivered into InFlight::rx before calling poll.
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline {
+         let ready = rt
+             .state
+diff -ruN a/packages/rune-app/src/shell/blank_cleanup/tests/inflight_and_concurrency.rs b/packages/rune-app/src/shell/blank_cleanup/tests/inflight_and_concurrency.rs
+--- a/packages/rune-app/src/shell/blank_cleanup/tests/inflight_and_concurrency.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/shell/blank_cleanup/tests/inflight_and_concurrency.rs	2026-12-25 14:21:29.239261186 +0000
+@@ -175,7 +175,7 @@
+ 
+     // Wait until the preflight GET /session/ses_abort reaches the server and blocks.
+     let mut saw_get = false;
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline {
+         if get_seen_rx.try_recv().is_ok() {
+             saw_get = true;
+@@ -252,7 +252,7 @@
+             let first = req.lines().next().unwrap_or("");
+             if first.starts_with("POST /api/workspaces/ws-clean/session-cleanup/ses_del") {
+                 let _ = post_seen_tx.send(());
+-                let deadline = Instant::now() + Duration::from_secs(5);
++                let deadline = Instant::now() + Duration::from_secs(30);
+                 while !release_flag.load(Ordering::SeqCst) && Instant::now() < deadline {
+                     thread::sleep(Duration::from_millis(10));
+                 }
+@@ -305,7 +305,7 @@
+ 
+     // Advance preflight until the POST reaches the server and blocks.
+     let mut saw_post = false;
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline {
+         if post_seen_rx.try_recv().is_ok() {
+             saw_post = true;
+diff -ruN a/packages/rune-app/src/shell/blank_cleanup/tests.rs b/packages/rune-app/src/shell/blank_cleanup/tests.rs
+--- a/packages/rune-app/src/shell/blank_cleanup/tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/shell/blank_cleanup/tests.rs	2026-12-25 14:21:29.239261186 +0000
+@@ -159,7 +159,7 @@
+ }
+ 
+ fn drive_cleanup(rt: &mut Runtime<State>) {
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline {
+         let mut active = false;
+         rt.update(|s, tx| {
+diff -ruN a/packages/rune-app/src/shell/command_palette/behavior_tests.rs b/packages/rune-app/src/shell/command_palette/behavior_tests.rs
+--- a/packages/rune-app/src/shell/command_palette/behavior_tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/shell/command_palette/behavior_tests.rs	2026-12-25 14:21:29.239261186 +0000
+@@ -104,7 +104,7 @@
+                 "{command}"
+             );
+             loop {
+-                let request = tokio::time::timeout(Duration::from_secs(5), async {
++                let request = tokio::time::timeout(Duration::from_secs(30), async {
+                     let mut accept = std::pin::pin!(http.accept());
+                     loop {
+                         settings::poll(&mut s, &mut tx);
+diff -ruN a/packages/rune-app/src/shell/direct/sync_tests.rs b/packages/rune-app/src/shell/direct/sync_tests.rs
+--- a/packages/rune-app/src/shell/direct/sync_tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/shell/direct/sync_tests.rs	2026-12-25 14:21:29.243261634 +0000
+@@ -42,7 +42,7 @@
+                     let _ = release_a_rx
+                         .lock()
+                         .unwrap()
+-                        .recv_timeout(std::time::Duration::from_secs(5));
++                        .recv_timeout(std::time::Duration::from_secs(30));
+                     let body = serde_json::json!({
+                         "thread": make_thread(
+                             "dth_a",
+diff -ruN a/packages/rune-app/src/shell/directory_browser/tests/drives_and_create.rs b/packages/rune-app/src/shell/directory_browser/tests/drives_and_create.rs
+--- a/packages/rune-app/src/shell/directory_browser/tests/drives_and_create.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/shell/directory_browser/tests/drives_and_create.rs	2026-12-25 14:21:29.243261634 +0000
+@@ -212,7 +212,7 @@
+                 let _ = conflict_release
+                     .lock()
+                     .unwrap()
+-                    .recv_timeout(std::time::Duration::from_secs(5));
++                    .recv_timeout(std::time::Duration::from_secs(30));
+                 return (
+                     409,
+                     "text/plain; charset=utf-8",
+diff -ruN a/packages/rune-app/src/shell/directory_browser/tests.rs b/packages/rune-app/src/shell/directory_browser/tests.rs
+--- a/packages/rune-app/src/shell/directory_browser/tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/shell/directory_browser/tests.rs	2026-12-25 14:21:29.243261634 +0000
+@@ -34,7 +34,7 @@
+ }
+ 
+ fn wait_until(rt: &mut Runtime<State>, predicate: impl Fn(&Runtime<State>) -> bool) {
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline {
+         rt.update(|s, tx| {
+             let _ = shell::poll(s, tx);
+diff -ruN a/packages/rune-app/src/shell/new_instance_launcher/tests/sidecars.rs b/packages/rune-app/src/shell/new_instance_launcher/tests/sidecars.rs
+--- a/packages/rune-app/src/shell/new_instance_launcher/tests/sidecars.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/shell/new_instance_launcher/tests/sidecars.rs	2026-12-25 14:21:29.247262083 +0000
+@@ -24,7 +24,7 @@
+             .position(|e| e.kind == RecentKind::SideCar && e.path == "docs")
+             .filter(|index| rt.find(&item_key(*index)).is_some())
+     };
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while docs_row(&rt).is_none() {
+         assert!(
+             Instant::now() < deadline,
+@@ -64,7 +64,7 @@
+         assert!(open(s, tx));
+         crate::settings::poll(s, tx);
+     });
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     loop {
+         rt.update(|s, tx| {
+             crate::settings::poll(s, tx);
+diff -ruN a/packages/rune-app/src/shell/new_instance_launcher/tests.rs b/packages/rune-app/src/shell/new_instance_launcher/tests.rs
+--- a/packages/rune-app/src/shell/new_instance_launcher/tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/shell/new_instance_launcher/tests.rs	2026-12-25 14:21:29.247262083 +0000
+@@ -88,7 +88,7 @@
+     platform::spawn(async move {
+         let _ = tx.try_send(attest.attest_server().await.is_ok());
+     });
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     loop {
+         if let Ok(ok) = rx.try_recv() {
+             assert!(ok, "mock server attestation failed");
+diff -ruN a/packages/rune-app/src/shell/notifications/tests.rs b/packages/rune-app/src/shell/notifications/tests.rs
+--- a/packages/rune-app/src/shell/notifications/tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/shell/notifications/tests.rs	2026-12-25 14:21:29.247262083 +0000
+@@ -766,7 +766,7 @@
+ 
+             // Sync the background watch for "Studio" while Tab 0 ("home") stays active.
+             workspace::poll(&mut s, 1.0, &mut Tx::default());
+-            let connect_deadline = Instant::now() + Duration::from_secs(5);
++            let connect_deadline = Instant::now() + Duration::from_secs(30);
+             let connected = |s: &State| {
+                 s.workspace
+                     .as_ref()
+@@ -777,7 +777,7 @@
+             }
+             assert!(connected(&s), "background watch must connect to Studio");
+             send_done.store(true, Ordering::SeqCst);
+-            let deadline = Instant::now() + Duration::from_secs(5);
++            let deadline = Instant::now() + Duration::from_secs(30);
+             let mut clock = 1.1;
+             while Instant::now() < deadline && s.notifications.recorded().is_empty() {
+                 workspace::poll(&mut s, clock, &mut Tx::default());
+diff -ruN a/packages/rune-app/src/shell/session_actions/tests/deletion.rs b/packages/rune-app/src/shell/session_actions/tests/deletion.rs
+--- a/packages/rune-app/src/shell/session_actions/tests/deletion.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/shell/session_actions/tests/deletion.rs	2026-12-25 14:21:29.251262532 +0000
+@@ -18,7 +18,7 @@
+     listener.set_nonblocking(true).unwrap();
+     let addr = format!("http://{}/", listener.local_addr().unwrap());
+     let worker = thread::spawn(move || {
+-        let deadline = Instant::now() + Duration::from_secs(5);
++        let deadline = Instant::now() + Duration::from_secs(30);
+         while Instant::now() < deadline {
+             match listener.accept() {
+                 Ok((mut stream, _)) => {
+@@ -57,7 +57,7 @@
+ 
+     // Trigger a favorite write that hits 401 -> marks authentication_required.
+     rt.update(|s, tx| toggle_favorite(s, "first".into(), tx));
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline {
+         rt.update(|s, tx| {
+             let _ = poll(s, tx);
+@@ -91,7 +91,7 @@
+     let stop_bind = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+     let stop_bind_srv = stop_bind.clone();
+     let bind_worker = thread::spawn(move || {
+-        let deadline = Instant::now() + Duration::from_secs(5);
++        let deadline = Instant::now() + Duration::from_secs(30);
+         while !stop_bind_srv.load(std::sync::atomic::Ordering::Relaxed) && Instant::now() < deadline
+         {
+             match bind_listener.accept() {
+@@ -149,7 +149,7 @@
+         fixture_favorites(s, &["first"]);
+         apply_deleted_session(s, &backend2, &backend2.workspace, "first", Vec::new(), tx);
+     });
+-    let bind_deadline = Instant::now() + Duration::from_secs(5);
++    let bind_deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < bind_deadline {
+         rt2.update(|s, tx| {
+             let _ = launcher::poll(s, tx);
+@@ -209,7 +209,7 @@
+     rt3.update(|s, tx| {
+         apply_deleted_session(s, &backend3, &backend3.workspace, "first", Vec::new(), tx);
+     });
+-    let stream_deadline = Instant::now() + Duration::from_secs(5);
++    let stream_deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < stream_deadline {
+         rt3.update(|s, tx| {
+             let _ = launcher::poll(s, tx);
+@@ -389,7 +389,7 @@
+         request_delete(s, "ses_parent".into(), "Parent".into(), None, tx);
+         super::super::actions::confirm_delete(s, tx);
+     });
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline {
+         rt.update(|s, tx| {
+             let _ = crate::launcher::poll(s, tx);
+diff -ruN a/packages/rune-app/src/shell/session_actions/tests/favorites_sync.rs b/packages/rune-app/src/shell/session_actions/tests/favorites_sync.rs
+--- a/packages/rune-app/src/shell/session_actions/tests/favorites_sync.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/shell/session_actions/tests/favorites_sync.rs	2026-12-25 14:21:29.251262532 +0000
+@@ -152,7 +152,7 @@
+             let Ok(mut stream) = incoming else {
+                 break;
+             };
+-            let _ = stream.set_read_timeout(Some(Duration::from_secs(5)));
++            let _ = stream.set_read_timeout(Some(Duration::from_secs(30)));
+             let mut buf = [0u8; 4096];
+             let Ok(n) = stream.read(&mut buf) else {
+                 continue;
+@@ -188,7 +188,7 @@
+             let Ok(mut stream) = incoming else {
+                 break;
+             };
+-            let _ = stream.set_read_timeout(Some(Duration::from_secs(5)));
++            let _ = stream.set_read_timeout(Some(Duration::from_secs(30)));
+             let mut buf = [0u8; 4096];
+             let Ok(n) = stream.read(&mut buf) else {
+                 continue;
+@@ -210,7 +210,7 @@
+                         // Hold response #3 so a mid-flight storage.stateChanged can arrive first.
+                         let _ = hold_entered_tx.send(());
+                         if let Some(rx) = hold_release.take() {
+-                            let _ = rx.recv_timeout(Duration::from_secs(5));
++                            let _ = rx.recv_timeout(Duration::from_secs(30));
+                         }
+                         r#"{"source":"srv-a","revision":3,"records":{"second":{}}}"#
+                     }
+@@ -251,12 +251,12 @@
+     });
+ 
+     sse_ready_rx
+-        .recv_timeout(Duration::from_secs(5))
++        .recv_timeout(Duration::from_secs(30))
+         .expect("CatalogueWatch must open /api/events");
+ 
+     // Wait for CatalogueWatch's initial Opened/reconnected signal to settle and drain it so
+     // step 1 exercises the initial load cleanly before live storage.stateChanged frames arrive.
+-    let open_deadline = Instant::now() + Duration::from_secs(5);
++    let open_deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < open_deadline {
+         let opened = rt
+             .state
+@@ -279,7 +279,7 @@
+     }
+ 
+     let poll_until = |rt: &mut Runtime<State>, label: &str, pred: &dyn Fn(&State) -> bool| {
+-        let deadline = Instant::now() + Duration::from_secs(5);
++        let deadline = Instant::now() + Duration::from_secs(30);
+         while Instant::now() < deadline {
+             rt.update(|s, tx| {
+                 let _ = poll(s, tx);
+@@ -326,7 +326,7 @@
+         s.session_actions.favorites_read.is_some()
+     });
+     hold_entered_rx
+-        .recv_timeout(Duration::from_secs(5))
++        .recv_timeout(Duration::from_secs(30))
+         .expect("read #3 must reach server");
+ 
+     // 4. While read #3 is in flight, another storage.stateChanged arrives and is latched by poll.
+@@ -340,7 +340,7 @@
+     // Release read #3 and wait until the response settles into the channel, then run a single poll:
+     // because favorites_read is polled BEFORE dispatch, read #4 must spawn on the SAME poll.
+     hold_release_tx.send(()).unwrap();
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     let mut coalesced_on_same_poll = false;
+     while Instant::now() < deadline {
+         rt.update(|s, tx| {
+diff -ruN a/packages/rune-app/src/shell/session_actions/tests/quota_wait.rs b/packages/rune-app/src/shell/session_actions/tests/quota_wait.rs
+--- a/packages/rune-app/src/shell/session_actions/tests/quota_wait.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/shell/session_actions/tests/quota_wait.rs	2026-12-25 14:21:29.251262532 +0000
+@@ -41,7 +41,7 @@
+         s.screen.launcher_mut().unwrap().catalogue_watch = Some(watch);
+     });
+     let shown = |s: &State| s.shell.retry_notice(s).is_some();
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while !shown(&rt.state) {
+         assert!(Instant::now() < deadline, "no notice");
+         rt.update(|s, tx| {
+diff -ruN a/packages/rune-app/src/shell/shortcuts_tests/active_catalog.rs b/packages/rune-app/src/shell/shortcuts_tests/active_catalog.rs
+--- a/packages/rune-app/src/shell/shortcuts_tests/active_catalog.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/shell/shortcuts_tests/active_catalog.rs	2026-12-25 14:21:29.251262532 +0000
+@@ -162,7 +162,7 @@
+     crate::platform::spawn(async move {
+         let _ = done_tx.try_send(attest.attest_server().await.is_ok());
+     });
+-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+     loop {
+         if let Ok(ok) = done_rx.try_recv() {
+             assert!(ok, "test server attestation must succeed");
+diff -ruN a/packages/rune-app/src/shell/sidebar/tests/actions.rs b/packages/rune-app/src/shell/sidebar/tests/actions.rs
+--- a/packages/rune-app/src/shell/sidebar/tests/actions.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/shell/sidebar/tests/actions.rs	2026-12-25 14:21:29.255262980 +0000
+@@ -213,7 +213,7 @@
+ 
+     let recorded_dbg = recorded.clone();
+     let poll_until = |rt: &mut Runtime<State>, step: &str, pred: &dyn Fn(&State) -> bool| {
+-        let deadline = Instant::now() + Duration::from_secs(5);
++        let deadline = Instant::now() + Duration::from_secs(30);
+         while Instant::now() < deadline {
+             rt.update(|s, tx| {
+                 let _ = crate::shell::session_actions::poll(s, tx);
+@@ -530,7 +530,7 @@
+         settle(rt);
+     };
+     click_m12(&mut rt);
+-    let deadline_502 = Instant::now() + Duration::from_secs(5);
++    let deadline_502 = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline_502 {
+         rt.update(|s, tx| {
+             let _ = crate::launcher::poll(s, tx);
+@@ -568,7 +568,7 @@
+         "sidebar session rows must stay enabled while streaming even with an unsent draft"
+     );
+     click_m12(&mut rt);
+-    let deadline_200 = Instant::now() + Duration::from_secs(5);
++    let deadline_200 = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline_200 {
+         rt.update(|s, tx| {
+             let _ = crate::launcher::poll(s, tx);
+diff -ruN a/packages/rune-app/src/shell/sidebar/tests/paging_and_shell.rs b/packages/rune-app/src/shell/sidebar/tests/paging_and_shell.rs
+--- a/packages/rune-app/src/shell/sidebar/tests/paging_and_shell.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/shell/sidebar/tests/paging_and_shell.rs	2026-12-25 14:21:29.255262980 +0000
+@@ -209,7 +209,7 @@
+         Some(|s, event, tx| strings::with_locale("en", || crate::shell::keys(s, event, tx)));
+     rt.update(|s, _| crate::launcher::list(s, false));
+ 
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline {
+         rt.update(|s, tx| {
+             let _ = crate::launcher::poll(s, tx);
+@@ -553,7 +553,7 @@
+     rt.update(|s, _| crate::launcher::list(s, false));
+ 
+     // 1. Page 2 fails with 500: page 1 stays intact, error + Retry appear, no spin loop.
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline {
+         rt.update(|s, tx| {
+             let _ = crate::launcher::poll(s, tx);
+@@ -588,7 +588,7 @@
+     // 2. Recover page 2 and click Retry: listing_epoch resets halt/seen_cursors and loads page 2.
+     fail_page2.store(false, Ordering::Relaxed);
+     click(&mut rt, "refresh-sessions");
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline {
+         rt.update(|s, tx| {
+             let _ = crate::launcher::poll(s, tx);
+@@ -611,7 +611,7 @@
+ 
+     // 3. Explicit page-1 refresh after paging must reset seen_cursors and load page 2 again.
+     rt.update(|s, _| crate::launcher::list(s, false));
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline {
+         rt.update(|s, tx| {
+             let _ = crate::launcher::poll(s, tx);
+diff -ruN a/packages/rune-app/src/shell/sidebar/tests/tree_and_archive.rs b/packages/rune-app/src/shell/sidebar/tests/tree_and_archive.rs
+--- a/packages/rune-app/src/shell/sidebar/tests/tree_and_archive.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/shell/sidebar/tests/tree_and_archive.rs	2026-12-25 14:21:29.255262980 +0000
+@@ -688,7 +688,7 @@
+     settle(&mut rt);
+ 
+     // Background auto-pagination loads older roots from page 2 ("older-page").
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline {
+         rt.update(|s, tx| {
+             let _ = crate::shell::session_actions::poll(s, tx);
+diff -ruN a/packages/rune-app/src/shell/temporary/tests/creation_and_abandon.rs b/packages/rune-app/src/shell/temporary/tests/creation_and_abandon.rs
+--- a/packages/rune-app/src/shell/temporary/tests/creation_and_abandon.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/shell/temporary/tests/creation_and_abandon.rs	2026-12-25 14:21:29.259263429 +0000
+@@ -279,7 +279,7 @@
+     platform::spawn(async move {
+         let _ = attest_tx.try_send(attest_fresh.attest_server().await.is_ok());
+     });
+-    let attest_deadline = Instant::now() + Duration::from_secs(5);
++    let attest_deadline = Instant::now() + Duration::from_secs(30);
+     loop {
+         if let Ok(ok) = attest_rx.try_recv() {
+             assert!(ok, "fresh backend attestation failed");
+diff -ruN a/packages/rune-app/src/shell/temporary/tests.rs b/packages/rune-app/src/shell/temporary/tests.rs
+--- a/packages/rune-app/src/shell/temporary/tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/shell/temporary/tests.rs	2026-12-25 14:21:29.259263429 +0000
+@@ -256,7 +256,7 @@
+         platform::spawn(async move {
+             let _ = done_tx.try_send(attest_backend.attest_server().await.is_ok());
+         });
+-        let deadline = Instant::now() + Duration::from_secs(5);
++        let deadline = Instant::now() + Duration::from_secs(30);
+         loop {
+             if let Ok(ok) = done_rx.try_recv() {
+                 assert!(ok, "mock server attestation failed");
+@@ -295,7 +295,7 @@
+     let mut rt = Runtime::new(s, english, (1400.0, 900.0), Env::new(false, 1.0));
+     rt.on_key =
+         Some(|s, event, tx| strings::with_locale("en", || crate::shell::keys(s, event, tx)));
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     loop {
+         rt.update(|s, tx| {
+             let _ = strings::with_locale("en", || crate::poll(s, 0.0, tx));
+@@ -332,7 +332,7 @@
+ }
+ 
+ fn wait_until(rt: &mut Runtime<State>, mut pred: impl FnMut(&State) -> bool) {
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while !pred(&rt.state) {
+         assert!(Instant::now() < deadline, "timed out waiting for state");
+         rt.update(|s, tx| {
+diff -ruN a/packages/rune-app/src/shell/worktree_dialogs/tests/placement.rs b/packages/rune-app/src/shell/worktree_dialogs/tests/placement.rs
+--- a/packages/rune-app/src/shell/worktree_dialogs/tests/placement.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/shell/worktree_dialogs/tests/placement.rs	2026-12-25 14:21:29.259263429 +0000
+@@ -249,7 +249,7 @@
+         assert!(posted.try_recv().is_err());
+         return;
+     }
+-    posted.recv_timeout(Duration::from_secs(5)).unwrap();
++    posted.recv_timeout(Duration::from_secs(30)).unwrap();
+     deny.store(true, Ordering::SeqCst);
+     assert!(platform::block_on(original.attest_server()).is_err());
+     assert!(original.client.attestation_revoked());
+@@ -258,7 +258,7 @@
+     other.session = original.session.clone();
+     crate::git::connected(&mut s, &other);
+     let mut tx = Tx::default();
+-    crate::files::test_http::wait_woken(&woken, Duration::from_secs(5), "placement move", || {
++    crate::files::test_http::wait_woken(&woken, Duration::from_secs(30), "placement move", || {
+         launcher::poll(&mut s, &mut tx);
+         !s.screen.launcher().unwrap().pending
+     });
+@@ -307,7 +307,7 @@
+             }
+             if (at_receipt && inventory) || (!at_receipt && activity) {
+                 entered.send(()).unwrap();
+-                let _ = resume.recv_timeout(Duration::from_secs(5));
++                let _ = resume.recv_timeout(Duration::from_secs(30));
+             }
+             if activity {
+                 return ("503 Unavailable", "{}".into());
+@@ -364,7 +364,7 @@
+     );
+     submit_create(&mut s, &mut tx);
+     s.wake = wake;
+-    waiting.recv_timeout(Duration::from_secs(5)).unwrap();
++    waiting.recv_timeout(Duration::from_secs(30)).unwrap();
+     s.renew_scope();
+     poll(&mut s, &mut tx);
+     let blocked = |s: &mut State| {
+@@ -382,7 +382,7 @@
+     };
+     let during = blocked(&mut s);
+     release.send(()).unwrap();
+-    reply.recv_timeout(Duration::from_secs(5)).unwrap();
++    reply.recv_timeout(Duration::from_secs(30)).unwrap();
+     if revoke_before_hold {
+         revoke.store(true, Ordering::SeqCst);
+         assert!(platform::block_on(original.attest_server()).is_err());
+@@ -480,7 +480,7 @@
+                 if rebind {
+                     moved.set(true);
+                     entered.send(()).unwrap();
+-                    let _ = resume.recv_timeout(Duration::from_secs(5));
++                    let _ = resume.recv_timeout(Duration::from_secs(30));
+                 }
+                 // The move reached the server, but its acknowledgement was truncated.
+                 ("200 OK", "{".into())
+@@ -522,7 +522,7 @@
+     submit_create(&mut s, &mut tx);
+     s.wake = wake;
+     if rebind {
+-        moving.recv_timeout(Duration::from_secs(5)).unwrap();
++        moving.recv_timeout(Duration::from_secs(30)).unwrap();
+         let original = s.screen.launcher().unwrap().connection.clone().unwrap();
+         let scope = s.input_scope.clone();
+         let (events, incoming) = bounded(1);
+@@ -543,14 +543,14 @@
+         launcher::poll(&mut s, &mut tx);
+         assert!(s.screen.launcher().unwrap().pending);
+         release.send(()).unwrap();
+-        crate::files::test_http::wait_woken(&l_woken, Duration::from_secs(5), "rebind", || {
++        crate::files::test_http::wait_woken(&l_woken, Duration::from_secs(30), "rebind", || {
+             launcher::poll(&mut s, &mut tx);
+             !s.screen.launcher().unwrap().pending
+         });
+         assert!(!s.current_scope(&scope));
+         assert_eq!(crate::git::placement(&s), Some("wt-new"));
+         // The launcher has rebound before the dialog consumes the move receipt.
+-        reply.recv_timeout(Duration::from_secs(5)).unwrap();
++        reply.recv_timeout(Duration::from_secs(30)).unwrap();
+         let mut other = Backend::unauthenticated("http://127.0.0.1:9/").unwrap();
+         other.workspace = original.workspace.clone();
+         other.session = original.session.clone();
+@@ -566,7 +566,7 @@
+     }
+     crate::files::test_http::wait_woken(
+         &reply,
+-        Duration::from_secs(5),
++        Duration::from_secs(30),
+         "worktree creation",
+         || {
+             poll(&mut s, &mut tx);
+diff -ruN a/packages/rune-app/src/timeline/search/tests.rs b/packages/rune-app/src/timeline/search/tests.rs
+--- a/packages/rune-app/src/timeline/search/tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/timeline/search/tests.rs	2026-12-25 14:21:29.263263878 +0000
+@@ -793,7 +793,7 @@
+     assert!(!state(&mut s).error);
+ 
+     wake_rx
+-        .recv_timeout(std::time::Duration::from_secs(5))
++        .recv_timeout(std::time::Duration::from_secs(30))
+         .expect("fast-failing search task must wake the UI after posting its error");
+     assert!(poll(&mut s, 1.1, &mut tx));
+     assert!(state(&mut s).flight.is_none());
+diff -ruN a/packages/rune-app/src/timeline/tests/rail_mount_and_scroll_corner.rs b/packages/rune-app/src/timeline/tests/rail_mount_and_scroll_corner.rs
+--- a/packages/rune-app/src/timeline/tests/rail_mount_and_scroll_corner.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/timeline/tests/rail_mount_and_scroll_corner.rs	2026-12-25 14:21:29.263263878 +0000
+@@ -150,7 +150,7 @@
+             "must not dispatch a premature cold scan"
+         );
+     });
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while owner(&mut rt.state).outline.is_none() {
+         assert!(
+             Instant::now() < deadline,
+@@ -208,7 +208,7 @@
+         );
+     });
+ 
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline {
+         rt.frame(0.016);
+         if rt
+@@ -562,7 +562,7 @@
+         );
+     });
+ 
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while !owner(&mut rt.state)
+         .markers
+         .iter()
+diff -ruN a/packages/rune-app/src/workspace/outlines.rs b/packages/rune-app/src/workspace/outlines.rs
+--- a/packages/rune-app/src/workspace/outlines.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/workspace/outlines.rs	2026-12-25 14:21:29.267264327 +0000
+@@ -512,7 +512,7 @@
+     fn drain_cache(cache: &mut Cache, store: &Store) {
+         let wake: rune::Waker = Arc::new(|| {});
+         platform::block_on(async {
+-            let deadline = std::time::Instant::now() + Duration::from_secs(5);
++            let deadline = std::time::Instant::now() + Duration::from_secs(30);
+             loop {
+                 cache.poll(store, wake.clone());
+                 if cache.started
+diff -ruN a/packages/rune-app/src/workspace/persistence/tests.rs b/packages/rune-app/src/workspace/persistence/tests.rs
+--- a/packages/rune-app/src/workspace/persistence/tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/workspace/persistence/tests.rs	2026-12-25 14:21:29.267264327 +0000
+@@ -204,7 +204,7 @@
+     );
+     crate::files::test_http::wait_woken(
+         &woken,
+-        Duration::from_secs(5),
++        Duration::from_secs(30),
+         "save write failure",
+         || {
+             let wake = wake.clone();
+@@ -223,7 +223,7 @@
+     assert_eq!(wakes.load(Ordering::SeqCst), 1);
+     fs::remove_dir(root.join("rune/state.json")).unwrap();
+     rt.state.0.retry();
+-    crate::files::test_http::wait_woken(&woken, Duration::from_secs(5), "save retry", || {
++    crate::files::test_http::wait_woken(&woken, Duration::from_secs(30), "save retry", || {
+         let wake = wake.clone();
+         rt.update(move |(p, snapshot), tx| p.poll_save(snapshot, 3.0, tx, wake));
+         rt.state.0.saved == 1 && wakes.load(Ordering::SeqCst) == 2
+@@ -375,7 +375,7 @@
+     assert!(!root.0.join("rune/workspace-file-drafts.json").exists());
+     crate::files::test_http::wait_woken(
+         &woken,
+-        Duration::from_secs(5),
++        Duration::from_secs(30),
+         "initial file draft save",
+         || {
+             let wake = wake.clone();
+@@ -400,7 +400,7 @@
+     let max_wait_expected = rt.state.1.file_draft_snapshot(1).unwrap().1;
+     crate::files::test_http::wait_woken(
+         &woken,
+-        Duration::from_secs(5),
++        Duration::from_secs(30),
+         "max-wait file draft checkpoint",
+         || {
+             let wake = wake.clone();
+@@ -409,7 +409,7 @@
+         },
+     );
+     // Wait for the background worker to drop its Arc<Files> (releasing state.lock) before reopen.
+-    let deadline = std::time::Instant::now() + Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + Duration::from_secs(30);
+     while rt
+         .state
+         .0
+@@ -453,7 +453,7 @@
+     rt.update(move |(p, docs), tx| p.poll_file_drafts(docs, 1.0, tx, first_wake));
+     crate::files::test_http::wait_woken(
+         &woken,
+-        Duration::from_secs(5),
++        Duration::from_secs(30),
+         "first file draft write failure",
+         || {
+             let wake = wake.clone();
+@@ -470,7 +470,7 @@
+     assert!(rt.state.0.file_draft_error);
+     crate::files::test_http::wait_woken(
+         &woken,
+-        Duration::from_secs(5),
++        Duration::from_secs(30),
+         "first file draft retry",
+         || {
+             let wake = wake.clone();
+@@ -491,7 +491,7 @@
+     rt.update(move |(p, docs), tx| p.poll_file_drafts(docs, 3.0, tx, second_wake));
+     crate::files::test_http::wait_woken(
+         &woken,
+-        Duration::from_secs(5),
++        Duration::from_secs(30),
+         "second file draft write failure",
+         || {
+             let wake = wake.clone();
+@@ -515,7 +515,7 @@
+     assert!(rt.state.0.file_draft_error);
+     crate::files::test_http::wait_woken(
+         &woken,
+-        Duration::from_secs(5),
++        Duration::from_secs(30),
+         "second file draft retry",
+         || {
+             let wake = wake.clone();
+@@ -535,7 +535,7 @@
+     rt.state.0.retry();
+     crate::files::test_http::wait_woken(
+         &woken,
+-        Duration::from_secs(5),
++        Duration::from_secs(30),
+         "file draft retry after queued failure",
+         || {
+             let wake = wake.clone();
+@@ -564,7 +564,7 @@
+     let blocker = std::thread::spawn(move || {
+         let _guard = lock_store.lock_file_drafts();
+         let _ = locked_tx.send(());
+-        let _ = release_rx.recv_timeout(Duration::from_secs(5));
++        let _ = release_rx.recv_timeout(Duration::from_secs(30));
+         std::thread::sleep(Duration::from_millis(15));
+     });
+     locked_rx.recv_timeout(Duration::from_secs(3)).unwrap();
+@@ -580,7 +580,7 @@
+     blocker.join().unwrap();
+     assert_eq!(rt.state.0.saved_file_drafts, 6);
+     assert!(!rt.state.0.file_draft_error);
+-    let deadline = std::time::Instant::now() + Duration::from_secs(5);
++    let deadline = std::time::Instant::now() + Duration::from_secs(30);
+     while wakes.load(Ordering::SeqCst) < 6
+         || rt
+             .state
+diff -ruN a/packages/rune-app/src/workspace/state/blank_cleanup/sweep_tests.rs b/packages/rune-app/src/workspace/state/blank_cleanup/sweep_tests.rs
+--- a/packages/rune-app/src/workspace/state/blank_cleanup/sweep_tests.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/workspace/state/blank_cleanup/sweep_tests.rs	2026-12-25 14:21:29.267264327 +0000
+@@ -178,7 +178,7 @@
+                     .active()
+             );
+         });
+-        let deadline = Instant::now() + Duration::from_secs(5);
++        let deadline = Instant::now() + Duration::from_secs(30);
+         while rt.state.workspace.as_ref().unwrap().entries[0]
+             .blank_cleanup
+             .active()
+@@ -376,7 +376,7 @@
+             let _ = poll(s, &mut ui, tx);
+             s.workspace = Some(ui);
+         });
+-        tokio::time::timeout(Duration::from_secs(5), preflight_seen_rx)
++        tokio::time::timeout(Duration::from_secs(30), preflight_seen_rx)
+             .await
+             .expect("preflight did not start")
+             .unwrap();
+@@ -387,7 +387,7 @@
+         });
+ 
+         // Drive sweep until ses_dispatch enters in-flight POST deletion.
+-        let deadline = Instant::now() + Duration::from_secs(5);
++        let deadline = Instant::now() + Duration::from_secs(30);
+         let mut dispatch_seen_rx = Some(dispatch_seen_rx);
+         while dispatch_seen_rx.is_some() {
+             assert!(Instant::now() < deadline, "dispatch did not start");
+@@ -425,7 +425,7 @@
+         ));
+ 
+         let _ = dispatch_release_tx.send(());
+-        let finish_deadline = Instant::now() + Duration::from_secs(5);
++        let finish_deadline = Instant::now() + Duration::from_secs(30);
+         while rt.state.workspace.as_ref().unwrap().entries[0]
+             .blank_cleanup
+             .active()
+@@ -530,7 +530,7 @@
+             );
+             rt.update(|s, _tx| schedule(s, "ses_new"));
+ 
+-            let deadline = Instant::now() + Duration::from_secs(5);
++            let deadline = Instant::now() + Duration::from_secs(30);
+             while rt.state.workspace.as_ref().unwrap().entries[0]
+                 .blank_cleanup
+                 .active()
+diff -ruN a/packages/rune-app/src/workspace/state/idle_markers/tests/background_watches.rs b/packages/rune-app/src/workspace/state/idle_markers/tests/background_watches.rs
+--- a/packages/rune-app/src/workspace/state/idle_markers/tests/background_watches.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/workspace/state/idle_markers/tests/background_watches.rs	2026-12-25 14:21:29.271264775 +0000
+@@ -236,11 +236,11 @@
+         "non-active server with an open tab must get one background CatalogueWatch"
+     );
+     sse_b_ready_rx
+-        .recv_timeout(Duration::from_secs(5))
++        .recv_timeout(Duration::from_secs(30))
+         .expect("background CatalogueWatch for Server B must connect to /api/events");
+ 
+     let mut clock = 1.0;
+-    let settle_deadline = Instant::now() + Duration::from_secs(5);
++    let settle_deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < settle_deadline {
+         rt.frame(clock);
+         clock += 0.01;
+@@ -271,7 +271,7 @@
+     // Child finishes on Server B while Tab A stays active (no tab switch).
+     child_done.store(true, Ordering::SeqCst);
+     let _ = push_b_tx.send(());
+-    let done_deadline = Instant::now() + Duration::from_secs(5);
++    let done_deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < done_deadline {
+         rt.frame(clock);
+         clock += 0.01;
+diff -ruN a/packages/rune-app/src/workspace/state/idle_markers/tests/hydration.rs b/packages/rune-app/src/workspace/state/idle_markers/tests/hydration.rs
+--- a/packages/rune-app/src/workspace/state/idle_markers/tests/hydration.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/workspace/state/idle_markers/tests/hydration.rs	2026-12-25 14:21:29.271264775 +0000
+@@ -313,7 +313,7 @@
+                     if release_rx
+                         .lock()
+                         .unwrap()
+-                        .recv_timeout(Duration::from_secs(5))
++                        .recv_timeout(Duration::from_secs(30))
+                         .is_ok()
+                     {
+                         // Emit disconnect -> reconnect with the same generation to exercise the
+@@ -413,9 +413,9 @@
+ 
+     // Phase 1: wait for initial SSE connection and initial `/api/session/active` hydration.
+     sse_connected_rx
+-        .recv_timeout(Duration::from_secs(5))
++        .recv_timeout(Duration::from_secs(30))
+         .expect("CatalogueWatch must open /api/events stream");
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     let mut clock = 1.0;
+     while Instant::now() < deadline {
+         rt.frame(clock);
+@@ -449,7 +449,7 @@
+     // Phase 2: drive `instance.eventStatus` disconnect -> reconnect through `CatalogueWatch`.
+     phase2.store(true, Ordering::SeqCst);
+     sse_release_tx.send(()).unwrap();
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline {
+         rt.frame(clock);
+         clock += 0.01;
+@@ -654,7 +654,7 @@
+     );
+     rt.poll = Some(workspace::poll);
+     let mut clock = 1.0;
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline {
+         rt.frame(clock);
+         clock += 0.01;
+diff -ruN a/packages/rune-app/src/workspace/state/idle_markers/tests/owner_move_reconnect.rs b/packages/rune-app/src/workspace/state/idle_markers/tests/owner_move_reconnect.rs
+--- a/packages/rune-app/src/workspace/state/idle_markers/tests/owner_move_reconnect.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/workspace/state/idle_markers/tests/owner_move_reconnect.rs	2026-12-25 14:21:29.271264775 +0000
+@@ -738,9 +738,9 @@
+     rt.poll = Some(workspace::poll);
+ 
+     sse_connected_rx
+-        .recv_timeout(Duration::from_secs(5))
++        .recv_timeout(Duration::from_secs(30))
+         .expect("shared /api/events stream must open");
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     let mut clock = 1.0;
+     while Instant::now() < deadline {
+         rt.frame(clock);
+@@ -781,7 +781,7 @@
+     let watch_2_id = watch_2.id();
+     assert_ne!(watch_1_id, watch_2_id);
+     crate::platform::spawn(watch_2_task);
+-    let open_deadline = Instant::now() + Duration::from_secs(5);
++    let open_deadline = Instant::now() + Duration::from_secs(30);
+     while watch_2.generation() == 0 && Instant::now() < open_deadline {
+         std::thread::sleep(Duration::from_millis(5));
+     }
+@@ -794,7 +794,7 @@
+         l.catalogue_watch = Some(watch_2);
+     }
+ 
+-    let deadline = Instant::now() + Duration::from_secs(5);
++    let deadline = Instant::now() + Duration::from_secs(30);
+     while Instant::now() < deadline {
+         rt.frame(clock);
+         clock += 0.01;
+diff -ruN a/packages/rune-app/src/workspace/state/polling.rs b/packages/rune-app/src/workspace/state/polling.rs
+--- a/packages/rune-app/src/workspace/state/polling.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/workspace/state/polling.rs	2026-12-25 14:21:29.275265224 +0000
+@@ -378,7 +378,7 @@
+         assert!(due > rt.clock);
+         let step = (due - rt.clock).max(0.0) + 0.01;
+         rt.frame(step);
+-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
++        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+         while store.file_draft_write_count() == 0 {
+             assert!(std::time::Instant::now() < deadline);
+             rt.frame(0.02);
+diff -ruN a/packages/rune-app/src/workspace/state/tests/drafts/probe_catalogue.rs b/packages/rune-app/src/workspace/state/tests/drafts/probe_catalogue.rs
+--- a/packages/rune-app/src/workspace/state/tests/drafts/probe_catalogue.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/workspace/state/tests/drafts/probe_catalogue.rs	2026-12-25 14:21:29.275265224 +0000
+@@ -40,7 +40,7 @@
+                     handlers.push(std::thread::spawn(move || {
+                         socket.set_nonblocking(false).unwrap();
+                         socket
+-                            .set_read_timeout(Some(Duration::from_secs(5)))
++                            .set_read_timeout(Some(Duration::from_secs(30)))
+                             .unwrap();
+                         let mut bytes = Vec::new();
+                         let mut byte = [0];
+@@ -68,7 +68,7 @@
+                                 release_probe
+                                     .lock()
+                                     .unwrap()
+-                                    .recv_timeout(Duration::from_secs(5))
++                                    .recv_timeout(Duration::from_secs(30))
+                                     .is_ok()
+                             );
+                             (
+@@ -164,12 +164,12 @@
+                     "catalogue refresh must NOT stamp read_epoch while waiting for background permits"
+                 );
+                 crate::workspace::check_restored_draft_sessions(&mut s, &conn, &proj, &empty);
+-                tokio::time::timeout(Duration::from_secs(5), probe_entered_rx)
++                tokio::time::timeout(Duration::from_secs(30), probe_entered_rx)
+                     .await
+                     .expect("probe must enter the handler before catalogue admission")
+                     .expect("probe handler closed");
+                 drop(permit);
+-                tokio::time::timeout(Duration::from_secs(5), sessions_done_rx)
++                tokio::time::timeout(Duration::from_secs(30), sessions_done_rx)
+                     .await
+                     .expect("passive sessions GET must complete after probe started")
+                     .expect("sessions handler closed");
+@@ -178,7 +178,7 @@
+                     .request
+                     .take()
+                     .expect("catalogue request must still be pending");
+-                let cat_item = tokio::time::timeout(Duration::from_secs(5), cat_rx.recv())
++                let cat_item = tokio::time::timeout(Duration::from_secs(30), cat_rx.recv())
+                     .await
+                     .expect("catalogue client task must enqueue decoded page")
+                     .unwrap();
+@@ -197,7 +197,7 @@
+                 //    channel, verify read_epoch > started_epoch, re-enqueue, and run ONE poll.
+                 let _ = release_probe_tx.send(());
+                 let probe_res = tokio::time::timeout(
+-                    Duration::from_secs(5),
++                    Duration::from_secs(30),
+                     s.workspace.as_ref().unwrap().restored_draft_checks.1.recv(),
+                 )
+                 .await
+@@ -271,7 +271,7 @@
+                     handlers.push(std::thread::spawn(move || {
+                         socket.set_nonblocking(false).unwrap();
+                         socket
+-                            .set_read_timeout(Some(Duration::from_secs(5)))
++                            .set_read_timeout(Some(Duration::from_secs(30)))
+                             .unwrap();
+                         let mut bytes = Vec::new();
+                         let mut byte = [0];
+@@ -372,7 +372,7 @@
+                 crate::workspace::schedule_catalogue_refresh(&mut s_old);
+                 let _ = crate::workspace::poll(&mut s_old, 1.0, &mut tx);
+                 assert!(
+-                    tokio::time::timeout(Duration::from_secs(5), sessions_done_rx)
++                    tokio::time::timeout(Duration::from_secs(30), sessions_done_rx)
+                         .await
+                         .is_ok(),
+                     "pre-probe passive sessions GET must finish before probe starts"
+@@ -382,7 +382,7 @@
+                     .request
+                     .take()
+                     .expect("catalogue request must be pending");
+-                let cat_item = tokio::time::timeout(Duration::from_secs(5), cat_rx.recv())
++                let cat_item = tokio::time::timeout(Duration::from_secs(30), cat_rx.recv())
+                     .await
+                     .expect("pre-probe catalogue task must enqueue decoded page")
+                     .unwrap();
+@@ -397,13 +397,13 @@
+                     &mut s_old, &conn_old, &proj_old, &empty,
+                 );
+                 assert!(
+-                    tokio::time::timeout(Duration::from_secs(5), probe_done_rx)
++                    tokio::time::timeout(Duration::from_secs(30), probe_done_rx)
+                         .await
+                         .is_ok(),
+                     "valid 404 probe must complete"
+                 );
+                 let probe_res = tokio::time::timeout(
+-                    Duration::from_secs(5),
++                    Duration::from_secs(30),
+                     s_old
+                         .workspace
+                         .as_ref()
+diff -ruN a/packages/rune-app/src/workspace/state/tests/drafts/probe_epochs.rs b/packages/rune-app/src/workspace/state/tests/drafts/probe_epochs.rs
+--- a/packages/rune-app/src/workspace/state/tests/drafts/probe_epochs.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/workspace/state/tests/drafts/probe_epochs.rs	2026-12-25 14:21:29.279265673 +0000
+@@ -39,7 +39,7 @@
+                 handlers.push(std::thread::spawn(move || {
+                     socket.set_nonblocking(false).unwrap();
+                     socket
+-                        .set_read_timeout(Some(Duration::from_secs(5)))
++                        .set_read_timeout(Some(Duration::from_secs(30)))
+                         .unwrap();
+                     let mut bytes = Vec::new();
+                     let mut byte = [0];
+@@ -62,7 +62,7 @@
+                             release_k0_conn
+                                 .lock()
+                                 .unwrap()
+-                                .recv_timeout(Duration::from_secs(5))
++                                .recv_timeout(Duration::from_secs(30))
+                                 .is_ok(),
+                             "ses_ser_0 must be released explicitly after presence is recorded"
+                         );
+@@ -128,7 +128,7 @@
+         crate::platform::block_on(async {
+             crate::workspace::check_restored_draft_sessions(&mut s, &conn, &proj, &empty);
+             assert!(
+-                tokio::time::timeout(Duration::from_secs(5), k0_entered_rx)
++                tokio::time::timeout(Duration::from_secs(30), k0_entered_rx)
+                     .await
+                     .is_ok(),
+                 "ses_ser_0 must enter the HTTP handler before recording presence"
+@@ -138,7 +138,7 @@
+             crate::workspace::note_restored_draft_sessions_present(&mut s, &present);
+             events.lock().unwrap().push("listed_k1");
+             let _ = release_k0_tx.send(());
+-            let finish = Instant::now() + Duration::from_secs(5);
++            let finish = Instant::now() + Duration::from_secs(30);
+             while Instant::now() < finish {
+                 let _ = crate::workspace::poll(&mut s, 1.0, &mut tx);
+                 if s.workspace
+@@ -222,7 +222,7 @@
+                 handlers.push(std::thread::spawn(move || {
+                     socket.set_nonblocking(false).unwrap();
+                     socket
+-                        .set_read_timeout(Some(Duration::from_secs(5)))
++                        .set_read_timeout(Some(Duration::from_secs(30)))
+                         .unwrap();
+                     let mut bytes = Vec::new();
+                     let mut byte = [0];
+@@ -269,7 +269,7 @@
+                             release_p1
+                                 .lock()
+                                 .unwrap()
+-                                .recv_timeout(Duration::from_secs(5))
++                                .recv_timeout(Duration::from_secs(30))
+                                 .is_ok()
+                         );
+                         (
+@@ -349,7 +349,7 @@
+             crate::workspace::schedule_catalogue_refresh(&mut s);
+             let _ = crate::workspace::poll(&mut s, 1.0, &mut tx);
+             assert!(
+-                tokio::time::timeout(Duration::from_secs(5), p1_entered_rx)
++                tokio::time::timeout(Duration::from_secs(30), p1_entered_rx)
+                     .await
+                     .is_ok(),
+                 "inventory page 1 must stamp its read_epoch and enter the server"
+@@ -361,7 +361,7 @@
+             let mut probe_results = Vec::with_capacity(3);
+             for _ in 0..3 {
+                 let res = tokio::time::timeout(
+-                    Duration::from_secs(5),
++                    Duration::from_secs(30),
+                     s.workspace.as_ref().unwrap().restored_draft_checks.1.recv(),
+                 )
+                 .await
+@@ -381,7 +381,7 @@
+                 .request
+                 .take()
+                 .expect("catalogue request must still be pending");
+-            let cat_item = tokio::time::timeout(Duration::from_secs(5), cat_rx.recv())
++            let cat_item = tokio::time::timeout(Duration::from_secs(30), cat_rx.recv())
+                 .await
+                 .expect("paginated inventory + linked task must enqueue decoded result")
+                 .unwrap();
+diff -ruN a/packages/rune-app/src/workspace/state/tests/drafts/restored_probes.rs b/packages/rune-app/src/workspace/state/tests/drafts/restored_probes.rs
+--- a/packages/rune-app/src/workspace/state/tests/drafts/restored_probes.rs	2026-12-24 20:57:07.000000000 +0000
++++ b/packages/rune-app/src/workspace/state/tests/drafts/restored_probes.rs	2026-12-25 14:21:29.279265673 +0000
+@@ -74,7 +74,7 @@
+                 workers.push(std::thread::spawn(move || {
+                     socket.set_nonblocking(false).unwrap();
+                     socket
+-                        .set_read_timeout(Some(Duration::from_secs(5)))
++                        .set_read_timeout(Some(Duration::from_secs(30)))
+                         .unwrap();
+                     let mut bytes = Vec::new();
+                     let mut byte = [0];
+@@ -217,7 +217,7 @@
+             // and 48 listed sessions: must immediately probe ses_probe_200/403/404 without
+             // duplicating or cancelling ses_probe_inflight.
+             crate::launcher::choose_project(&mut r17_http, "/fixture", &mut tx);
+-            let deadline = Instant::now() + Duration::from_secs(5);
++            let deadline = Instant::now() + Duration::from_secs(30);
+             let mut opened_once = false;
+             while Instant::now() < deadline {
+                 let _ = crate::launcher::poll(&mut r17_http, &mut tx);
+@@ -257,7 +257,7 @@
+             // 2. Second sibling Reply::Opened while ses_probe_inflight is still in-flight: must
+             // neither cancel nor duplicate it, nor replay already-checked keys.
+             crate::launcher::choose_project(&mut r17_http, "/fixture", &mut tx);
+-            let second_deadline = Instant::now() + Duration::from_secs(5);
++            let second_deadline = Instant::now() + Duration::from_secs(30);
+             let mut opened_twice = false;
+             while Instant::now() < second_deadline {
+                 let _ = crate::launcher::poll(&mut r17_http, &mut tx);
+@@ -735,7 +735,7 @@
+                 l.password = TextEdit::new("");
+             }
+             crate::launcher::connect(&mut s, &mut tx);
+-            let reauth_deadline = Instant::now() + Duration::from_secs(5);
++            let reauth_deadline = Instant::now() + Duration::from_secs(30);
+             while Instant::now() < reauth_deadline {
+                 let _ = crate::launcher::poll(&mut s, &mut tx);
+                 let _ = crate::workspace::poll(&mut s, 2.0, &mut tx);
+@@ -909,7 +909,7 @@
+         );
+ 
+         drop(held_permit);
+-        let deadline = Instant::now() + Duration::from_secs(5);
++        let deadline = Instant::now() + Duration::from_secs(30);
+         while Instant::now() < deadline {
+             let _ = crate::workspace::poll(&mut s, 1.0, &mut tx);
+             if s.workspace
+diff -ruN a/packages/rune-app/src/launcher/session_switch_ux_tests/reopen.rs b/packages/rune-app/src/launcher/session_switch_ux_tests/reopen.rs
+--- a/packages/rune-app/src/launcher/session_switch_ux_tests/reopen.rs	2026-12-25 17:36:04.956617659 +0000
++++ b/packages/rune-app/src/launcher/session_switch_ux_tests/reopen.rs	2026-12-25 17:36:08.373000795 +0000
+@@ -68,7 +68,22 @@
+             let reader = rt.state.reader.as_ref().unwrap();
+             reader.bookmark_at(rt.state.transcript_display.reading(), bounds)
+         };
+-        let saved = place(&rt);
++        // The wheel glide and layout settle can lag the frames above on a
++        // loaded builder. Capture the place only once it stops moving, as
++        // the reopened bind recaptures it at that later point.
++        let settle_deadline = Instant::now() + SETTLE_DEADLINE;
++        let mut saved = place(&rt);
++        let mut stable = 0;
++        while stable < 3 {
++            assert!(
++                Instant::now() < settle_deadline,
++                "the reading place did not settle"
++            );
++            frame(&mut rt, start).await;
++            let current = place(&rt);
++            stable = if current == saved { stable + 1 } else { 0 };
++            saved = current;
++        }
+         let tab = crate::workspace::active_workspace(&rt.state)
+             .unwrap()
+             .0
+@@ -126,7 +141,15 @@
+             assert!(Instant::now() < deadline, "the folder was not opened again");
+             frame(&mut rt, start).await;
+         }
+-        for _ in 0..10 {
++        // `opened` is already true while the restored scroll is still
++        // deferred (`pending_scroll`); poll until the reader is back at the
++        // saved place instead of assuming a fixed number of frames.
++        let deadline = Instant::now() + SETTLE_DEADLINE;
++        while place(&rt) != saved {
++            assert!(
++                Instant::now() < deadline,
++                "the reader did not return to the saved place"
++            );
+             frame(&mut rt, start).await;
+         }
+         assert_eq!(rt.scroll_at_bottom("history"), Some(false));

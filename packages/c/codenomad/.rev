@@ -86,4 +86,21 @@
     <comment>Update codenomad to 2.0.7: live shell output, Direct native window, HTTPS terminal pairing, dropped binding-tests patch now in-tree.</comment>
     <requestid>1408208</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>d42a64fc066309d6b06041172d215606</srcmd5>
+    <version>2.1.0</version>
+    <time>1798318560</time>
+    <user>dimstar_suse</user>
+    <comment>Update codenomad to 2.1.0
+- Missions and agent tools now run in the server itself, no OpenCode plugin; live Mission graph.
+- Always-on server (agents keep working with the windows closed) and automatic reconnection.
+- Voice/dictation on phones, voice and files in Direct.
+- Push alerts and Telegram/Discord/Slack in Settings &gt; Chat.
+- Faster opening/cleanup, JSON import, subfolder listings, provider-limit switching.
+- OpenCode 2.6.7 now required (was 2.4.2 minimum).
+- Drop codenomad-esbuild-plugin-build.patch, node_modules.obscpio, esbuild-0.28.2.tar.gz (#3771).
+- Refresh vendored trees (new Rune pin, rusqlite); license re-derived, unchanged.
+- Test-helper-only deadline fixes for loaded builders (#3832, #3840); no assertion weakened.</comment>
+    <requestid>1408698</requestid>
+  </revision>
 </revisionlist>
