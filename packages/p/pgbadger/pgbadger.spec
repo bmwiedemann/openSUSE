@@ -31,7 +31,7 @@
 %endif
 
 Name:           pgbadger
-Version:        13.4
+Version:        14.0
 Release:        0
 License:        MIT
 Summary:        A fast PostgreSQL log analyzer
