@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Mon Dec 21 12:28:08 UTC 2026 - Wojciech Kazubski <wk@ire.pw.edu.pl>
+
+- Fixed source URL
+
+-------------------------------------------------------------------
+Thu Dec  3 20:44:57 UTC 2026 - Wojciech Kazubski <wk@ire.pw.edu.pl>
+
+- Update to version 3.0
+- Patches wfview-2.23-cachingqueue-const.patch and
+  wfview-add-qcustomplot-library-name.patch removed (not needeed)
+
+-------------------------------------------------------------------
+Wed Nov 25 20:45:02 UTC 2026 - Wojciech Kazubski <wk@ire.pw.edu.pl>
+
+- Update to version 2.25
+- Update to version 2.23
+- Patch wfview-2.11-cachingqueue-const.patch rebased and renamed to
+  wfview-2.23-cachingqueue-const.patch
+
+-------------------------------------------------------------------
 Sun Jul 19 20:46:19 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - rework spec file

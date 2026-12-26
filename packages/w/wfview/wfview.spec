@@ -17,15 +17,13 @@
 #
 
 Name:           wfview
-Version:        2.11
+Version:        3.0
 Release:        0
 Summary:        ICOM SDR transceiver control software
 License:        GPL-3.0-or-later
 Group:          Productivity/Hamradio/Other
 URL:            https://wfview.org/
 Source:         https://github.com/wf-group/wfview/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
-Patch0:         wfview-add-qcustomplot-library-name.patch
-Patch1:         wfview-2.11-cachingqueue-const.patch
 BuildRequires:  c++_compiler
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  libhidapi-devel
@@ -35,7 +33,9 @@ BuildRequires:  cmake(Qt6)
 BuildRequires:  cmake(Qt6Core)
 BuildRequires:  cmake(Qt6Gui)
 BuildRequires:  cmake(Qt6Multimedia)
-BuildRequires:  cmake(Qt6PrintSupport)
+BuildRequires:  cmake(Qt6Qml)
+BuildRequires:  cmake(Qt6Quick)
+BuildRequires:  cmake(Qt6QuickControls2)
 BuildRequires:  cmake(Qt6SerialPort)
 BuildRequires:  cmake(Qt6WebSockets)
 BuildRequires:  cmake(Qt6Xml)
@@ -66,7 +66,7 @@ loopback (windows), or hamlib-compatible rigctld server.
 %make_install INSTALL_ROOT=%{buildroot}
 
 %files
-%doc CHANGELOG CI-V.md CONTRIBUTING.md README.md WHATSNEW
+%doc CONTRIBUTING.md README.md
 %license LICENSE
 %{_bindir}/%{name}
 %{_datadir}/%{name}
