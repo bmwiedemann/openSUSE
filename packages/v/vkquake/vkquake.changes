@@ -1,4 +1,47 @@
 -------------------------------------------------------------------
+Fri Dec 18 18:55:20 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Add the 1.38.0 tarball and spec update that the previous entry
+  describes (it only changed .changes)
+- Add BuildRequires libcurl, needed for mod downloads
+- BuildRequire pkgconfig(vulkan) >= 1.4.341 as meson.build does
+- Drop unused BuildRequires libmikmod
+
+-------------------------------------------------------------------
+Fri Dec 18 14:24:24 UTC 2026 - Martin Hauke <mardnh@gmx.de>
+
+- Update to version 1.38.0
+  Improvements:
+  * Browse, install and update mods directly from the Mods menu.
+    It now lists downloads from the rerelease (KEX) and Q1Tools
+    catalogs and shows which installed mods have updates available
+    (community catalog and download flow from Ironwail).
+  * Choose an autosave interval from 10 seconds to 10 minutes and
+    optionally hide the saving indicator under Options → Game.
+  * Ogre grenades and Hell Knight projectiles now cast a
+    flickering orange light when playing with rerelease game data.
+  * Added raw mouse input on macOS 14 and newer, enabled by
+    default. Set in_macrawmouse 0 to restore the previous behavior.
+  * Improved performance by reducing the number of draw calls by
+    grouping static level geometry together. This is enabled by
+    default (r_indirect 2) on supported hardware. Set r_indirect 1
+    to use the previous rendering path.
+  Fixes:
+  * Fixed a startup failure on some Intel Macs by disabling ambient
+    occlusion if its shaders fail to compile.
+  * Fixed a crash when joining servers that load additional brush
+    models after the map has loaded.
+  * Fixed a crash on maps that assign particle effects to multiple
+    textures.
+  * Fixed walls disappearing on some maps, including Sewer Jam 3.
+  * Fixed light hitting animated MD5 models from the wrong
+    direction.
+  * Fixed missing rain and incorrect weapon animation after loading
+    a save.
+  * Console aliases from one mod no longer carry over when
+    switching to another.
+
+-------------------------------------------------------------------
 Mon Oct 12 14:24:26 UTC 2026 - Martin Hauke <mardnh@gmx.de>
 
 - Update to version 1.37.0
