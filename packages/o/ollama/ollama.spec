@@ -15,7 +15,6 @@
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
-#!BcntSyncTag: ollama
 
 %ifarch x86_64
 %global jobs 3
@@ -23,8 +22,8 @@
 %global jobs 4
 %endif
 
-%global llama_cpp_version b13085
-%global mlx_version 14e9a565077f0bcff9537c942ad8e83914a33eb4
+%global llama_cpp_version b13665
+%global mlx_version 30cf178bb981dfe50d6a24ac9def412f16c1bce2
 %global mlx_c_version 3a6834635226a4c3d72135ade8a5cbc8fd2cfd76
 
 %{bcond_with cuda}
@@ -83,7 +82,7 @@ ExclusiveArch:  SKIP_IT
 %define cuda_version_dot %{cuda_version_major}.%{cuda_version_minor}
 
 Name:           ollama
-Version:        0.40.22
+Version:        0.40.26
 Release:        0
 Summary:        Tool for running AI models on-premise
 License:        MIT
@@ -110,13 +109,13 @@ Source11:       mlx-%{mlx_version}.tar.xz
 Source12:       mlx-c-%{mlx_c_version}.tar.xz
 
 Patch1:         disable-llama.cpp-ui.patch
+Source13:       build-llama.cpp-against-system-shaderc.patch
 BuildRequires:  ccache
 BuildRequires:  cmake >= 3.24
 BuildRequires:  git-core
 BuildRequires:  ninja
 BuildRequires:  patchelf
 BuildRequires:  pkgconfig
-BuildRequires:  shaderc
 BuildRequires:  sysuser-tools
 BuildRequires:  zstd
 BuildRequires:  golang(API) >= 1.26
@@ -144,6 +143,8 @@ BuildRequires:  ollama-cuda
 
 %if "%{flavor}" == "vulkan"
 BuildRequires:  glslang-devel
+BuildRequires:  shaderc
+BuildRequires:  shaderc-devel
 BuildRequires:  spirv-headers
 BuildRequires:  pkgconfig(vulkan)
 %endif
@@ -199,8 +200,7 @@ BuildRequires:  gcc14-c++
 %description
 Ollama is a tool for running AI models on one's own hardware.
 It offers a command-line interface and a RESTful API.
-New models can be created or existing ones modified in the
-Ollama library using the Modelfile syntax.
+New models can be created with the Modelfile syntax.
 Source model weights found on Hugging Face and similar sites
 can be imported.
 
@@ -212,7 +212,7 @@ Requires:       %{name} = %{version}-%{release}
 Ollama plugin module using Vulkan.
 
 %package cuda
-Summary:        Ollama Module using CUDA
+Summary:        Ollama Module using NVIDIA CUDA.
 Requires:       %{name} = %{version}-%{release}
 
 %description cuda
@@ -234,11 +234,15 @@ mkdir llama.cpp mlx mlx-c
 tar xf %{S:10} --strip-components=1 -C llama.cpp
 tar xf %{S:11} --strip-components=1 -C mlx
 tar xf %{S:12} --strip-components=1 -C mlx-c
+
+cd llama.cpp
+patch -p0 < %{S:13}
 popd
 
 # 2. Patch cmake/local.cmake to skip git-dependent compat patch checks (submodules are extracted from tarballs, not git)
 sed -i 's/git submodule update --init --recursive/# git submodule update skipped — sources from tarballs/' CMakeLists.txt || true
 sed -i '/message(FATAL_ERROR.*Failed to apply Ollama/s/FATAL_ERROR/WARNING/g' cmake/local.cmake
+
 
 %build
 %if "%{?flavor}" == "test"
@@ -292,6 +296,7 @@ export OLLAMA_MLX_C_SOURCE=$PWD/git-modules/mlx-c
     -UOLLAMA_INSTALL_DIR -DOLLAMA_INSTALL_DIR=%{_libdir}/ollama \
     -UCMAKE_INSTALL_BINDIR -DCMAKE_INSTALL_BINDIR=%{_libdir}/ollama \
     -DGGML_BACKEND_DIR=%{_libdir}/ollama \
+    -DGGML_VULKAN_SHADERC_SHARED=ON \
     -DCMAKE_SKIP_BUILD_RPATH=ON \
     -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON \
     -DCMAKE_INSTALL_RPATH='$ORIGIN' \
@@ -386,30 +391,30 @@ install -D -m 0755 %{name} %{buildroot}/%{_bindir}/%{name}
 install -D -m 0644 %{SOURCE2} %{buildroot}%{_unitdir}/%{name}.service
 install -D -m 0644 %{SOURCE3} %{buildroot}%{_sysusersdir}/%{name}-user.conf
 install -D -m 0644 %{SOURCE4} %{buildroot}%{_fillupdir}/sysconfig.%{name}
-install -d %{buildroot}%{_localstatedir}/lib/%{name}
-mkdir -p %{buildroot}%{_sbindir}
-ln -s /usr/sbin/service %{buildroot}%{_sbindir}/rc%{name}
+install -d %buildroot%{_localstatedir}/lib/%{name}
+mkdir -p %buildroot%{_sbindir}
+ln -s /usr/sbin/service %buildroot%{_sbindir}/rc%{name}
 
-mkdir -p "%{buildroot}/%{_docdir}/%{name}"
-cp -Ra docs/* "%{buildroot}/%{_docdir}/%{name}"
+mkdir -p "%buildroot%{_docdir}/%{name}"
+cp -Ra docs/* "%buildroot%{_docdir}/%{name}"
 %endif
 
 # remove copies of system libraries
 shopt -s nullglob
-rm -rf %{buildroot}%{_libdir}/%{name}/lib{vulkan,drm,amd,hip,cu,hsa,roc,numa,elf}*
+rm -rf %buildroot%{_libdir}/%{name}/lib{vulkan,drm,amd,hip,cu,hsa,roc,numa,elf}*
 
 # fixup the rpath
-for lib in %{buildroot}%{_libdir}/ollama/*.so; do
+for lib in %buildroot%{_libdir}/ollama/*.so; do
     patchelf --set-rpath '$ORIGIN' "$lib" || true
 done
 
-patchelf --set-rpath '%{_libdir}/ollama' "%{buildroot}%{_bindir}/%{name}" || true
+patchelf --set-rpath '%{_libdir}/ollama' "%buildroot%{_bindir}/%{name}" || true
 
 %check
 %if "%{?flavor}" == "test"
 export LD_LIBRARY_PATH=%{_libdir}/%{name}
 %if %{with cuda}
-export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:/usr/local/cuda-%{cuda_version_dot}/%{_lib}:/usr/local/cuda-%{cuda_version_dot}/compat"
+export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:/usr/local/cuda-%{cuda_version_dot}/%{_lib}/:/usr/local/cuda-%{cuda_version_dot}/compat"
 %endif
 
   for f in \
@@ -449,7 +454,7 @@ export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:/usr/local/cuda-%{cuda_version_dot}/%
   exit 0
 %else
 # Validate installed unit file syntax (safe fallback if tools missing)
-systemd-analyze verify %{buildroot}%{_unitdir}/%{name}.service || true
+systemd-analyze verify %buildroot%{_unitdir}/%{name}.service || true
 exit 0
 %endif
 

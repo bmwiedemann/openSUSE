@@ -1146,4 +1146,41 @@ because we don't need git-web and the other stuff here (forwarded request 125417
 - Update generated using pbuild-ai</comment>
     <requestid>1405108</requestid>
   </revision>
+  <revision rev="77" vrev="1">
+    <srcmd5>e853e9b69ac47ac0c8497036a0264b8a</srcmd5>
+    <version>0.40.26</version>
+    <time>1798318523</time>
+    <user>dimstar_suse</user>
+    <comment>- Updated to version 0.40.26
+  * More reliable tool calling with Muse Glimmer 1.0 and 1.5
+  * Faster responses in Claude Code on the MLX runner via prompt cache
+    retention when a client edits a reply
+  * Faster streaming of long responses through the OpenAI-compatible
+    Responses API
+  * /v1/chat/completions no longer returns an error for empty tool
+    call
+    arguments
+  * Release notes: https://github.com/ollama/ollama/releases/tag/v0.40.26
+- Updated to version 0.40.25
+  * mlxrunner: draft the next block behind a lone verification
+  * mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import
+  * cmd: skip opening browser for signin on headless Linux
+  * mlxrunner: tokenize control tokens spelled as text by default
+  * llama.cpp: version bump b13494
+  * Add muse-glimmer-1.5 support
+- Updated to version 0.40.24
+  * MolmoWeb2 browser agent support from Ai2
+  * Clef 2 now runs on Windows and Linux
+  * ollama launch pi sets up Pi through the Ollama plugin
+  * More reliable tool calling through the OpenAI-compatible API
+  * Qwen models no longer error on malformed tool calls without tools
+  * Updated dependencies
+- Updated to version 0.40.23
+  * Support Nemotron 3.5 Decision 8B and d3.1-nano decision models
+  * Clef 2 multimodal decision model support
+  * Faster Qwen4, Qwen3.8 Flash Next, Qwen 3.6 and Qwen 3.5 runs
+  * GGUF models now report an error when a reply is cut off
+  * Better tool calling with Nemotron Bolt models</comment>
+    <requestid>1408623</requestid>
+  </revision>
 </revisionlist>

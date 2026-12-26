@@ -1,0 +1,18 @@
+--- ggml/src/ggml-vulkan/cmake/shaderc.cmake.patch	2026-12-25 10:22:21.252825655 +0100
++++ ggml/src/ggml-vulkan/cmake/shaderc.cmake	2026-12-25 10:23:08.017200949 +0100
+@@ -3,6 +3,15 @@
+ set(GGML_VULKAN_SHADERC_SOURCE_DIR "" CACHE PATH "Use a local Shaderc checkout with its third_party dependencies")
+ 
+ function(ggml_vk_add_shaderc)
++	
++    find_package(PkgConfig REQUIRED)
++    pkg_check_modules(GGML_VK_SHADERC REQUIRED IMPORTED_TARGET shaderc)
++    pkg_check_modules(GGML_VK_SPIRV_TOOLS REQUIRED IMPORTED_TARGET SPIRV-Tools-shared)
++    add_library(ggml-vulkan::shaderc INTERFACE IMPORTED)
++    set_target_properties(ggml-vulkan::shaderc PROPERTIES
++        INTERFACE_LINK_LIBRARIES "PkgConfig::GGML_VK_SHADERC;PkgConfig::GGML_VK_SPIRV_TOOLS;Threads::Threads")
++    return()
++
+     set(build_dir "${CMAKE_BINARY_DIR}/vk-shaderc")
+ 
+     # The private configure needs the target toolchain even when the shader metadata generator uses the host toolchain.
