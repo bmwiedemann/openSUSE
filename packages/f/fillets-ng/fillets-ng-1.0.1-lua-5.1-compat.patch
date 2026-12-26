@@ -1,0 +1,55 @@
+From: openSUSE games maintainers
+Subject: Keep the Lua 5.1 semantics the level scripts rely on
+
+The game data (fillets-ng-data) is written for Lua 5.1. Built against
+Lua 5.4 or 5.5 every level aborts on start:
+
+  share/borejokes.lua:18: attempt to call a nil value (field 'getn')
+
+- Provide the Lua 5.1 functions the scripts call: table.getn,
+  math.mod and loadstring.
+- Truncate fractional numbers passed where the engine reads an int,
+  as luaL_checkint did in Lua 5.1. luaL_checkinteger in Lua 5.3+
+  rejects them, e.g. in electromagnet:
+  bad argument #3 to 'model_setAnim' (number has no integer
+  representation)
+- Pop the library tables luaL_requiref leaves on the stack.
+
+This replaces the luaL_checkint -> luaL_checkinteger rename from
+Fedora's fillets-ng-1.0.1-lua-5.4.patch. Fedora patches the scripts
+in fillets-ng-data instead; doing it here keeps the unmodified data
+and user-made levels working.
+
+--- a/src/gengine/def-script.h
++++ b/src/gengine/def-script.h
+@@ -12,6 +12,13 @@
+ #include "lauxlib.h"
+ }
+ 
++// Lua 5.1 truncated fractional numbers passed as int arguments,
++// Lua 5.3+ luaL_checkinteger raises an error for them instead.
++#undef luaL_checkint
++#undef luaL_optint
++#define luaL_checkint(L, n) ((int)luaL_checknumber(L, (n)))
++#define luaL_optint(L, n, d) ((int)luaL_optnumber(L, (n), (d)))
++
+ 
+ //NOTE: no one exception can be passed to "C" lua code
+ #define BEGIN_NOEXCEPTION try {
+--- a/src/gengine/ScriptState.cpp
++++ b/src/gengine/ScriptState.cpp
+@@ -27,8 +27,14 @@
+     luaL_requiref(m_state, LUA_STRLIBNAME, luaopen_string, true);
+     luaL_requiref(m_state, LUA_MATHLIBNAME, luaopen_math, true);
+     luaL_requiref(m_state, LUA_TABLIBNAME, luaopen_table, true);
++    lua_pop(m_state, 4);
+ 
+     prepareErrorHandler();
++
++    // Lua 5.1 functions used by the level scripts
++    doString("table.getn = function(t) return #t end\n"
++            "math.mod = math.fmod\n"
++            "loadstring = load\n");
+ }
+ //-----------------------------------------------------------------
+ ScriptState::~ScriptState()

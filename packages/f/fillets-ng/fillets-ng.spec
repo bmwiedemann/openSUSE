@@ -28,7 +28,7 @@ Source1:        %{name}.desktop
 Source2:        %{name}.png
 Patch0:         %{name}-0.9.3-datadir.patch
 Patch1:         fillets-ng-1.0.1-lua-5.2.patch
-Patch2:         fillets-ng-1.0.1-lua-5.4.patch
+Patch2:         fillets-ng-1.0.1-lua-5.1-compat.patch
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 BuildRequires:  SDL_image-devel
 BuildRequires:  SDL_mixer-devel
@@ -61,7 +61,8 @@ install -D -m 0644 %{SOURCE2} %{buildroot}%{_datadir}/pixmaps/%{name}.png
 
 %files
 %defattr(-,root,root)
-%doc AUTHORS COPYING ChangeLog NEWS README TODO
+%license COPYING
+%doc AUTHORS ChangeLog NEWS README TODO
 %doc %{_mandir}/man6/*
 %{_bindir}/fillets
 %{_datadir}/applications/%{name}.desktop

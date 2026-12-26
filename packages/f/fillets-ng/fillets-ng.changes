@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Fri Dec 18 19:13:01 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Replace fillets-ng-1.0.1-lua-5.4.patch with
+  fillets-ng-1.0.1-lua-5.1-compat.patch: with Lua 5.4/5.5 every
+  level aborted on start (table.getn, math.mod missing) and some
+  on fractional int arguments; details in the patch header
+- Package COPYING as license
+- Fix game name typo in desktop file
+
+-------------------------------------------------------------------
 Thu Dec 11 13:54:06 UTC 2025 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Build using system default lua version:

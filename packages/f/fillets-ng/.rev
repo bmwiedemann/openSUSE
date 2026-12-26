@@ -209,4 +209,12 @@ No indication of GPL-1.0+ files. They are all GPL-2.0+ - hence no need for GPL-1
     <comment></comment>
     <requestid>1322677</requestid>
   </revision>
+  <revision rev="30" vrev="7">
+    <srcmd5>13924c4861993fbf5db19f848cac0f08</srcmd5>
+    <version>1.0.1</version>
+    <time>1798318542</time>
+    <user>dimstar_suse</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1408690</requestid>
+  </revision>
 </revisionlist>
