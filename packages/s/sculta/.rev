@@ -23,4 +23,12 @@
     <comment>Update sculta to 0.5.0: evaluator overhaul, Sculta-Pipe extensions, convert/doctor, MCP prompts; %check CI profile.</comment>
     <requestid>1408394</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>9dacdcffda5ec5596b505c5dcca68c71</srcmd5>
+    <version>0.5.1</version>
+    <time>1798318570</time>
+    <user>dimstar_suse</user>
+    <comment>Update sculta to 0.5.1: Studio PBR renderer, map_surface/extrude2d plane, LintProfile::Visual, patterns topic.</comment>
+    <requestid>1408728</requestid>
+  </revision>
 </revisionlist>

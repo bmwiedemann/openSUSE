@@ -17,7 +17,7 @@
 
 
 Name:           sculta
-Version:        0.5.0
+Version:        0.5.1
 Release:        0
 Summary:        Headless pure-Rust 3D modeling engine for AI agents
 # Legal-Review-Notice: tag covers the whole linked set (the shipped binaries

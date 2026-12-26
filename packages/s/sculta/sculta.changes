@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Sat Dec 26 05:39:29 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.5.1:
+  * Studio PBR preview renderer with GGX specular,
+    procedural softbox reflections and ACES tone
+    mapping, plus a soft ground contact shadow
+    in ISO views.
+  * map_surface() wraps/projects detail meshes onto
+    curved surfaces; extrude2d() gains plane= for
+    xz/yz profiles; fillet2d() accepts per-corner
+    radii and open polylines.
+  * Sculta-Pipe supports multi-line continuations
+    with a leading or trailing `+`.
+  * LintProfile::Visual (--profile visual) allows
+    small seated hardware overlaps without blocking
+    warnings; fresh-scene diffs collapse to a count.
+  * New patterns spec topic (CLI and MCP) with
+    two-mode agent workflow guidance.
+  * Many more fixes and improvements; see upstream's
+    release notes for the full list.
+
+-------------------------------------------------------------------
 Thu Dec 24 07:55:13 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Run %check under upstream CI's optimized ci profile;
