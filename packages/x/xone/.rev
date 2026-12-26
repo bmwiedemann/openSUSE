@@ -76,4 +76,29 @@ I also made the version dependencies a bit stricter. xone now requires the kerne
   * dongle: fix beacon loopback and duplicate WCID allocation</comment>
     <requestid>1346217</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>1599dccb0717f39258d6ece02c0ecccd</srcmd5>
+    <version>0.6.1</version>
+    <time>1798318586</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 0.6.1:
+   * Paired controllers reconnect to the 045e:02e6 adapter after a reboot without enabling pairing again.
+
+- Update to 0.6.0:
+   * Builds on Linux 7.4
+   * The adapter recovers better after a reboot, a suspend, a USB reset or an interrupted firmware load.
+   * Controllers whose connection got stuck can connect again without replugging the adapter.
+   * Fixed controllers that kept disconnecting after a suspend on machines that keep the adapter powered, such as the Steam Machine.
+   * GameSir G7 Pro receivers no longer get stuck in a reset loop.
+   * Fixed a 5-second delay when unplugging the adapter and a possible hang of the USB hub or shutdown.
+   * The adapter can now sleep when idle to save power.
+   * Fixed a suspend hang when an application had the headset's sound card open.
+   * Headset playback no longer wakes up audio programs more often than needed.
+   * Fixed possible crashes and leaks during authentication, when a device is removed and when sending data fails.
+   * Linux can now show when the Xbox Wireless Headset's microphone is muted.
+   * Set idle_timeout in minutes to turn off idle gamepads. Disabled by default.
+   * Set disable_rumble=1 to disable gamepad rumble.
+   * The controller's firmware and hardware versions are shown in sysfs.</comment>
+    <requestid>1408754</requestid>
+  </revision>
 </revisionlist>

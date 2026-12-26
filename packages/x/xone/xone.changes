@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Sat Dec 26 13:18:01 UTC 2026 - Tobias Görgens <suse.snooper541@passmail.net>
+
+- Update to 0.6.1:
+   * Paired controllers reconnect to the 045e:02e6 adapter after a reboot without enabling pairing again.
+
+- Update to 0.6.0:
+   * Builds on Linux 7.4
+   * The adapter recovers better after a reboot, a suspend, a USB reset or an interrupted firmware load.
+   * Controllers whose connection got stuck can connect again without replugging the adapter.
+   * Fixed controllers that kept disconnecting after a suspend on machines that keep the adapter powered, such as the Steam Machine.
+   * GameSir G7 Pro receivers no longer get stuck in a reset loop.
+   * Fixed a 5-second delay when unplugging the adapter and a possible hang of the USB hub or shutdown.
+   * The adapter can now sleep when idle to save power.
+   * Fixed a suspend hang when an application had the headset's sound card open.
+   * Headset playback no longer wakes up audio programs more often than needed.
+   * Fixed possible crashes and leaks during authentication, when a device is removed and when sending data fails.
+   * Linux can now show when the Xbox Wireless Headset's microphone is muted.
+   * Set idle_timeout in minutes to turn off idle gamepads. Disabled by default.
+   * Set disable_rumble=1 to disable gamepad rumble.
+   * The controller's firmware and hardware versions are shown in sysfs.
+
+-------------------------------------------------------------------
 Thu Mar 26 08:38:50 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 0.5.8:
