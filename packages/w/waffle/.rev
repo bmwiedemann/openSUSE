@@ -197,4 +197,12 @@
 - Remove c11-threads-c23.patch (integrated upstream)</comment>
     <requestid>1381751</requestid>
   </revision>
+  <revision rev="16" vrev="2">
+    <srcmd5>e0b33266dc999b01c3cdb24dd33eba2d</srcmd5>
+    <version>1.8.3</version>
+    <time>1798318602</time>
+    <user>dimstar_suse</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1408769</requestid>
+  </revision>
 </revisionlist>

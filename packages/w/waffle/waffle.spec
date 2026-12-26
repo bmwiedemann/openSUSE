@@ -27,6 +27,8 @@ License:        BSD-2-Clause
 Group:          Development/Libraries/X11
 URL:            https://people.freedesktop.org/~chadversary/waffle/index.html
 Source0:        https://waffle.freedesktop.org/files/release/%{name}-%{version}/%{name}-%{version}.tar.xz
+Source1:        waffle-tests.run
+Patch0:         waffle-tests-rpath.patch
 BuildRequires:  cmake
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
@@ -76,6 +78,23 @@ Requires:       %{libname} = %{version}
 Devel files for the waffle C library. Libraries, includes and more to
 develop Waffle applications.
 
+%package tests
+Summary:        Upstream testsuite for waffle
+Group:          Development/Libraries/X11
+Requires:       %{name} = %{version}-%{release}
+Requires:       Mesa
+Requires:       coreutils
+Requires:       gawk
+Requires:       grep
+
+%description tests
+The upstream waffle functional tests (gl_basic_test). They render a
+small window with each GL backend that works in the current environment
+and verify the pixels, against the installed library. Run
+%{_libexecdir}/waffle-tests/run to test the installed package. Platforms
+that need a display, a Wayland compositor or a DRM device are reported
+as named skips when unavailable.
+
 %prep
 %autosetup -p1
 
@@ -88,6 +107,28 @@ develop Waffle applications.
 
 %install
 %meson_install
+
+# The functional test binary is built by -Dbuild-tests=true but upstream
+# does not install it. Install the real ELF and the runner beside it.
+test -x %{_vpath_builddir}/tests/functional/gl_basic_test || {
+    echo "gl_basic_test was not built" >&2
+    exit 1
+}
+install -d %{buildroot}%{_libexecdir}/waffle-tests/bin
+install -m 0755 %{_vpath_builddir}/tests/functional/gl_basic_test \
+    %{buildroot}%{_libexecdir}/waffle-tests/bin/gl_basic_test
+install -Dm 0755 %{SOURCE1} %{buildroot}%{_libexecdir}/waffle-tests/run
+grep -q '@LIBDIR@' %{buildroot}%{_libexecdir}/waffle-tests/run || {
+    echo "LIBDIR placeholder missing from the tests runner" >&2
+    exit 1
+}
+sed -i 's|@LIBDIR@|%{_libdir}|' %{buildroot}%{_libexecdir}/waffle-tests/run
+grep -q '@BINDIR@' %{buildroot}%{_libexecdir}/waffle-tests/run || {
+    echo "BINDIR placeholder missing from the tests runner" >&2
+    exit 1
+}
+sed -i 's|@BINDIR@|%{_bindir}|' %{buildroot}%{_libexecdir}/waffle-tests/run
+
 mv %{buildroot}/%{_datadir}/doc/waffle1 .
 %fdupes waffle1/
 
@@ -114,5 +155,8 @@ mv %{buildroot}/%{_datadir}/doc/waffle1 .
 %{_libdir}/cmake/Waffle/WaffleConfig.cmake
 %{_libdir}/cmake/Waffle/WaffleConfigVersion.cmake
 %{_libdir}/pkgconfig/waffle-%{_majorVersion}.pc
+
+%files tests
+%{_libexecdir}/waffle-tests/
 
 %changelog

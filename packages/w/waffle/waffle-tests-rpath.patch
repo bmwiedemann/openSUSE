@@ -1,0 +1,19 @@
+--- a/tests/functional/meson.build
++++ b/tests/functional/meson.build
+@@ -38,8 +38,14 @@
+   'gl_basic_test',
+   [files_gl_basic_test, waffle_config_h],
+   c_args : [api_c_args, no_override_args],
+-  dependencies : [dep_cmocka, dep_cocoa, idep_getopt, ext_waffle],
+-  include_directories : inc_include,
++  dependencies : [dep_cmocka, dep_cocoa, idep_getopt],
++  include_directories : [inc_include, inc_waffle],
++  # Link the just-built library by path so Meson does not add a
++  # build-tree RUNPATH to the test executable we install. link_depends
++  # keeps the build order without adding the library as a link target.
++  link_args : [libwaffle.full_path()],
++  link_depends : [libwaffle],
++  build_rpath : '',
+ )
+ 
+ if build_cgl

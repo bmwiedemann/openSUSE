@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 19 14:00:05 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the waffle-tests subpackage with the upstream tests. Run
+  /usr/libexec/waffle-tests/run to test the installed library.
+  waffle-tests-rpath.patch drops the build-tree RUNPATH.
+
+-------------------------------------------------------------------
 Wed Sep 30 23:13:16 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
 
 - adjusted filelist in order to fix build
