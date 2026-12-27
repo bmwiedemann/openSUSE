@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Sun Dec 27 10:50:39 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 3.2.0:
+  * Simplify coverage command options
+  * Do not generate bytecode in tests
+  * Reuse test commands in cover target
+  * Use pyproject.toml to maintain coverage options
+  * Fix coverage command
+  * Declare Python 3.15 support
+  * Resolve setuptools deprecation warnings
+  * Surpress mypy error caused by method assignment
+  * Drop Python 3.10 support
+  * zuul: Use openstack-python3-next-jobs template
+  * pre-commit: Bump versions
+  * Do not install code to build release notes
+  * Deprecate version attribute
+  * tox: Use new constraints option
+
+-------------------------------------------------------------------
 Mon May 18 13:17:14 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - explicitly require pbr for building

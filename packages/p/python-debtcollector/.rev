@@ -333,4 +333,26 @@
     <comment>- explicitly require pbr for building</comment>
     <requestid>1353839</requestid>
   </revision>
+  <revision rev="25" vrev="1">
+    <srcmd5>6dc018ab72576b4016e669a93541ccc0</srcmd5>
+    <version>3.2.0</version>
+    <time>1798404709</time>
+    <user>dimstar_suse</user>
+    <comment>- update to 3.2.0:
+  * Simplify coverage command options
+  * Do not generate bytecode in tests
+  * Reuse test commands in cover target
+  * Use pyproject.toml to maintain coverage options
+  * Fix coverage command
+  * Declare Python 3.15 support
+  * Resolve setuptools deprecation warnings
+  * Surpress mypy error caused by method assignment
+  * Drop Python 3.10 support
+  * zuul: Use openstack-python3-next-jobs template
+  * pre-commit: Bump versions
+  * Do not install code to build release notes
+  * Deprecate version attribute
+  * tox: Use new constraints option</comment>
+    <requestid>1408895</requestid>
+  </revision>
 </revisionlist>

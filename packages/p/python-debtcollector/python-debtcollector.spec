@@ -17,7 +17,7 @@
 
 
 Name:           python-debtcollector
-Version:        3.1.0
+Version:        3.2.0
 Release:        0
 Summary:        A collection of Python deprecation patterns and strategies
 License:        Apache-2.0
@@ -25,7 +25,7 @@ Group:          Development/Languages/Python
 URL:            https://docs.openstack.org/debtcollector/latest/
 Source0:        https://files.pythonhosted.org/packages/source/d/debtcollector/debtcollector-%{version}.tar.gz
 BuildRequires:  %{python_module fixtures >= 3.0.0}
-BuildRequires:  %{python_module pbr}
+BuildRequires:  %{python_module pbr >= 6.1.1}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pytest}
 BuildRequires:  %{python_module wheel}
