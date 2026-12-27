@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Sun Dec 27 05:55:44 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 2.1.2:
+  * 2.1.1: deleted conversations stay deleted, a
+    Mission starts beside a running command, a moved
+    conversation no longer sticks on Retry, the reading
+    place is restored, live OpenAI dictation.
+  * 2.1.2: paired devices stay paired across HTTPS
+    certificate renewal and get the host app's rights,
+    remote tabs work on their own server, one web
+    preview per tab including for agents, typing and
+    dialogs survive a server restart, Design images
+    stay out of Git.
+  * OpenCode 2.6.7 minimum unchanged.
+- Drop codenomad-fixture-deadlines.patch and
+  codenomad-suite-fixture-deadlines.patch: upstream
+  merged them (#3832, #3840) in 2.1.2.
+- Refresh vendor-server.tar.zst for the server's new
+  test client; root lock unchanged, license
+  re-derived, unchanged.
+
+-------------------------------------------------------------------
 Fri Dec 25 05:43:09 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 2.1.0:

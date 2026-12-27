@@ -19,15 +19,15 @@
 %global __nodejs_provides %{nil}
 %global __nodejs_requires %{nil}
 Name:           codenomad
-Version:        2.1.0
+Version:        2.1.2
 Release:        0
 Summary:        AI coding command center (Rune desktop)
-# Upstream is MIT. License derived over the shipped trees (offline cargo metadata reachability for codenomad-rune-app on Linux+wasm32 and codenomad-rs, 411+285 crates; offered alternatives listed, as before).
+# Upstream is MIT. License derived over the shipped trees (offline cargo metadata reachability for codenomad-rune-app on Linux+wasm32 and codenomad-rs, 411+291 crates; offered alternatives listed, as before).
 # Apache-2.0 WITH LLVM-exception via rustix/linux-raw-sys family, BSL-1.0 via ring, CDLA-Permissive-2.0 via webpki-roots/webpki-root-certs cert bundles, Unicode-3.0 via ICU crates, OFL-1.1 = Inter/Plex fonts (embedded + public/); GPL-2.0-only is self_cell's alternative shipped under Apache-2.0, LGPL-2.1-or-later r-efi's under MIT/Apache-2.0; MPL-2.0 via avif-parse. Re-derive on every bump.
 License:        MIT AND Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND ISC AND BSD-3-Clause AND 0BSD AND MIT-0 AND CC0-1.0 AND Unicode-3.0 AND Zlib AND Unlicense AND CDLA-Permissive-2.0 AND BSL-1.0 AND OFL-1.1 AND GPL-2.0-only AND LGPL-2.1-or-later AND MPL-2.0
 URL:            https://github.com/NeuralNomadsAI/CodeNomad
 Source0:        %{name}-%{version}.tar.gz
-# Root-workspace vendor tree: /usr/lib/obs/service/cargo_vendor --src CodeNomad-2.1.0 --outdir vendor-out --compression zst --tag crates --update false
+# Root-workspace vendor tree: /usr/lib/obs/service/cargo_vendor --src CodeNomad-2.1.2 --outdir vendor-out --compression zst --tag crates --update false
 # Repack: only rune-highlights' highlights.wasm removed (+.cargo-checksum.json repair), rebuilt in %%build from Source5.
 Source1:        vendor-crates.tar.zst
 # server-rs vendor tree (standalone workspace): the OBS service cannot vendor it (path dep codenomad-tls-pin escapes its temp root), so plain (cd packages/server-rs && cargo vendor --locked vendor-server-out), repacked under vendor-crates/ and kept as a separate tree (%%prep appends its source replacement).
@@ -71,10 +71,6 @@ Source15:       codenomad-highlights-wat2wasm.patch
 # (favicon overlay + icon resizes, cosmetic), redirect the mermaid
 # guest to Source6, fix the versioned path.
 Patch0:         %{name}-offline-web-bundle.patch
-# PATCH-FIX-UPSTREAM codenomad-fixture-deadlines.patch gh#NeuralNomadsAI/CodeNomad#3832 -- load-tolerant test fixture deadlines
-Patch1:         %{name}-fixture-deadlines.patch
-# PATCH-FIX-UPSTREAM codenomad-suite-fixture-deadlines.patch gh#NeuralNomadsAI/CodeNomad#3840 -- suite-wide 5s test poll budgets raised to 30s; reopen tests poll for the settled place
-Patch2:         %{name}-suite-fixture-deadlines.patch
 # Distro default Node.js via nodejs-common file deps (boo#1289933):
 # literal paths - the scheduler does not expand the bindir macro
 # here. Build time only: the web bundle scripts run under it.

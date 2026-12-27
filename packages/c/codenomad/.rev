@@ -103,4 +103,12 @@
 - Test-helper-only deadline fixes for loaded builders (#3832, #3840); no assertion weakened.</comment>
     <requestid>1408698</requestid>
   </revision>
+  <revision rev="12" vrev="1">
+    <srcmd5>d4060182cd3f06d107103128f95ffbd7</srcmd5>
+    <version>2.1.2</version>
+    <time>1798404646</time>
+    <user>dimstar_suse</user>
+    <comment>Update codenomad to 2.1.2: fixture-deadline patches upstream (dropped), server vendor refreshed.</comment>
+    <requestid>1408866</requestid>
+  </revision>
 </revisionlist>
