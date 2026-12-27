@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sat Dec 26 23:11:14 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 4.12.0
+  * The constructor for class transpositions has been made
+    considerably faster.
+  * A variable `RcwaMappingDefaultRepresentation` has been added.
+  * A bug in `FactorizationIntoCSCRCT` which caused an error
+    message when the argument moved only even integers has been
+    fixed.
+
+-------------------------------------------------------------------
 Tue Dec 22 20:36:59 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 4.11.0
