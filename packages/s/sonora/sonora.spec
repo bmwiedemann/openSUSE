@@ -15,7 +15,7 @@
 
 %global appid io.github.nolight132.sonora
 Name:           sonora
-Version:        0.55.1
+Version:        0.55.2
 Release:        0
 Summary:        Native music streaming client
 # Legal-Review-Notice: the tag covers the linked closure, not just the workspace:
@@ -30,6 +30,7 @@ Source1:        vendor.tar.zst
 # The service's tarball keeps its other-platform and test-data binaries below.
 # Source-Binary-Exception: vendor.tar.zst:vendor/ring-*/pregenerated/*.o -- other-platform: preassembled objects for the Windows nasm/win32n targets (Linux assembles the .S sources at build time); the Windows import libs and wasm objects are already dropped by cargo_vendor filter=true.
 # Source-Binary-Exception: vendor.tar.zst:vendor/libloading-*/tests/*.dll -- test-data: fixtures loaded only by libloading's Windows-only tests, never on Linux.
+# Source-Binary-Exception: vendor.tar.zst:vendor/rquickjs-sys-*/vendor/wasi-libc/lib/libc.a -- other-platform: prebuilt wasm32-wasi libc archive used only when building QuickJS for WASI or wasm32-unknown-unknown targets, never for Linux.
 # The remaining *.bin files are data read via include_bytes! or test fixtures.
 BuildRequires:  bash-completion
 BuildRequires:  cargo >= 1.100.0
@@ -134,8 +135,8 @@ cp assets/icons/LICENSE LICENSE.icons.txt
 for pack in lucide iconoir remix solar common; do
   cp assets/icons/$pack/LICENSE LICENSE.icons.$pack.txt
 done
-cp crates/widevine/shim/LICENSE LICENSE.widevine.txt
-cp crates/widevine/shim/cdm/LICENSE LICENSE.widevine-cdm.txt
+cp assets/widevine/LICENSE LICENSE.widevine.txt
+cp assets/widevine/LICENSE.chromium-cdm LICENSE.widevine-cdm.txt
 
 %check
 desktop-file-validate %{buildroot}%{_datadir}/applications/%{appid}.desktop

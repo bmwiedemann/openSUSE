@@ -33,4 +33,13 @@
     <comment>Update sonora to 0.55.1: equalizer limiter, Genius lyrics, Subsonic server edit/name, radio logos.</comment>
     <requestid>1407672</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>363414cfbafa04c2e2b0b46af7f796cf</srcmd5>
+    <version>0.55.2</version>
+    <time>1798404652</time>
+    <user>dimstar_suse</user>
+    <comment>Update sonora to 0.55.2: smart shuffle, Last.fm browser connect, Spotify Jams, word-by-word romanized lyrics, `sonora current` details.
+- _service pins crates.io async-task to 4.7.1: cargo vendor refuses 4.8.0 from two sources.</comment>
+    <requestid>1408867</requestid>
+  </revision>
 </revisionlist>

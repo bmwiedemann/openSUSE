@@ -7,7 +7,7 @@
   <service name="obs_scm" mode="manual">
     <param name="scm">git</param>
     <param name="url">https://github.com/sonorahq/sonora.git</param>
-    <param name="revision">v0.55.1</param>
+    <param name="revision">v0.55.2</param>
     <param name="versionformat">@PARENT_TAG@</param>
     <param name="versionrewrite-pattern">v(.*)</param>
     <param name="versionrewrite-replacement">\1</param>
@@ -24,9 +24,17 @@
     every registry dependency to the newest semver-compatible release, which is
     a combination nobody has tested.
   -->
+  <!--
+    The update-crate pin holds crates.io async-task at 4.7.1: upstream's lock
+    carries 4.8.0 twice (crates.io, and gpui's git fork, which adds the
+    WeakWaker gpui_scheduler needs), and cargo vendor refuses one version
+    from two sources. As distinct versions they vendor side by side, so
+    this declared service run reproduces vendor.tar.zst unaided.
+  -->
   <service name="cargo_vendor" mode="manual">
     <param name="srcdir">sonora</param>
     <param name="update">false</param>
+    <param name="update-crate">registry+https://github.com/rust-lang/crates.io-index#async-task@4.7.1</param>
     <param name="compression">zst</param>
     <!-- filter=true drops the crates no Linux target uses (Windows import
          libs, wasm-only helpers) so they never enter vendor.tar.zst. -->

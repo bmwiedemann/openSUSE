@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Sun Dec 27 05:58:05 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.55.2:
+  * Smart shuffle mixes recommended songs into playlists and
+    liked songs; edit and name a Jellyfin server.
+  * Last.fm connects without API key; Spotify Jams while
+    Soloist plays Spotify; radio lyrics on air, romanized
+    word by word and leading.
+  * `sonora current` adds codec, transcoding, output device;
+    Discord uses MusicBrainz covers for local files; Home
+    opens with Recently played and New releases everywhere.
+  * Fixes: shared listening stays off the local network and
+    files, even behind a proxy or after a restart; Windows
+    playlist imports skip named shares unless music is there.
+  * Fixes: a cleared queue no longer refills, changed-key
+    Apple Music tracks play again, Spotify sign-in survives
+    sleep and shutdown; Linux devices stay listed, plain
+    lyrics scroll smoothly, symlinked themes load.
+  * Take Widevine licences from assets/widevine/; pin
+    crates.io async-task to 4.7.1 in _service so it can
+    vendor beside gpui's git 4.8.0 (adds WeakWaker).
+
+-------------------------------------------------------------------
 Mon Dec 21 06:33:28 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.55.1:
