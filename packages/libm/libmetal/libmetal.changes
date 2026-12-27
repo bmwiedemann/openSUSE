@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 18 00:07:13 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add libmetal-tests with the upstream test programs.
+  Run /usr/libexec/libmetal-tests/run to test the library.
+
+-------------------------------------------------------------------
 Fri Oct 23 18:32:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2026.04.0:

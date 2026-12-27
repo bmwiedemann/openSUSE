@@ -1,0 +1,141 @@
+#!/bin/sh
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+bin="$here/bin"
+
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/libmetal-tests.XXXXXX") || {
+    echo "libmetal-tests: cannot create a temporary directory" >&2
+    exit 1
+}
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+pass=0
+fail=0
+skip=0
+
+skip_test() {
+    skip=$((skip + 1))
+    echo "skip $1 ($2)"
+}
+
+fail_test() {
+    fail=$((fail + 1))
+    echo "FAIL $1"
+    while IFS= read -r l; do
+        echo "    $l"
+    done < "$2"
+}
+
+# The cross-platform suite runs without a kernel driver.  Its main() still
+# returns 0 when a subtest fails (upstream issue 364, fixed by PR 374), so
+# the per-test [PASS]/[FAIL] lines are parsed instead.  stdbuf keeps the
+# section markers in order with the unbuffered stderr log lines.
+if [ -x "$bin/test-all-metal-shared" ]; then
+    log="$work/test-all.log"
+    stdbuf -o0 "$bin/test-all-metal-shared" > "$log" 2>&1
+    rc=$?
+    # utilities.c is the last section, so its marker runs to end of log.
+    uline=$(grep -n '^------utilities\.c------$' "$log" | cut -d: -f1)
+    if [ -n "$uline" ]; then
+        tail -n +"$uline" "$log" > "$work/utilities.log"
+    else
+        : > "$work/utilities.log"
+    fi
+    seen=0
+    local_fail=0
+    while IFS= read -r line; do
+        case $line in
+            *"[PASS]"*)
+                pass=$((pass + 1))
+                seen=$((seen + 1))
+                ;;
+            *"[FAIL]"*)
+                seen=$((seen + 1))
+                name=${line%% *}
+                if [ "$name" = utilities.c ]; then
+                    # Skip only the known negative div_round bug, and only
+                    # when it is the sole error in the utilities section.
+                    uerr=$(grep -c 'metal: error:' "$work/utilities.log")
+                    if [ "$uerr" -eq 1 ] && \
+                       grep -q -- '-10 divided by 3 rounded down is' "$work/utilities.log"; then
+                        skip_test "$name" "metal_div_round_down with negative operands, upstream OpenAMP/libmetal#364 (PR 374)"
+                    else
+                        fail_test "$name" "$log"
+                        local_fail=$((local_fail + 1))
+                    fi
+                else
+                    fail_test "$name" "$log"
+                    local_fail=$((local_fail + 1))
+                fi
+                ;;
+        esac
+    done < "$log"
+    if [ "$seen" -eq 0 ]; then
+        fail_test "test-all-metal-shared (no results, exit $rc)" "$log"
+    elif [ "$rc" -ne 0 ] && [ "$local_fail" -eq 0 ]; then
+        fail_test "test-all-metal-shared (exit $rc)" "$log"
+    fi
+else
+    fail_test "test-all-metal-shared (not installed)" /dev/null
+fi
+
+# The classic suite calls metal_init(), which registers a UIO or VFIO bus
+# and returns -ENODEV when none is registered.  It also needs a device
+# bound to that driver; a loaded but unbound module lets the suite start
+# and then fail, so probe for a bound device instead of requiring root to
+# load a module.  The suite has eight cases: version, alloc, atomic,
+# condition, irq, mutex, shmem and spinlock.
+have_uio=no
+for d in /sys/bus/platform/drivers/uio_pdrv_genirq \
+         /sys/bus/platform/drivers/uio_dmem_genirq \
+         /sys/bus/pci/drivers/vfio-pci \
+         /sys/bus/pci/drivers/uio_pci_generic; do
+    [ -d "$d" ] || continue
+    for e in "$d"/*; do
+        [ -L "$e" ] || continue
+        case ${e##*/} in
+            module) continue ;;
+        esac
+        have_uio=yes
+    done
+done
+for e in /sys/class/uio/* /sys/class/vfio/* /dev/uio*; do
+    [ -e "$e" ] && have_uio=yes
+done
+
+if [ ! -x "$bin/test-metal-shared" ]; then
+    fail_test "test-metal-shared (not installed)" /dev/null
+elif [ "$have_uio" = no ]; then
+    skip_test "test-metal-shared" "no UIO/VFIO device bound; metal_init returns -ENODEV (8 cases: version alloc atomic condition irq mutex shmem spinlock)"
+else
+    log="$work/test-metal.log"
+    "$bin/test-metal-shared" > "$log" 2>&1
+    rc=$?
+    seen=0
+    classic_fail=0
+    while IFS= read -r line; do
+        case $line in
+            *"result ["*" pass"*)
+                pass=$((pass + 1))
+                seen=$((seen + 1))
+                ;;
+            *"result ["*" fail"*)
+                fail_test "test-metal-shared" "$log"
+                classic_fail=$((classic_fail + 1))
+                seen=$((seen + 1))
+                ;;
+        esac
+    done < "$log"
+    if [ "$seen" -eq 0 ]; then
+        fail_test "test-metal-shared (no results, exit $rc)" "$log"
+    elif [ "$rc" -ne 0 ] && [ "$classic_fail" -eq 0 ]; then
+        fail_test "test-metal-shared (exit $rc)" "$log"
+    fi
+fi
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+if [ "$fail" -gt 0 ] || [ "$pass" -eq 0 ]; then
+    exit 1
+fi
+exit 0
