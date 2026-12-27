@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Fri Dec 25 01:39:04 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 2.8.149
+  * Updated the documentation on how to use C++11 `std::regex` or
+    PCRE2 to validate XML regex pattern restrictions.
+  * Updated XML literal string parsing with `soap_string_in` by
+    using the look-aside buffer to store the initial XML tag and
+    XML attributes.
+  * Reused `soap_string_in` for `soap_wstring_in` by using
+    `soap_wstring` for UTF-8 conversion and `soap_dealloc` to free
+    the temporary UTF-8 string afterwards using the optimized
+    `soap_unlink`.
+  * Updated soapcpp2 to prevent "misleading indentation" warnings
+    produced by a C/C++ compiler for the soapcpp2-generated source
+    code.
+
+-------------------------------------------------------------------
 Sat Dec 12 16:54:05 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 2.8.148
