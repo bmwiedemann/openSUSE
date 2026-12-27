@@ -27,6 +27,7 @@ Group:          Productivity/Graphics/Other
 URL:            https://www.openjpeg.org/
 Source0:        https://github.com/uclouvain/openjpeg/archive/v%{version}.tar.gz#/openjpeg-%{version}.tar.gz
 Source1:        baselibs.conf
+Source2:        openjpeg2-tests-run
 Patch01:        openjpeg2-cve-2023-39327-limit-iterations.patch
 BuildRequires:  cmake > 3.5
 BuildRequires:  doxygen
@@ -87,6 +88,17 @@ The OpenJPEG library is an open-source JPEG 2000 codec written in C language.
 
 This package provides the API documentation for %{name}.
 
+%package        tests
+Summary:        Upstream testsuite for %{name}
+Group:          Development/Tools/Other
+Requires:       coreutils
+Requires:       sed
+
+%description    tests
+The self-contained functional tests from the OpenJPEG source tree.
+They exercise the installed libopenjp2 encoder and decoder API.
+Run %{_libexecdir}/%{name}-tests/run to execute them.
+
 %prep
 %autosetup -n openjpeg-%{version} -p1
 
@@ -105,9 +117,10 @@ done
   -DBUILD_JPIP=OFF \
   -DBUILD_JPWL=OFF \
   -DBUILD_MJ2=OFF \
-  -DBUILD_TESTING=OFF \
+  -DBUILD_TESTING=ON \
   -DBUILD_DOC=ON \
   -DBUILD_THIRDPARTY=OFF \
+  -DCMAKE_SKIP_BUILD_RPATH=ON \
   -DCMAKE_INSTALL_LIB_DIR=%{_lib} \
   -DCMAKE_INSTALL_DOC_DIR=share/doc/packages/%{name}-devel-doc
 
@@ -115,6 +128,21 @@ done
 
 %install
 %cmake_install
+
+install -d %{buildroot}%{_libexecdir}/%{name}-tests/bin
+for t in test_tile_encoder test_tile_decoder test_decode_area \
+         j2k_random_tile_access; do
+    test -x %{_builddir}/openjpeg-%{version}/build/bin/$t || \
+        { echo "missing test binary: $t" >&2; exit 1; }
+    install -m 0755 %{_builddir}/openjpeg-%{version}/build/bin/$t \
+        %{buildroot}%{_libexecdir}/%{name}-tests/bin/
+done
+run=%{buildroot}%{_libexecdir}/%{name}-tests/run
+install -m 0755 %{SOURCE2} "$run"
+grep -q '@LIBDIR@' "$run" || \
+    { echo "openjpeg2-tests-run: missing @LIBDIR@ placeholder" >&2; exit 1; }
+sed -i 's|@LIBDIR@|%{_libdir}|g' "$run"
+
 %if 0%{?suse_version} == 1500 && 0%{?sle_version} > 0 && 0%{?sle_version} <= 150500
 # Work around a bug by cmake installing docs into the wrong directory:
 mkdir -p %{buildroot}%{_defaultdocdir}
@@ -145,5 +173,9 @@ mv %{buildroot}/usr/share/doc/openjpeg %{buildroot}%{_defaultdocdir}/%{name}
 %doc AUTHORS.md CHANGELOG.md NEWS.md README.md THANKS.md
 %dir %{_defaultdocdir}/%{name}
 %doc %{_defaultdocdir}/%{name}/html
+
+%files tests
+%license LICENSE
+%{_libexecdir}/%{name}-tests/
 
 %changelog

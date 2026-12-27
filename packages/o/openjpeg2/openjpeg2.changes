@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Mon Dec 21 09:26:04 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the openjpeg2-tests subpackage with the self-contained
+  upstream functional tests. Run
+  /usr/libexec/openjpeg2-tests/run (Factory/16.x) or
+  /usr/lib/openjpeg2-tests/run (Leap 15.7) against the installed
+  libopenjp2.
+
+-------------------------------------------------------------------
 Fri Jan 23 20:16:08 UTC 2026 - Hans Petter Jansson <hpj@suse.com>
 
 - Add openjpeg2-cve-2023-39327-limit-iterations.patch

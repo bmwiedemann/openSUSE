@@ -1,0 +1,89 @@
+#!/bin/sh
+# Run the self-contained upstream OpenJPEG functional tests against the
+# installed libopenjp2. The conformance and nonregression suites need the
+# external uclouvain/openjpeg-data repository and do not ship in the release
+# tarball. The assert-based unit tests (testempty1/2) do not gate in a
+# -DNDEBUG build and testempty0 is an empty main, so they are not shipped.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+bin="$here/bin"
+libdir="@LIBDIR@"
+export LD_LIBRARY_PATH="$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+expected=26
+timeout_sec=120
+pass=0
+fail=0
+skip=0
+
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/openjpeg2-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+run() {
+    name=$1
+    prog=$2
+    shift 2
+    if [ ! -x "$bin/$prog" ]; then
+        echo "FAIL $name (missing $bin/$prog)"
+        fail=$((fail + 1))
+        return
+    fi
+    ( cd "$work" && timeout "$timeout_sec" "$bin/$prog" "$@" ) >"$work/$name.log" 2>&1
+    rc=$?
+    if [ "$rc" -eq 0 ]; then
+        echo "PASS $name"
+        pass=$((pass + 1))
+    elif [ "$rc" -eq 124 ]; then
+        echo "FAIL $name (timeout after ${timeout_sec}s)"
+        sed 's/^/    /' "$work/$name.log"
+        fail=$((fail + 1))
+    else
+        echo "FAIL $name (exit $rc)"
+        sed 's/^/    /' "$work/$name.log"
+        fail=$((fail + 1))
+    fi
+}
+
+# test_tile_encoder
+run tte0 test_tile_encoder
+run tte1 test_tile_encoder 3 2048 2048 1024 1024 8 1 tte1.j2k
+run tte2 test_tile_encoder 3 2048 2048 1024 1024 8 1 tte2.jp2
+run tte3 test_tile_encoder 1 2048 2048 1024 1024 8 1 tte3.j2k
+run tte4 test_tile_encoder 1 256 256 128 128 8 0 tte4.j2k
+run tte5 test_tile_encoder 1 512 512 256 256 8 0 tte5.j2k
+
+# test_tile_decoder (depends on the codestreams above)
+run ttd0 test_tile_decoder
+run ttd1 test_tile_decoder 0 0 1024 1024 tte1.j2k
+run ttd2 test_tile_decoder 0 0 1024 1024 tte2.jp2
+
+# j2k_random_tile_access
+run rta1 j2k_random_tile_access tte1.j2k
+run rta2 j2k_random_tile_access tte2.jp2
+run rta3 j2k_random_tile_access tte3.j2k
+run rta4 j2k_random_tile_access tte4.j2k
+run rta5 j2k_random_tile_access tte5.j2k
+
+# test_decode_area
+run tda_prep_reversible_no_precinct test_tile_encoder 1 256 256 32 32 8 0 reversible_no_precinct.j2k 4 4 3 0 0 1
+run tda_reversible_no_precinct test_decode_area -q reversible_no_precinct.j2k
+run tda_prep_reversible_203_201_17_19_no_precinct test_tile_encoder 1 203 201 17 19 8 0 reversible_203_201_17_19_no_precinct.j2k 4 4 3 0 0 1
+run tda_reversible_203_201_17_19_no_precinct test_decode_area -q reversible_203_201_17_19_no_precinct.j2k
+run tda_prep_reversible_with_precinct test_tile_encoder 1 256 256 32 32 8 0 reversible_with_precinct.j2k 4 4 3 0 0 1 16 16
+run tda_reversible_with_precinct test_decode_area -q reversible_with_precinct.j2k
+run tda_prep_irreversible_no_precinct test_tile_encoder 1 256 256 32 32 8 1 irreversible_no_precinct.j2k 4 4 3 0 0 1
+run tda_irreversible_no_precinct test_decode_area -q irreversible_no_precinct.j2k
+run tda_prep_irreversible_203_201_17_19_no_precinct test_tile_encoder 1 203 201 17 19 8 1 irreversible_203_201_17_19_no_precinct.j2k 4 4 3 0 0 1
+run tda_irreversible_203_201_17_19_no_precinct test_decode_area -q irreversible_203_201_17_19_no_precinct.j2k
+run tda_prep_strip test_tile_encoder 1 256 256 256 256 8 0 tda_single_tile.j2k
+run tda_strip test_decode_area -q -strip_height 3 -strip_check tda_single_tile.j2k
+
+total=$((pass + fail + skip))
+if [ "$total" -ne "$expected" ]; then
+    echo "FAIL suite (ran $total cases, expected $expected)"
+    fail=$((fail + 1))
+fi
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$pass" -gt 0 ] && [ "$fail" -eq 0 ]
