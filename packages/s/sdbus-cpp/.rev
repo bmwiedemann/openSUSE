@@ -137,4 +137,12 @@ The spec file was imported from Fedora and adapted for SUSE.</comment>
     <comment>1</comment>
     <requestid>1407266</requestid>
   </revision>
+  <revision rev="14" vrev="3">
+    <srcmd5>0f5ff2d0d2389d07402a80cc70ccdbd5</srcmd5>
+    <version>2.4.0</version>
+    <time>1798404593</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1408684</requestid>
+  </revision>
 </revisionlist>

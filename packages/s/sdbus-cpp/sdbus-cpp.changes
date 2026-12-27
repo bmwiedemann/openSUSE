@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Fri Dec 25 19:21:05 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Skip the machine-UUID integration test when the system has no machine id
+
+-------------------------------------------------------------------
 Fri Dec 18 22:52:12 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Add the sdbus-cpp-tests subpackage with the upstream unit and

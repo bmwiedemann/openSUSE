@@ -112,7 +112,16 @@ run_gtest() {
 
 # 176 unit and 259 integration test cases in upstream 2.4.0.
 run_gtest sdbus-c++-unit-tests 300 176 "$bin/sdbus-c++-unit-tests"
-run_gtest sdbus-c++-integration-tests 600 259 "$bin/sdbus-c++-integration-tests"
+if [ -s /etc/machine-id ] || [ -s /var/lib/dbus/machine-id ]; then
+    run_gtest sdbus-c++-integration-tests 600 259 "$bin/sdbus-c++-integration-tests"
+else
+    # sd_bus_get_machine_id() reports ENOMEDIUM when there is no machine id.
+    # The test is instantiated once per event-loop type.
+    echo "skip sdbus-c++-integration-tests/AnswersMachineUuidViaPeerInterface (no machine id, 2 variants)"
+    skip=$((skip + 2))
+    run_gtest sdbus-c++-integration-tests 600 257 "$bin/sdbus-c++-integration-tests" \
+        '--gtest_filter=-*AnswersMachineUuidViaPeerInterface*'
+fi
 
 echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
 
