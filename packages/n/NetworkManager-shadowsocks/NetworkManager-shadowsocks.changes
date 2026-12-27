@@ -1,0 +1,12 @@
+-------------------------------------------------------------------
+Sun Dec 13 08:30:51 UTC 2026 - Hillwood Yang <hillwood@opensuse.org>
+
+- Update version to 1.1.1
+  * fix: keep proxy running across temporary network outages
+  * fix: store runtime configuration in a dedicated directory
+  * fix: make DNS routing follow proxy mode and bypass rules
+
+-------------------------------------------------------------------
+Sat Nov 21 13:43:18 UTC 2026 - Hillwood Yang <hillwood@opensuse.org>
+
+- Initial package for version 1.1.0
