@@ -1289,4 +1289,12 @@
     <comment>[bsc#1296055], CVE-2026-147285, GHSA-248r-xqc3-9538, GHSA-xx67-gh88-599v</comment>
     <requestid>1407003</requestid>
   </revision>
+  <revision rev="88" vrev="2">
+    <srcmd5>528a07c3b12713a2104c0b1274900b74</srcmd5>
+    <version>12.4.3</version>
+    <time>1798404588</time>
+    <user>dimstar_suse</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1408671</requestid>
+  </revision>
 </revisionlist>
