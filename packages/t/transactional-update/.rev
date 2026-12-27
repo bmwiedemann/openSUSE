@@ -1698,4 +1698,15 @@ Also requires https://build.opensuse.org/request/show/1167142.</comment>
   * configure: declare minimum version of libeconf required</comment>
     <requestid>1400011</requestid>
   </revision>
+  <revision rev="134" vrev="1">
+    <srcmd5>cef64e30c5de3959436d82a8dfee4019</srcmd5>
+    <version>6.2.2</version>
+    <time>1798409144</time>
+    <user>dimstar_suse</user>
+    <comment>- Version 6.2.2
+  * snapper: Restore support for sysexts [gh#openSUSE/transactional-update#187]
+  * t-u: Support Boot Loader Specification directories [boo#1291605]
+</comment>
+    <requestid>1408699</requestid>
+  </revision>
 </revisionlist>
