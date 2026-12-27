@@ -1475,4 +1475,22 @@
   Run /usr/libexec/librsvg-tests/run to test the installed library.</comment>
     <requestid>1406138</requestid>
   </revision>
+  <revision rev="162" vrev="1">
+    <srcmd5>b65d0c858f9ea8ec35479643c3511bbe</srcmd5>
+    <version>2.63.5</version>
+    <time>1798404578</time>
+    <user>dimstar_suse</user>
+    <comment>- Use upstream version of vendored deps.
+
+
+- Update to version 2.63.5:
+  * Librsvg-rebind crate version 0.3.0:
+    + Fix panic in the handling of color-interpolation-filters in the feMerge
+      filter primitive.
+    + CSS cascading optimizations that resulted from fuzz testing.
+    + Fix reproducible builds due to the ordering of static libraries
+    + Update the url crate to 2.5.9 for RUSTSEC-2026-0592. librsvg crate
+      version 2.63.4</comment>
+    <requestid>1408480</requestid>
+  </revision>
 </revisionlist>
