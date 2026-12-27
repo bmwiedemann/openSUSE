@@ -1,4 +1,74 @@
 -------------------------------------------------------------------
+Mon Dec 21 16:09:41 UTC 2026 - Ricardo Branco <rbranco@suse.com>
+
+- Update to version 20261204.a39d958:
+  * netlink: Only consider gateway from the selected template interface
+  * conf: Make --splice-only and --fd mutually exclusive
+  * tcp: Don't add peers to low RTT table before RTT is measured
+  * migrate, tcp: Account for bytes acknowledged before migration
+  * conf: Follow changes to the host nameserver in passt mode, too
+  * conf: Forget host nameserver once it's removed from resolv.conf
+  * passt.1: Say plainly which nameserver new DNS flows go to
+  * treewide: no L2 buffer in splice-only mode
+  * netlink: Ignore routes via gateways from another address family
+  * selinux: Don't use legacy /var/run path for PID file context
+  * udp: Flush socket errors even after an intervening recvmmsg() clears the code
+  * tcp: Retransmit the same SYN or SYN-ACK on handshake timeout
+  * fwd: Check return value of lineread_get() for /proc/net entries before proceeding
+  * icmp, tcp, udp: Change Layer-4 protocol handlers to return unsigned
+  * tcp: Fix return value of tcp_tap_handler() on SO_PEEK_OFF failure
+  * udp: Keep sharing source ports we forward ourselves
+  * udp: Don't share a preserved source port with other sockets
+  * netlink: Fix gateway selection for multipath default routes
+  * tcp: Handle data and FIN in TAP_SYN_RCVD like in established connections
+  * tcp: Limit fast retransmit to one per loss event
+  * pasta: Terminate inotify buffer, skip nameless events in netns watch
+  * conf: Follow changes to the host nameserver used for DNS forwarding
+  * netlink: Copy all routes in nl_route_dup(), not just the first batch
+  * tap: Explicitly drop outbound IPv6 fragments, warn about them
+  * tap: Don't drop all packets with extension headers in ipv6_l4hdr()
+  * tap: Drop IPv6 packets with outbound v4-mapped addresses as well
+  * tap: Rate limit messages about filtered guest-side addresses
+  * tap: Move tap4_handler() / tap6_handler() adddress checks to own function
+  * fwd: Drop implicit fallbacks to host loopback resolver
+  * packet: Fix pool traversal for multi-iovec packets
+  * tcp_buf: Don't fill the slot reserved for duplicate ACKs with data
+  * pesto: Drop exit_status, use status to select the exit code
+  * tcp: Keep window from tap below MAX_WINDOW
+  * netlink: Set default route as on-link
+  * tcp_buf: Always reserve slot for possible duplicate ACK flag in the same batch
+  * vhost-user: Abort right away on invalid queue indices from front-end
+  * icmp: Discard echo replies too big to be forwarded to the guest
+  * passt-repair: Drop redundant parentheses around stat() calls
+  * clang-tidy: Disable checks new in clang-tidy 23
+  * clang-tidy: Also disable bugprone-signed-bitwise
+  * cppcheck: Fix scope of the variable 'type_or_state'
+  * dhcp: Add bounds check on DNS search domain option buffer
+  * dhcp: Use unsigned int for opts[].slen
+  * conf, pesto: Notify client of the result of rule updates
+  * tcp: Log additions to low RTT table
+  * dhcpv6: Inject custom options into DHCPv6 replies
+  * dhcpv6: Add --dhcpv6-opt with option type table and value parser
+  * Fix assert() in tcp_vu_sock_recv()
+  * fwd_rule: Restore forwarding of ephemeral ports for -t auto, -u auto
+  * flow: Handle NULL (unknown) flows in flow logging functions
+  * passt, pasta: Introduce unified multi-address data structures
+  * pasta: Add --pass-fds option to skip closing file descriptors
+  * fwd, conf: Roll back to old rules if switching to new ones fails
+  * tcp: Avoid division by zero with small MSS values
+  * dhcp: Add RFC 3396 option splitting for concatenation-requiring options
+  * dhcp: Add option overload
+  * dhcp: Add --dhcp-boot command-line option
+  * dhcp: Add --dhcp-opt with option table and value parser
+  * dhcp: Add option configuration tracking with enum opt_conf
+  * dhcp: Refactor fill_one() to operate on a generic buffer
+  * passt-repair: Suppress false positive cppcheck negativeIndex warning
+  * tcp: Drop always-true !partial_send condition in tcp_data_from_tap()
+  * tcp_splice: avoid delay on certain transfers
+  * virtio: Limit number of mapped iovec entries to maximum available entries
+  * pasta: Refactor pasta_ns_conf() to reduce nesting
+
+-------------------------------------------------------------------
 Wed Oct 07 07:06:40 UTC 2026 - Danish Prakash <danish.prakash@suse.com>
 
 - Drop qrap from %files, removed upstream

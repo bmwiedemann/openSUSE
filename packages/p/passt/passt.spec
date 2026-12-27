@@ -25,6 +25,7 @@
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
+
 %if 0%{?suse_version} >= 1699
 # We currently have SELinux only on Tumbleweed and in SLES16.X
 # but there's no apparmor in SLES16.X
@@ -45,24 +46,27 @@
 
 %global selinuxtype targeted
 Name:           passt
-Version:        20261002.cba3570
+Version:        20261204.a39d958
 Release:        0
 Summary:        User-mode networking daemons for virtual machines and namespaces
-License:        GPL-2.0-or-later AND BSD-3-Clause
+License:        BSD-3-Clause AND GPL-2.0-or-later
 Group:          System/Daemons
 URL:            https://passt.top/
 Source:         %{name}-%{version}.tar.zst
 Patch0:         0001-SELinux-Dontaudit-access-to-dri-devices.patch
 
+BuildRequires:  gcc
+BuildRequires:  make
 BuildRequires:  zstd
-BuildRequires:  gcc, make
 %if %{with selinux}
 Requires:       (%{name}-selinux = %{version}-%{release} if selinux-policy-targeted)
-BuildRequires:  pkgconfig(systemd)
 BuildRequires:  selinux-policy-devel
+BuildRequires:  pkgconfig(systemd)
 %endif
 %if %{with apparmor}
-BuildRequires:  apparmor-abstractions, apparmor-rpm-macros, libapparmor-devel
+BuildRequires:  apparmor-abstractions
+BuildRequires:  apparmor-rpm-macros
+BuildRequires:  libapparmor-devel
 Requires:       (%{name}-apparmor if apparmor-abstractions)
 %endif
 
@@ -91,13 +95,13 @@ This package contains Apparmor profiles for passt and pasta.
 
 %if %{with selinux}
 %package            selinux
-BuildArch:          noarch
-Summary:            SELinux support for passt and pasta
-Requires:           %{name} = %{version}-%{release}
-Requires:           container-selinux
-Requires(post):     container-selinux
-BuildRequires:      checkpolicy
-Recommends:         selinux-policy-%{selinuxtype}
+BuildArch:      noarch
+Summary:        SELinux support for passt and pasta
+Requires:       %{name} = %{version}-%{release}
+Requires:       container-selinux
+Requires(post): container-selinux
+BuildRequires:  checkpolicy
+Recommends:     selinux-policy-%{selinuxtype}
 %{selinux_requires_min}
 
 %description selinux
@@ -120,7 +124,6 @@ mv -f passt.avx2 pasta.avx2
 %else
 %make_build passt VERSION="%{version}-%{release}"
 %endif
-
 
 %install
 %make_install prefix=%{_prefix} bindir=%{_bindir} mandir=%{_mandir} docdir=%{_docdir}/%{name}
