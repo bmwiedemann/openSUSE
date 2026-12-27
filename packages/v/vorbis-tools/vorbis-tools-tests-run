@@ -1,0 +1,22 @@
+#!/bin/sh
+#
+# Run the upstream vorbis-tools testsuite against the installed tools.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/vorbis-tools-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT
+
+log="$work/test-enc-dec.log"
+if ( cd "$work" && "$here/test-enc-dec" ) >"$log" 2>&1; then
+    pass=1
+    fail=0
+else
+    pass=0
+    fail=1
+    echo "FAIL test-enc-dec"
+    sed 's/^/    /' "$log"
+fi
+
+echo "SUMMARY: pass=$pass fail=$fail skip=0"
+[ "$pass" -gt 0 ] && [ "$fail" -eq 0 ]

@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Sat Dec 26 21:39:14 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- vorbis-tools.spec: name the vorbis-tools-tests requirements:
+  coreutils, grep, sed and vorbis-tools = %{version}-%{release}.
+
+-------------------------------------------------------------------
+Sat Dec 26 21:31:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Declare License: GPL-2.0-only explicitly in the
+  vorbis-tools-tests subpackage instead of relying on inheritance
+  from the main package.
+
+-------------------------------------------------------------------
+Mon Dec 21 23:16:57 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the vorbis-tools-tests subpackage with the upstream tests.
+  Run /usr/libexec/vorbis-tools-tests/run to test the installed
+  command line tools.
+
+-------------------------------------------------------------------
 Thu May 28 07:56:46 UTC 2026 - Takashi Iwai <tiwai@suse.com>
 
 - Fix buffer underflow in the `ogg123` utility in function `remotethread`

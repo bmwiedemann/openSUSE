@@ -22,9 +22,9 @@ Version:        1.4.3
 Release:        0
 Summary:        Ogg Vorbis Tools
 License:        GPL-2.0-only
-Group:          Productivity/Multimedia/Sound/Utilities
 URL:            https://www.xiph.org/
 Source0:        https://downloads.xiph.org/releases/vorbis/%{name}-%{version}.tar.gz
+Source10:       vorbis-tools-tests-run
 Patch1:         0001-Do-not-assume-fgets-result-is-non-empty.patch
 Patch2:         0002-ogg123-Handle-EOF-error-in-remote-interface.patch
 BuildRequires:  gettext-tools
@@ -48,6 +48,20 @@ vcut (which allows you to cut up Vorbis files).
 
 %lang_package
 
+%package tests
+Summary:        Upstream testsuite for vorbis-tools
+License:        GPL-2.0-only
+Requires:       coreutils
+Requires:       grep
+Requires:       sed
+Requires:       vorbis-tools = %{version}-%{release}
+BuildArch:      noarch
+
+%description tests
+Upstream functional tests for vorbis-tools. Install the vorbis-tools and
+vorbis-tools-tests packages and run %{_libexecdir}/vorbis-tools-tests/run to
+validate the installed command line tools.
+
 %prep
 %autosetup -p1
 
@@ -60,6 +74,16 @@ vcut (which allows you to cut up Vorbis files).
 rm %{buildroot}%{_datadir}/doc/vorbis-tools/ogg123rc-example
 %find_lang %{name}
 
+# Install the upstream testsuite for vorbis-tools-tests.
+t=%{buildroot}%{_libexecdir}/vorbis-tools-tests
+install -d "$t"
+install -m 0755 tests/test-enc-dec "$t/test-enc-dec"
+install -m 0755 %{SOURCE10} "$t/run"
+# The test script looks for the tools in the build tree; point it at the
+# installed binaries instead.
+grep -q '^export PATH=\.\./oggenc:' "$t/test-enc-dec" || { echo "test-enc-dec: build PATH line not found" >&2; exit 1; }
+sed -i 's|^export PATH=.*|export PATH=%{_bindir}:$PATH|' "$t/test-enc-dec"
+
 %check
 %make_build check
 
@@ -71,5 +95,8 @@ rm %{buildroot}%{_datadir}/doc/vorbis-tools/ogg123rc-example
 
 %files lang -f %{name}.lang
 %license COPYING
+
+%files tests
+%{_libexecdir}/vorbis-tools-tests/
 
 %changelog

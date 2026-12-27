@@ -246,4 +246,16 @@
     <comment></comment>
     <requestid>1355604</requestid>
   </revision>
+  <revision rev="35" vrev="3">
+    <srcmd5>e434ace657da62d8910d58d89a85943e</srcmd5>
+    <version>1.4.3</version>
+    <time>1798409167</time>
+    <user>dimstar_suse</user>
+    <comment>vorbis-tools: declare License in tests subpackage
+
+- Add the vorbis-tools-tests subpackage with the upstream tests.
+- Declare License: GPL-2.0-only explicitly in that subpackage.
+- Name the tests requirements coreutils, grep and sed in the changes.</comment>
+    <requestid>1408808</requestid>
+  </revision>
 </revisionlist>
