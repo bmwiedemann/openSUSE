@@ -424,4 +424,15 @@
   * Update packaging configuration</comment>
     <requestid>1369791</requestid>
   </revision>
+  <revision rev="28" vrev="1">
+    <srcmd5>6bb8fe23653da305866ba0d2f1cd66c1</srcmd5>
+    <version>4.7.1</version>
+    <time>1798404714</time>
+    <user>dimstar_suse</user>
+    <comment>- update to 4.7.1:
+  * Remove internal use of deprecated version module
+  * Update TOX_CONSTRAINTS_FILE for stable/2026.2
+  * Update .gitreview for stable/2026.2</comment>
+    <requestid>1408899</requestid>
+  </revision>
 </revisionlist>

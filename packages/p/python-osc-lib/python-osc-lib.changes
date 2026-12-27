@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sun Dec 27 11:10:27 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 4.7.1:
+  * Remove internal use of deprecated version module
+  * Update TOX_CONSTRAINTS_FILE for stable/2026.2
+  * Update .gitreview for stable/2026.2
+
+-------------------------------------------------------------------
 Wed Aug  5 14:50:12 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 4.7.0:
