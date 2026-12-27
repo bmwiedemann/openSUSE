@@ -1,36 +1,153 @@
---- a/crates/codegen/xai-fast-worktree/src/git/index.rs	2026-10-14 10:06:55.970242161 +0200
-+++ b/crates/codegen/xai-fast-worktree/src/git/index.rs	2026-10-14 10:07:51.068425406 +0200
+--- a/crates/codegen/xai-fast-worktree/src/git/index.rs	2026-11-21 10:20:00.000000000 +0000
++++ b/crates/codegen/xai-fast-worktree/src/git/index.rs	2026-11-21 10:20:00.000000000 +0000
 @@ -181,7 +181,9 @@
          false,
          Default::default(),
      )
 -    .context("failed to open git index")?;
-+    // gix-error 0.4 (via gix 0.88) no longer implements the anyhow
++    // gix-error 0.5 (via gix 0.90) does not implement the anyhow
 +    // Context bound, so map into anyhow explicitly.
 +    .map_err(|e| anyhow::anyhow!("failed to open git index: {e}"))?;
- 
+
      // Update stat info for each file that was copied
      let mut updated_count = 0;
 @@ -259,7 +261,8 @@
      let num_updated = updated_count;
- 
+
      // Write the updated index
 -    index.write(Default::default())?;
 +    index.write(Default::default())
 +        .map_err(|e| anyhow::anyhow!("failed to write git index: {e}"))?;
- 
+
      tracing::debug!(
          path = %worktree_path.display(),
---- a/crates/codegen/xai-fast-worktree/src/git/safety/git_dir.rs	2026-10-14 10:06:55.974242609 +0200
-+++ b/crates/codegen/xai-fast-worktree/src/git/safety/git_dir.rs	2026-10-14 10:07:04.767229379 +0200
+--- a/crates/codegen/xai-fast-worktree/src/git/safety/git_dir.rs	2026-11-21 10:20:00.000000000 +0000
++++ b/crates/codegen/xai-fast-worktree/src/git/safety/git_dir.rs	2026-11-21 10:20:00.000000000 +0000
 @@ -125,7 +125,9 @@
      let config = repo.config_snapshot();
      let configured = config
          .string("lfs.storage")
 -        .map(|storage| gix::path::from_bstr(storage.as_ref()).into_owned());
-+    // gix-path 0.13 (via gix 0.88) takes impl Into<Cow<BStr>>, so pass
-+    // the value through instead of an ambiguously-typed as_ref().
-+        .map(|storage| gix::path::from_bstr(storage).into_owned());
++    // gix-path 0.14 (via gix 0.90) returns Result; fall back to the
++    // default lfs path when the value is not valid UTF-8.
++        .and_then(|storage| gix::path::from_bstr(storage).ok().map(|c| c.into_owned()));
      match configured {
          Some(storage) if storage.is_absolute() => storage.join("objects"),
          Some(storage) => repo.common_dir().join(storage).join("objects"),
+--- a/crates/codegen/xai-fast-worktree/src/git/safety/conversions.rs	2026-11-21 10:20:00.000000000 +0000
++++ b/crates/codegen/xai-fast-worktree/src/git/safety/conversions.rs	2026-11-21 10:20:00.000000000 +0000
+@@ -38,7 +38,12 @@
+         let Some(path) = record.get(3..).filter(|path| !path.is_empty()) else {
+             continue;
+         };
+-        let path = gix::path::from_byte_slice(path).to_owned();
++        // gix-path 0.14 (via gix 0.90) made from_byte_slice fallible, so
++        // keep instead of dropping the path from the round-trip comparison.
++        let Ok(path) = gix::path::from_byte_slice(path) else {
++            return Some(KeepReason::CheckFailed);
++        };
++        let path = path.to_owned();
+         // A stat error here would silently drop the path from the round-trip
+         // comparison and could let the gate delete; keep instead. NotFound is
+         // fine (status listed a file removed since).
+@@ -106,7 +111,11 @@
+         return Some(KeepReason::CheckFailed);
+     };
+     for (path, raw) in paths.iter().zip(raw) {
+-        let asked = gix::path::into_bstr(path.as_path());
++        // gix-path 0.14 (via gix 0.90) made into_bstr fallible, so keep
++        // instead of comparing the stored hash against nothing.
++        let Ok(asked) = gix::path::into_bstr(path.as_path()) else {
++            return Some(KeepReason::CheckFailed);
++        };
+         let Some(stored) = by_path.get(&asked as &[u8]) else {
+             continue;
+         };
+--- a/crates/codegen/xai-fast-worktree/src/git/safety/working_tree.rs	2026-11-21 10:20:00.000000000 +0000
++++ b/crates/codegen/xai-fast-worktree/src/git/safety/working_tree.rs	2026-11-21 10:20:00.000000000 +0000
+@@ -107,15 +107,18 @@
+                         });
+                         false
+                     }
+-                    DirEntryStatus::Pruned
+-                        if entry.rela_path != ".git"
+-                            && pruned_path_holds_something(
+-                                &workdir.join(gix::path::from_byte_slice(&entry.rela_path)),
+-                            ) =>
+-                    {
+-                        let holder = entry.rela_path.to_string();
+-                        let holder = holder.strip_suffix("/.git").unwrap_or(&holder);
+-                        return Some(KeepReason::EmbeddedRepo(holder.to_string()));
++                    DirEntryStatus::Pruned if entry.rela_path != ".git" => {
++                        // gix-path 0.14 (via gix 0.90) made from_byte_slice
++                        // fallible, so keep when the holder path does not convert.
++                        let Ok(holder) = gix::path::from_byte_slice(&entry.rela_path) else {
++                            return Some(KeepReason::CheckFailed);
++                        };
++                        if pruned_path_holds_something(&workdir.join(holder)) {
++                            let holder = entry.rela_path.to_string();
++                            let holder = holder.strip_suffix("/.git").unwrap_or(&holder);
++                            return Some(KeepReason::EmbeddedRepo(holder.to_string()));
++                        }
++                        false
+                     }
+                     DirEntryStatus::Pruned | DirEntryStatus::Tracked => false,
+                 }
+@@ -138,7 +141,12 @@
+         }
+     };
+     for entry in index.entries().iter().filter(|e| e.mode.is_submodule()) {
+-        let relative = gix::path::from_bstr(entry.path(&index)).into_owned();
++        // gix-path 0.14 (via gix 0.90) made from_bstr fallible, so keep
++        // instead of scanning the wrong path for submodule checkouts.
++        let Ok(relative) = gix::path::from_bstr(entry.path(&index)) else {
++            return Some(KeepReason::CheckFailed);
++        };
++        let relative = relative.into_owned();
+         let path = workdir.join(&relative);
+         match has_any_file(&path) {
+             Ok(false) => {}
+--- a/crates/codegen/xai-hunk-tracker/src/actor/git.rs	2026-11-21 10:20:00.000000000 +0000
++++ b/crates/codegen/xai-hunk-tracker/src/actor/git.rs	2026-11-21 10:20:00.000000000 +0000
+@@ -140,20 +140,27 @@
+             // `:(top)` anchors each pathspec to the repo root — without it gix prepends a process-cwd-derived prefix
+             // (`Repository::prefix`), which is unrelated to this actor's working_dir. `literal` stops path bytes from being
+             // interpreted as globs. Separators must be `/` for gix paths.
+-            let pathspecs: Vec<BString> = scope
+-                .map(|rels| {
+-                    rels.iter()
+-                        .map(|rel| {
+-                            let repo_rel = gix::path::to_unix_separators_on_windows(
+-                                gix::path::into_bstr(prefix.join(rel)),
+-                            );
+-                            let mut spec = BString::from(":(top,literal)");
+-                            spec.extend_from_slice(&repo_rel);
+-                            spec
+-                        })
+-                        .collect()
+-                })
+-                .unwrap_or_default();
++            // gix-path 0.14 (via gix 0.90) made into_bstr fallible; a path
++            // that does not convert aborts the status query instead of
++            // silently tracking the wrong set of files.
++            let mut pathspecs: Vec<BString> = Vec::new();
++            if let Some(rels) = scope {
++                for rel in rels.iter() {
++                    let Ok(bstr) = gix::path::into_bstr(prefix.join(rel)) else {
++                        // Path conversion failed - return empty but keep cache
++                        return GitResult {
++                            dirty_files: HashSet::new(),
++                            staged_files: HashSet::new(),
++                            discovered,
++                        };
++                    };
++                    let repo_rel =
++                        gix::path::to_unix_separators_on_windows(bstr);
++                    let mut spec = BString::from(":(top,literal)");
++                    spec.extend_from_slice(&repo_rel);
++                    pathspecs.push(spec);
++                }
++            }
+ 
+             // Use the combined iterator which yields both:
+             // - Item::IndexWorktree: index vs worktree changes (dirty/untracked)

@@ -56,9 +56,19 @@ License:        Apache-2.0 AND MPL-2.0 AND GPL-2.0 WITH Linking-exception AND LG
 URL:            https://github.com/xai-org/grok-build
 Source0:        %{name}-%{version}.tar.zst
 Source1:        vendor.tar.zst
+# Source-Binary-Exception: vendor.tar.zst:vendor/winapi-*/lib/* -- other-platform: Windows import libraries for Windows builds
+# Source-Binary-Exception: vendor.tar.zst:vendor/windows_*/lib/* -- other-platform: Windows import libraries for Windows builds
+# Source-Binary-Exception: vendor.tar.zst:vendor/aws-lc-sys-*/builder/prebuilt-nasm/* -- other-platform: Windows objects for builds without nasm
+# Source-Binary-Exception: vendor.tar.zst:vendor/ring-*/pregenerated/* -- other-platform: Windows objects for builds without nasm
+# Source-Binary-Exception: vendor.tar.zst:vendor/wit-bindgen-*/src/rt/* -- other-platform: wasm relocatable objects for the WASI target
+# Source-Binary-Exception: vendor.tar.zst:vendor/libloading-*/tests/* -- other-platform: Windows DLLs for Windows-only tests
+# Source-Binary-Exception: vendor.tar.zst:vendor/lzma-sys-*/xz-5.2/tests/* -- test-data: xz test fixtures read by the test suite
+# Source-Binary-Exception: vendor.tar.zst:vendor/wit-parser-*/tests/ui/kinds-of-deps/deps/* -- test-data: wasm test fixture read by the test suite
+# Source-Binary-Exception: vendor.tar.zst:vendor/async-compression-*/tests/artifacts/* -- test-data: compression test fixtures read by the test suite
+# Source-Binary-Exception: vendor.tar.zst:vendor/flate2-*/tests/* -- test-data: compression test fixture read by the test suite
 Patch0:         0001-disable-self-updater.patch
 Patch1:         0002-disable-telemetry-by-default.patch
-# PATCH-FIX-OPENSUSE 0003-gix-0.88-compat.patch mpluskal@suse.com -- adapt xai-fast-worktree to the gix 0.88 API
+# PATCH-FIX-OPENSUSE 0003-gix-0.88-compat.patch mpluskal@suse.com -- adapt fast-worktree + hunk-tracker to the gix 0.90 API (anyhow Context bound, fallible gix-path)
 Patch2:         0003-gix-0.88-compat.patch
 BuildRequires:  cargo
 BuildRequires:  cargo-packaging >= 1.2.0

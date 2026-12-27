@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sat Nov 21 10:15:52 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- CVE-2026-123533: gix-commitgraph denial of service via crafted
+  commit-graph file (boo#1290401)
+- Refresh vendored Rust dependencies (gix 0.88.0 -> 0.90.0,
+  gix-commitgraph 0.40.0 -> 0.42.0, gix-pack 0.75.0 -> 0.77.0,
+  gix-status 0.35.0 -> 0.37.0); re-audited the shipped crate set
+  (918 external crates linked of 1247 vendored); tag unchanged
+- Rebase 0003-gix-0.88-compat.patch for the gix 0.90 API (gix-error
+  0.5 Context bound, fallible gix-path 0.14 conversions)
+
+-------------------------------------------------------------------
 Wed Oct 14 08:14:09 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - CVE-2026-109349: gix-pack pack version 3 header assertion
