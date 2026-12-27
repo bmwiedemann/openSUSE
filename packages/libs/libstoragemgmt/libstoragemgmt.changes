@@ -1,4 +1,32 @@
 -------------------------------------------------------------------
+Sat Dec 26 22:05:14 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Name the libstoragemgmt-tests requirements:
+  %{name} = %{version}-%{release} (libstoragemgmt),
+  coreutils, python3,
+  python3-%{name} = %{version}-%{release}
+  (python3-libstoragemgmt), and sed.
+
+-------------------------------------------------------------------
+Sat Dec 26 21:34:04 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Declare License: GPL-2.0-or-later AND
+  LGPL-2.1-or-later on the libstoragemgmt-tests
+  subpackage instead of relying on inheritance
+- Give pkgconfig(check) the upstream floor >= 0.9.8
+- Run chrpath -d on the installed tester binary so
+  it does not ship with a build-tree runpath
+- Use the libexecdir macro for the test runner path in the
+  tests subpackage description
+
+-------------------------------------------------------------------
+Wed Dec 23 00:32:14 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add libstoragemgmt-tests with the upstream functional tests for
+  lsmd, lsmcli and the simulator plugins. Run
+  /usr/libexec/libstoragemgmt-tests/run.
+
+-------------------------------------------------------------------
 Sat Nov 14 07:48:03 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to release 1.12.0:

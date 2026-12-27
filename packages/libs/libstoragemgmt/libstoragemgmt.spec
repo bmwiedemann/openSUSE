@@ -25,13 +25,17 @@ Summary:        Storage array management library
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
 URL:            https://github.com/libstorage/libstoragemgmt
 Source0:        https://github.com/libstorage/libstoragemgmt/releases/download/%{version}/%{name}-%{version}.tar.gz
+Source1:        libstoragemgmt-tests-run
+BuildRequires:  chrpath
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
 BuildRequires:  libsgutils-devel
 BuildRequires:  libtool
 BuildRequires:  pkgconfig
+BuildRequires:  procps
 BuildRequires:  python3-pywbem
 BuildRequires:  sysuser-tools
+BuildRequires:  pkgconfig(check) >= 0.9.8
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(ledmon)
 BuildRequires:  pkgconfig(libconfig)
@@ -49,13 +53,9 @@ Obsoletes:      python3-%{name}-clibs < %{version}-%{release}
 %sysusers_requires
 %systemd_requires
 %if %{with test}
-BuildRequires:  chrpath
-BuildRequires:  libtool
 BuildRequires:  perl
-BuildRequires:  procps
 BuildRequires:  python3-pytest
 BuildRequires:  valgrind
-BuildRequires:  pkgconfig(check)
 %endif
 
 %description
@@ -181,6 +181,20 @@ BuildArch:      noarch
 The %{name}-arcconf-plugin package contains the plugin for Microsemi
 storage.
 
+%package        tests
+Summary:        Upstream functional testsuite for %{name}
+License:        GPL-2.0-or-later AND LGPL-2.1-or-later
+Requires:       %{name} = %{version}-%{release}
+Requires:       coreutils
+Requires:       python3
+Requires:       python3-%{name} = %{version}-%{release}
+Requires:       sed
+
+%description    tests
+The %{name}-tests package contains the upstream functional tests that
+drive the installed lsmd daemon, lsmcli and the simulator plugins.
+Run %{_libexecdir}/libstoragemgmt-tests/run to execute them.
+
 %prep
 %autosetup
 
@@ -190,7 +204,7 @@ autoreconf -fiv
   --disable-static \
   --with-bash-completion-dir=%{_datadir}/bash-completion/completions/ \
 %if ! %{with test}
-  --without-test
+  --without-mem-leak-test
 %endif
 
 #Fix rpmlint Error: env-script-interpreter
@@ -242,6 +256,20 @@ install -m 755 tools/udev/scan-scsi-target \
 %if 0%{?suse_version} >= 1600
 %python3_fix_shebang_path %{buildroot}%{_libexecdir}/lsm.d/*
 %endif
+
+# Upstream functional tests: the libcheck driver, the command line and
+# plugin tests, and the installed test runner.
+install -d -m755 %{buildroot}%{_libexecdir}/libstoragemgmt-tests/bin
+install -m755 test/.libs/tester \
+    %{buildroot}%{_libexecdir}/libstoragemgmt-tests/bin/tester
+chrpath -d %{buildroot}%{_libexecdir}/libstoragemgmt-tests/bin/tester
+install -m755 test/cmdtest.py test/plugin_test.py \
+    %{buildroot}%{_libexecdir}/libstoragemgmt-tests/
+install -m755 %{SOURCE1} %{buildroot}%{_libexecdir}/libstoragemgmt-tests/run
+grep -q '@BINDIR@' %{buildroot}%{_libexecdir}/libstoragemgmt-tests/run || \
+    { echo 'BINDIR placeholder missing in runner' >&2; exit 1; }
+sed -i -e 's|@BINDIR@|%{_bindir}|g' -e 's|@LIBDIR@|%{_libdir}|g' \
+    %{buildroot}%{_libexecdir}/libstoragemgmt-tests/run
 
 %if %{with test}
 %check
@@ -482,5 +510,8 @@ fi
 %{_bindir}/arcconf_lsmplugin
 %config(noreplace) %{_sysconfdir}/lsm/pluginconf.d/arcconf.conf
 %{_mandir}/man1/arcconf_lsmplugin.1%{?ext_man}
+
+%files tests
+%{_libexecdir}/libstoragemgmt-tests
 
 %changelog

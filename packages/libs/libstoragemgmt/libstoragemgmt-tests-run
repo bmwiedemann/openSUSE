@@ -1,0 +1,184 @@
+#!/bin/sh
+#
+# Run the upstream libStorageMgmt functional tests against the installed
+# package: the installed lsmd daemon, lsmcli and the simulator plugins.
+# The upstream test/runtests.sh driver builds a private tree from the source
+# tree; this runner only uses installed files and a writable temporary
+# runtime directory.
+
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+bindir=@BINDIR@
+libdir=@LIBDIR@
+
+pass=0
+fail=0
+skip=0
+
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/libstoragemgmt-tests.XXXXXX") || exit 1
+lsmd_pid=
+
+cleanup() {
+    stop_lsmd
+    rm -rf "$work"
+}
+trap cleanup EXIT HUP INT TERM
+
+log_dir="$work/logs"
+mkdir -p "$work/ipc" "$work/plugin_data" "$work/config/pluginconf.d" \
+    "$work/plugins" "$log_dir"
+chmod 0777 "$work/ipc" "$work/plugin_data" "$log_dir"
+
+cp -a /etc/lsm/lsmd.conf "$work/config/" 2>/dev/null || :
+cp -a /etc/lsm/pluginconf.d/. "$work/config/pluginconf.d/" 2>/dev/null || :
+
+# Only the simulator plugins are loaded: no storage hardware and no root.
+ln -s "$bindir/sim_lsmplugin" "$work/plugins/sim_lsmplugin"
+ln -s "$bindir/simc_lsmplugin" "$work/plugins/simc_lsmplugin"
+
+export LSM_UDS_PATH="$work/ipc"
+export LSM_TEST_RUNDIR="$work/plugin_data/"
+export LSM_SIM_DATA="$work/plugin_data/lsm_sim_data"
+export LD_LIBRARY_PATH="$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export CK_DEFAULT_TIMEOUT=600
+export CK_FORK=no
+export G_SLICE=always-malloc
+export G_DEBUG=gc-friendly
+
+stop_lsmd() {
+    if [ -n "$lsmd_pid" ]; then
+        kill "$lsmd_pid" 2>/dev/null || :
+        wait "$lsmd_pid" 2>/dev/null || :
+        lsmd_pid=
+    fi
+}
+
+start_lsmd() {
+    "$bindir/lsmd" --plugindir="$work/plugins" --socketdir="$work/ipc" \
+        --confdir="$work/config" -d -v >"$log_dir/lsmd.log" 2>&1 &
+    lsmd_pid=$!
+    n=0
+    while [ ! -e "$work/ipc/sim" ] && [ "$n" -lt 100 ]; do
+        kill -0 "$lsmd_pid" 2>/dev/null || break
+        sleep 0.1
+        n=$((n + 1))
+    done
+    if [ ! -e "$work/ipc/sim" ]; then
+        echo "FAIL lsmd-start (daemon did not create its socket)"
+        sed 's/^/    /' "$log_dir/lsmd.log"
+        fail=$((fail + 1))
+        return 1
+    fi
+    return 0
+}
+
+# Report the result of a libcheck binary such as tester.
+report_check() {
+    name=$1
+    log=$2
+    rc=$3
+    counts=$(sed -n \
+        's/.*Checks: *\([0-9][0-9]*\), *Failures: *\([0-9][0-9]*\), *Errors: *\([0-9][0-9]*\).*/\1 \2 \3/p' \
+        "$log" | tail -n 1)
+    if [ -n "$counts" ]; then
+        set -- $counts
+        checks=$1
+        bad=$(($2 + $3))
+        if [ "$rc" -ne 0 ] && [ "$bad" -eq 0 ]; then
+            bad=1
+        fi
+        if [ "$bad" -gt 0 ]; then
+            fail=$((fail + bad))
+            [ "$bad" -lt "$checks" ] && pass=$((pass + checks - bad))
+            echo "FAIL $name ($bad of $checks checks failed)"
+            sed 's/^/    /' "$log"
+        else
+            pass=$((pass + checks))
+        fi
+        return
+    fi
+    if [ "$rc" -eq 0 ]; then
+        pass=$((pass + 1))
+    else
+        fail=$((fail + 1))
+        echo "FAIL $name (exit $rc)"
+        sed 's/^/    /' "$log"
+    fi
+}
+
+# Report the result of a Python unittest script such as plugin_test.py.
+report_unittest() {
+    name=$1
+    log=$2
+    rc=$3
+    ran=$(sed -n 's/^Ran \([0-9][0-9]*\) tests\?.*/\1/p' "$log" | tail -n 1)
+    if [ -z "$ran" ]; then
+        report_check "$name" "$log" "$rc"
+        return
+    fi
+    status=$(sed -n '/^\(OK\|FAILED\)/p' "$log" | tail -n 1)
+    nf=$(echo "$status" | sed -n 's/.*failures=\([0-9][0-9]*\).*/\1/p')
+    ne=$(echo "$status" | sed -n 's/.*errors=\([0-9][0-9]*\).*/\1/p')
+    ns=$(echo "$status" | sed -n 's/.*skipped=\([0-9][0-9]*\).*/\1/p')
+    [ -n "$nf" ] || nf=0
+    [ -n "$ne" ] || ne=0
+    [ -n "$ns" ] || ns=0
+    bad=$((nf + ne))
+    if [ "$rc" -ne 0 ] && [ "$bad" -eq 0 ]; then
+        bad=1
+    fi
+    good=$((ran - bad - ns))
+    [ "$good" -lt 0 ] && good=0
+    pass=$((pass + good))
+    fail=$((fail + bad))
+    skip=$((skip + ns))
+    if [ "$bad" -gt 0 ]; then
+        echo "FAIL $name ($bad of $ran tests failed)"
+        sed 's/^/    /' "$log"
+    fi
+}
+
+run_check() {
+    name=$1
+    shift
+    log="$log_dir/$name.log"
+    "$@" >"$log" 2>&1
+    rc=$?
+    report_check "$name" "$log" "$rc"
+}
+
+run_unittest() {
+    name=$1
+    script=$2
+    uri=$3
+    log="$log_dir/$name.log"
+    LSM_TEST_URI="$uri" python3 "$script" -v >"$log" 2>&1
+    rc=$?
+    report_unittest "$name" "$log" "$rc"
+}
+
+run_cmdtest() {
+    name=$1
+    uri=$2
+    log="$log_dir/$name.log"
+    LSMCLI_URI="$uri" python3 "$here/cmdtest.py" -c "$bindir/lsmcli" \
+        >"$log" 2>&1
+    rc=$?
+    report_check "$name" "$log" "$rc"
+}
+
+if start_lsmd; then
+    # Round 1: the Python simulator plugin (sim://).
+    run_check tester-sim "$here/bin/tester"
+    run_cmdtest cmdtest-sim "sim://"
+    run_unittest plugin_test-sim "$here/plugin_test.py" "sim://"
+
+    # Round 2: the C simulator plugin (simc://).
+    run_check tester-simc "$here/bin/tester" use_simc
+    run_cmdtest cmdtest-simc "simc://"
+    run_unittest plugin_test-simc "$here/plugin_test.py" "simc://"
+fi
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$pass" -gt 0 ] && [ "$fail" -eq 0 ]
