@@ -1,0 +1,8 @@
+# Empty expected-output fixtures (files that should produce no diagnostics)
+addFilter(r"zero-length .*/libsmi-tests/test/")
+# Expected smidump -f netsnmp output contains C sources and headers
+addFilter(r"devel-file-in-non-devel-package .*/libsmi-tests/test/dumps/netsnmp/")
+# Expected-output fixtures are intentionally duplicated between formats
+addFilter(r"^libsmi-tests.*files-duplicated-waste")
+# libxml2-tools ships the xmllint used by xml-wellformed.test
+addFilter(r"^libsmi-tests.*explicit-lib-dependency libxml2-tools")

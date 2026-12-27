@@ -1,0 +1,26 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -128,6 +128,23 @@
+                       -Wno-missing-field-initializers)
+ endif()
+ 
++# On 32-bit x86 without SSE math, floating-point intermediates are kept in
++# x87 registers with extra precision. The coordinates written by
++# "smidump -f cm" are then rounded differently in the last digit, so the
++# output would differ from the reference dumps. -ffloat-store makes every
++# intermediate value be rounded as the reference platforms do.
++include(CheckCSourceCompiles)
++check_c_source_compiles("
++#if defined(__i386__) && !defined(__SSE_MATH__)
++int main(void) { return 0; }
++#else
++#error not x87 math
++#endif
++" LIBSMI_X87_MATH)
++if(LIBSMI_X87_MATH AND NOT MSVC)
++  add_compile_options(-ffloat-store)
++endif()
++
+ # --- generated scanners and parsers ---------------------------------------
+ 
+ set(GEN_DIR ${CMAKE_CURRENT_BINARY_DIR}/lib)

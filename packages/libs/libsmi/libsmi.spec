@@ -16,47 +16,35 @@
 #
 
 
-%global make make
 Name:           libsmi
-Version:        0.4.8
+Version:        0.6.0
 Release:        0
 Summary:        A Library to Access SMI MIB Information
-License:        MIT
+License:        BSD-3-Clause AND TCL
 Group:          System/Libraries
-URL:            https://www.ibr.cs.tu-bs.de/projects/libsmi
-Source:         https://www.ibr.cs.tu-bs.de/projects/%{name}/download/%{name}-%{version}.tar.gz
-Patch0:         libsmi-0.4.8-parser.patch
-Patch1:         libsmi-0.4.8-gnu-source.patch
-Patch2:         libsmi-CVE-2010-2891.patch
-Patch3:         libsmi-flex.patch
-Patch4:         libsmi-bison-3.0.patch
-Patch5:         libsmi-exports.patch
-Patch6:         libsmi-c99.patch
-Patch7:         libsmi-0.4.8-egrep.patch
-# new flex typedefs yybuffer
-Patch8:         libsmi-flex-yybuffer.patch
-BuildRequires:  bison
-BuildRequires:  flex
-BuildRequires:  libtool
+URL:            https://gitlab.ibr.cs.tu-bs.de/nm/libsmi
+Source:         https://gitlab.ibr.cs.tu-bs.de/nm/libsmi/-/releases/v%{version}/downloads/libsmi-%{version}.tar.gz
+Source1:        libsmi-tests-run
+Source2:        libsmi.rpmlintrc
+Patch0:         libsmi-x87-float-store.patch
+BuildRequires:  cmake >= 3.16
+BuildRequires:  diffutils
+BuildRequires:  gawk
+BuildRequires:  gcc
+BuildRequires:  libxml2-tools
+BuildRequires:  make
 BuildRequires:  pkgconfig
+Requires:       libsmi2 = %{version}
+Requires:       wget
 
 %description
-The purpose of libsmi is to
+Libsmi is a C library to access MIB module information through
+a well defined API that hides the nasty details of locating
+and parsing SMIv1/v2 MIB modules, SPPI PIB modules and YANG modules.
 
-* Give network management applications a concise programmer-friendly
-   interface to access MIB module information
-
-* Separate the knowledge on SMI from the main parts of management
-   applications
-
-* Allow addition of new kinds of MIB repositories without the need to
-adapt applications that make use of libsmi
-
-%package devel
-Summary:        Libsmi Header Files And Static Libraries
-Group:          Development/Libraries/C and C++
-Requires:       %{name} = %{version}
-Requires:       glibc-devel
+This package contains tools to check, dump, and convert MIB
+definitions and a steadily maintained and revised archive
+of all IETF and IANA maintained standard MIB, PIB and YANG modules.
 
 %package -n libsmi2
 Summary:        Libsmi Shared Libraries
@@ -64,62 +52,101 @@ Group:          System/Libraries
 Requires:       %{name} = %{version}
 
 %description -n libsmi2
-The purpose of libsmi is to
+Libsmi is a C library to access MIB module information through
+a well defined API that hides the nasty details of locating
+and parsing SMIv1/v2 MIB modules, SPPI PIB modules and YANG modules.
 
-* Give network management applications a concise programmer-friendly
-   interface to access MIB module information
+This package contains the shared library.
 
-* Separate the knowledge on SMI from the main parts of management
-   applications
-
-* Allow addition of new kinds of MIB repositories without the need to
-adapt applications that make use of libsmi
+%package devel
+Summary:        Development environment for libsmi library
+Group:          Development/Libraries/C and C++
+Requires:       glibc-devel
+Requires:       libsmi2 = %{version}
+Requires:       pkgconfig
 
 %description devel
-This package contains the header files and static libraries of package
-libsmi.
+Libsmi is a C library to access MIB module information through
+a well defined API that hides the nasty details of locating
+and parsing SMIv1/v2 MIB modules.
+
+This package contains development files needed to develop
+libsmi-based applications.
+
+%package tests
+Summary:        Upstream test suite for %{name}
+Requires:       %{name} = %{version}-%{release}
+Requires:       coreutils
+Requires:       diffutils
+Requires:       gawk
+Requires:       grep
+Requires:       libxml2-tools
+Requires:       sed
+BuildArch:      noarch
+
+%description tests
+The upstream shell test suite for libsmi. It runs the installed tools
+(smidump, smilint, smidiff, smistrip) against the installed MIB, PIB
+and YANG modules.
+
+Run %{_libexecdir}/libsmi-tests/run to execute the tests.
 
 %prep
-%setup -q
-%patch -P 0 -p1
-%patch -P 1 -p1
-%patch -P 2
-%if 0%{?suse_version} > 1220 && 0%{?suse_version} < 1321
-%patch -P 3 -p1
-%endif
-%patch -P 4 -p1
-%patch -P 5 -p1
-%patch -P 6 -p1
-%patch -P 7 -p1
-%patch -P 8 -p1
+%autosetup -p1 -n libsmi-%{version}
+# The IETF MIB license is shipped as a separate file
+cp -p LICENSES/LicenseRef-IETF-Trust.txt IETF-MIB-LICENSE.txt
 
 %build
-autoreconf --force --install
-export CFLAGS="%{optflags} -std=gnu11"
-%configure --disable-static \
-           --with-pic --enable-smi \
-	       --enable-sming \
-	       --with-mibdir=%{_datadir}/mibs
-# Parallel build disabled
-%make #%{?_smp_mflags}
+%cmake -DLIBSMI_ENABLE_SMI=ON \
+       -DLIBSMI_ENABLE_YANG=ON \
+       -DLIBSMI_ENABLE_SMING=ON \
+       -DLIBSMI_MIBDIR=%{_datadir}/mibs \
+       -DLIBSMI_PIBDIR=%{_datadir}/pibs \
+       -DLIBSMI_YANGDIR=%{_datadir}/libsmi-yang
+%cmake_build
 
 %install
-%make_install
-find %{buildroot} -type f -name "*.la" -delete -print
+%cmake_install
+# CMake also installs LICENSE into the doc directory; it is shipped via %%license
+rm -f %{buildroot}%{_docdir}/%{name}/LICENSE
+# Install the upstream shell test suite and its expected outputs
+install -d %{buildroot}%{_libexecdir}/libsmi-tests
+cp -a test %{buildroot}%{_libexecdir}/libsmi-tests/
+rm -f %{buildroot}%{_libexecdir}/libsmi-tests/test/Makefile.am \
+      %{buildroot}%{_libexecdir}/libsmi-tests/test/Makefile.in \
+      %{buildroot}%{_libexecdir}/libsmi-tests/test/files.am \
+      %{buildroot}%{_libexecdir}/libsmi-tests/test/api-test.c \
+      %{buildroot}%{_libexecdir}/libsmi-tests/test/smidump-sming.test
+# SMIng is deprecated upstream and its test is not in the suite
+rm -rf %{buildroot}%{_libexecdir}/libsmi-tests/test/dumps/sming
+sed -e 's|@BINDIR@|%{_bindir}|g' \
+    -e 's|@MIBDIR@|%{_datadir}/mibs|g' \
+    -e 's|@PIBDIR@|%{_datadir}/pibs|g' \
+    -e 's|@YANGDIR@|%{_datadir}/libsmi-yang|g' \
+    %{SOURCE1} > %{buildroot}%{_libexecdir}/libsmi-tests/run
+chmod 0755 %{buildroot}%{_libexecdir}/libsmi-tests/run
+if grep -q '@[A-Z]*@' %{buildroot}%{_libexecdir}/libsmi-tests/run; then
+    echo "unsubstituted placeholder in libsmi-tests/run" >&2
+    exit 1
+fi
+test -f %{buildroot}%{_libexecdir}/libsmi-tests/test/common.sh
+test -d %{buildroot}%{_libexecdir}/libsmi-tests/test/dumps
 
 %check
-%make_build check || cat test/test-suite.log && exit 0
+%ctest
 
 %post -n libsmi2 -p /sbin/ldconfig
 %postun -n libsmi2 -p /sbin/ldconfig
 
 %files
-%license COPYING
-%doc ANNOUNCE ChangeLog README THANKS TODO doc/*.txt
-%{_mandir}/man?/*
+%license LICENSE IETF-MIB-LICENSE.txt
+%doc ANNOUNCE NEWS README.md THANKS TODO
+%doc doc/historic/draft-irtf-nmrg-sming-02.txt smi.conf-example
 %{_bindir}/*
-%{_datadir}/mibs
-%{_datadir}/pibs
+%{_datadir}/mibs/
+%{_datadir}/pibs/
+%{_datadir}/libsmi-yang/
+%{_mandir}/man1/*.1*
 
 %files -n libsmi2
 %{_libdir}/libsmi.so.*
@@ -129,5 +156,10 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %{_libdir}/libsmi.so
 %{_libdir}/pkgconfig/libsmi.pc
 %{_datadir}/aclocal/libsmi.m4
+%{_libdir}/cmake/libsmi/
+%{_mandir}/man3/*.3*
+
+%files tests
+%{_libexecdir}/libsmi-tests/
 
 %changelog

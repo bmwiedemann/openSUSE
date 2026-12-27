@@ -222,4 +222,12 @@
     <comment>Fix build with new flex</comment>
     <requestid>1397931</requestid>
   </revision>
+  <revision rev="31" vrev="1">
+    <srcmd5>5f26189093d14458fc8aee937bfb4c83</srcmd5>
+    <version>0.6.0</version>
+    <time>1798409162</time>
+    <user>dimstar_suse</user>
+    <comment>libsmi 0.6.0</comment>
+    <requestid>1408783</requestid>
+  </revision>
 </revisionlist>

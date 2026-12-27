@@ -1,0 +1,94 @@
+#!/bin/sh
+# Run the upstream libsmi shell test suite against the installed tools.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+bindir="@BINDIR@"
+mibdir="@MIBDIR@"
+pibdir="@PIBDIR@"
+yangdir="@YANGDIR@"
+
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/libsmi-tests.XXXXXX")
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+mkdir -p "$work/tools"
+ln -s "$mibdir" "$work/mibs"
+ln -s "$pibdir" "$work/pibs"
+ln -s "$yangdir" "$work/yang"
+# Copy the test tree so relative ../.. paths used by smidiff.test resolve
+# inside the writable work directory, not next to the install tree.
+cp -a "$here/test" "$work/test"
+for tool in smidump smilint smidiff smiquery smixlate smistrip; do
+    ln -s "$bindir/$tool" "$work/tools/$tool"
+done
+
+# The test scripts expect srcdir, top_srcdir, top_builddir and tools/.
+srcdir="$work/test"
+top_srcdir="$work"
+top_builddir="$work"
+export srcdir top_srcdir top_builddir
+export LC_ALL=C
+
+tests="smilint-smiv2.test
+smidump-smiv1.test
+smidump-smiv2.test
+smidump-yang.test
+smidump-mosy.test
+smidump-tree.test
+smidump-types.test
+smidump-imports.test
+smidump-identifiers.test
+smidump-metrics.test
+smidump-xml.test
+smidump-python.test
+smidump-cm.test
+smidump-corba.test
+smidump-jax.test
+smidump-netsnmp.test
+smidump-orig-smiv2.test
+smidump-smiv2-smiv2.test
+parser.test
+parser-yang.test
+smidiff.test
+smistrip.test
+xml-wellformed.test
+modules.test"
+
+logs="$work/logs"
+rundir="$work/run"
+mkdir -p "$logs" "$rundir"
+
+pass=0
+fail=0
+skip=0
+
+for t in $tests; do
+    name=${t%.test}
+    script="$work/test/$t"
+    if [ ! -f "$script" ]; then
+        echo "FAIL $name (missing $script)"
+        fail=$((fail + 1))
+        continue
+    fi
+    ( cd "$rundir" && timeout 300 sh "$script" ) > "$logs/$name.log" 2>&1
+    rc=$?
+    if [ "$rc" -eq 0 ]; then
+        pass=$((pass + 1))
+        echo "PASS $name"
+    elif [ "$rc" -eq 77 ]; then
+        skip=$((skip + 1))
+        reason=$(grep -v '^[[:space:]]*$' "$logs/$name.log" | tail -n 1)
+        echo "skip $name (${reason:-exit 77})"
+    else
+        fail=$((fail + 1))
+        if [ "$rc" -eq 124 ]; then
+            echo "FAIL $name (timeout)"
+        else
+            echo "FAIL $name (exit $rc)"
+        fi
+        sed 's/^/    /' "$logs/$name.log"
+    fi
+done
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]
