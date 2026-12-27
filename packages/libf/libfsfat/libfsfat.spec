@@ -20,7 +20,7 @@
 
 Name:           libfsfat
 %define lname	libfsfat1
-Version:        20260826
+Version:        20261226
 Release:        0
 Summary:        Library and tools for accessing the FAT filesystem
 License:        LGPL-3.0-or-later
@@ -37,20 +37,20 @@ BuildRequires:  python-rpm-macros
 BuildRequires:  pkgconfig(fuse3)
 BuildRequires:  pkgconfig(libbfio) >= 20260623
 BuildRequires:  pkgconfig(libcdata) >= 20260703
-BuildRequires:  pkgconfig(libcerror) >= 20260703
+BuildRequires:  pkgconfig(libcerror) >= 20261202
 BuildRequires:  pkgconfig(libcfile) >= 20260704
 BuildRequires:  pkgconfig(libclocale) >= 20260703
 BuildRequires:  pkgconfig(libcnotify) >= 20260703
 BuildRequires:  pkgconfig(libcpath) >= 20260703
 BuildRequires:  pkgconfig(libcsplit) >= 20260703
 BuildRequires:  pkgconfig(libcthreads) >= 20260703
-BuildRequires:  pkgconfig(libfcache) >= 20260520
+BuildRequires:  pkgconfig(libfcache) >= 20261128
 BuildRequires:  pkgconfig(libfcrypto) >= 20260521
-BuildRequires:  pkgconfig(libfdata) >= 20260521
+BuildRequires:  pkgconfig(libfdata) >= 20261226
 BuildRequires:  pkgconfig(libfdatetime) >= 20260521
 BuildRequires:  pkgconfig(libfguid) >= 20260521
-BuildRequires:  pkgconfig(libhmac) >= 20260522
-BuildRequires:  pkgconfig(libuna) >= 20260602
+BuildRequires:  pkgconfig(libhmac) >= 20261223
+BuildRequires:  pkgconfig(libuna) >= 20261220
 BuildRequires:  pkgconfig(python3)
 %python_subpackages
 # Various notes: https://en.opensuse.org/libyal
