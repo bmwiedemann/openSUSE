@@ -1,0 +1,86 @@
+#!/bin/sh
+# Run the upstream PCRE2 test suite against the installed tools.
+# The RunTest and RunGrepTest scripts come from the same tarball as the
+# installed pcre2test and pcre2grep.
+
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+bindir=@BINDIR@
+
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/pcre2-tests.XXXXXX") || {
+    echo "cannot create work directory" >&2
+    exit 1
+}
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+cp -a "$here/testdata" "$work/testdata" || exit 1
+cd "$work" || exit 1
+
+export LC_ALL=C
+unset LANG LANGUAGE
+
+pass=0
+fail=0
+skip=0
+
+runtest_log=$work/runtest.log
+"$here/RunTest" -srcdir "$work" -pcre2test "$bindir/pcre2test" >"$runtest_log" 2>&1
+runtest_rc=$?
+
+rt_pass=$(grep -c '^  OK' "$runtest_log")
+rt_fail=$(grep -c -e '^\*\* Test .* failed' \
+                   -e '^\*\* pcre2test .* failed' \
+                   -e '^\*\* Locale test did not run successfully' "$runtest_log")
+rt_skip=$(grep -c '^  Skipped' "$runtest_log")
+rt_locale_skip=$(grep -c '^Cannot test locale-specific features' "$runtest_log")
+
+pass=$((pass + rt_pass))
+fail=$((fail + rt_fail))
+skip=$((skip + rt_skip + rt_locale_skip))
+if [ "$runtest_rc" -ne 0 ] && [ "$rt_fail" -eq 0 ]; then
+    fail=$((fail + 1))
+fi
+
+if [ "$runtest_rc" -ne 0 ]; then
+    echo "FAIL RunTest"
+    sed 's/^/  /' "$runtest_log"
+fi
+
+grep_log=$work/rungrep.log
+"$here/RunGrepTest" -srcdir "$work" -pcre2grep "$bindir/pcre2grep" \
+    -pcre2test "$bindir/pcre2test" >"$grep_log" 2>&1
+grep_rc=$?
+
+if [ "$grep_rc" -eq 0 ]; then
+    pass=$((pass + 1))
+else
+    fail=$((fail + 1))
+    echo "FAIL RunGrepTest"
+    sed 's/^/  /' "$grep_log"
+fi
+
+grep_skip=$(grep -c '^Skipping pcre2grep' "$grep_log")
+skip=$((skip + grep_skip))
+
+name=
+while IFS= read -r line; do
+    case "$line" in
+        "Test "*": "*) name=${line%%:*} ;;
+        "  Skipped "*) echo "skip $name (${line#  Skipped })" ;;
+        "Cannot test locale-specific features"*) echo "skip Test 3 (no usable French locale)" ;;
+    esac
+done < "$runtest_log"
+
+while IFS= read -r line; do
+    case "$line" in
+        "Skipping pcre2grep "*) echo "skip RunGrepTest (${line#Skipping pcre2grep })" ;;
+    esac
+done < "$grep_log"
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+
+if [ "$fail" -ne 0 ] || [ "$pass" -eq 0 ]; then
+    exit 1
+fi
+exit 0

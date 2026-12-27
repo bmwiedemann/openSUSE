@@ -33,6 +33,7 @@ Source2:        https://github.com/PCRE2Project/pcre2/releases/download/%{name}-
 # https://github.com/PCRE2Project/pcre2/blob/master/SECURITY.md
 Source3:        %{name}.keyring
 Source4:        baselibs.conf
+Source5:        pcre2-tests-run
 # PATCH-FIX-OPENSUSE tchvatal@suse.cz upstream thinks it is good idea to use rpath, taken from RH
 Patch1:         pcre2-10.10-multilib.patch
 BuildRequires:  autoconf >= 2.71
@@ -175,6 +176,22 @@ as Perl 5.
 PCRE2 is a re-working of the original PCRE library to provide an entirely new
 API.
 
+%package tests
+Summary:        Upstream test suite for PCRE2
+License:        BSD-3-Clause WITH PCRE2-exception AND LicenseRef-SUSE-Public-Domain
+Group:          Development/Libraries/C and C++
+Requires:       coreutils
+Requires:       diffutils
+Requires:       grep
+Requires:       pcre2-tools = %{version}-%{release}
+Requires:       sed
+Requires:       which
+BuildArch:      noarch
+
+%description tests
+The PCRE2 library test suite, run against the installed pcre2test and
+pcre2grep. Run %{_libexecdir}/pcre2-tests/run to execute it.
+
 %prep
 %autosetup -p1
 
@@ -219,6 +236,18 @@ rm %{buildroot}/%{_defaultdocdir}/pcre2-doc/README.md
 #empty dependecy_libs
 find %{buildroot} -type f -name "*.la" -delete -print
 
+# Upstream testsuite, run against the installed tools
+for f in RunTest RunGrepTest testdata/testinput1 testdata/grepinput; do
+  test -e "$f" || { echo "missing $f" >&2; exit 1; }
+done
+install -d %{buildroot}%{_libexecdir}/pcre2-tests
+install -m 0755 RunTest RunGrepTest %{buildroot}%{_libexecdir}/pcre2-tests/
+cp -a testdata %{buildroot}%{_libexecdir}/pcre2-tests/
+install -m 0755 %{SOURCE5} %{buildroot}%{_libexecdir}/pcre2-tests/run
+grep -q '@BINDIR@' %{buildroot}%{_libexecdir}/pcre2-tests/run || \
+  { echo '@BINDIR@ not in run' >&2; exit 1; }
+sed -i 's|@BINDIR@|%{_bindir}|' %{buildroot}%{_libexecdir}/pcre2-tests/run
+
 %check
 export LANG=POSIX
 %make_build check -j1
@@ -251,6 +280,10 @@ export LANG=POSIX
 %{_bindir}/pcre2test
 %{_mandir}/man1/pcre2grep.1%{?ext_man}
 %{_mandir}/man1/pcre2test.1%{?ext_man}
+
+%files tests
+%license LICENCE.md
+%{_libexecdir}/pcre2-tests/
 
 %files doc
 %license LICENCE.md

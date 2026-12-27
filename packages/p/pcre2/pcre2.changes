@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sun Dec 20 15:37:58 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the pcre2-tests subpackage with the upstream RunTest and
+  RunGrepTest suites and their test data. Run
+  /usr/libexec/pcre2-tests/run to test the installed tools.
+
+-------------------------------------------------------------------
 Tue Dec 15 19:31:17 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - Update to 10.50:
