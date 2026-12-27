@@ -1,0 +1,37 @@
+#!/bin/sh
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/spatialindex-tests.XXXXXX")
+trap 'rm -rf "$work"' EXIT INT TERM HUP
+
+cp -a "$here"/. "$work"/
+export PATH="$work/bin:$PATH"
+export LD_LIBRARY_PATH="$work/bin:@LIBDIR@${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LC_ALL=C
+
+pass=0
+fail=0
+skip=0
+
+run_case() {
+    name=$1
+    shift
+    if timeout 600 "$@" >"$work/$name.log" 2>&1; then
+        pass=$((pass + 1))
+        echo "PASS $name"
+    else
+        fail=$((fail + 1))
+        echo "FAIL $name"
+        sed 's/^/    /' "$work/$name.log"
+    fi
+}
+
+for testdir in geometry/test1 rtree/test1 rtree/test2 rtree/test3 rtree/test4 mvrtree/test1 mvrtree/test2; do
+    run_case "$testdir" sh -c 'cd "$1" && ./run' sh "$work/$testdir"
+done
+
+run_case libsidxtest "$work/bin/libsidxtest"
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]
