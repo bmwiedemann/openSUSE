@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 12 06:37:44 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the zbar-tests subpackage with the upstream meson test
+  suite. Run /usr/libexec/zbar-tests/run to test the installed
+  tools and library.
+
+-------------------------------------------------------------------
 Mon Oct 12 17:16:08 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
 
 - drop libzbarqt0 from baselibs.conf: the Qt subpackages are no

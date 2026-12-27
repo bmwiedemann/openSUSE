@@ -26,6 +26,7 @@ Summary:        Bar code reader
 License:        LGPL-2.1-or-later
 URL:            https://github.com/mchehab/zbar
 Source0:        https://github.com/mchehab/zbar/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Source1:        zbar-tests-run
 Source98:       baselibs.conf
 BuildRequires:  GraphicsMagick-devel
 BuildRequires:  cmake
@@ -78,6 +79,23 @@ Summary:        Python3 module for ZBar
 %description -n python3-zbar
 This package contains the module to use ZBar from python3.
 
+%if ! 0%{?debug_build} && ! 0%{?asan_build}
+%package tests
+Summary:        Upstream testsuite for %{name}
+Requires:       %{name} = %{version}-%{release}
+Requires:       bash
+Requires:       coreutils
+Requires:       grep
+Requires:       perl
+Requires:       python3
+Requires:       sed
+
+%description tests
+Upstream functional and decoding tests for %{name}. Install the %{name}
+and %{name}-tests packages and run %{_libexecdir}/zbar-tests/run to test
+the installed tools and library.
+%endif
+
 %prep
 %autosetup -p1
 
@@ -97,6 +115,28 @@ xvfb-run -a /usr/bin/meson test -C %{_vpath_builddir} --print-errorlogs
 find %{buildroot} -name "*.la"  -or -name "*.a" | xargs rm -f
 rm -rf %{buildroot}%{_datadir}/doc/zbar-%{version}/
 rm -f %{buildroot}%{_docdir}/zbar/{COPYING,LICENSE.md,INSTALL.md}
+
+%if ! 0%{?debug_build} && ! 0%{?asan_build}
+# Install the upstream test programs and data for the -tests subpackage.
+td=%{_vpath_builddir}
+t=%{buildroot}%{_libexecdir}/zbar-tests
+install -d "$t/bin" "$t/examples"
+for b in test_decode test_convert test_cpp_img test_jpeg; do
+	install -m 0755 "$td/test/$b" "$t/bin/"
+done
+strip --strip-unneeded "$t"/bin/*
+cp -a examples/*.png examples/sha1sum "$t/examples/"
+install -m 0755 "$td/test/test_examples.sh" "$t/test_examples.sh"
+grep -q '^DIR=' "$t/test_examples.sh" || { echo "DIR= not in test_examples.sh" >&2; exit 1; }
+sed -i 's|^DIR=.*|DIR="%{_libexecdir}/zbar-tests"|' "$t/test_examples.sh"
+grep -q '^ZBARIMG=' "$t/test_examples.sh" || { echo "ZBARIMG= not in test_examples.sh" >&2; exit 1; }
+sed -i 's|^ZBARIMG=.*|ZBARIMG="%{_bindir}/zbarimg --nodbus"|' "$t/test_examples.sh"
+install -m 0755 test/barcodetest.py "$t/barcodetest.py"
+grep -q '^#!/usr/bin/env python$' "$t/barcodetest.py" || { echo "unexpected barcodetest.py shebang" >&2; exit 1; }
+sed -i '1s|^#!/usr/bin/env python$|#!/usr/bin/python3|' "$t/barcodetest.py"
+install -m 0755 %{SOURCE1} "$t/run"
+sed -i -e 's|@BINDIR@|%{_bindir}|' -e 's|@LIBDIR@|%{_libdir}|' "$t/run"
+%endif
 
 %find_lang %{name}
 # Lets wait for review first
@@ -134,5 +174,17 @@ rm -rf %{buildroot}%{_sysconfdir}/dbus-1/system.d/org.linuxtv.Zbar.conf
 
 %files -n python3-zbar
 %{python3_sitearch}/*.so
+
+%if ! 0%{?debug_build} && ! 0%{?asan_build}
+%files tests
+%dir %{_libexecdir}/zbar-tests
+%dir %{_libexecdir}/zbar-tests/bin
+%dir %{_libexecdir}/zbar-tests/examples
+%{_libexecdir}/zbar-tests/run
+%{_libexecdir}/zbar-tests/test_examples.sh
+%{_libexecdir}/zbar-tests/barcodetest.py
+%{_libexecdir}/zbar-tests/bin/*
+%{_libexecdir}/zbar-tests/examples/*
+%endif
 
 %changelog

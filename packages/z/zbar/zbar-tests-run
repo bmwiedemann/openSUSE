@@ -1,0 +1,62 @@
+#!/bin/sh
+# Run the upstream zbar tests against the installed tools and library.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+bindir="@BINDIR@"
+libdir="@LIBDIR@"
+
+PATH="$bindir:$PATH"
+export PATH
+LD_LIBRARY_PATH="$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LD_LIBRARY_PATH
+LC_ALL=C.UTF-8
+export LC_ALL
+
+work=$(mktemp -d) || exit 1
+trap 'rm -rf "$work"' EXIT INT TERM
+
+pass=0
+fail=0
+skip=0
+
+run_test() {
+	name=$1
+	tmo=$2
+	shift 2
+	log="$work/$name.log"
+	if timeout "$tmo" "$@" >"$log" 2>&1; then
+		pass=$((pass + 1))
+		echo "PASS $name"
+	else
+		rc=$?
+		fail=$((fail + 1))
+		echo "FAIL $name (rc=$rc)"
+		sed 's/^/    /' "$log"
+	fi
+}
+
+have_display() {
+	[ -n "${DISPLAY:-}" ] || [ -n "${WAYLAND_DISPLAY:-}" ]
+}
+
+run_test decoder 30 "$here/bin/test_decode" -q
+run_test decoder-regression 300 "$here/bin/test_decode" -q -n 100000
+run_test conversion 60 "$here/bin/test_convert"
+
+if have_display; then
+	run_test cpp-images 60 "$here/bin/test_cpp_img"
+	run_test jpeg 60 "$here/bin/test_jpeg" -q
+else
+	echo "skip cpp-images (no display available)"
+	skip=$((skip + 1))
+	echo "skip jpeg (no display available)"
+	skip=$((skip + 1))
+fi
+
+cd "$work" || exit 1
+run_test images 120 bash "$here/test_examples.sh"
+run_test image-xml 120 python3 "$here/barcodetest.py"
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]
