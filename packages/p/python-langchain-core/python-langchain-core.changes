@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Sun Dec 27 05:36:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.9.7:
+  * BaseTool.args defaults to empty properties when the tool
+    schema has no "properties" key, instead of raising a
+    KeyError.
+  * Add @override annotations across the codebase and bump
+    mypy to 2.5 for typing; drop the internal
+    tracers/_compat.py shim in favour of direct pydantic v2
+    model_dump/model_copy/model_construct calls.
+  * Cosine similarity in vectorstores now explicitly
+    returns float64.
+  * No dependency changes.
+
+-------------------------------------------------------------------
 Wed Dec 23 06:34:17 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.9.6:

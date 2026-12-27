@@ -366,4 +366,12 @@ Built and checked locally on aarch64: 2076 tests pass under python3.13 and
     <comment>Update python-langchain-core to 1.9.6: faster chunk merging, tracer and streaming fixes, Python 3.15.</comment>
     <requestid>1408333</requestid>
   </revision>
+  <revision rev="38" vrev="1">
+    <srcmd5>b0d974d2474837f0f147d892d6fa5db9</srcmd5>
+    <version>1.9.7</version>
+    <time>1798404626</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-langchain-core to 1.9.7: BaseTool.args empty-properties fix, @override typing cleanup.</comment>
+    <requestid>1408835</requestid>
+  </revision>
 </revisionlist>
