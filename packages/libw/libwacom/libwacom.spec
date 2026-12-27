@@ -27,12 +27,16 @@ Source0:        https://github.com/linuxwacom/libwacom/releases/download/libwaco
 Source1:        https://github.com/linuxwacom/libwacom/releases/download/libwacom-%{version}/libwacom-%{version}.tar.xz.sig
 # Fetched from https://github.com/whot.gpg
 Source2:        %{name}.keyring
+Source3:        %{name}-tests-run
 Source99:       baselibs.conf
 BuildRequires:  doxygen
 BuildRequires:  fdupes
 BuildRequires:  meson >= 0.58.0
 BuildRequires:  ninja
 BuildRequires:  pkgconfig
+BuildRequires:  python3-libevdev
+BuildRequires:  python3-pytest
+BuildRequires:  python3-pyudev
 BuildRequires:  pkgconfig(glib-2.0) >= 2.68
 BuildRequires:  pkgconfig(gudev-1.0)
 BuildRequires:  pkgconfig(libevdev) >= 1.7.0
@@ -81,12 +85,46 @@ libwacom is a library to identify graphics tablets and their model-specific
 features.
 This subpackage provides the header files for the library.
 
+%package tests
+Summary:        Upstream testsuite for libwacom
+Requires:       coreutils
+Requires:       grep
+Requires:       libwacom%{sover} = %{version}-%{release}
+Requires:       python3
+Requires:       python3-libevdev
+Requires:       python3-pytest
+Requires:       sed
+
+%description tests
+libwacom is a library to identify graphics tablets and their model-specific
+features.
+This subpackage provides the upstream testsuite, which runs against the
+installed library and the installed tablet data files.
+Run %{_libexecdir}/libwacom-tests/run to execute it.
+
 %prep
 %autosetup -p1
 
 %build
 %meson -Db_lto=true -Dtests=disabled
 %meson_build
+
+# Build the test programs in a second tree so the main build and the
+# build-time test run stay unchanged. Upstream builds them behind -Dtests,
+# but does not install them.
+%{__meson} setup \
+    --buildtype=plain \
+    --prefix=%{_prefix} \
+    --libdir=%{_libdir} \
+    --libexecdir=%{_libexecdir} \
+    --bindir=%{_bindir} \
+    --datadir=%{_datadir} \
+    --sysconfdir=%{_sysconfdir} \
+    --wrap-mode=nodownload \
+    -Dtests=enabled \
+    -Ddocumentation=disabled \
+    %{_vpath_srcdir} test-build
+%{__meson} compile -C test-build
 
 %install
 %meson_install
@@ -98,6 +136,28 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %{python3_fix_shebang}
 
 %fdupes %{buildroot}%{_datadir}/libwacom/layouts
+
+# Install the upstream testsuite.
+testsdir=%{buildroot}%{_libexecdir}/%{name}-tests
+install -d "$testsdir/bin" "$testsdir/test"
+for t in test-load test-dbverify test-tablet-validity test-stylus-validity test-ltversion; do
+    install -m 0755 test-build/$t "$testsdir/bin/$t"
+done
+for f in __init__.py conftest.py test_libwacom.py test_data_files.py test_svg.py test_udev_rules.py; do
+    install -m 0644 test/$f "$testsdir/test/$f"
+done
+# test_data_files.py is imported by pytest, not executed; drop its env
+# shebang from the installed copy.
+sed -i '1{/^#!/d}' "$testsdir/test/test_data_files.py"
+if head -n1 "$testsdir/test/test_data_files.py" | grep -q '^#!'; then
+    echo "test_data_files.py shebang not removed" >&2
+    exit 1
+fi
+install -m 0755 %{SOURCE3} "$testsdir/run"
+grep -q '^datadir="@DATADIR@"$' "$testsdir/run" || { echo "DATADIR placeholder missing in runner" >&2; exit 1; }
+grep -q '^libdir="@LIBDIR@"$' "$testsdir/run" || { echo "LIBDIR placeholder missing in runner" >&2; exit 1; }
+sed -i -e 's|^datadir="@DATADIR@"$|datadir="%{_datadir}/libwacom"|' \
+       -e 's|^libdir="@LIBDIR@"$|libdir="%{_libdir}"|' "$testsdir/run"
 
 %check
 %meson_test
@@ -135,5 +195,9 @@ find %{buildroot} -type f -name "*.la" -delete -print
 %{_includedir}/libwacom-1.0/
 %{_libdir}/*.so
 %{_libdir}/pkgconfig/libwacom.pc
+
+%files tests
+%license COPYING
+%{_libexecdir}/libwacom-tests/
 
 %changelog

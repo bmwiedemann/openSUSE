@@ -1,0 +1,101 @@
+#!/bin/sh
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/libwacom-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT
+cd "$work" || exit 1
+
+datadir="@DATADIR@"
+libdir="@LIBDIR@"
+
+# The C tests read LIBWACOM_DATA_DIR, the Python tests expect the database
+# below $MESON_SOURCE_ROOT/data, so provide it as an installed-data link.
+ln -s "$datadir" "$work/data"
+
+export LIBWACOM_DATA_DIR="$datadir"
+export MESON_SOURCE_ROOT="$work"
+export LD_LIBRARY_PATH="$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export PYTHONDONTWRITEBYTECODE=1
+unset LIBWACOM_HWDB_FILE
+
+if locale -a 2>/dev/null | grep -qi '^C\.utf-\?8$'; then
+	export LC_ALL=C.UTF-8
+else
+	export LC_ALL=C
+fi
+
+pass=0
+fail=0
+skip=0
+
+run_bin() {
+	name=$1
+	log="$work/$name.log"
+	if "$here/bin/$name" >"$log" 2>&1; then
+		pass=$((pass + 1))
+	else
+		rc=$?
+		fail=$((fail + 1))
+		echo "FAIL $name (rc=$rc)"
+		sed 's/^/    /' "$log"
+	fi
+}
+
+for t in test-load test-dbverify test-tablet-validity test-stylus-validity test-ltversion; do
+	if [ -x "$here/bin/$t" ]; then
+		run_bin "$t"
+	else
+		fail=$((fail + 1))
+		echo "FAIL $t (missing binary $here/bin/$t)"
+	fi
+done
+
+run_pytest() {
+	pyname=$1
+	log="$work/pytest-$pyname.log"
+	shift
+	if timeout 600 python3 -m pytest -p no:cacheprovider -v -rfES "$@" >"$log" 2>&1; then
+		rc=0
+	else
+		rc=$?
+	fi
+	p=$(grep -c ' PASSED' "$log")
+	f=$(grep -c ' FAILED' "$log")
+	s=$(grep -c ' SKIPPED' "$log")
+	pass=$((pass + p))
+	fail=$((fail + f))
+	skip=$((skip + s))
+	if [ "$s" -gt 0 ]; then
+		grep ' SKIPPED' "$log" | sed 's/^/skip /'
+		grep '^SKIPPED ' "$log" | sed 's/^SKIPPED /skip reason /'
+	fi
+	if [ "$rc" -ne 0 ]; then
+		if [ "$f" -eq 0 ]; then
+			fail=$((fail + 1))
+			echo "FAIL pytest $pyname (rc=$rc, unparsed error)"
+			sed 's/^/    /' "$log"
+		else
+			echo "FAIL pytest $pyname ($f failed)"
+			grep -E ' FAILED| ERROR' "$log" | sed 's/^/    /'
+		fi
+	fi
+}
+
+for t in test_libwacom.py test_data_files.py test_svg.py; do
+	run_pytest "${t%.py}" "$here/test/$t"
+done
+
+# The hwdb test reloads the system udev database and needs uinput, so only
+# run it where that is actually possible; otherwise count one named skip.
+if [ "$(id -u)" -eq 0 ] && [ -e /dev/uinput ]; then
+	run_pytest test_udev_rules "$here/test/test_udev_rules.py"
+else
+	skip=$((skip + 1))
+	echo "skip test_udev_rules (needs root and /dev/uinput to reload the system hwdb)"
+fi
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

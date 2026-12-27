@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec 22 18:25:06 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the libwacom-tests subpackage with the upstream test suite.
+  Run /usr/libexec/libwacom-tests/run to test the installed library
+  and the installed tablet data files.
+
+-------------------------------------------------------------------
 Fri Oct 23 16:33:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 2.20.0:

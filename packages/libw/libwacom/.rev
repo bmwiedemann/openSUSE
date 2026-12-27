@@ -461,4 +461,12 @@
     <comment>Update to 2.20.0 (forwarded request 1392121 from pluskalm)</comment>
     <requestid>1392141</requestid>
   </revision>
+  <revision rev="52" vrev="2">
+    <srcmd5>4234bbd7a006f449d517c2bd8ffa3b72</srcmd5>
+    <version>2.20.0</version>
+    <time>1798409164</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1408786</requestid>
+  </revision>
 </revisionlist>
