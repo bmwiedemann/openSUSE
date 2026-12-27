@@ -1,7 +1,7 @@
 #
 # spec file for package python-json-rpc
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -17,12 +17,12 @@
 
 
 Name:           python-json-rpc
-Version:        1.15.0
+Version:        1.15.3
 Release:        0
 Summary:        JSON-RPC transport implementation
 License:        MIT
 URL:            https://github.com/pavlov99/json-rpc
-Source:         https://files.pythonhosted.org/packages/source/j/json-rpc/json-rpc-%{version}.tar.gz
+Source:         https://files.pythonhosted.org/packages/source/j/json-rpc/json_rpc-%{version}.tar.gz
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module setuptools}
 BuildRequires:  %{python_module wheel}
@@ -43,7 +43,7 @@ easy based on current code, but requires transport libraries, such as
 requests, gevent or zmq.
 
 %prep
-%setup -q -n json-rpc-%{version}
+%autosetup -p1 -n json_rpc-%{version}
 
 %build
 %pyproject_wheel

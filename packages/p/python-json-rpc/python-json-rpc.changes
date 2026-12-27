@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Fri Dec 25 08:16:33 UTC 2026 - corestudy <xianglun.ruyi@isrc.iscas.ac.cn>
+
+- Update to 1.15.3:
+  * Return -32603 Internal error instead of invalid JSON when a
+    result contains NaN or Infinity.
+  * Return -32600 Invalid Request for non-array params or
+    non-string method in JSON-RPC 1.0 instead of raising
+    ValueError.
+  * Return per-element Invalid Request errors in batch requests
+    while still executing valid elements in order.
+  * Handle JSON-RPC 1.0 notifications without raising errors, and
+    HTML-escape method names and docstrings in the /map view.
+  * Report TypeError raised inside methods as -32000 Server error,
+    prevent context_arg mutation, and fix JSON-RPC 1.0/2.0 id and
+    serialization error handling.
+
+-------------------------------------------------------------------
 Fri May 30 08:50:59 UTC 2025 - Markéta Machová <mmachova@suse.com>
 
 - Convert to pip-based build
