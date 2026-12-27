@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sun Dec 20 16:43:26 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 1.790.0 (1.79)
+   see /usr/share/doc/packages/perl-DBD-SQLite/Changes
+
+  1.79 2026-12-21
+      - Upgraded SQLite to 3.55.0
+      - Pass a __float128 to the Qf format on every quadmath build (GH#123, Getty++)
+      - Clarify BEGIN IMMEDIATE issues (GH#120, Grinnz++)
+      - Fix and document lifetime issues on callbacks (GH#77, hoehrmann++)
+
+-------------------------------------------------------------------
 Fri Jan  2 15:27:50 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 1.780.0 (1.78)

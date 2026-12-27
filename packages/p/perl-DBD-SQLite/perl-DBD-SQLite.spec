@@ -18,10 +18,10 @@
 
 %define cpan_name DBD-SQLite
 Name:           perl-DBD-SQLite
-Version:        1.780.0
+Version:        1.790.0
 Release:        0
-# 1.78 -> normalize -> 1.780.0
-%define cpan_version 1.78
+# 1.79 -> normalize -> 1.790.0
+%define cpan_version 1.79
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Self Contained SQLite RDBMS in a DBI Driver
 URL:            https://metacpan.org/release/%{cpan_name}
