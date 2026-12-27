@@ -278,4 +278,34 @@
     <comment>1</comment>
     <requestid>1399514</requestid>
   </revision>
+  <revision rev="21" vrev="1">
+    <srcmd5>54c8cf9c047c49929bcfd7295ed2969e</srcmd5>
+    <version>10.34.3</version>
+    <time>1798404644</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 10.34.3
+  * Fix an issue where subsequent sync runs could skip incomplete
+    Azure Files destinations after an interrupted transfer with
+    `--preserve-info` enabled. (#3700)
+  * Golang 1.27.4 -&gt; 1.27.5
+  * golang.org/x/crypto v0.59.0 -&gt; v0.62.0, golang.org/x/net v0.62.0
+    -&gt; v0.65.0, golang.org/x/sys v0.50.0 -&gt; v0.51.0, golang.org/x/text
+    v0.44.0 -&gt; v0.45.0
+  * Remaining direct and indirect dependencies refreshed to their latest
+    minor/patch releases, including azcore v1.24.0 -&gt; v1.24.1, azblob
+    v1.8.3 -&gt; v1.8.4, aztables v1.4.1 -&gt; v1.4.2, cloud.google.com/go/storage
+    v1.70.0 -&gt; v1.71.1, google.golang.org/api v0.313.0 -&gt; v0.319.0,
+    google.golang.org/grpc v1.85.0 -&gt; v1.86.0, golang-jwt/jwt/v5 v5.3.1
+    -&gt; v5.4.0 and klauspost/compress v1.20.4 -&gt; v1.21.0.
+  * Dropped the `replace` directive that pinned `azfile` to an old
+    pseudo-version; the module now builds against the required v1.7.2.
+  * `govulncheck ./...` is clean after these upgrades. The Go toolchain
+    and `golang.org/x/net` upgrades pick up fixes for GO-2026-7052,
+    GO-2026-7051, GO-2026-7049, GO-2026-7039, GO-2026-7038 and
+    GO-2026-7037 (`net/http`, `net/http/httputil`, `mime/multipart`
+    and `encoding/json`), which were the only vulnerabilities found
+    before the change.
+- Fix formatting of changelog entry of version 10.34.2 (forwarded request 1406749 from glaubitz)</comment>
+    <requestid>1408868</requestid>
+  </revision>
 </revisionlist>

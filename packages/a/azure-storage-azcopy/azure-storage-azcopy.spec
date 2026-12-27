@@ -23,7 +23,7 @@
 %global import_path     %{provider_prefix}
 
 Name:           azure-storage-azcopy
-Version:        10.34.2
+Version:        10.34.3
 Release:        0
 License:        MIT
 Summary:        Microsoft Azure Storage data transfer utility
