@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sun Dec 27 10:43:22 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to version 0.42.0:
+  * Custom fields can be reordered by dragging in the editor
+  * Saving an item no longer removes a linked custom field that
+    another Bitwarden client had set up
+
+-------------------------------------------------------------------
 Tue Dec 15 16:25:36 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
 
 - Update to version 0.41.1:
