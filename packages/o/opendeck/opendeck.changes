@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Sun Dec 27 05:47:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.14.4:
+  * Skip unreadable plugin directories instead of panicking, and
+    stop malformed input crashing the WebSocket and asset servers
+  * Prevent deadlocks from locks held across awaits, hangs on
+    exit/shutdown/restart, and aborts on recoverable errors
+  * Stop one slow plugin blocking events to all plugins, and
+    deliver queued events only once
+  * Prevent panics when saving profiles with malformed profile IDs
+    or data URLs without a MIME subtype
+  * Subscribe to device updates before fetching devices, so
+    registrations are not missed at startup
+  * Send willAppear/willDisappear to Multi Action children on move
+    or copy, and willAppear to existing instances on plugin install
+  * Stop plugin-set images being overwritten on instance creation
+    or moves, and key images rotating twice while pressed
+  * Decode percent-encoded SVG data URLs, inject a missing xmlns,
+    accept dropped images on Linux, and limit the WebKitGTK
+    memory cache for SVG key images
+- Refresh vendor.tar.zst and plugin-vendor.tar.zst for the updated
+  dependencies
+
+-------------------------------------------------------------------
 Sat Dec 19 07:25:39 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - CVE-2026-0540: SAFE_FOR_XML XSS, CVE-2026-65914: mXSS,

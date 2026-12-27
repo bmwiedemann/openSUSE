@@ -23,12 +23,12 @@
 # Tauri link needs the release line tables only (cf. openidea).
 %global build_rustflags -Clink-arg=-Wl,-z,relro,-z,now -C debuginfo=1 -C strip=none
 Name:           opendeck
-Version:        2.14.3
+Version:        2.14.4
 Release:        0
 Summary:        Use stream controllers like the Elgato Stream Deck
 # Legal-Review-Notice: upstream is GPL-3.0-or-later; the rest is derived
 # from what the binaries carry, not from any upstream list.
-#  * Rust (461+132 linked crates, no proc-macros): MIT or Apache-2.0 arm
+#  * Rust (470+120 linked crates, no proc-macros): MIT or Apache-2.0 arm
 #    taken; MPL-2.0 via tauri/kuchikiki/cssparser, option-ext, dtoa-short
 #  * elgato-streamdeck; CDLA-Permissive-2.0, Unicode-3.0, Zlib, Unlicense,
 #    CC0-1.0, ISC, BSD-2/3-Clause, BSL-1.0, 0BSD, LLVM-exception as offered
@@ -44,15 +44,17 @@ URL:            https://github.com/nekename/OpenDeck
 Source0:        https://github.com/nekename/OpenDeck/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 # Rust vendor tree of src-tauri (cargo_vendor update=false filter=true,
 # Cargo.lock untouched): git pins vendored, stale config.guess/sub synced
-# and Windows-only objects stripped, checksums repaired.
+# and checksums repaired.
 Source1:        vendor.tar.zst
 # Rust vendor tree of the bundled starterpack plugin
 # (plugins/com.amansprojects.starterpack.sdPlugin), same service flags;
 # its enigo git pin is vendored.
 Source2:        plugin-vendor.tar.zst
 # Source-Binary-Exception: vendor.tar.zst:vendor/libloading-0.7.4/tests/*.dll -- test-data: Windows-only dlopen fixtures for the cfg(windows) test, never touched on Linux
-# Source-Binary-Exception: vendor.tar.zst:vendor/flate2-1.1.9/tests/corrupt-gz-file.bin -- test-data: gzip corpus the gunzip test reads to assert InvalidInput, never executed
 # Source-Binary-Exception: vendor.tar.zst:vendor/wry-0.57.0/examples/custom_protocol/wasm.wasm -- test-data: demo asset fetched only by the custom-protocol example page, never built or shipped
+# Source-Binary-Exception: vendor.tar.zst:vendor/psm-0.1.32/src/arch/wasm32.o -- other-platform: stack-switching stub for wasm32 targets; Linux assembles the .S sources
+# Source-Binary-Exception: vendor.tar.zst:vendor/ring-0.17.14/pregenerated/*.o -- other-platform: Windows COFF objects for builds without nasm; Linux assembles the .S sources
+# Source-Binary-Exception: vendor.tar.zst:vendor/aws-lc-sys-0.48.0/builder/prebuilt-nasm/*.obj -- other-platform: Windows COFF objects for builds without nasm; Linux assembles the .S sources
 # Source-Binary-Exception: rollup-vendor.tar.zst:vendor/libloading-0.9.0/tests/*.dll -- test-data: Windows-only dlopen fixtures for the cfg(windows) functions test, never touched on Linux
 # Source-Binary-Exception: rollup-vendor.tar.zst:vendor/libmimalloc-sys2-0.1.52/c_src/mimalloc3/bin/* -- other-platform: Windows redirect DLLs, import libs and minject tool; Linux builds mimalloc from the C sources
 # Source-Binary-Exception: rollup-vendor.tar.zst:vendor/psm-0.1.29/src/arch/wasm32.o -- other-platform: stack-switching stub for wasm32 targets; Linux assembles the .S sources
