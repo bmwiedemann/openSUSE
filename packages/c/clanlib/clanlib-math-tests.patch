@@ -1,0 +1,455 @@
+From: openSUSE games maintainers
+Subject: Make Tests/Core/Math build, pass and report failures on Linux
+
+- Add a HalfFloat test that checks all 65536 half values in both
+  directions.
+- On LP64 Linux uint64_t/int64_t are unsigned long/long, so BigInt
+  set() and constructor calls with ULL/LL literals were ambiguous;
+  use UINT64_C()/INT64_C().
+- test.cpp calls test_rect(), but test_rect.o was missing from the
+  Makefile.
+- main() discarded the result of TestApp::main(), so the test exited
+  with 0 even when a test failed.
+- Don't compare inexact results exactly: with x87 math (i586) the
+  literal 1.4 is evaluated in 80-bit precision, so the double 3.5 / 2.5
+  compared unequal to it, and inverse * matrix == identity for Mat3d
+  fails with x87 and with FMA contraction (e.g. aarch64). Use a 1e-12
+  tolerance for double, 0.00001 for float, in compares that fail on
+  NaN like the exact ones did.
+- Print the file and line of a failing check, and the input, result
+  and expected value in the HalfFloat loops and tolerance checks.
+
+diff --git a/Tests/Core/Math/Makefile b/Tests/Core/Math/Makefile
+index 8c4063ee6..c2f0a2e44 100644
+--- a/Tests/Core/Math/Makefile
++++ b/Tests/Core/Math/Makefile
+@@ -1,5 +1,5 @@
+ EXAMPLE_BIN=test
+-OBJF = test.o test_vector.o test_matrix.o test_line.o test_line_ray.o test_line_segment.o test_triangle.o test_angle.o test_quaternion.o test_bigint.o
++OBJF = test.o test_vector.o test_matrix.o test_line.o test_line_ray.o test_line_segment.o test_triangle.o test_angle.o test_quaternion.o test_bigint.o test_rect.o test_half_float.o
+ LIBS=clanApp clanCore
+ 
+ include ../../../Examples/Makefile.conf
+diff --git a/Tests/Core/Math/Math-vc2022.vcxproj b/Tests/Core/Math/Math-vc2022.vcxproj
+index b513d2ef5..9977f14c7 100644
+--- a/Tests/Core/Math/Math-vc2022.vcxproj
++++ b/Tests/Core/Math/Math-vc2022.vcxproj
+@@ -134,6 +134,7 @@
+     <ClCompile Include="test.cpp" />
+     <ClCompile Include="test_angle.cpp" />
+     <ClCompile Include="test_bigint.cpp" />
++    <ClCompile Include="test_half_float.cpp" />
+     <ClCompile Include="test_line.cpp" />
+     <ClCompile Include="test_line_ray.cpp" />
+     <ClCompile Include="test_line_segment.cpp" />
+diff --git a/Tests/Core/Math/test.cpp b/Tests/Core/Math/test.cpp
+index 303620e95..527ca3a48 100644
+--- a/Tests/Core/Math/test.cpp
++++ b/Tests/Core/Math/test.cpp
+@@ -35,7 +35,7 @@ int g_bDestructor = 0;
+ int main(int argc, char** argv)
+ {
+ 	TestApp program;
+-	program.main();
++	return program.main();
+ }
+ 
+ int TestApp::main()
+@@ -56,6 +56,7 @@ int TestApp::main()
+ 		Console::write_line("Directory: API/Core/Math");
+ 
+ 		test_bigint();
++		test_half_float();
+ 		test_angle();
+ 		test_quaternion_f();
+ 		test_quaternion_d();
+@@ -87,10 +88,18 @@ int TestApp::main()
+ 	return 0;
+ }
+ 
+-void TestApp::fail(void)
++#ifdef __cpp_lib_source_location
++void TestApp::fail(const std::source_location &location)
+ {
++	Console::write_line(std::string("    failed at ") + location.file_name() + ":" + std::to_string(location.line()));
+ 	throw Exception("Failed Test");
+ }
++#else
++void TestApp::fail()
++{
++	throw Exception("Failed Test");
++}
++#endif
+ 
+ 
+ 
+diff --git a/Tests/Core/Math/test.h b/Tests/Core/Math/test.h
+index 72a53e5e4..9c85c36b0 100644
+--- a/Tests/Core/Math/test.h
++++ b/Tests/Core/Math/test.h
+@@ -29,6 +29,10 @@
+ 
+ #include <ClanLib/core.h>
+ 
++#if __cplusplus >= 202002L && __has_include(<source_location>)
++#include <source_location>
++#endif
++
+ using namespace clan;
+ 
+ #ifndef WIN32
+@@ -73,7 +77,7 @@ public:
+ private:
+ 	void check_normalize_180(float input_angle, float output_angle);
+ 	void check_float(float value, float target);
+-	void check_double(double value, double target);
++	void check_double(double value, double target, double tiny = 0.0001);
+ 	void test_vector2();
+ 	void test_vector3();
+ 	void test_vector4();
+@@ -93,8 +97,13 @@ private:
+ 	void test_matrix_mat4();
+ 	void test_rect();
+ 	void test_bigint();
++	void test_half_float();
+ 	void test_rotate_and_get_euler(clan::EulerOrder order);
++#ifdef __cpp_lib_source_location
++	void fail(const std::source_location &location = std::source_location::current());
++#else
+ 	void fail();
++#endif
+ 	void test_quaternion_euler(clan::EulerOrder order);
+ 
+ };
+diff --git a/Tests/Core/Math/test_bigint.cpp b/Tests/Core/Math/test_bigint.cpp
+index b16282789..8629d27dd 100644
+--- a/Tests/Core/Math/test_bigint.cpp
++++ b/Tests/Core/Math/test_bigint.cpp
+@@ -92,11 +92,11 @@ void TestApp::test_bigint(void)
+ 		value.get(result);
+ 		if (result != 1234ULL)
+ 			fail();
+-		value.set(0xffffffffffffffffULL);
++		value.set(UINT64_C(0xffffffffffffffff));
+ 		value.get(result);
+ 		if (result != 0xffffffffffffffffULL)
+ 			fail();
+-		value.set(0x12345678ABCD6543ULL);
++		value.set(UINT64_C(0x12345678ABCD6543));
+ 		value.get(result);
+ 		if (result != 0x12345678ABCD6543ULL)
+ 			fail();
+@@ -127,21 +127,21 @@ void TestApp::test_bigint(void)
+ 
+ 	Console::write_line("   Function: BigInt set(int64_t) and get(int64_t)");
+ 	{
+-		BigInt value(1234LL);
++		BigInt value(INT64_C(1234));
+ 		int64_t result;
+ 		value.get(result);
+ 		if (result != 1234LL)
+ 			fail();
+ 
+-		value.set(-1234LL);
++		value.set(-INT64_C(1234));
+ 		value.get(result);
+ 		if (result != -1234LL)
+ 			fail();
+-		value.set(0x7fffffffffffffffLL);
++		value.set(INT64_C(0x7fffffffffffffff));
+ 		value.get(result);
+ 		if (result != 0x7fffffffffffffffLL)
+ 			fail();
+-		value.set(-0x7fffffffffffffffLL);
++		value.set(-INT64_C(0x7fffffffffffffff));
+ 		value.get(result);
+ 		if (result != -0x7fffffffffffffffLL)
+ 			fail();
+diff --git a/Tests/Core/Math/test_half_float.cpp b/Tests/Core/Math/test_half_float.cpp
+new file mode 100644
+index 000000000..a7d13e759
+--- /dev/null
++++ b/Tests/Core/Math/test_half_float.cpp
+@@ -0,0 +1,166 @@
++/*
++**  ClanLib SDK
++**  Copyright (c) 1997-2020 The ClanLib Team
++**
++**  This software is provided 'as-is', without any express or implied
++**  warranty.  In no event will the authors be held liable for any damages
++**  arising from the use of this software.
++**
++**  Permission is granted to anyone to use this software for any purpose,
++**  including commercial applications, and to alter it and redistribute it
++**  freely, subject to the following restrictions:
++**
++**  1. The origin of this software must not be misrepresented; you must not
++**     claim that you wrote the original software. If you use this software
++**     in a product, an acknowledgment in the product documentation would be
++**     appreciated but is not required.
++**  2. Altered source versions must be plainly marked as such, and must not be
++**     misrepresented as being the original software.
++**  3. This notice may not be removed or altered from any source distribution.
++**
++**  Note: Some of the libraries ClanLib may link to may have additional
++**  requirements or restrictions.
++**
++**  File Author(s):
++**
++**    Bernhard M. Wiedemann
++*/
++
++#include "test.h"
++
++#include <cmath>
++#include <cstdio>
++#include <limits>
++
++namespace
++{
++	// The value of an IEEE 754 binary16, computed without the lookup tables
++	float half_reference(unsigned short hf)
++	{
++		int exponent = (hf >> 10) & 0x1f;
++		int mantissa = hf & 0x3ff;
++
++		float value;
++		if (exponent == 0)
++			value = std::ldexp((float)mantissa, -24);
++		else if (exponent == 31)
++			value = mantissa ? std::numeric_limits<float>::quiet_NaN() : std::numeric_limits<float>::infinity();
++		else
++			value = std::ldexp((float)(mantissa + 1024), exponent - 25);
++
++		return (hf & 0x8000) ? -value : value;
++	}
++
++	bool is_half_nan(unsigned short hf)
++	{
++		return (hf & 0x7c00) == 0x7c00 && (hf & 0x03ff) != 0;
++	}
++
++	// Also tells -0 from +0, which operator== does not
++	bool same_float(float a, float b)
++	{
++		if (std::isnan(a) || std::isnan(b))
++			return std::isnan(a) && std::isnan(b);
++		return a == b && std::signbit(a) == std::signbit(b);
++	}
++
++	void report_float(const char *function, unsigned short hf, float result, float expected)
++	{
++		char text[160];
++		std::snprintf(text, sizeof(text), "    %s(0x%04x) returned %.9g, expected %.9g", function, (unsigned int)hf, result, expected);
++		Console::write_line(text);
++	}
++
++	// expected < 0 means any NaN
++	void report_half(const char *function, float value, unsigned short result, int expected)
++	{
++		char text[160];
++		if (expected < 0)
++			std::snprintf(text, sizeof(text), "    %s(%.9g) returned 0x%04x, expected a NaN", function, value, (unsigned int)result);
++		else
++			std::snprintf(text, sizeof(text), "    %s(%.9g) returned 0x%04x, expected 0x%04x", function, value, (unsigned int)result, (unsigned int)expected);
++		Console::write_line(text);
++	}
++}
++
++void TestApp::test_half_float()
++{
++	Console::write_line(" Header: half_float.h");
++	Console::write_line("  Class: HalfFloat");
++
++	Console::write_line("   Function: float half_to_float(unsigned short hf)");
++	{
++		for (unsigned int i = 0; i < 0x10000; i++)
++		{
++			unsigned short hf = (unsigned short)i;
++			float result = HalfFloat::half_to_float(hf);
++			float expected = half_reference(hf);
++			if (!same_float(result, expected))
++			{
++				report_float("half_to_float", hf, result, expected);
++				fail();
++			}
++		}
++
++		if (HalfFloat::half_to_float(0x3c00) != 1.0f) fail();
++		if (HalfFloat::half_to_float(0xbc00) != -1.0f) fail();
++		if (HalfFloat::half_to_float(0xc000) != -2.0f) fail();
++		if (HalfFloat::half_to_float(0xfc00) != -std::numeric_limits<float>::infinity()) fail();
++	}
++
++	Console::write_line("   Function: unsigned short float_to_half(float float_value)");
++	{
++		for (unsigned int i = 0; i < 0x10000; i++)
++		{
++			unsigned short hf = (unsigned short)i;
++			float value = half_reference(hf);
++			unsigned short result = HalfFloat::float_to_half(value);
++			if (is_half_nan(hf) ? !is_half_nan(result) : result != hf)
++			{
++				report_half("float_to_half", value, result, is_half_nan(hf) ? -1 : hf);
++				fail();
++			}
++		}
++
++		if (HalfFloat::float_to_half(1.0f) != 0x3c00) fail();
++		if (HalfFloat::float_to_half(-2.0f) != 0xc000) fail();
++	}
++
++	Console::write_line("   Function: float half_to_float_simple(unsigned short hf)");
++	Console::write_line("   Function: unsigned short float_to_half_simple(float float_value)");
++	{
++		for (unsigned int i = 0; i < 0x10000; i++)
++		{
++			unsigned short hf = (unsigned short)i;
++			int exponent = (hf >> 10) & 0x1f;
++			if (exponent == 0 || exponent == 31)
++				continue; // Not a 'normal' half-float value
++
++			float value = half_reference(hf);
++			float result = HalfFloat::half_to_float_simple(hf);
++			if (!same_float(result, value))
++			{
++				report_float("half_to_float_simple", hf, result, value);
++				fail();
++			}
++			unsigned short half = HalfFloat::float_to_half_simple(value);
++			if (half != hf)
++			{
++				report_half("float_to_half_simple", value, half, hf);
++				fail();
++			}
++		}
++	}
++
++	Console::write_line("   Function: HalfFloat(float v), operator float()");
++	{
++		HalfFloat value(-2.5f);
++		if ((float)value != -2.5f) fail();
++
++		value = 0.75f;
++		if (value.to_float() != 0.75f) fail();
++
++		Vec4hf vector(Vec4f(-1.0f, 2.0f, -0.5f, 1.0f));
++		if (vector.to_float() != Vec4f(-1.0f, 2.0f, -0.5f, 1.0f)) fail();
++	}
++}
+diff --git a/Tests/Core/Math/test_matrix.cpp b/Tests/Core/Math/test_matrix.cpp
+index 4cd55852e..65e04055d 100644
+--- a/Tests/Core/Math/test_matrix.cpp
++++ b/Tests/Core/Math/test_matrix.cpp
+@@ -29,6 +29,29 @@
+ 
+ #include "test.h"
+ 
++#include <cmath>
++#include <cstdio>
++
++namespace
++{
++	// Like Mat3/Mat4::is_equal(), but also fails on NaN
++	template<typename Matrix>
++	bool is_near(const Matrix &expected, const Matrix &actual, double tiny)
++	{
++		for (int i = 0; i < (int)(sizeof(expected.matrix) / sizeof(expected.matrix[0])); i++)
++		{
++			if (!(std::fabs(actual.matrix[i] - expected.matrix[i]) <= tiny))
++			{
++				char text[160];
++				std::snprintf(text, sizeof(text), "    element %d is %.17g, expected %.17g within %g", i, (double)actual.matrix[i], (double)expected.matrix[i], tiny);
++				Console::write_line(text);
++				return false;
++			}
++		}
++		return true;
++	}
++}
++
+ void TestApp::test_matrix(void)
+ {
+ 	Console::write_line(" Header: matrix4x4.h");
+@@ -52,7 +75,7 @@ void TestApp::test_matrix_mat3()
+ 		test_dest.inverse();
+ 		test_dest = test_dest * test_src;
+ 
+-		if (test_ident != test_dest) fail();
++		if (!is_near(test_ident, test_dest, 1e-12)) fail();
+ 
+ 		Mat4d test_4d(test_src);
+ 		Mat3d test_3d(test_4d);
+@@ -113,7 +136,7 @@ void TestApp::test_matrix_mat4()
+ 		test_dest.inverse();
+ 		test_dest = test_dest * test_src;
+ 
+-		if (test_ident != test_dest) fail();
++		if (!is_near(test_ident, test_dest, 0.00001)) fail();
+ 
+ 	}
+ 
+diff --git a/Tests/Core/Math/test_quaternion.cpp b/Tests/Core/Math/test_quaternion.cpp
+index c39dbefeb..26adcb797 100644
+--- a/Tests/Core/Math/test_quaternion.cpp
++++ b/Tests/Core/Math/test_quaternion.cpp
+@@ -29,6 +29,9 @@
+ 
+ #include "test.h"
+ 
++#include <cmath>
++#include <cstdio>
++
+ void TestApp::test_quaternion_f()
+ {
+ 	Console::write_line(" Header: quaternion.h");
+@@ -107,11 +110,13 @@ void TestApp::check_float(float value, float target)
+ 		fail();
+ }
+ 
+-void TestApp::check_double(double value, double target)
++void TestApp::check_double(double value, double target, double tiny)
+ {
+-	const double tiny = 0.0001;
+-	if ((value < (target - tiny)))
+-		fail();
+-	if ((value > (target + tiny)))
++	if (!(std::fabs(value - target) <= tiny))	// also fails on NaN
++	{
++		char text[160];
++		std::snprintf(text, sizeof(text), "    %.17g is not within %g of %.17g", value, tiny, target);
++		Console::write_line(text);
+ 		fail();
++	}
+ }
+diff --git a/Tests/Core/Math/test_vector.cpp b/Tests/Core/Math/test_vector.cpp
+index 5dd924be9..5ba8eceee 100644
+--- a/Tests/Core/Math/test_vector.cpp
++++ b/Tests/Core/Math/test_vector.cpp
+@@ -409,7 +409,7 @@ void TestApp::test_vector4(void)
+ 		testd = testd / Vec4d(1.0, 2.5, 4.5, 2.0);
+ 
+ 		if (testd.x != 2.5) fail();
+-		if (testd.y != 1.4) fail();
++		check_double(testd.y, 1.4, 1e-12);	// 1.4 is inexact: no == with x87 excess precision
+ 		if (testd.z != 1.0) fail();
+ 		if (testd.w != 5.0) fail();
+ 
+@@ -830,7 +830,7 @@ void TestApp::test_vector3(void)
+ 		testd = testd / Vec3d(1.0, 2.5, 4.5);
+ 
+ 		if (testd.x != 2.5) fail();
+-		if (testd.y != 1.4) fail();
++		check_double(testd.y, 1.4, 1e-12);	// 1.4 is inexact: no == with x87 excess precision
+ 		if (testd.z != 1.0) fail();
+ 
+ 		Vec3i testi(2, 10, 20);
+@@ -1257,7 +1257,7 @@ void TestApp::test_vector2(void)
+ 		testd = testd / Vec2d(1.0, 2.5);
+ 
+ 		if (testd.x != 2.5) fail();
+-		if (testd.y != 1.4) fail();
++		check_double(testd.y, 1.4, 1e-12);	// 1.4 is inexact: no == with x87 excess precision
+ 
+ 		Vec2i testi(2, 10);
+ 		testi = testi / Vec2i(1, 2);

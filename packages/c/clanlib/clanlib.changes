@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Sat Dec 19 02:58:43 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Update clanlib-math-tests.patch: make the tolerant compares fail on
+  NaN like the exact ones did, print the file and line of a failing
+  check, and details for the HalfFloat and tolerance checks
+
+-------------------------------------------------------------------
+Sat Dec 19 02:08:40 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Add clanlib-halffloat-negative.patch: HalfFloat decoded negative
+  values wrongly, e.g. -2 as -3.85e-34
+- Add clanlib-math-tests.patch and run Tests/Core/Math in %check:
+  add a HalfFloat test, fix building the tests on Linux, make a
+  failing test exit non-zero and avoid exact compares of inexact
+  floating point results, which failed on i586
+- Drop unused BuildRequires: libjpeg, libmikmod, libogg, libpng,
+  libvorbis, libxslt, sqlite3, zlib
+
+-------------------------------------------------------------------
 Mon Aug 10 17:31:56 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
 
 - clanlib-devel requires pkgconfig(xinerama). clanDisplay.pc names

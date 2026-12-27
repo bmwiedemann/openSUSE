@@ -25,6 +25,9 @@ License:        Zlib
 Group:          System/Libraries
 URL:            https://github.com/sphair/ClanLib
 Source:         %{URL}/archive/refs/tags/v%{version}.tar.gz#/ClanLib-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM https://github.com/sphair/ClanLib/pull/139
+Patch0:         clanlib-halffloat-negative.patch
+Patch1:         clanlib-math-tests.patch
 BuildRequires:  alsa-devel
 BuildRequires:  autoconf
 BuildRequires:  automake
@@ -35,16 +38,8 @@ BuildRequires:  fontconfig-devel
 BuildRequires:  freetype2-devel
 BuildRequires:  graphviz-gnome
 BuildRequires:  libXinerama-devel
-BuildRequires:  libjpeg-devel
-BuildRequires:  libmikmod-devel
-BuildRequires:  libogg-devel
-BuildRequires:  libpng-devel
 BuildRequires:  libtool
-BuildRequires:  libvorbis-devel
-BuildRequires:  libxslt
 BuildRequires:  pkgconfig
-BuildRequires:  sqlite3-devel
-BuildRequires:  zlib-devel
 BuildRequires:  pkgconfig(gl)
 BuildRequires:  pkgconfig(x11)
 %if 0%{?sle_version} >= 150500 && 0%{?sle_version} < 160000 && 0%{?is_opensuse}
@@ -92,7 +87,7 @@ BuildArch:      noarch
 ClanLib delivers a platform-independent interface for writing games.
 
 %prep
-%autosetup -n ClanLib-%{version}
+%autosetup -p1 -n ClanLib-%{version}
 
 %build
 %if 0%{?sle_version} >= 150500 && 0%{?sle_version} < 160000 && 0%{?is_opensuse}
@@ -118,6 +113,18 @@ cp -a Examples %{buildroot}%{_datadir}/doc/clanlib-%{clan_ver}
 %fdupes %{buildroot}%{_datadir}/doc
 
 find %{buildroot} -type f -name "*.la" -delete -print
+
+%check
+%if 0%{?sle_version} >= 150500 && 0%{?sle_version} < 160000 && 0%{?is_opensuse}
+export CXX="g++-12"
+%endif
+# Build the math tests against the libraries and headers in the buildroot
+export PKG_CONFIG_PATH=%{buildroot}%{_libdir}/pkgconfig
+export PKG_CONFIG_SYSROOT_DIR=%{buildroot}
+export CXXFLAGS="%{optflags}"
+%make_build -C Tests/Core/Math
+cd Tests/Core/Math
+LD_LIBRARY_PATH=%{buildroot}%{_libdir} ./test
 
 %post -p /sbin/ldconfig
 %postun -p /sbin/ldconfig
