@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Sun Dec 27 10:36:49 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 3.13.0:
+  * Add type argument to ``ConfigType`` subclass
+  * reno: Update master for unmaintained/2025.1
+  * Only inspect eventlet if it is already imported
+  * Do not generate bytecode in tests
+  * Use pyproject.toml to maintain coverage options
+  * typing: Tighten type annotations in priv_context
+  * typing: Propagate parameter types through entrypoint
+    decorator
+  * typing: Propagate return types through decorators
+  * pre-commit: Bump versions
+  * Declare Python 3.15 support
+  * Ensure recursive detection of package files
+  * Update master for stable/2026.2
+  * Remove duplicated optional dependencies from test
+    requirements
+
+-------------------------------------------------------------------
 Wed Aug  5 14:29:25 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 3.12.0:

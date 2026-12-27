@@ -17,7 +17,7 @@
 
 
 Name:           python-oslo.privsep
-Version:        3.12.0
+Version:        3.13.0
 Release:        0
 Summary:        OpenStack library for privilege separation
 License:        Apache-2.0
@@ -33,6 +33,7 @@ BuildRequires:  %{python_module oslo.i18n >= 3.15.3}
 BuildRequires:  %{python_module oslo.log >= 5.0.2}
 BuildRequires:  %{python_module oslo.utils >= 3.33.0}
 BuildRequires:  %{python_module oslotest}
+BuildRequires:  %{python_module pbr >= 6.1.1}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module stestr}
 BuildRequires:  %{python_module wheel}

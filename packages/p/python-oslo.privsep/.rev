@@ -396,4 +396,27 @@
   * Deprecate version module</comment>
     <requestid>1369782</requestid>
   </revision>
+  <revision rev="27" vrev="1">
+    <srcmd5>ae1c1fcd36160ed15ae2c4c54c94c2a0</srcmd5>
+    <version>3.13.0</version>
+    <time>1798404704</time>
+    <user>dimstar_suse</user>
+    <comment>- update to 3.13.0:
+  * Add type argument to ``ConfigType`` subclass
+  * reno: Update master for unmaintained/2025.1
+  * Only inspect eventlet if it is already imported
+  * Do not generate bytecode in tests
+  * Use pyproject.toml to maintain coverage options
+  * typing: Tighten type annotations in priv_context
+  * typing: Propagate parameter types through entrypoint
+    decorator
+  * typing: Propagate return types through decorators
+  * pre-commit: Bump versions
+  * Declare Python 3.15 support
+  * Ensure recursive detection of package files
+  * Update master for stable/2026.2
+  * Remove duplicated optional dependencies from test
+    requirements</comment>
+    <requestid>1408892</requestid>
+  </revision>
 </revisionlist>
