@@ -1,0 +1,500 @@
+From e33de6001b52080c618cd6e5315d69ec8618a712 Mon Sep 17 00:00:00 2001
+From: Neal Gompa <neal@gompa.dev>
+Date: Tue, 3 Dec 2024 19:44:15 -0500
+Subject: [PATCH] Rename flock to pg_flock to fix symbol conflict with Mesa
+
+This was causing crashes, so renaming the structure fixed the issue.
+
+[openSUSE: the global array is exported from the PIE executable as
+the dynamic symbol "flock" and interposes the libc function. Mesa's
+shader-cache thread calls flock() on its .tmp file and jumps into
+the array in .bss: SIGSEGV on startup whenever ~/.cache is writable.
+Upstream: https://github.com/mattdm/icebreaker/pull/17]
+---
+ benchmark.c |  18 ++---
+ intro.c     | 226 ++++++++++++++++++++++++++--------------------------
+ level.c     |  26 +++---
+ level.h     |   2 +-
+ 4 files changed, 136 insertions(+), 136 deletions(-)
+
+diff --git a/benchmark.c b/benchmark.c
+index f8e6bbe..1d84171 100644
+--- a/benchmark.c
++++ b/benchmark.c
+@@ -76,7 +76,7 @@ int benchmark(void)
+ 	char fpstext[20];
+ 	int done = false;
+ 	
+-	Penguin flock[MAXPENGUINS];
++	Penguin pg_flock[MAXPENGUINS];
+ 	Uint32 starttime, endtime, tmptime, framecount, tmpframecount;
+ 
+ 
+@@ -87,7 +87,7 @@ int benchmark(void)
+ 	
+ 	for (i=0;i<penguincount;i++)
+ 	{
+-		flock[i] = createpenguin();
++		pg_flock[i] = createpenguin();
+ 	}
+ 
+ 	framecount=0;
+@@ -124,17 +124,17 @@ int benchmark(void)
+ 		
+ 		for (i=0;i<penguincount;i+=2)
+ 		{
+-			soil(flock[i].geom); // mark the penguin's old position as dirty
+-			movepenguin(&flock[i]);
+-			soil(flock[i].geom); // mark the penguin's new position as dirty too (it will be soon...)
+-			savebehindpenguin(&flock[i]);
++			soil(pg_flock[i].geom); // mark the penguin's old position as dirty
++			movepenguin(&pg_flock[i]);
++			soil(pg_flock[i].geom); // mark the penguin's new position as dirty too (it will be soon...)
++			savebehindpenguin(&pg_flock[i]);
+ 		}
+ 
+ 		
+ 		// actually draw
+ 		for (i=0;i<penguincount;i+=2)
+ 		{
+-			drawpenguin(&flock[i]);
++			drawpenguin(&pg_flock[i]);
+ 		}
+ 		
+ 		// update screen
+@@ -142,7 +142,7 @@ int benchmark(void)
+ 
+ 		for (i=0;i<penguincount;i+=2)
+ 		{
+-			erasepenguin(&flock[i]);
++			erasepenguin(&pg_flock[i]);
+ 		}
+ 		
+ 		if (SDL_GetTicks() >= tmptime+1000)
+@@ -166,7 +166,7 @@ int benchmark(void)
+ 	while (penguincount)
+ 	{	
+ 		penguincount--;
+-		deletepenguin(&flock[penguincount]);
++		deletepenguin(&pg_flock[penguincount]);
+ 	}
+ 
+ 	return(false);
+diff --git a/intro.c b/intro.c
+index 92e31dd..bbadd07 100644
+--- a/intro.c
++++ b/intro.c
+@@ -112,7 +112,7 @@ int intro(void)
+ 	
+ 	int done = false;
+ 	
+-	Penguin flock[100];
++	Penguin pg_flock[100];
+ 	Penguin tux;
+ 	
+ 	SDL_Event event;
+@@ -259,144 +259,144 @@ int intro(void)
+ 		else if (letterstep==11)
+ 		{
+ 			//B
+-			flock[penguincount]=createpenguinxy(LXPOS(0),LYPOS(11)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(0),LYPOS(12)); penguincount++; 
+-			flock[penguincount]=createpenguinxy(LXPOS(0),LYPOS(13)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(0),LYPOS(14)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(0),LYPOS(15)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(0),LYPOS(16)); penguincount++;
+-
+-			flock[penguincount]=createpenguinxy(LXPOS(1),LYPOS(11)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(2),LYPOS(11)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(0),LYPOS(11)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(0),LYPOS(12)); penguincount++; 
++			pg_flock[penguincount]=createpenguinxy(LXPOS(0),LYPOS(13)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(0),LYPOS(14)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(0),LYPOS(15)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(0),LYPOS(16)); penguincount++;
++
++			pg_flock[penguincount]=createpenguinxy(LXPOS(1),LYPOS(11)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(2),LYPOS(11)); penguincount++;
+ 			
+-			flock[penguincount]=createpenguinxy(LXPOS(1),LYPOS(13)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(2),LYPOS(13)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(1),LYPOS(13)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(2),LYPOS(13)); penguincount++;
+ 			
+-			flock[penguincount]=createpenguinxy(LXPOS(1),LYPOS(16)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(2),LYPOS(16)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(1),LYPOS(16)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(2),LYPOS(16)); penguincount++;
+ 			
+-			flock[penguincount]=createpenguinxy(LXPOS(3),LYPOS(12)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(3),LYPOS(12)); penguincount++;
+ 			
+-			flock[penguincount]=createpenguinxy(LXPOS(3),LYPOS(14)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(3),LYPOS(15)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(3),LYPOS(14)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(3),LYPOS(15)); penguincount++;
+ 			
+ 			//R
+-			flock[penguincount]=createpenguinxy(LXPOS(5),LYPOS(11)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(5),LYPOS(12)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(5),LYPOS(13)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(5),LYPOS(14)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(5),LYPOS(15)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(5),LYPOS(16)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(5),LYPOS(11)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(5),LYPOS(12)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(5),LYPOS(13)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(5),LYPOS(14)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(5),LYPOS(15)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(5),LYPOS(16)); penguincount++;
+ 			
+-			flock[penguincount]=createpenguinxy(LXPOS(6),LYPOS(11)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(7),LYPOS(11)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(6),LYPOS(11)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(7),LYPOS(11)); penguincount++;
+ 			
+-			flock[penguincount]=createpenguinxy(LXPOS(6),LYPOS(13)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(7),LYPOS(13)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(6),LYPOS(13)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(7),LYPOS(13)); penguincount++;
+ 			
+-			flock[penguincount]=createpenguinxy(LXPOS(8),LYPOS(12)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(8),LYPOS(12)); penguincount++;
+ 			
+-			flock[penguincount]=createpenguinxy(LXPOS(8),LYPOS(14)); penguincount++;
+- 			flock[penguincount]=createpenguinxy(LXPOS(8),LYPOS(15)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(8),LYPOS(16)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(8),LYPOS(14)); penguincount++;
++ 			pg_flock[penguincount]=createpenguinxy(LXPOS(8),LYPOS(15)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(8),LYPOS(16)); penguincount++;
+ 			
+ 			//E
+-			flock[penguincount]=createpenguinxy(LXPOS(10),LYPOS(11)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(10),LYPOS(12)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(10),LYPOS(13)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(10),LYPOS(14)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(10),LYPOS(15)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(10),LYPOS(16)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(10),LYPOS(11)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(10),LYPOS(12)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(10),LYPOS(13)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(10),LYPOS(14)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(10),LYPOS(15)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(10),LYPOS(16)); penguincount++;
+ 			
+-			flock[penguincount]=createpenguinxy(LXPOS(11),LYPOS(11)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(12),LYPOS(11)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(11),LYPOS(11)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(12),LYPOS(11)); penguincount++;
+ 			
+-			flock[penguincount]=createpenguinxy(LXPOS(11),LYPOS(13)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(12),LYPOS(13)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(11),LYPOS(13)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(12),LYPOS(13)); penguincount++;
+ 			
+-			flock[penguincount]=createpenguinxy(LXPOS(11),LYPOS(16)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(12),LYPOS(16)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(11),LYPOS(16)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(12),LYPOS(16)); penguincount++;
+ 			
+ 			//A
+-			flock[penguincount]=createpenguinxy(LXPOS(14),LYPOS(12)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(14),LYPOS(13)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(14),LYPOS(14)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(14),LYPOS(15)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(14),LYPOS(16)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(14),LYPOS(12)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(14),LYPOS(13)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(14),LYPOS(14)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(14),LYPOS(15)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(14),LYPOS(16)); penguincount++;
+ 			
+-			flock[penguincount]=createpenguinxy(LXPOS(17),LYPOS(12)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(17),LYPOS(13)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(17),LYPOS(14)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(17),LYPOS(15)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(17),LYPOS(16)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(17),LYPOS(12)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(17),LYPOS(13)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(17),LYPOS(14)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(17),LYPOS(15)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(17),LYPOS(16)); penguincount++;
+ 
+-			flock[penguincount]=createpenguinxy(LXPOS(15),LYPOS(11)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(16),LYPOS(11)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(15),LYPOS(11)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(16),LYPOS(11)); penguincount++;
+ 
+-			flock[penguincount]=createpenguinxy(LXPOS(15),LYPOS(13)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(16),LYPOS(13)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(15),LYPOS(13)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(16),LYPOS(13)); penguincount++;
+ 
+ 			//K
+-			flock[penguincount]=createpenguinxy(LXPOS(19),LYPOS(11)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(19),LYPOS(12)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(19),LYPOS(13)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(19),LYPOS(14)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(19),LYPOS(15)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(19),LYPOS(16)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(19),LYPOS(11)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(19),LYPOS(12)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(19),LYPOS(13)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(19),LYPOS(14)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(19),LYPOS(15)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(19),LYPOS(16)); penguincount++;
+ 			
+-			flock[penguincount]=createpenguinxy(LXPOS(20),LYPOS(13)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(21),LYPOS(12)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(22),LYPOS(11)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(20),LYPOS(13)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(21),LYPOS(12)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(22),LYPOS(11)); penguincount++;
+ 			
+-			flock[penguincount]=createpenguinxy(LXPOS(21),LYPOS(14)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(22),LYPOS(15)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(22),LYPOS(16)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(21),LYPOS(14)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(22),LYPOS(15)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(22),LYPOS(16)); penguincount++;
+ 
+ 			//E
+-			flock[penguincount]=createpenguinxy(LXPOS(24),LYPOS(11)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(24),LYPOS(12)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(24),LYPOS(13)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(24),LYPOS(14)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(24),LYPOS(15)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(24),LYPOS(16)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(24),LYPOS(11)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(24),LYPOS(12)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(24),LYPOS(13)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(24),LYPOS(14)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(24),LYPOS(15)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(24),LYPOS(16)); penguincount++;
+ 			
+-			flock[penguincount]=createpenguinxy(LXPOS(25),LYPOS(11)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(26),LYPOS(11)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(25),LYPOS(11)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(26),LYPOS(11)); penguincount++;
+ 			
+-			flock[penguincount]=createpenguinxy(LXPOS(25),LYPOS(13)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(26),LYPOS(13)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(25),LYPOS(13)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(26),LYPOS(13)); penguincount++;
+ 			
+-			flock[penguincount]=createpenguinxy(LXPOS(25),LYPOS(16)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(26),LYPOS(16)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(25),LYPOS(16)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(26),LYPOS(16)); penguincount++;
+ 
+ 			//R
+-			flock[penguincount]=createpenguinxy(LXPOS(28),LYPOS(11)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(28),LYPOS(12)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(28),LYPOS(13)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(28),LYPOS(14)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(28),LYPOS(15)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(28),LYPOS(16)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(28),LYPOS(11)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(28),LYPOS(12)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(28),LYPOS(13)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(28),LYPOS(14)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(28),LYPOS(15)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(28),LYPOS(16)); penguincount++;
+ 			
+-			flock[penguincount]=createpenguinxy(LXPOS(29),LYPOS(11)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(30),LYPOS(11)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(29),LYPOS(11)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(30),LYPOS(11)); penguincount++;
+ 			
+-			flock[penguincount]=createpenguinxy(LXPOS(29),LYPOS(13)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(30),LYPOS(13)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(29),LYPOS(13)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(30),LYPOS(13)); penguincount++;
+ 			
+-			flock[penguincount]=createpenguinxy(LXPOS(31),LYPOS(12)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(31),LYPOS(12)); penguincount++;
+ 			
+-			flock[penguincount]=createpenguinxy(LXPOS(31),LYPOS(14)); penguincount++;
+- 			flock[penguincount]=createpenguinxy(LXPOS(31),LYPOS(15)); penguincount++;
+-			flock[penguincount]=createpenguinxy(LXPOS(31),LYPOS(16)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(31),LYPOS(14)); penguincount++;
++ 			pg_flock[penguincount]=createpenguinxy(LXPOS(31),LYPOS(15)); penguincount++;
++			pg_flock[penguincount]=createpenguinxy(LXPOS(31),LYPOS(16)); penguincount++;
+ 
+ 			if (penguincount>=MAXPENGUINS) { fprintf(stderr,"Too many penguins!\n"); }
+ 
+ 			for (i=0;i<penguincount;i++)
+ 			{
+-				savebehindpenguin(&flock[i]);
+-				markgrid(flock[i].geom.x,flock[i].geom.y,BLOCKWIDTH,BLOCKHEIGHT,'*');	
+-				drawpenguin(&flock[i]);
+-				soil(flock[i].geom);
++				savebehindpenguin(&pg_flock[i]);
++				markgrid(pg_flock[i].geom.x,pg_flock[i].geom.y,BLOCKWIDTH,BLOCKHEIGHT,'*');	
++				drawpenguin(&pg_flock[i]);
++				soil(pg_flock[i].geom);
+ 			}
+ 			
+ 			
+@@ -411,9 +411,9 @@ int intro(void)
+ 			frozen=false;
+ 			for (i=0;i<penguincount;i++)
+ 			{
+-				markgrid(flock[i].geom.x,flock[i].geom.y,BLOCKWIDTH,BLOCKHEIGHT,' ');
+-				erasepenguin(&flock[i]);
+-				soil(flock[i].geom);
++				markgrid(pg_flock[i].geom.x,pg_flock[i].geom.y,BLOCKWIDTH,BLOCKHEIGHT,' ');
++				erasepenguin(&pg_flock[i]);
++				soil(pg_flock[i].geom);
+ 			}
+ 			letterstep++;
+ 			setcursor(CURSORCLICK);
+@@ -427,10 +427,10 @@ int intro(void)
+ 			if (penguincount)
+ 			{
+ 				penguincount--;
+-				markgrid(flock[penguincount].geom.x,flock[penguincount].geom.y,BLOCKWIDTH,BLOCKHEIGHT,' ');
+-				erasepenguin(&flock[penguincount]);
+-				soil(flock[penguincount].geom);
+-				deletepenguin(&flock[penguincount]);
++				markgrid(pg_flock[penguincount].geom.x,pg_flock[penguincount].geom.y,BLOCKWIDTH,BLOCKHEIGHT,' ');
++				erasepenguin(&pg_flock[penguincount]);
++				soil(pg_flock[penguincount].geom);
++				deletepenguin(&pg_flock[penguincount]);
+ 			}
+ 			else
+ 			{
+@@ -519,10 +519,10 @@ int intro(void)
+ 		{
+ 			for (i=0;i<penguincount;i+=2)
+ 			{
+-				soil(flock[i].geom); // mark the penguin's old position as dirty
+-				movepenguin(&flock[i]);
+-				soil(flock[i].geom); // mark the penguin's new position as dirty too (it will be soon...)
+-				savebehindpenguin(&flock[i]);
++				soil(pg_flock[i].geom); // mark the penguin's old position as dirty
++				movepenguin(&pg_flock[i]);
++				soil(pg_flock[i].geom); // mark the penguin's new position as dirty too (it will be soon...)
++				savebehindpenguin(&pg_flock[i]);
+ 			}
+ 		}
+ 		soil(tux.geom); // mark the penguin's old position as dirty
+@@ -535,7 +535,7 @@ int intro(void)
+ 		{
+ 			for (i=0;i<penguincount;i+=2)
+ 			{
+-				drawpenguin(&flock[i]);
++				drawpenguin(&pg_flock[i]);
+ 			}
+ 		}
+ 		drawpenguin(&tux);
+@@ -548,7 +548,7 @@ int intro(void)
+ 		{
+ 			for (i=0;i<penguincount;i+=2)
+ 			{
+-				erasepenguin(&flock[i]);
++				erasepenguin(&pg_flock[i]);
+ 			}
+ 		}
+ 		erasepenguin(&tux);
+@@ -562,7 +562,7 @@ int intro(void)
+ 	while (penguincount)
+ 	{	
+ 		penguincount--;
+-		deletepenguin(&flock[penguincount]);
++		deletepenguin(&pg_flock[penguincount]);
+ 	}
+ 	deletepenguin(&tux);
+ 
+diff --git a/level.c b/level.c
+index 38a2aa1..58f02c0 100644
+--- a/level.c
++++ b/level.c
+@@ -49,7 +49,7 @@ Line line1;
+ Line line2;
+ 
+ // fix -- good candidate for dynamic memory allocation
+-Penguin flock[MAXPENGUINS];
++Penguin pg_flock[MAXPENGUINS];
+ int penguincount=0;
+ 
+ static int lives=0;
+@@ -175,7 +175,7 @@ LevelExitType playlevel(int level, long oldscore, ScoreSheet * levelscore)
+ 
+ 	for (i=0;i<penguincount;i++)
+ 	{
+-		flock[i] = createpenguin();
++		pg_flock[i] = createpenguin();
+ 	}
+ 
+ 	updatestatuslives(lives);
+@@ -528,18 +528,18 @@ LevelExitType playlevel(int level, long oldscore, ScoreSheet * levelscore)
+ 		for (i=0;i<penguincount;i++)
+ 		{
+ 			
+-			soil(flock[i].geom); // mark the penguin's old position as dirty
+-			movepenguin(&flock[i]);
++			soil(pg_flock[i].geom); // mark the penguin's old position as dirty
++			movepenguin(&pg_flock[i]);
+ 		
+-			soil(flock[i].geom); // mark the penguin's new position as dirty too (it will be soon...)
+-			savebehindpenguin(&flock[i]);
++			soil(pg_flock[i].geom); // mark the penguin's new position as dirty too (it will be soon...)
++			savebehindpenguin(&pg_flock[i]);
+ 		}
+ 		
+ 
+ 		// actually draw
+ 		for (i=0;i<penguincount;i++)
+ 		{
+-			drawpenguin(&flock[i]);
++			drawpenguin(&pg_flock[i]);
+ 		}
+ 
+ 		if (domenuflag)
+@@ -595,7 +595,7 @@ LevelExitType playlevel(int level, long oldscore, ScoreSheet * levelscore)
+ 		// clear for next update
+ 		for (i=0;i<penguincount;i++)
+ 		{
+-			erasepenguin(&flock[i]);
++			erasepenguin(&pg_flock[i]);
+ 		}
+ 		
+ 		if (lives<=0) // game over
+@@ -632,8 +632,8 @@ LevelExitType playlevel(int level, long oldscore, ScoreSheet * levelscore)
+ 	// and then erase them so we don't leak surfaces.
+ 	for (i=0;i<penguincount;i++)
+ 	{
+-		drawpenguin(&flock[i]);
+-		deletepenguin(&flock[i]);
++		drawpenguin(&pg_flock[i]);
++		deletepenguin(&pg_flock[i]);
+ 	}
+ 
+ 	clean();
+@@ -662,9 +662,9 @@ void redrawwholelevel()
+ 	
+ 	for (i=0;i<penguincount;i++)
+ 	{
+-		resetpenguinimage(&flock[i]);
+-		savebehindpenguin(&flock[i]);
+-		drawpenguin(&flock[i]);
++		resetpenguinimage(&pg_flock[i]);
++		savebehindpenguin(&pg_flock[i]);
++		drawpenguin(&pg_flock[i]);
+ 	}
+ 
+ }
+diff --git a/level.h b/level.h
+index f36ed05..a839c29 100644
+--- a/level.h
++++ b/level.h
+@@ -44,7 +44,7 @@ extern int checkiflevelatstart(void);
+ // FIX -- these shouldn't need to be globals
+ extern Line line1;
+ extern Line line2;
+-extern Penguin flock[MAXPENGUINS];
++extern Penguin pg_flock[MAXPENGUINS];
+ extern int penguincount;
+ 
+ 

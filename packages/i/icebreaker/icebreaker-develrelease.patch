@@ -1,0 +1,37 @@
+From: openSUSE games maintainers
+Subject: [PATCH] intro: show the beta disclaimer only for development releases
+
+icebreaker.h always defines DEVELRELEASE, to VERMINOR & 1, and the
+other users test it with #if. intro.c tested it with #ifdef, so the
+title screen of every stable release said "This is a development
+(beta) release meant for bug-testing only".
+---
+--- a/intro.c
++++ b/intro.c
+@@ -106,7 +106,7 @@
+ 
+ 	SDL_Rect labelrect;
+ 	SDL_Rect scrollrect;
+-#ifdef DEVELRELEASE
++#if DEVELRELEASE
+ 	SDL_Rect develdisclaimerrect;
+ #endif
+ 	
+@@ -121,7 +121,7 @@
+ 
+ 	setupintro();
+ 	
+-#ifdef DEVELRELEASE
++#if DEVELRELEASE
+ 	develdisclaimerrect.x=BORDERLEFT-3;
+ 	develdisclaimerrect.y=MARGINTOP+PLAYHEIGHT+CHARHEIGHT*2;
+ 	develdisclaimerrect.h=CHARHEIGHT*3;
+@@ -143,7 +143,7 @@
+ 	puttext(labelrect.x,labelrect.y,2,color.normaltext,"HIGH SCORES:");
+ 	soil(labelrect);
+ 
+-#ifdef DEVELRELEASE
++#if DEVELRELEASE
+ 	puttext(develdisclaimerrect.x,develdisclaimerrect.y,1,color.copyrighttext,"This is a development (beta) release meant for bug-testing only. Please check");
+ 	puttext(develdisclaimerrect.x+3,develdisclaimerrect.y+CHARHEIGHT*1.5,1,color.copyrighttext,"<http://www.mattdm.org/icebreaker/> for the latest stable release. Thanks!");
+ 	soil(develdisclaimerrect);

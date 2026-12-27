@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sun Dec 20 17:16:08 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Add upstream patches:
+  * icebreaker-rename-flock.patch: fix crash on startup when
+    Mesa's shader cache calls flock()
+  * icebreaker-string-overflow.patch: fix build without LTO
+    (riscv64), from upstream 2.2.2
+  * icebreaker-desktop-categories.patch: list in the games menu
+- Add icebreaker-develrelease.patch: drop the beta notice from the
+  title screen
+
+-------------------------------------------------------------------
 Thu Feb 22 13:40:57 UTC 2024 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Use %autosetup macro. Allows to eliminate the usage of deprecated

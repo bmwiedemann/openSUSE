@@ -1,0 +1,88 @@
+From: Matthew Miller <mattdm@mattdm.org>
+Date: Thu, 13 Jul 2023 16:15:51 -0400
+Subject: [PATCH] Size string buffers for the largest values they can hold
+
+windowtitle had no room for a 10-digit level number plus sign, and
+loadfilebuf could not hold DATAPREFIX plus a 255-byte theme value.
+gcc reports both with -Wformat-truncation, which upstream's -Werror
+turns into a build failure wherever LTO does not defer the warning
+(riscv64).
+
+Upstream commits 019dcf9f6e68 and 2fb5e9072ffc, part of the 2.2.2
+version bump, which was not released as a tarball on mattdm.org.
+---
+--- a/icebreaker.c
++++ b/icebreaker.c
+@@ -163,7 +163,7 @@
+ 	int level=0;
+ 	ScoreSheet levelscore;
+ 	long totalscore=0;
+-	char windowtitle[38];
++	char windowtitle[39];
+ 	LevelExitType levelresult;
+ 	int newuser=false;
+ 	int rc=0;
+@@ -206,13 +206,13 @@
+ 		switch (options.difficulty)
+ 		{
+ 			case NORMAL:
+-				snprintf(windowtitle,38,"IceBreaker -- Level %d",level);
++				snprintf(windowtitle,39,"IceBreaker -- Level %d",level);
+ 			break;
+ 			case HARD:
+-				snprintf(windowtitle,38,"IceBreaker -- Level %d (Hard)",level);
++				snprintf(windowtitle,39,"IceBreaker -- Level %d (Hard)",level);
+ 			break;
+ 			case EASY:
+-				snprintf(windowtitle,38,"IceBreaker -- Level %d (Easy)",level);
++				snprintf(windowtitle,39,"IceBreaker -- Level %d (Easy)",level);
+ 			break;
+ 		}			
+ 		drawtitlebar(windowtitle);
+--- a/themes.c
++++ b/themes.c
+@@ -147,7 +147,7 @@
+ 	char themefilename[256]; // fix -- use defined OS constant (here and throughout this function)
+ 	char optbuf[21];
+ 	char valbuf[256];
+-	char loadfilebuf[256];
++	char loadfilebuf[512];
+ 	int r,g,b;
+ 	ThemeColorsType foundcolor;
+ 	
+@@ -338,7 +338,7 @@
+ 						               "We'll try to load it anyway, but don't be surpised if there's a problem.\n"
+ 						               "(Filename is %s)\n",themename,valbuf);
+ 					}
+-					snprintf(loadfilebuf, 256,"%s/%s",DATAPREFIX,valbuf);
++					snprintf(loadfilebuf, 512,"%s/%s",DATAPREFIX,valbuf);
+ 					spriteimage=loadsprite(themename,loadfilebuf);
+ 				}
+ 				else if (!strcmp(optbuf,"spritemirrorbitmap"))
+@@ -349,7 +349,7 @@
+ 						               "We'll try to load it anyway, but don't be surpised if there's a problem.\n"
+ 						               "(Filename is %s)\n",themename,valbuf);
+ 					}
+-					snprintf(loadfilebuf, 256,"%s/%s",DATAPREFIX,valbuf);
++					snprintf(loadfilebuf, 512,"%s/%s",DATAPREFIX,valbuf);
+ 					spritemirrorimage=loadsprite(themename,loadfilebuf);
+ 				}
+ 				else if (!strcmp(optbuf,"soundouch"))
+@@ -360,7 +360,7 @@
+ 						               "We'll try to load it anyway, but don't be surpised if there's a problem.\n"
+ 						               "(Filename is %s)\n",themename,valbuf);
+ 					}
+-					snprintf(loadfilebuf, 256,"%s/%s",DATAPREFIX,valbuf);
++					snprintf(loadfilebuf, 512,"%s/%s",DATAPREFIX,valbuf);
+ 					loadsounds(themename,loadfilebuf,NULL);
+ 				}
+ 				else if (!strcmp(optbuf,"soundcrash"))
+@@ -371,7 +371,7 @@
+ 						               "We'll try to load it anyway, but don't be surpised if there's a problem.\n"
+ 						               "(Filename is %s)\n",themename,valbuf);
+ 					}
+-					snprintf(loadfilebuf, 256,"%s/%s",DATAPREFIX,valbuf);
++					snprintf(loadfilebuf, 512,"%s/%s",DATAPREFIX,valbuf);
+ 					loadsounds(themename,NULL,loadfilebuf);
+ 				}
+ 			}

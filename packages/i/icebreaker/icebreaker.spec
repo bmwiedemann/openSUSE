@@ -26,6 +26,14 @@ URL:            http://www.mattdm.org/icebreaker/
 Source:         https://mattdm.org/icebreaker/2.2.x/icebreaker-%{version}.tar.xz
 # PATCH-FIX-OPENSUSE icebreaker-makefile-fix.patch - fixes unterminated call to function 'shell' in makefile for openSUSE Leap and use $(CC) instead hardcoded gcc
 Patch1:         icebreaker-makefile-fix.patch
+# PATCH-FIX-UPSTREAM icebreaker-rename-flock.patch -- crash when Mesa calls flock()
+Patch2:         icebreaker-rename-flock.patch
+# PATCH-FIX-UPSTREAM icebreaker-string-overflow.patch -- -Werror=format-truncation without LTO
+Patch3:         icebreaker-string-overflow.patch
+# PATCH-FIX-UPSTREAM icebreaker-desktop-categories.patch
+Patch4:         icebreaker-desktop-categories.patch
+# PATCH-FIX-UPSTREAM icebreaker-develrelease.patch -- no beta notice on stable releases -- https://github.com/mattdm/icebreaker/pull/20
+Patch5:         icebreaker-develrelease.patch
 BuildRequires:  desktop-file-utils
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(SDL_mixer)
