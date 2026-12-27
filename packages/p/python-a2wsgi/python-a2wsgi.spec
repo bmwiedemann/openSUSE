@@ -16,8 +16,9 @@
 #
 
 
+%{?sle15_python_module_pythons}
 Name:           python-a2wsgi
-Version:        1.10.10
+Version:        1.10.11
 Release:        0
 Summary:        Convert WSGI app to ASGI app or ASGI app to WSGI app
 License:        Apache-2.0
