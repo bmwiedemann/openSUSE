@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Sun Dec 27 05:35:32 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.9.134:
+  * New-language receiver resolution: Scala, Ruby and Zig
+    member calls bind by receiver type/class, not name
+    alone; untyped or ambiguous receivers emit no edge
+  * Rust chained field receivers resolve through their
+    return type; Dart function-body statements are no
+    longer scanned as declarations
+  * OCaml ids qualified by enclosing module; PowerShell
+    function script:Foo named Foo so bare calls resolve
+  * Incremental/watch: bare JS/TS calls no longer bind to
+    same-file class methods; JS/TS edges kept through
+    inline export aliases, duplicate basenames and
+    module-level anonymous closures
+  * File node label, cluster external stubs and queued
+    watch requests fixed on incremental rebuilds
+  * AST cache schema 71 to 72: Scala/Ruby/Zig/Dart/
+    OCaml/PowerShell/Rust and cached Astro inputs
+    re-extract on upgrade
+
+-------------------------------------------------------------------
 Thu Dec 24 05:38:46 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.9.133:
