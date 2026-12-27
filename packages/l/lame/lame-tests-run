@@ -1,0 +1,43 @@
+#!/bin/sh
+# Run the upstream LAME encoder test against the installed lame binary.
+# It encodes the bundled testcase.wav and compares the result with the
+# reference testcase.mp3 shipped by upstream, the same check `make test`
+# performs in the build tree.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+lame="@BINDIR@/lame"
+
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/lame-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+cp "$here/testcase.wav" "$here/testcase.mp3" "$work/" || exit 1
+
+LC_ALL=C
+export LC_ALL
+
+pass=0
+fail=0
+skip=0
+
+if "$lame" --nores "$work/testcase.wav" "$work/testcase.new.mp3" >"$work/encode.log" 2>&1; then
+    if cmp -s "$work/testcase.new.mp3" "$work/testcase.mp3"; then
+        pass=$((pass + 1))
+        echo "pass encode"
+    else
+        fail=$((fail + 1))
+        echo "FAIL encode (encoded output differs from testcase.mp3)"
+        sed 's/^/    /' "$work/encode.log"
+    fi
+else
+    fail=$((fail + 1))
+    echo "FAIL encode (lame exited non-zero)"
+    sed 's/^/    /' "$work/encode.log"
+fi
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+
+if [ "$fail" -ne 0 ] || [ "$pass" -eq 0 ]; then
+    exit 1
+fi
+exit 0

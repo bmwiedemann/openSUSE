@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec 23 12:51:11 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the lame-tests subpackage with the upstream encoder test.
+  Run /usr/libexec/lame-tests/run to encode bundled testcase.wav
+  with the installed lame and compare against the reference MP3.
+
+-------------------------------------------------------------------
 Sat Oct 17 17:09:20 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 4.0 (libmp3lame soname unchanged, still .so.0):

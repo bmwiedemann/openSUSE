@@ -25,6 +25,7 @@ Summary:        The LAME MP3 encoder
 License:        LGPL-2.0-or-later
 URL:            https://lame.sourceforge.net/
 Source:         http://prdownloads.sourceforge.net/lame/lame-%{version}.tar.gz
+Source1:        lame-tests-run
 Source99:       lame-rpmlintrc
 Source1000:     baselibs.conf
 Patch1:         lame-field-width-fix.patch
@@ -84,6 +85,20 @@ tests.
 
 This package includes "mp3rtp", an MP3 encoder with RTP streaming of the output.
 
+%package tests
+Summary:        Upstream testsuite for the LAME MP3 encoder
+Requires:       %{name} = %{version}-%{release}
+Requires:       coreutils
+Requires:       diffutils
+Requires:       sed
+BuildArch:      noarch
+
+%description tests
+Upstream test for the LAME MP3 encoder. It encodes the bundled
+testcase.wav with the installed lame binary and compares the result with
+the reference MP3. Run /usr/libexec/lame-tests/run to check the installed
+package.
+
 %prep
 %autosetup -p1
 
@@ -118,6 +133,16 @@ for f in ChangeLog README TODO USAGE; do
     install -m0644 "$f" "%{buildroot}%{_defaultdocdir}/%{name}/"
 done
 
+# upstream test: encode testcase.wav and compare against testcase.mp3
+install -d %{buildroot}%{_libexecdir}/lame-tests
+install -m0644 testcase.wav testcase.mp3 %{buildroot}%{_libexecdir}/lame-tests/
+install -m0755 %{SOURCE1} %{buildroot}%{_libexecdir}/lame-tests/run
+grep -q '^lame="@BINDIR@/lame"$' %{buildroot}%{_libexecdir}/lame-tests/run || \
+    { echo "lame path placeholder not found in run" >&2; exit 1; }
+sed -i 's|@BINDIR@|%{_bindir}|' %{buildroot}%{_libexecdir}/lame-tests/run
+grep -q '@BINDIR@' %{buildroot}%{_libexecdir}/lame-tests/run && \
+    { echo "lame path placeholder left in run" >&2; exit 1; }
+
 %post   -n libmp3lame%{sover} -p /sbin/ldconfig
 %postun -n libmp3lame%{sover} -p /sbin/ldconfig
 
@@ -141,5 +166,8 @@ done
 
 %files mp3rtp
 %{_bindir}/mp3rtp
+
+%files tests
+%{_libexecdir}/lame-tests/
 
 %changelog
