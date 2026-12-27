@@ -17,7 +17,7 @@
 
 
 Name:           nimbra
-Version:        0.1.80
+Version:        0.1.83
 Release:        0
 Summary:        A calm, fast native email client
 # Legal-Review-Notice: Nimbra itself is GPL-3.0-or-later, but the binaries
@@ -45,14 +45,17 @@ Source1:        vendor.tar.zst
 # Source-Binary-Exception: vendor.tar.zst:vendor/wit-bindgen-*/src/rt/*.o -- other-platform: wasm32 relocatable objects unused on Linux
 # Source-Binary-Exception: vendor.tar.zst:vendor/wit-bindgen-*/wasi-cli@0.2.0.wasm -- other-platform: wasm32 doc-example module unused on Linux
 # Source-Binary-Exception: vendor.tar.zst:vendor/wry-*/examples/custom_protocol/wasm.wasm -- other-platform: wasm32 example asset unused on Linux
-# The six GPUI crates Nimbra patches, unpacked to third_party/gpui in %%prep
-# (the offline equivalent of scripts/gpui-patch.sh sync).
+# The eight crates Nimbra patches (six GPUI 0.3.0 plus accesskit_unix
+# 0.22.1 and accesskit_atspi_common 0.19.1), unpacked to third_party/gpui
+# in %%prep (the offline equivalent of scripts/gpui-patch.sh sync).
 Source2:        https://static.crates.io/crates/gpui/gpui-0.3.0.crate
 Source3:        https://static.crates.io/crates/gpui_platform_apple/gpui_platform_apple-0.3.0.crate
 Source4:        https://static.crates.io/crates/gpui_platform_linux/gpui_platform_linux-0.3.0.crate
 Source5:        https://static.crates.io/crates/gpui_platform_macos/gpui_platform_macos-0.3.0.crate
 Source6:        https://static.crates.io/crates/gpui_platform_windows/gpui_platform_windows-0.3.0.crate
 Source7:        https://static.crates.io/crates/gpui_renderer_d3d11/gpui_renderer_d3d11-0.3.0.crate
+Source8:        https://static.crates.io/crates/accesskit_unix/accesskit_unix-0.22.1.crate
+Source9:        https://static.crates.io/crates/accesskit_atspi_common/accesskit_atspi_common-0.19.1.crate
 # PATCH-FIX-OPENSUSE gpui.patch pluskalm@suse.com -- apply Nimbra's GPUI patch to the vendored crates in %%prep
 Patch0:         gpui.patch
 BuildRequires:  cargo-packaging
@@ -100,12 +103,12 @@ one key.
 
 %prep
 %setup -q -n desktop-%{version} -a 1
-# Assemble third_party/gpui from the six pristine crates, as gpui-patch.sh sync does.
+# Assemble third_party/gpui from the eight pristine crates, as gpui-patch.sh sync does.
 mkdir -p third_party/gpui
-for entry in "gpui %{SOURCE2}" "gpui_platform_apple %{SOURCE3}" "gpui_platform_linux %{SOURCE4}" "gpui_platform_macos %{SOURCE5}" "gpui_platform_windows %{SOURCE6}" "gpui_renderer_d3d11 %{SOURCE7}"; do
+for entry in "gpui 0.3.0 %{SOURCE2}" "gpui_platform_apple 0.3.0 %{SOURCE3}" "gpui_platform_linux 0.3.0 %{SOURCE4}" "gpui_platform_macos 0.3.0 %{SOURCE5}" "gpui_platform_windows 0.3.0 %{SOURCE6}" "gpui_renderer_d3d11 0.3.0 %{SOURCE7}" "accesskit_unix 0.22.1 %{SOURCE8}" "accesskit_atspi_common 0.19.1 %{SOURCE9}"; do
   set -- $entry
-  tar -xzf "$2" -C third_party/gpui
-  mv "third_party/gpui/$1-0.3.0" "third_party/gpui/$1"
+  tar -xzf "$3" -C third_party/gpui
+  mv "third_party/gpui/$1-$2" "third_party/gpui/$1"
   rm -f "third_party/gpui/$1/.cargo_vcs_info.json"
 done
 %patch -P 0 -p1
@@ -135,10 +138,15 @@ done
 
 %check
 export CARGO_NET_OFFLINE=true
-# The test binary accumulates descriptors across ~1200 tests and hits
-# the worker's 1024 open-file limit (EMFILE) near the end of the run.
+# The suite accumulates descriptors and hits the 4096 hard limit after
+# ~1100 tests; run it in shards of 200 exact tests (fresh processes).
 ulimit -n "$(ulimit -Hn)"
-%{cargo_test}
+%cargo_test -- -- --list 2>/dev/null | sed -n 's/: test$//p' | sort -u > test-list.txt
+test -s test-list.txt
+ntests=$(wc -l < test-list.txt)
+for ((start = 1; start <= ntests; start += 200)); do
+  %cargo_test -- -- --exact $(sed -n "${start},$((start + 199))p" test-list.txt)
+done
 
 %files
 %license LICENSE assets/fonts/OFL-Geist.txt assets/fonts/OFL-InstrumentSerif.txt

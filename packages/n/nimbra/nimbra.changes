@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Wed Dec 23 06:44:53 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.83 (0.1.81, 0.1.82; nimbra-core
+  0.1.117): sign and encrypt mail with OpenPGP
+  (keys, fingerprints), and assistants know the
+  open or picked email.
+  * Screen readers and the keyboard reach every
+    screen; drafts say so in the list, plain-text
+    addresses are links, Snooze times can be typed,
+    Always Bcc and manual JMAP setup.
+  * Fixes: account setup no longer sends the
+    password to another organisation's server,
+    signed mail shows only its own headers, mail
+    made ready ahead loads no remote images, and
+    mail is kept if its database cannot open.
+  * Emails show on Linux PCs with an NVIDIA card;
+    long lists, search and bulk archiving faster.
+  * Regenerate vendor.tar.zst for nimbra-core
+    0.1.117, keeping the freetype2 unbundle; update
+    gpui.patch (accessibility, AT-SPI embedding);
+    run %check in shards of 200 tests (the whole
+    suite exhausts the open-file limit).
+
+-------------------------------------------------------------------
 Tue Dec 22 06:44:44 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.80 (nimbra-core 0.1.108): pick the

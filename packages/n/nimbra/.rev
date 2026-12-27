@@ -45,4 +45,12 @@
 - Upstream strip/fat-LTO profile disabled: fat LTO OOMs a 16G worker, DWARF kept for debuginfo.</comment>
     <requestid>1407986</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>c82035903eaab95954eb14cc26012508</srcmd5>
+    <version>0.1.83</version>
+    <time>1798404600</time>
+    <user>dimstar_suse</user>
+    <comment>Update nimbra to 0.1.83: nimbra-core 0.1.117, OpenPGP sign/encrypt, screen-reader accessibility, assistant context.</comment>
+    <requestid>1408793</requestid>
+  </revision>
 </revisionlist>
