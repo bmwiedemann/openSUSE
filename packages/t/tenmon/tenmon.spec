@@ -21,7 +21,7 @@
 %endif
 
 Name:           tenmon
-Version:        20261023
+Version:        20261222
 Release:        0
 Summary:        FITS and XISF image viewer, converter and indexer
 License:        GPL-3.0-or-later
@@ -29,8 +29,6 @@ URL:            https://gitea.nouspiro.space/nou/tenmon/
 Source:         https://gitea.nouspiro.space/nou/tenmon/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 # PATCH-FIX-UPSTREAM
 Patch0:         fix-cmakelists.patch
-# PATCH-FIX-UPSTREAM
-Patch1:         fix-libxisf-include.patch
 BuildRequires:  gcc%{?force_gcc_version}-c++ >= 12
 BuildRequires:  libXISF-devel >= 0.2.14+git1.fa35ae2
 BuildRequires:  libzstd-devel

@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Sun Dec 27 10:41:39 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to 20261222:
+  * Add star matching and object identification and FITS
+    conversion scripts
+  * Draw objects as ellipses according to their axes
+  * Convert 32 bit unsigned integer and 64 bit float images
+  * Move and copy within Tenmon now also update the index, and
+    fix a database lock with two running instances
+  * Faster loading of XISF and RAW images
+  * Fix memory access violations, crashes and long or UTF-8
+    path handling
+  * Fix statistics calculation and several conversion bugs
+  * Add Czech translation, Portuguese help
+- Drop fix-libxisf-include.patch, no longer needed
+
+-------------------------------------------------------------------
 Wed Oct 28 08:04:44 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
 
 - Require libXISF >= 0.2.14+git1.fa35ae2 (XISFModify::removeProperty
