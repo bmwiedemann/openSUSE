@@ -1,4 +1,59 @@
 -------------------------------------------------------------------
+Wed Dec 23 22:04:19 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- update to 17.0.5:
+  - Security bug fixes
+    - PR: fix: don't allow non-branch references to be used as a PR
+      base. Pull request creation did not protect against
+      unexpected git references being used as a base branch during
+      their creation. As the contents of pull requests are exposed
+      in the base repository, and future pull requests could
+      exploit their presence as a base branch, it was possible to
+      execute an attacker-supplied workflow with a
+      pull_request_target event, which provided an arbitrary
+      workflow with access to repository secrets. Pull requests now
+      validate that their base branch is a named branch that has
+      been created in the base repository, an action that only a
+      user with repo write access can perform.
+    - PR: fix: prevent unexpected writes inside temp dir during
+      repo initialization. A recent security patch in Forgejo
+      v15.0.14 and v17.0.4 prevented a remote code execution attack
+      against Forgejo by blocking unexpected writes outside of a
+      temp dir during repo initialization, which could be exploited
+      with a race condition to cause execution of user-supplied
+      code during repo creation. An additional exploitation path
+      with writes inside the repository was discovered as well.
+      Writes are now done with a guarantee that they do not write
+      through unexpected symlinks during repo initialization.
+    - PR: fix: issue search from anonymous users leaks issues in
+      public repos with private owners. A similar issue was
+      addressed in Forgejo's last security release, but an
+      implementation error was made and only the DB issue indexer
+      was fixed. The bleve, elasticsearch, and meilisearch indexers
+      are corrected with the same fix. Note: a rebuild of the issue
+      index is required for the change to be effective. System
+      administrators using these indexers should execute the
+      "Rebuild issue indexer" job in the Forgejo admin cron task
+      panel.
+    - PR: fix: don't confuse existing SSH public keys for
+      principals. Forgejo stores user SSH keys, repository SSH
+      deploy keys, and SSH principals in the same database table.
+      Because of missing filtering in table searches, when a
+      trusted certificate authority (CA) is configured it was
+      possible for the CA to be misused to sign a public key as a
+      principal and allow SSH access to an unexpected user account.
+      Filtering searches for principals have been fixed to avoid
+      the potential risk. SSH principals would have to be signed by
+      the trusted CA for this vulnerability to be exploited, which
+      would indicate an existing security compromise outside of
+      Forgejo's control.
+  - Included for completeness but not user-facing (chores, etc.)
+    - PR (backported): chore(ci): fix test-unit mldsa44-ed25519
+      failures in testing-integration.yml
+    - PR (backported): chore(ci): fix test-mariadb v10.6 testing in
+      testing-integration.yml
+
+-------------------------------------------------------------------
 Thu Dec 17 20:26:21 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - update to 17.0.4:
