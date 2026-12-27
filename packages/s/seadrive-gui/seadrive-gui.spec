@@ -18,7 +18,7 @@
 
 
 Name:           seadrive-gui
-Version:        3.0.28
+Version:        3.0.29
 Release:        0
 Summary:        GUI part of seafile drive
 License:        GPL-3.0-only

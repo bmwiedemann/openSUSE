@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Sun Dec 27 16:30:51 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to 3.0.29:
+  * Fix local network connections (#529)
+  * Add confirmation before quitting (#528)
+  * Support thumbnails for more file extensions (#530)
+  * Improve the speed of fetching thumbnails (#527)
+  * Update i18n and fix translations (#532, #533)
+
+-------------------------------------------------------------------
 Thu Dec  3 19:40:47 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
 
 - Update to 3.0.28:
