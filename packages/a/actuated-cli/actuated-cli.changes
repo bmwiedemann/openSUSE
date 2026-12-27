@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Thu Dec 24 15:47:36 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.2.18:
+  * Add events command for notifications
+  * Cover production profile JSON output
+  * Preserve pressure in profile JSON
+
+-------------------------------------------------------------------
 Thu Oct 29 05:57:33 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.2.17:
