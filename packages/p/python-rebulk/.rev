@@ -215,4 +215,40 @@
     <comment>1</comment>
     <requestid>1408747</requestid>
   </revision>
+  <revision rev="26" vrev="1">
+    <srcmd5>9c571ff7fd6e1ecf3d09b09412f61815</srcmd5>
+    <version>6.1.2</version>
+    <time>1798404719</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to version 6.1.2
+  Bug Fixes:
+  * match: Compare values whose class may give equal ones other
+    hashes
+  * match: Find matches whose value refuses its hash with any
+    error
+  Performance Improvements:
+  * match: Compare a match in conflict only with those of its
+    span
+  * match: Compare a match in to_dict with details only with
+    those that may be equal
+  * match: Compare a value in to_dict only with those of its hash
+  * match: Compare once a match equal to another in a lookup
+  * match: Compare the matches of a lookup only with those that
+    may be equal
+  * match: Tell apart the matches with no parent without going
+    through a list
+  * match: Tell matches apart by the names and values of their
+    parents
+  * rules: Compare the matches of one span only with those of
+    their hash
+- Update to version: 6.1.1
+  Build System:
+  * deps: Bump filelock from 3.29.4 to 4.7.0
+  Performance Improvements:
+  * chain: Copy at once the matches given to a chain breaker
+  * rules: Compare the matches given to a consequence only with
+    those of their span
+</comment>
+    <requestid>1408937</requestid>
+  </revision>
 </revisionlist>
