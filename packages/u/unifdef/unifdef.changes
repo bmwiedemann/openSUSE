@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Dec 13 22:40:35 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the unifdef-tests subpackage with the upstream test suite.
+  Run /usr/libexec/unifdef-tests/run to test the installed tools.
+
+-------------------------------------------------------------------
 Sat Apr  5 15:02:48 UTC 2025 - Friedrich Haubensak <hsk17@mail.de>
 
 - Add constexpr.patch to fix gcc-15 compile time error

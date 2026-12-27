@@ -1,0 +1,5 @@
+# The upstream test fixtures are deliberately empty or identical files, and
+# the .c/.h files are test inputs rather than development headers.
+addFilter("zero-length .*unifdef-tests/tests/")
+addFilter("devel-file-in-non-devel-package .*unifdef-tests/tests/")
+addFilter("files-duplicate .*unifdef-tests/tests/")

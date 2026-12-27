@@ -1,0 +1,62 @@
+#!/bin/sh
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+bindir=${UNIFDEF_BINDIR:-@BINDIR@}
+PATH="$bindir:$PATH"
+LC_ALL=C
+export PATH LC_ALL
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/unifdef-tests.XXXXXX") || exit 2
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+cp -R "$here/tests/." "$work/" || exit 2
+cd "$work" || exit 2
+
+pass=0
+fail=0
+skip=0
+
+have_cc=no
+command -v cc >/dev/null 2>&1 && have_cc=yes
+
+for script in *.sh; do
+	name=${script%.sh}
+	case "$name" in
+		if1-a|if2-a|if3-a|if4-a|if5-a)
+			if [ "$have_cc" = no ]; then
+				echo "skip $name (needs a C compiler: unifdefall runs cc -E -dM)"
+				skip=$((skip + 1))
+				continue
+			fi
+			;;
+	esac
+
+	sh "./$script" >"$name.out" 2>"$name.err"
+	rc=$?
+	printf '%s\n' "$rc" >"$name.rc"
+	tr -d '\r' <"$name.err" >"$name.xerr"
+	mv "$name.xerr" "$name.err"
+
+	ok=yes
+	for ext in out err rc; do
+		cmp -s "$name.exp$ext" "$name.$ext" || ok=no
+	done
+
+	if [ "$ok" = yes ]; then
+		pass=$((pass + 1))
+		rm -f "$name.out" "$name.err" "$name.rc"
+	else
+		fail=$((fail + 1))
+		echo "FAIL $name"
+		for ext in out err rc; do
+			if ! cmp -s "$name.exp$ext" "$name.$ext"; then
+				echo "--- $name.exp$ext vs $name.$ext"
+				diff -u "$name.exp$ext" "$name.$ext" || true
+			fi
+		done | sed 's/^/    /'
+	fi
+done
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]
