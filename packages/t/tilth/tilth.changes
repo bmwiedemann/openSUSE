@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Sun Dec 27 05:48:28 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.18.0:
+  * MCP refuses a missing/non-absolute root, relative
+    context/scope; diff refuses source beside patch/log/pair
+  * Read: one-line outline by signature; JSON/YAML/TOML keys
+    and items with line numbers, level by level
+  * Callers: new Till(), <Row/>, this.#count(); form counts
+    (find!() vs v.find()); PHP/Go/Rust receiver calls certain
+  * Deps: headers, pub use, Python, later JS exports, dynamic
+    import(); externals by any name; some languages say
+    imports were not looked up
+  * Definitions: enum members, var/pattern names, C/C++ file
+    vars, implementations; doc comment sticks to its definition
+  * Search once incl. print output; grok counts other mentions;
+    a miss states its plain-text match count
+  * Faster diff/--map; edits keep BOM/final newline; git
+    settings neutral; stale-timestamp files reread; non-UTF-8
+    lines no longer end the server; install keeps config layout
+  * tilth-core: eight new OutlineKinds, names(), DataOutline
+- %check: skip five more tests reading crates/ and fuzz/
+  layout the crates.io tarball lacks
+
+-------------------------------------------------------------------
 Fri Dec 25 05:31:44 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.17.0:
