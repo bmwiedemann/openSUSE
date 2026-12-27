@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sun Dec 27 05:40:46 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.5.5:
+  * Validate MTU, channels, and format in setupStream() on the
+    server: reject an empty channel list, a format of unknown
+    size, a non-numeric, negative or over 16 MiB MTU, and an
+    MTU too small to hold one element per channel. A client
+    could previously crash the server (divide by zero, buffer
+    size wrap) or drive a stream worker out of bounds with
+    such arguments
+
+-------------------------------------------------------------------
 Mon Nov 30 14:11:18 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Update soapy_modver to 0.9 for SoapySDR 0.9.0 ABI.
