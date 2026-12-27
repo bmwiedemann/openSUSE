@@ -18,24 +18,16 @@
 
 %define sover 6
 Name:           assimp
-Version:        6.0.5
+Version:        6.0.6
 Release:        0
 Summary:        Library to load and process 3D scenes from various data formats
-License:        BSD-3-Clause AND MIT
+License:        BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Unlicense
 URL:            https://github.com/assimp/assimp
 Source0:        %{name}-%{version}.tar.xz
 # PATCH-FIX-UPSTREAM -- don't reject 'find_package(assimp 5)' calls
 Patch0:         0001-Accept-find_package-Assimp-5.x-calls.patch
-# PATCH-FIX-UPSTREAM -- CVE-2025-70067
-Patch1:         CVE-2025-70067.patch
-# CVE-2026-10199: Affected by this issue is the function glTF2:LazyDict in the library glTF2Asset.h. Manipulation of the argument operator[] leads to null pointer dereference [bsc#1266998]
-Patch2:         assimp-CVE-2026-10199.patch
-# CVE-2026-10197: Affected is the function glTF2Importer:ImportEmbeddedTextures in the library code/AssetLib/glTF2/glTF2Importer.cpp. manipulation results in null pointer dereference [bsc#1266996]
-Patch3:         assimp-CVE-2026-10197.patch
-# CVE-2026-10200: This affects the function glTFCommon:CopyValue in the library glTFCommon.h of the component 4x4 Matrix Parser. Performing a manipulation results in a heap-based buffer overflow [bsc#1266999]
-Patch4:         assimp-CVE-2026-10200.patch
-# CVE-2026-10232: heap use-after-free in aiNode::~aiNode due to invalid node tree when processing malformed ASE files [bsc#1267037]
-Patch5:         assimp-CVE-2026-10232.patch
+# PATCH-FIX-UPSTREAM -- CVE-2026-19967, gh#assimp/assimp#6624
+Patch1:         assimp-CVE-2026-19967.patch
 BuildRequires:  cmake >= 3.22
 BuildRequires:  gcc-c++
 BuildRequires:  pkgconfig
@@ -111,6 +103,8 @@ gtest_filter="${gtest_filter}:ut3DSImportExport.importPyramob"
 gtest_filter="${gtest_filter}:utBlenderImporter.importBob"
 gtest_filter="${gtest_filter}:utBlenderImporter.importFleurOptonl"
 gtest_filter="${gtest_filter}:utDXFImporterExporter.importRifle"
+gtest_filter="${gtest_filter}:utIrrImportExport.importSkybox"
+gtest_filter="${gtest_filter}:utIrrImportExport.importSkyboxUTF16"
 gtest_filter="${gtest_filter}:utMD2Importer.importDolphin"
 gtest_filter="${gtest_filter}:utMD2Importer.importFlag"
 gtest_filter="${gtest_filter}:utMD2Importer.importHorse"

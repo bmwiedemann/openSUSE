@@ -415,4 +415,12 @@
     <comment>CVE-2026-10232, [bsc#1267037] (forwarded request 1361696 from pgajdos)</comment>
     <requestid>1361720</requestid>
   </revision>
+  <revision rev="40" vrev="1">
+    <srcmd5>69794a84c32eae5a4a352e8487e105a9</srcmd5>
+    <version>6.0.6</version>
+    <time>1798404590</time>
+    <user>dimstar_suse</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1408677</requestid>
+  </revision>
 </revisionlist>
