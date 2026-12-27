@@ -17,7 +17,7 @@
 
 
 Name:           python-openstacksdk
-Version:        4.22.0
+Version:        4.27.0
 Release:        0
 Summary:        An SDK for building applications to work with OpenStack
 License:        Apache-2.0
@@ -25,7 +25,7 @@ Group:          Development/Languages/Python
 URL:            https://docs.openstack.org/openstacksdk
 Source0:        https://files.pythonhosted.org/packages/source/o/openstacksdk/openstacksdk-%{version}.tar.gz
 BuildRequires:  %{python_module PyYAML >= 3.13}
-BuildRequires:  %{python_module cryptography >= 2.7}
+BuildRequires:  %{python_module cryptography >= 50.0.0}
 BuildRequires:  %{python_module ddt >= 1.0.1}
 BuildRequires:  %{python_module decorator >= 4.4.1}
 BuildRequires:  %{python_module deprecation}
@@ -36,7 +36,7 @@ BuildRequires:  %{python_module jmespath >= 0.9.0}
 BuildRequires:  %{python_module jsonpatch >= 1.16}
 BuildRequires:  %{python_module jsonschema >= 3.2.0}
 BuildRequires:  %{python_module keyring >= 24.0.0}
-BuildRequires:  %{python_module keystoneauth1 >= 5.16.0}
+BuildRequires:  %{python_module keystoneauth1 >= 5.19.0}
 BuildRequires:  %{python_module os-service-types >= 1.8.1}
 BuildRequires:  %{python_module oslo.config >= 6.1.0}
 BuildRequires:  %{python_module oslotest >= 3.2.0}
@@ -51,22 +51,22 @@ BuildRequires:  %{python_module statsd >= 3.3.0}
 BuildRequires:  %{python_module stestr >= 1.0.0}
 BuildRequires:  %{python_module stevedore}
 BuildRequires:  %{python_module testscenarios >= 0.4}
-BuildRequires:  %{python_module testtools >= 2.2.0}
-BuildRequires:  %{python_module typing-extensions >= 4.12.0}
+BuildRequires:  %{python_module testtools >= 2.8.0}
+BuildRequires:  %{python_module typing-extensions >= 4.16.0}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  openstack-macros
 Requires:       python-PyYAML >= 3.13
-Requires:       python-cryptography >= 2.7
+Requires:       python-cryptography >= 50.0.0
 Requires:       python-decorator >= 4.4.1
 Requires:       python-dogpile.cache >= 0.6.5
 Requires:       python-iso8601 >= 0.1.11
 Requires:       python-jmespath >= 0.9.0
 Requires:       python-jsonpatch >= 1.16
-Requires:       python-keystoneauth1 >= 5.16.0
+Requires:       python-keystoneauth1 >= 5.19.0
 Requires:       python-os-service-types >= 1.8.1
 Requires:       python-platformdirs >= 3
 Requires:       python-psutil >= 3.2.2
-Requires:       python-typing-extensions >= 4.12.0
+Requires:       python-typing-extensions >= 4.16.0
 BuildArch:      noarch
 %if "python%{python_nodots_ver}" == "%{primary_python}"
 Obsoletes:      python3-openstacksdk < %{version}

@@ -1,4 +1,119 @@
 -------------------------------------------------------------------
+Sun Dec 27 10:43:06 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 4.27.0:
+  * Fix releasenote for share group snapshot member
+  * tests: Add verify_patch helper
+  * accelerator: Fix typo
+  * image: Preserve properties in image updates
+  * Add strategy, scoring engine and service resources
+  * Add resource optimization (Watcher) service
+  * block storage: Respect manage microversion
+  * block storage: Fix backup record import request
+  * network: Clean up private subnet pools
+  * network: Clean up trunks during project cleanup
+  * utils: Add select_microversion helper
+  * baremetal: Add support for listing a node's children
+  * baremetal: Add support for fetching a node's states
+  * baremetal: Add support for setting a node's target RAID
+    config
+  * baremetal: Add driver properties and RAID logical disk
+    properties
+  * baremetal: Add support for node BIOS settings
+  * baremetal: Add support for listing shards
+  * baremetal: Add available_for_dynamic_portgroup to Port
+  * baremetal: Add missing PortGroup list filters
+  * baremetal: Add missing Node list filters
+  * baremetal: Add type field and filter to Driver
+  * baremetal: Add missing fields to PortGroup
+  * Honor explicit microversions in fallback find lists
+  * baremetal: Add missing fields to Node
+  * share: Bump _min_microversion of ShareReplica
+  * compute: Allow disk_config on server resize and rebuild
+  * ci: run ironic tips autodetect job
+  * shares: Add members
+  * key-manager: Enforce microversion for secret store migration
+  * cloud: Accept volume_type arg for create_server
+  * cloud: Handle missing image with BFV server
+  * Populate _session_holder for caller-supplied sessions
+- update to 4.26.0:
+  * Revert "compute: Add ability to filter flavors by name"
+  * config: Use keystoneauth Session.close()
+  * config: Finalize sessions owned by CloudRegion
+  * config: Add CloudRegion.close
+  * compute: Fix server.image attribute
+  * refactor: Release connection pool via keystoneauth1
+    Session.close()
+  * Remove unused param for Proxy._extract_name
+  * Remove Resource._compute_attributes
+  * Add support to Octavia (load_balancer) amphora get stats
+  * Add evpn_vni attribute to Network resource
+  * Remove key-manager-specific microversion negotiation
+  * compute: Add ability to filter flavors by name
+  * cloud: Stop sending rxtx_factor by default
+  * Revert "Drop setup.py, setup.cfg"
+  * object-store: Strip X-Static-Large-Object header
+  * Fix packaging configuration
+  * Make image signatures algorithm-configurable
+  * tests: Create temp clouds file with YAML extension
+  * Implement heat 'stack resource signal'
+  * Implemented snapshot-related features of the stack
+  * Do not delete image when upload hits a conflict
+  * cloud: Remove unnecessary types from docstrings
+  * cloud: Remove remaining users of _get_entity
+  * Add dev dependency group
+  * ruff: Enable PYI rules
+  * ruff: Enable ISC rules
+  * ruff: Enable ANN rules
+  * network: Delete security groups after ports during project
+    cleanup
+  * typing: Migrate to sentinel
+  * Do not pin Proxy instances in _extract_name lru_cache
+  * Use default sorting query parameters across resources
+  * resource: Add QueryParameters.include_sorting_defaults param
+  * baremetal: send detail when listing conductors and inspection
+    rules
+  * baremetal: send sort_key and sort_dir to the server
+- update to 4.23.0:
+  * resource: Encode raw IDs and URI attributes in request paths
+  * object-store: Escape container and object names in request
+    paths
+  * object-store: Expose transaction IDs and type streaming
+    uploads
+  * object-store: Fix listing filters and pagination
+  * Simplify error processing logic
+  * tests: Move placement proxy tests
+  * proxy: Send Accept header by default
+  * image: Send correct Accept header
+  * workflow: Send explicit Accept header
+  * dns: Return string from zone_export_get_text
+  * key-manager: Provide way to opt out of secret payload
+    retrieval
+  * network: Add add_tags support to Trunk
+  * key-manager: Add missing consumers key to Secret
+  * Drop doc/requirements.txt
+  * Add tag support for NetworkSegmentRange
+  * pre-commit: Bump versions
+  * trivial: Use PTI defined dependency group name
+  * placement: Don't send body when creating trait
+  * exceptions: Decode placement errors
+  * typing: Fix compat with jsonpatch
+  * image: Add support for /info/import/detail
+  * reno: Update master for unmaintained/2025.1
+  * expose the l2_adjacency flag of networks from neutron
+  * baremetal: Adds list node history and get history event
+  * Add _min_microversion to relevant resources
+  * resource: Update docs for _assert_microversion_for
+  * resource: Add _min_microversion attribute
+  * baremetal: Fix node cleanup in functional tests
+  * accelerator: Set _max_microversion for Resources
+  * baremetal: backfill proxy and resource unit tests
+  * Drop setup.py, setup.cfg
+  * baremetal: Add missing disable_ramdisk field to Runbook
+  * Accept Tasks API removal
+  * Fix find_domain to resolve from token on Forbidden
+
+-------------------------------------------------------------------
 Sun Oct 25 19:09:16 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 4.22.0:

@@ -964,4 +964,41 @@
   * placement: Add support for allocations</comment>
     <requestid>1398207</requestid>
   </revision>
+  <revision rev="33" vrev="1">
+    <srcmd5>7d9e182bb1c2cedf6b4edb02c8db48d6</srcmd5>
+    <version>4.27.0</version>
+    <time>1798404706</time>
+    <user>dimstar_suse</user>
+    <comment>- update to 4.27.0:
+  * Fix releasenote for share group snapshot member
+  * tests: Add verify_patch helper
+  * accelerator: Fix typo
+  * image: Preserve properties in image updates
+  * Add strategy, scoring engine and service resources
+  * Add resource optimization (Watcher) service
+  * block storage: Respect manage microversion
+  * block storage: Fix backup record import request
+  * network: Clean up private subnet pools
+  * network: Clean up trunks during project cleanup
+  * utils: Add select_microversion helper
+  * baremetal: Add support for listing a node's children
+  * baremetal: Add support for fetching a node's states
+  * baremetal: Add support for setting a node's target RAID
+    config
+  * baremetal: Add driver properties and RAID logical disk
+    properties
+  * baremetal: Add support for node BIOS settings
+  * baremetal: Add support for listing shards
+  * baremetal: Add available_for_dynamic_portgroup to Port
+  * baremetal: Add missing PortGroup list filters
+  * baremetal: Add missing Node list filters
+  * baremetal: Add type field and filter to Driver
+  * baremetal: Add missing fields to PortGroup
+  * Honor explicit microversions in fallback find lists
+  * baremetal: Add missing fields to Node
+  * share: Bump _min_microversion of ShareReplica
+  * compute: Allow disk_config on server resize and rebuild
+  * ci: run ironic tips autodetect job</comment>
+    <requestid>1408893</requestid>
+  </revision>
 </revisionlist>
