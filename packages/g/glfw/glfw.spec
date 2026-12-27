@@ -68,6 +68,18 @@ reading keyboard, time, mouse and joystick input.
 %package -n libglfw%{sover}
 Summary:        Framework for OpenGL application development
 Group:          System/Libraries
+# dlopen()ed, so rpm generates no dependencies for them
+Recommends:     libX11-6
+Recommends:     libXcursor1
+Recommends:     libXi6
+Recommends:     libXinerama1
+Recommends:     libXrandr2
+Recommends:     libdecor-0-0
+Recommends:     libglvnd
+Recommends:     libwayland-client0
+Recommends:     libwayland-cursor0
+Recommends:     libwayland-egl1
+Recommends:     libxkbcommon0
 Provides:       libglfw%{sover}-wayland = %{version}
 Obsoletes:      libglfw%{sover}-wayland < %{version}
 
