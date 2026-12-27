@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Fri Dec 18 17:50:43 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Fix test suite failure on Leap 16.1 (Python 3.13.13 with
+  backported gh#python/cpython#146211 fix) by passing
+  -o xfail_strict=false to pytest.
+- Replace obsolete python-zstandard Recommends with conditional
+  python-backports.zstd >= 1.0.0 for Python < 3.14, and add it to
+  test BuildRequires so zstd tests run on Python 3.13.
+- Update python-base minimum to >= 3.10, align test BuildRequires
+  minimums with pyproject.toml, and update package description.
+
+-------------------------------------------------------------------
 Fri Dec 18 16:26:15 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 2.8.1:
