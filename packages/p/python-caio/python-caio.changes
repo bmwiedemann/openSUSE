@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sun Dec 27 05:36:28 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.0.1:
+  * No user-visible changes; the sdist sources are unchanged
+    from 1.0.0 apart from the version.
+- Replace the tracked source tarball caio-1.0.0.tar.gz
+  with caio-1.0.1.tar.gz to match the new Source0
+
+-------------------------------------------------------------------
 Tue Dec 15 00:29:56 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.0.0:

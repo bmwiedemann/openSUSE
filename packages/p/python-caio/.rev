@@ -163,4 +163,12 @@ package, so there is no boo# to reference.
 - %check: deselect new re-exec test (same trap as older names)</comment>
     <requestid>1406055</requestid>
   </revision>
+  <revision rev="12" vrev="1">
+    <srcmd5>5f427876955eeb68d657d5c5b58894de</srcmd5>
+    <version>1.0.1</version>
+    <time>1798404627</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-caio to 1.0.1: no user-visible changes, sdist sources unchanged from 1.0.0.</comment>
+    <requestid>1408837</requestid>
+  </revision>
 </revisionlist>

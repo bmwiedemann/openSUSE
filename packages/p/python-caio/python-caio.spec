@@ -17,7 +17,7 @@
 
 
 Name:           python-caio
-Version:        1.0.0
+Version:        1.0.1
 Release:        0
 Summary:        Asynchronous file IO for Linux MacOS or Windows
 License:        Apache-2.0
