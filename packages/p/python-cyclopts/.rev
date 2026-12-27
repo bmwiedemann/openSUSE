@@ -395,4 +395,12 @@ Single upstream bug fix; no dependency or packaging changes.
     <comment>Update python-cyclopts to 5.9.0: Parameter.allow_config, boolean dict flags, positional parsing fixes.</comment>
     <requestid>1408339</requestid>
   </revision>
+  <revision rev="41" vrev="1">
+    <srcmd5>ee76c3b146ec9e9bbbe08f030edf7096</srcmd5>
+    <version>5.10.0</version>
+    <time>1798404624</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-cyclopts to 5.10.0: config/env, dict/model and union bug fixes.</comment>
+    <requestid>1408828</requestid>
+  </revision>
 </revisionlist>

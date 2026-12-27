@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Fri Dec 25 05:29:34 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 5.10.0 (PyPI release 2026-12-24):
+  * Negative config/env names are no longer inverted:
+    no-color=true turns color off, not on
+  * Wrong-length config/env tuple elements now error
+    instead of being dropped; dotted dict keys stay whole
+    and non-string YAML keys no longer crash
+  * dict/model values settable field by field; Pydantic
+    dict-field lists keep all elements
+  * Pydantic abstract collections, non-bool implicit values
+    and JSON for optional mappings accepted; "none"/"null"
+    accepted for optional dicts, models and enum.Flag
+  * Generic fields use their type arguments; self-typed
+    classes no longer recurse; union values pick the first
+    accepting member regardless of following options
+  * JSON tuple lists parse from CLI/env; types.URL accepts
+    query/fragment-only, credential and IPv6 URLs
+  * -la/-xv=false work with **kwargs/meta apps; --version
+    shows the app's version; completion/help/docs fixed
+  * Many more fixes and improvements; see upstream's release
+    notes for the full list
+
+-------------------------------------------------------------------
 Wed Dec 23 07:39:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 5.9.0 (PyPI release 2026-12-23):
