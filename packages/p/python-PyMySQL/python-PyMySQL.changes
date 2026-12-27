@@ -1,4 +1,30 @@
 -------------------------------------------------------------------
+Thu Dec 24 04:26:35 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Update to version 1.2.4:
+  * Fix SQL injection through string values inside tuple, list, set
+    or frozenset parameters when the NO_BACKSLASH_ESCAPES SQL mode
+    is enabled (GHSA-m75w-33c4-7v8q)
+  * ssl_verify_identity=True now requires server certificate
+    verification, even when ssl_verify_cert=False
+  * Fix a missing return value in caching_sha2_password
+    authentication
+  * Fix escaped percent signs in executemany() query postfixes
+  * Add MUST_CHANGE_PASSWORD and MUST_CHANGE_PASSWORD_LOGIN error
+    codes
+  * Deprecate pymysql.converters.escape_sequence()
+- Changes from version 1.2.3 and 1.2.2:
+  * Restore the escape_bytes_prefixed and escape_dict imports in
+    pymysql.converters for compatibility with aiomysql
+- Changes from version 1.2.1:
+  * Fix SQL injection through bytes parameters when using the big5,
+    gbk, sjis, cp932 or gb18030 character sets
+    (GHSA-x4f8-9hx9-hpp9)
+  * Always send bytes parameters as hexadecimal literals
+  * Deprecate the binary_prefix parameter of connect()
+- Add setuptools >= 77 to BuildRequires
+
+-------------------------------------------------------------------
 Mon May 25 20:05:55 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 1.2.0:
