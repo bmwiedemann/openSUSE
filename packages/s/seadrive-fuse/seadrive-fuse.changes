@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sun Dec 27 16:30:46 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to 3.0.29:
+  * Update the timestamp when file locks or folder permissions
+    are changed (#48)
+  * Ignore '.' and '..' on checkout (#47)
+
+-------------------------------------------------------------------
 Thu Dec  3 19:40:03 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
 
 - Update to 3.0.28:
