@@ -359,4 +359,12 @@ Built and checked locally on aarch64: autotest OK 16, ERROR 0; rpmlint
 - s390x autotest HIGHWAY128/256 mismatch pre-existing in 66.6</comment>
     <requestid>1407963</requestid>
   </revision>
+  <revision rev="37" vrev="1">
+    <srcmd5>f372786c94754d6656e03ec99c753b98</srcmd5>
+    <version>66.8</version>
+    <time>1798404634</time>
+    <user>dimstar_suse</user>
+    <comment>Update zpaqfranz to 66.8: unreadable files kept, repack -rehash/-force, bundled Mbed TLS 3.6.8 security fixes.</comment>
+    <requestid>1408859</requestid>
+  </revision>
 </revisionlist>

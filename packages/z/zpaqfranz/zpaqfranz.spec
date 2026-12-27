@@ -17,7 +17,7 @@
 
 
 Name:           zpaqfranz
-Version:        66.7
+Version:        66.8
 Release:        0
 Summary:        A journaling, incremental, deduplicating archiver
 # Legal-Review-Notice: zpaqfranz is a single-translation-unit program that
@@ -41,7 +41,7 @@ Summary:        A journaling, incremental, deduplicating archiver
 #  - zstd 1.6.0 (entry 28), the -m8 backend: BSD-3-Clause.
 #  - postami 0.3.0 / zippami (entry 29), the "work email" SMTP client and the
 #    "work zip" writer: MIT, the licence of the rest of this file.
-#  - mbedTLS 3.6.4 (entry 30), the amalgamation inside that client:
+#  - mbedTLS 3.6.8 (entry 30), the amalgamation inside that client:
 #    "Apache-2.0 OR GPL-2.0-or-later" - we elect Apache-2.0, already required
 #    by HighwayHash. The block sits inside the only #ifndef NOEMAIL block, and
 #    NOEMAIL is not defined below, so it is compiled and linked in. 65.7 also
@@ -73,6 +73,9 @@ License:        Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND MIT AND License
 URL:            https://github.com/fcorbelli/zpaqfranz
 Source0:        https://github.com/fcorbelli/zpaqfranz/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 # Source-Binary-Exception: */AUTOTEST/sha256.7z -- test-data: upstream self-test fixture archive, only read by 'autotest -all' in %%check
+# Source-Binary-Exception: */ZSFX/build/*.exe -- other-platform: Windows SFX build tools, not used by the Linux build
+# PATCH-FIX-UPSTREAM fix-CVE-2026-50581.patch mbedtls f595df4569c1a1650ad9d077e2f2e819e9f1dddb bc250f0bbaf6a92f85a87eefd27c2a664f45da4a
+Patch0:         fix-CVE-2026-50581.patch
 BuildRequires:  gcc-c++
 # libcurl and libssh are dlopened by name at run time for the URL and SFTP
 # features; the binary does not link them, so these stay weak dependencies.
@@ -82,7 +85,7 @@ Recommends:     libssh4
 Provides:       bundled(blake3)
 Provides:       bundled(highwayhash)
 Provides:       bundled(libdivsufsort-lite) = 2.00
-Provides:       bundled(mbedtls) = 3.6.4
+Provides:       bundled(mbedtls) = 3.6.8
 Provides:       bundled(monocypher) = 4.0.2
 Provides:       bundled(xxhash)
 Provides:       bundled(zstd) = 1.6.0
@@ -93,7 +96,7 @@ steroids,with deduplicated "snapshots" (versions). Conceptually similar to Mac
 time machine, but much more efficiently.
 
 %prep
-%autosetup
+%autosetup -p1
 # Upstream ships these two with CRLF line endings, which rpmlint rejects.
 sed -i 's/\r$//' CHANGELOG.md COPYING
 
