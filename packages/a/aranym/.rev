@@ -462,4 +462,39 @@
   CPU and both JITs: (forwarded request 1408640 from AndreasSchwab)</comment>
     <requestid>1408641</requestid>
   </revision>
+  <revision rev="51" vrev="1">
+    <srcmd5>96f848299067a049a7b476a43a2762ac</srcmd5>
+    <version>2.3.0</version>
+    <time>1798404747</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to aranym 2.3.0
+  Networking:
+  -----------
+  * user-mode networking with libslirp: Type = slirp in [ETHx], or SLIRP in
+    the Network dialog. The Atari gets DHCP, DNS and outgoing TCP/UDP
+    through the host's own sockets, with no TAP device, root rights or host
+    network setup (#125, by Rob Mahlert). configure uses libslirp 4.6 or
+    newer (4.9 on Windows) when it finds it
+  * Forward in [ETHx] forwards host ports to the Atari with SLIRP, so the
+    host can connect in, e.g. Forward = tcp::2323-:23 for telnet
+  * SLIRP is the default network type when ARAnyM is built with libslirp,
+    as the Linux, macOS and Windows builds are, so networking works without
+    any setup. Configs with a Type in [ETH0] keep it. The Windows build
+    ships libslirp with a fix that gets the DNS server from Windows
+  * aratapif is gone: the setuid root program that configured the TAP
+    device for Type = ptp. Set up the TAP device once as root instead
+    (ARAnyM prints the commands when it is missing or has no address).
+    On macOS, aratapif.sh and the request for an administrator password
+    are gone too
+  * an Ethernet interrupt the Atari did not acknowledge is raised again
+    after a second, instead of stopping the reception
+  Other changes:
+  --------------
+  * ARAnyM no longer crashes when a program writes more than 8 MB at once
+    to a disk (IDE or [PARTITION]), e.g. when copying a big file (#136)
+  * USB host: refreshing the device list in the USB dialog, and quitting,
+    release and close each USB device correctly and no longer leak the
+    host's device list (by David Gálvez) (forwarded request 1408949 from AndreasSchwab)</comment>
+    <requestid>1408950</requestid>
+  </revision>
 </revisionlist>

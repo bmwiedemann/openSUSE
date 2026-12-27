@@ -17,13 +17,13 @@
 
 
 Name:           aranym
-Version:        2.2.0
+Version:        2.3.0
 Release:        0
 Summary:        Atari Running on Any Machine
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
 Group:          System/Emulators/Other
 URL:            https://aranym.github.io/
-Source:         https://github.com/aranym/aranym/releases/download/ARANYM_2_2_0/aranym-%{version}.tar.gz
+Source:         https://github.com/aranym/aranym/releases/download/ARANYM_2_3_0/aranym-%{version}.tar.gz
 Source1:        https://downloads.sourceforge.net/aranym/afros812.zip
 BuildRequires:  automake
 BuildRequires:  gcc-c++
@@ -32,6 +32,7 @@ BuildRequires:  unzip
 BuildRequires:  update-desktop-files
 BuildRequires:  pkgconfig(SDL2_image)
 BuildRequires:  pkgconfig(glu)
+BuildRequires:  pkgconfig(slirp) >= 4.6
 BuildRequires:  pkgconfig(libusb-1.0)
 BuildRequires:  pkgconfig(sdl2)
 BuildRequires:  pkgconfig(x11)
@@ -106,15 +107,8 @@ done
 cp -a afros %{buildroot}%{_datadir}/aranym/afros
 find %{buildroot}%{_datadir}/aranym/afros -type d -name CVS -exec rm -rf {} +
 
-%post
-%set_permissions %{_bindir}/aratapif
-
-%verifyscript
-%verify_permissions -e %{_bindir}/aratapif
-
 %files
 %doc %{_docdir}/%{name}
-%verify(not mode) %attr(755,root,root) %{_bindir}/aratapif
 %{_bindir}/aranym*
 %{_mandir}/man1/*.gz
 %{_datadir}/aranym
