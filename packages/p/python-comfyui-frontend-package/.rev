@@ -423,4 +423,13 @@ warnings, 0 badness; %check imports under python3.13 and python3.14.</comment>
     <comment>Update python-comfyui-frontend-package to 1.62.3: Projects/assets screens, canvas named-output links, workflow Chat embed, agent/media fixes.</comment>
     <requestid>1406734</requestid>
   </revision>
+  <revision rev="38" vrev="1">
+    <srcmd5>bda02974c727c52e3fe3393def13646a</srcmd5>
+    <version>1.62.4</version>
+    <time>1798404641</time>
+    <user>dimstar_suse</user>
+    <comment>Update python-comfyui-frontend-package to 1.62.4: upstream ships wheel-only now, tarball rebuilt from the wheel.
+- Tarball rebuilt from the 1.62.4 PyPI wheel plus setup.py/README/MANIFEST.in from tag v1.62.4.</comment>
+    <requestid>1408855</requestid>
+  </revision>
 </revisionlist>

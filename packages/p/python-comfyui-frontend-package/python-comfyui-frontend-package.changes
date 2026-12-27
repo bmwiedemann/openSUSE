@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Sun Dec 27 05:38:08 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.62.4:
+  * Workflows/canvas: restore saved legacy subgraph links;
+    accept a null slot_index on inserting saved workflows;
+    save workflows with a cyclic node mode; restore saved
+    string node modes on load as warnings
+  * Manager/projects/assets: unresolved nodes to the
+    Unresolved tab; custom build on project creation; model
+    previews into the Default project; server-side asset sort
+  * Load 3D/agent: keep light intensity on viewer copy-back;
+    stop viewport nodes resizing below minimum; accept only
+    the app's own API URLs from dropped asset cards; reopen
+    a chat's workflow on null or non-GUID draft slot ids
+  * Upstream now ships wheel-only, without sourcemaps; the
+    tarball is rebuilt from the PyPI wheel plus setup.py,
+    README.md and MANIFEST.in from tag v1.62.4 (package
+    tree byte-identical to the wheel)
+  * DOMPurify catalog unchanged (^3.4.17 at both tags);
+    wheel metadata still declares no Requires; many more
+    fixes in upstream's release notes
+
+-------------------------------------------------------------------
 Thu Dec 17 07:11:48 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.62.3 (crosses 1.62.0 to 1.62.2, GitHub-only with no
