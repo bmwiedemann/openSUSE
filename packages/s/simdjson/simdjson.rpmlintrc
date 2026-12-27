@@ -1,0 +1,4 @@
+# Empty files are intentional invalid-input fixtures used by jsoncheck and
+# minefieldcheck; the upstream data set ships them empty on purpose.
+addFilter("simdjson-tests.*E: zero-length .*simdjson-tests/data/jsonchecker/fail70.json")
+addFilter("simdjson-tests.*E: zero-length .*simdjson-tests/data/jsonchecker/minefield/n_structure_no_data.json")

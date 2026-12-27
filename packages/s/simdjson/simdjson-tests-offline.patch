@@ -1,0 +1,41 @@
+# PATCH-FIX-OPENSUSE simdjson-tests-offline.patch -- build the developer test
+# tree without network: use the packaged simdjson-data instead of CPM and
+# embed the installed test data directory in the test binaries. Only the
+# SIMDJSON_DEVELOPER_MODE build path is affected; the default build and
+# %check are unchanged.
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -363,7 +363,9 @@
+ add_custom_target(all_tests)
+ 
+ add_subdirectory(windows)
+-include(cmake/CPM.cmake)
++if(NOT SIMDJSON_DISTRO_OFFLINE_TESTS)
++  include(cmake/CPM.cmake)
++endif()
+ add_subdirectory(dependencies) ## This needs to be before tools because of cxxopts
+ add_subdirectory(tools)  ## This needs to be before tests because of cxxopts
+ 
+--- a/dependencies/CMakeLists.txt
++++ b/dependencies/CMakeLists.txt
+@@ -20,10 +20,18 @@
+   )
+ endif()
+ 
+-CPMAddPackage(
++if(SIMDJSON_DISTRO_OFFLINE_TESTS)
++  add_library(test-data INTERFACE)
++  target_compile_definitions(test-data INTERFACE
++    SIMDJSON_TEST_DATA_DIR="${SIMDJSON_INSTALLED_TEST_DATADIR}/jsonchecker/"
++    SIMDJSON_MINEFIELD_TEST_DATA_DIR="${SIMDJSON_INSTALLED_TEST_DATADIR}/jsonchecker/"
++    SIMDJSON_BENCHMARK_DATA_DIR="${SIMDJSON_INSTALLED_TEST_DATADIR}/jsonexamples/")
++else()
++  CPMAddPackage(
+         NAME simdjson-data
+         URL https://github.com/simdjson/simdjson-data/archive/351949906abde446f0314bf79606fb5d884f5be7.zip
+-)
++  )
++endif()
+ 
+ option(SIMDJSON_USE_BOOST_JSON "Try to include BOOST_JSON, this may break your binaries under some systems." OFF)
+ # This prevents variables declared with set() from unnecessarily escaping and

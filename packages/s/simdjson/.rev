@@ -7,4 +7,15 @@
     <comment>Add simdjson 4.6.11 (shared JSON parser library)</comment>
     <requestid>1385967</requestid>
   </revision>
+  <revision rev="2" vrev="2">
+    <srcmd5>58163bd085f7d389f770f8ab87b59cff</srcmd5>
+    <version>4.6.11</version>
+    <time>1798404602</time>
+    <user>dimstar_suse</user>
+    <comment>simdjson: add simdjson-tests subpackage
+- Upstream developer tests built offline from packaged simdjson-data.
+- Run /usr/libexec/simdjson-tests/run.
+- License and PATCH-FIX-OPENSUSE tag from sr#1407250 follow-up.</comment>
+    <requestid>1408800</requestid>
+  </revision>
 </revisionlist>

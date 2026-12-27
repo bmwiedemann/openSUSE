@@ -1,0 +1,33 @@
+#!/bin/sh
+# Run the installed simdjson upstream test programs.
+# Usage: /usr/libexec/simdjson-tests/run
+set -u
+here=$(cd "$(dirname "$0")" && pwd)
+bindir="$here/bin"
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/simdjson-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT
+LD_LIBRARY_PATH="@LIBDIR@${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LD_LIBRARY_PATH
+export LC_ALL=C
+pass=0
+fail=0
+skip=0
+for t in "$bindir"/*; do
+  [ -x "$t" ] || continue
+  name=${t##*/}
+  log="$work/$name.log"
+  ( cd "$work" && timeout 300 "$t" ) >"$log" 2>&1
+  rc=$?
+  if [ "$rc" -eq 0 ]; then
+    pass=$((pass + 1))
+  elif [ "$rc" -eq 77 ]; then
+    skip=$((skip + 1))
+    echo "skip $name (exit 77)"
+  else
+    fail=$((fail + 1))
+    echo "FAIL $name (exit $rc)"
+    sed 's/^/    /' "$log"
+  fi
+done
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

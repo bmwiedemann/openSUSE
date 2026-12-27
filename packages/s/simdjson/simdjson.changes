@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Sat Dec 26 21:21:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- simdjson-tests requires coreutils and sed at
+  runtime; unzip is needed at build time for
+  its packaged test data.
+
+-------------------------------------------------------------------
+Sat Dec 26 21:10:48 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Add a License tag (Apache-2.0 AND MIT) to the
+  simdjson-tests subpackage, matching the licenses
+  shipped in %files tests.
+- Tag simdjson-tests-offline.patch with a
+  PATCH-FIX-OPENSUSE comment above Patch0: in the
+  spec.
+- Declare simdjson.rpmlintrc as Source99.
+
+-------------------------------------------------------------------
+Sat Dec 19 03:28:56 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the simdjson-tests subpackage with the upstream developer
+  tests. simdjson-tests-offline.patch builds them offline from the
+  packaged simdjson-data; run /usr/libexec/simdjson-tests/run.
+
+-------------------------------------------------------------------
 Sun Oct 18 13:36:21 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - New package, version 4.6.11:
