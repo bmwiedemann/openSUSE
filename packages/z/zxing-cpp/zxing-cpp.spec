@@ -41,7 +41,7 @@ Source1:        %{url}/releases/download/v%{version}/test_samples.tar.gz
 Source99:       baselibs.conf
 # PATCH-FEATURE-OPENSUSE fix-install-examples.patch munix9@googlemail.com -- install ZXingOpenCV
 Patch0:         fix-install-examples.patch
-BuildRequires:  cmake >= 3.16
+BuildRequires:  cmake >= 3.21
 BuildRequires:  ninja
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(gmock)
@@ -56,7 +56,7 @@ BuildRequires:  gcc-c++
 %endif
 
 %description
-ZXing ("zebra crossing") is an multi-format 1D/2D barcode image
+ZXing ("zebra crossing") is a multi-format 1D/2D barcode image
 processing library. This package provides a C++ implementation.
 
 %package -n libZXing%{sover}
@@ -69,7 +69,7 @@ BuildRequires:  cmake(zint) >= 2.16.0
 %endif
 
 %description -n libZXing%{sover}
-ZXing ("zebra crossing") is an multi-format 1D/2D barcode image
+ZXing ("zebra crossing") is a multi-format 1D/2D barcode image
 processing library. This package provides a C++ implementation.
 
 %package devel
@@ -77,17 +77,17 @@ Summary:        Header files for zxing, a library for processing 1D and 2D barco
 Requires:       libZXing%{sover} = %{version}
 
 %description devel
-ZXing ("zebra crossing") is an multi-format 1D/2D barcode image
+ZXing ("zebra crossing") is a multi-format 1D/2D barcode image
 processing library. This package provides header files to use ZXing in
 other applications.
 
 %if %{with examples}
 %package examples
-Summary:        Commandline examples for %{name}
+Summary:        Command-line examples for %{name}
 BuildRequires:  cmake(OpenCV)
 
 %description examples
-This package holds the commandline examples for %{name}.
+This package holds the command-line examples for %{name}.
 %endif
 
 %if %{with examples_qt}
@@ -160,6 +160,7 @@ skip="-E UnitTest"
 
 %if %{with examples}
 %files examples
+%license LICENSE
 %{_bindir}/ZXingOpenCV
 %{_bindir}/ZXingReader
 %{_bindir}/ZXingWriter
@@ -167,6 +168,7 @@ skip="-E UnitTest"
 
 %if %{with examples_qt}
 %files examples-qt
+%license LICENSE
 %{_bindir}/ZXingQtCamReader
 %endif
 

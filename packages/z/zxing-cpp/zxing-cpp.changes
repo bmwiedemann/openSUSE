@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Fri Dec 18 16:58:25 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- spec file cleanup
+
+-------------------------------------------------------------------
 Sat Dec 12 07:35:36 UTC 2026 - munix9@googlemail.com
 
 - Update to 3.2.2
@@ -335,7 +340,7 @@ Mon Sep  2 21:46:34 UTC 2024 - Martin Schreiner <martin.schreiner@suse.com>
 
 - Update to 2.2.1. Changes:
   * Fix ABI breakage from 2.2.0.
-- Changes from 2.2.0: 
+- Changes from 2.2.0:
   * Rename DecodeHints to ReaderOptions. The old name is still available for
     backward API compatibility but deprecated. Since the C-API and the Qt
     wrapper code are not officially part of the library, they changed without
@@ -359,9 +364,9 @@ Fri Oct  6 06:01:16 UTC 2023 - Paolo Stivanin <info@paolostivanin.com>
 - Update to 2.1.0:
   * Considerable performance improvements in linear symbol detection (up to 2x speedup in select use cases of ReadBarcodes)
   * QRCode: major improvement in detection of high version symbols (see e.g. here)
-  * DMDetector: reduce runtime overhead of c++-20 builds 
-  * Refactor Python wrapper so the sdist includes the core library code 
-  * wasm wrapper: add function to reader to scan multiple barcode 
+  * DMDetector: reduce runtime overhead of c++-20 builds
+  * Refactor Python wrapper so the sdist includes the core library code
+  * wasm wrapper: add function to reader to scan multiple barcode
   * Added a C wrapper
   * Python: improve error reporting
   * DMDetector: fix potential dead-lock
