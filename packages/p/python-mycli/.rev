@@ -67,4 +67,12 @@
     <comment>- Switch to pyproject macros.</comment>
     <requestid>1282937</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>92f309e256ec6f1d7da6befef640a26b</srcmd5>
+    <version>2.34.0</version>
+    <time>1798404663</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1408879</requestid>
+  </revision>
 </revisionlist>

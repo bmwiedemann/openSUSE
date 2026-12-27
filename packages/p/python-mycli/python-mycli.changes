@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Thu Dec 24 04:26:35 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Update to version 2.34.0:
+  * New default table format mysql_unicode
+  * Remove --ssl/--no-ssl in favor of --ssl-mode
+  * Remove the built-in SSH jump functionality
+  * Remove support for my.cnf vendor option files and for .myclirc
+    files in the current working directory
+  * Remove support for the environment variables $DSN and
+    $MYSQL_UNIX_PORT, use $MYSQL_DSN and $MYSQL_UNIX_SOCKET
+  * --batch and --execute are non-interactive by default
+  * Many completion fixes, see changelog.md
+- Update dependencies: add Jinja2, clickdc, keyring, rapidfuzz,
+  wcwidth and yaspin, drop pyaes, importlib_resources and paramiko
+- Require PyMySQL >= 1.2.4, older versions fail on import
+- Use libalternatives instead of update-alternatives on Tumbleweed
+- Run the database tests against a local MariaDB server
+- Do not install the mycli_test module
+- Use the GitHub tarball as source
+
+-------------------------------------------------------------------
 Thu Jun  5 04:38:04 UTC 2025 - Steve Kowalik <steven.kowalik@suse.com>
 
 - Switch to pyproject macros.
