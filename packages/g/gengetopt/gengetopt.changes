@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Sat Dec 26 21:33:05 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- The gengetopt-tests subpackage requires
+  %{name} = %{version}-%{release}, coreutils,
+  diffutils, grep and sed.
+
+-------------------------------------------------------------------
+Sat Dec 26 21:24:04 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Drop the explicit strip of the gengetopt-tests
+  programs in %install; the RPM build strips
+  installed programs automatically.
+- Run spec-cleaner.
+
+-------------------------------------------------------------------
+Sun Dec 13 07:55:10 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the gengetopt-tests subpackage with the upstream testsuite.
+  Run /usr/libexec/gengetopt-tests/run to test the installed
+  gengetopt and the parsers it generates.
+
+-------------------------------------------------------------------
 Sun Sep 27 16:16:14 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - Update to version 2.23.1:

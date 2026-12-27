@@ -1,0 +1,112 @@
+#!/bin/sh
+#
+# Run the upstream GNU gengetopt testsuite against the installed package.
+# The test programs were built from the same source tarball as the
+# installed gengetopt binary; the tests that invoke gengetopt itself use
+# the installed copy.
+
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+work=$(mktemp -d "${TMPDIR:-/tmp}/gengetopt-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT INT TERM
+
+cp -a "$here/." "$work/" || exit 1
+cd "$work" || exit 1
+
+LC_ALL=C.UTF-8
+export LC_ALL
+
+# The list is the upstream tests/Makefile.am TESTS variable. A missing
+# entry fails the run instead of silently shrinking the suite.
+tests="
+canonize-names
+default_cmdline
+default_values
+more_than_once.sh
+no_multi_strings
+no_multi_types
+no_optgiven.sh
+no_prog_name
+no_strings
+no_unnamed
+test_all_opts.sh
+test_all_opts_file_save.sh
+test_all_opts_option_help
+test_conf_parser.sh
+test_conf_parser_err.sh
+test_conf_parser_err_string.sh
+test_conf_parser_grp.sh
+test_conf_parser_ov.sh
+test_conf_parser_ov2.sh
+test_conf_parser_ov3.sh
+test_conf_parser_ov4.sh
+test_default_values.sh
+test_dep.sh
+test_groups.sh
+test_groups_flags.sh
+test_groups_option_help
+test_manual_help.sh
+test_manual_help_args.sh
+test_modes.sh
+test_modes_option_help
+test_multiple.sh
+test_multiple_err.sh
+test_multiple_parsers.sh
+test_newlines
+test_no_options
+test_only_flags
+test_sections.sh
+test_sections_option_help
+test_simple_multiple.sh
+test_simple_multiple_default.sh
+test_text
+test_usage
+test_unamed.sh
+test_unnamed.sh
+test_values.sh
+test_values_err.sh
+test_output_dir.sh
+test_output_dirs.sh
+test_show_help.sh
+test_wrong_ggo.sh
+"
+
+pass=0
+fail=0
+skip=0
+
+for t in $tests; do
+    if [ ! -e "./$t" ]; then
+        printf 'FAIL %s (missing test file)\n' "$t"
+        fail=$((fail + 1))
+        continue
+    fi
+
+    log="$work/$t.log"
+    if command -v timeout >/dev/null 2>&1; then
+        timeout 120 "./$t" >"$log" 2>&1
+    else
+        "./$t" >"$log" 2>&1
+    fi
+    rc=$?
+
+    case $rc in
+        0)
+            pass=$((pass + 1))
+            ;;
+        77)
+            skip=$((skip + 1))
+            printf 'skip %s (test exited 77)\n' "$t"
+            ;;
+        *)
+            fail=$((fail + 1))
+            printf 'FAIL %s (exit %s)\n' "$t" "$rc"
+            sed 's/^/  /' "$log"
+            ;;
+    esac
+done
+
+printf 'SUMMARY: pass=%d fail=%d skip=%d\n' "$pass" "$fail" "$skip"
+
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]
