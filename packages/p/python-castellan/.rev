@@ -421,4 +421,26 @@
   * Do not expose internal client exceptions</comment>
     <requestid>1371531</requestid>
   </revision>
+  <revision rev="25" vrev="1">
+    <srcmd5>cba1587e4de120e4ce63e7dc89062dae</srcmd5>
+    <version>5.9.0</version>
+    <time>1798404707</time>
+    <user>dimstar_suse</user>
+    <comment>- update to 5.9.0:
+  * reno: Update master for unmaintained/2025.1
+  * Do not generate bytecode in tests
+  * Fix ignored OS_TEST_PATH env
+  * Simplify coverage command options
+  * Remove unused test dependencies
+  * Install coverage only when needed
+  * Use pyproject.toml to maintain coverage options
+  * Reduce trigger for tempest test
+  * Drop redundant test requirement
+  * Declare Python 3.15 support
+  * Do not run functional tests by default
+  * Resolve setuptools deprecation warnings
+  * tox: Drop redundant passenv
+  * Update master for stable/2026.2</comment>
+    <requestid>1408894</requestid>
+  </revision>
 </revisionlist>
