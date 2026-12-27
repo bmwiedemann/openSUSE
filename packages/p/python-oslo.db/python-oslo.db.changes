@@ -1,0 +1,62 @@
+-------------------------------------------------------------------
+Sun Dec 27 10:31:50 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 18.2.0:
+  * reno: Update master for unmaintained/2025.1
+  * Replace unnecessary lambda expression
+  * Use pyproject.toml to maintain coverage options
+  * bandit: Remove toml extra
+  * Declare Python 3.15 support
+  * Update master for stable/2026.2
+  * Drop test with invalid flush_on_nested option
+  * Do not install code to build release notes
+
+-------------------------------------------------------------------
+Mon Sep  7 07:12:29 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 18.1.1:
+  * Remove duplicated optional dependencies from test
+    requirements
+  * Ensure extra dependency for bandit to use toml
+
+-------------------------------------------------------------------
+Wed Aug  5 14:17:24 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 18.1.0:
+  * zuul: Use openstack-python3-next-jobs template
+  * pre-commit: Bump versions
+  * Remove Python 3.10 support
+  * clean up pyproject.toml deprecated and missing entries
+  * remove debtcollector usage at top level
+  * create an optional dependency for testing utils
+  * tox: Use new constraints option
+  * Move tips jobs to 3.11, 3.14
+  * Python3.14: fix tests for AsyncioFacadeTest
+  * Update master for stable/2026.1
+  * Replace usage of undocumented logging.WARN
+  * Fix unit test failure with SQLAlchemy 2.1
+
+-------------------------------------------------------------------
+Mon Mar  9 21:26:11 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 18.0.0:
+  * Delay string interpolations at logging calls
+  * Remove reference to tag framework
+  * Always use native pre-ping support
+  * Bump SQLAlchemy minimum
+  * reno: Update master for unmaintained/2024.1
+  * Bump pyupgrade target to 3.10+
+  * Migrate bandit options to pyproject.toml
+  * Use consistent URL format for project links
+  * pre-commit: Bump dependencies
+  * Migrate setup configuration to pyproject.toml
+  * Move upper tips job from 3.12 to 3.13
+  * Drop Python 3.9 support
+  * Update master for stable/2025.2
+  * Add a new option synchronous\_reader
+  * Remove LegacyEngineFacade
+
+-------------------------------------------------------------------
+Sun Nov  9 18:39:44 UTC 2025 - Dirk Müller <dmueller@suse.com>
+
+- Initial package (17.4.0)
