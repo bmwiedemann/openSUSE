@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Fri Dec 25 08:16:46 UTC 2026 - corestudy <xianglun.ruyi@isrc.iscas.ac.cn>
+
+- Update to 1.3.3:
+  * Return an iterator for write-through cache keys.
+  * Rename len() to __len__() in WriteBackCacheManager.
+  * Fix lrucache update() behavior and improve error handling in
+    removeTailNode() and WriteThroughCacheManager.__setitem__().
+
+-------------------------------------------------------------------
 Wed Apr  8 22:45:23 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 1.3.1:

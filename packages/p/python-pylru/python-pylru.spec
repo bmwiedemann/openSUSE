@@ -16,8 +16,9 @@
 #
 
 
+%{?sle15_python_module_pythons}
 Name:           python-pylru
-Version:        1.3.1
+Version:        1.3.3
 Release:        0
 Summary:        A least recently used (LRU) cache implementation
 License:        MIT
@@ -25,7 +26,7 @@ Group:          Development/Languages/Python
 URL:            https://github.com/jlhutch/pylru
 Source:         https://files.pythonhosted.org/packages/source/p/pylru/pylru-%{version}.tar.gz
 BuildRequires:  %{python_module pip}
-BuildRequires:  %{python_module setuptools}
+BuildRequires:  %{python_module setuptools >= 77.0.3}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  fdupes
 BuildRequires:  python-rpm-macros
