@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Sat Dec 26 21:50:39 UTC 2026 - Matthias Bach <marix@marix.org>
+
+- Update to 0.30.1
+  * Fix Literal choices with equal values and different types.
+
+-------------------------------------------------------------------
+Sat Dec 26 13:03:13 UTC 2026 - Matthias Bach <marix@marix.org>
+
+- Update to 0.30.0
+  * Support Literal in lists and tuples.
+
+-------------------------------------------------------------------
+Thu Dec 24 21:49:25 UTC 2026 - Matthias Bach <marix@marix.org>
+
+- Update to 0.29.5
+  * Fix Pydantic validation of Annotated CLI parameters.
+
+-------------------------------------------------------------------
 Fri Nov 27 14:00:55 UTC 2026 - Matthias Bach <marix@marix.org>
 
 - Update to 0.29.3

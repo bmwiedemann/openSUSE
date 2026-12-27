@@ -25,7 +25,7 @@
 %endif
 %{?sle15_python_module_pythons}
 Name:           python-typer
-Version:        0.29.3
+Version:        0.30.1
 Release:        0
 Summary:        Typer, build great CLIs. Easy to code. Based on Python type hints
 License:        MIT
@@ -35,6 +35,7 @@ Patch1:         set-proper-pythonpath-for-tutorial-script-tests.patch
 Patch2:         set-proper-pythonpath-for-file-argument-tests.patch
 BuildRequires:  %{python_module annotated-doc >= 0.0.2}
 BuildRequires:  %{python_module coverage >= 7.13}
+BuildRequires:  %{python_module email-validator >= 2.0.0}
 BuildRequires:  %{python_module pdm-backend}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pydantic >= 2.5.3}

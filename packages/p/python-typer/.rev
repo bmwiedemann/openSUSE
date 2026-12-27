@@ -668,4 +668,19 @@
   * Ensure that allow_dash works with a Path annotation.</comment>
     <requestid>1401317</requestid>
   </revision>
+  <revision rev="44" vrev="1">
+    <srcmd5>d71cf1252ba7669af222d1226f0e0b3e</srcmd5>
+    <version>0.30.1</version>
+    <time>1798404598</time>
+    <user>dimstar_suse</user>
+    <comment>- Update to 0.30.1
+  * Fix Literal choices with equal values and different types.
+
+- Update to 0.30.0
+  * Support Literal in lists and tuples.
+
+- Update to 0.29.5
+  * Fix Pydantic validation of Annotated CLI parameters.</comment>
+    <requestid>1408952</requestid>
+  </revision>
 </revisionlist>
