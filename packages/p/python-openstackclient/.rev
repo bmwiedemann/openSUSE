@@ -854,4 +854,41 @@ update to version 3.1.0
   * Add a &quot;cloud cache delete&quot; command</comment>
     <requestid>1398186</requestid>
   </revision>
+  <revision rev="34" vrev="1">
+    <srcmd5>edd501b666ea1075df5dbc959f6fc8fb</srcmd5>
+    <version>10.7.0</version>
+    <time>1798404710</time>
+    <user>dimstar_suse</user>
+    <comment>- update to 10.7.0:
+  * quota: Re-add support for selecting columns in quota show
+  * image: add --detail to image import info
+  * Add --volume-type to server create arguments
+  * Add ML-DSA image signing support
+  * Remove osc-build-image job
+  * Revert &quot;Remove setup.py, setup.cfg&quot;
+  * identity: Default to current user, project for show
+  * fix openstack server backup create with --rotate
+  * Bump the container base image to python 3.14-trixie
+  * Add --relay-state-prefix option to Service Provider
+  * compute: Add --keypair option
+  * network: Add tag support to network trunks
+  * Add error handling in CG snapshot create
+  * Add support for snapshot parameters
+  * Add support for default volume type commands
+  * Fix tests with openstacksdk 4.24.0
+  * placement: Migrate resource class commands to SDK
+  * placement: Import resource class commands
+  * object-store: Add support for container ACL strings
+  * identity: Implement 'project unset' for identity v3
+  * Add --plugin-versions option
+  * Simplify ruff rules
+  * tests: Add tests for object-storage accounts
+  * tests: Combine existing object-storage functional tests
+  * tests: Use TempDir for object-store temporary files
+  * placement: Bootstrap new service
+  * Skip superseded plugins before registering client factories
+  * Remove setup.py, setup.cfg
+  * Migrate requirements to pyproject.toml</comment>
+    <requestid>1408896</requestid>
+  </revision>
 </revisionlist>

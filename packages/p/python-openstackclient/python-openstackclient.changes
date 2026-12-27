@@ -1,4 +1,49 @@
 -------------------------------------------------------------------
+Sun Dec 27 10:56:17 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 10.7.0:
+  * quota: Re-add support for selecting columns in quota show
+  * image: add --detail to image import info
+  * Add --volume-type to server create arguments
+  * Add ML-DSA image signing support
+  * Remove osc-build-image job
+  * Revert "Remove setup.py, setup.cfg"
+  * identity: Default to current user, project for show
+  * fix openstack server backup create with --rotate
+  * Bump the container base image to python 3.14-trixie
+  * Add --relay-state-prefix option to Service Provider
+  * compute: Add --keypair option
+  * network: Add tag support to network trunks
+  * Add error handling in CG snapshot create
+  * Add support for snapshot parameters
+  * Add support for default volume type commands
+  * Fix tests with openstacksdk 4.24.0
+  * placement: Migrate resource class commands to SDK
+  * placement: Import resource class commands
+  * object-store: Add support for container ACL strings
+  * identity: Implement 'project unset' for identity v3
+  * Add --plugin-versions option
+  * Simplify ruff rules
+  * tests: Add tests for object-storage accounts
+  * tests: Combine existing object-storage functional tests
+  * tests: Use TempDir for object-store temporary files
+  * placement: Bootstrap new service
+  * Skip superseded plugins before registering client factories
+  * Remove setup.py, setup.cfg
+  * Migrate requirements to pyproject.toml
+  * docs: Trivial fixes to command listings
+  * typing: Fix type for make_client helpers
+  * Resolve trivial TODO
+  * network: Add --advertise-host argument to "add port"
+  * reno: Update master for unmaintained/2025.1
+  * Move accelerator commands from plugin to in-tree docs
+  * Change network tests from exact to subset checking
+  * tests: Use osc-lib's assertIsSubset and tolerate new SDK
+    fields
+  * quota: Fix behavior of -c opt for quota show
+  * Fix the block storage v3 index to say v3 instead of v2
+
+-------------------------------------------------------------------
 Tue Nov 17 14:04:32 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 10.5.0:
