@@ -547,4 +547,23 @@ update to version 2.12.0
   * session: Retain ownership after closing connection pools</comment>
     <requestid>1399674</requestid>
   </revision>
+  <revision rev="29" vrev="1">
+    <srcmd5>f8a699c5d37cc7f885997bfd2ecbbe78</srcmd5>
+    <version>5.20.0</version>
+    <time>1798404712</time>
+    <user>dimstar_suse</user>
+    <comment>- update to 5.20.0:
+  * trivial: Resolve TODO
+  * Mask sensitive JSON fields in session debug request logs
+  * Allow use of Session as a context manager
+  * Revert &quot;Drop setup.py, setup.cfg&quot;
+  * oidc: Split device flow token polling out of
+    _get_access_token
+  * oidc: Fix UnboundLocalError when device code has expired
+  * Drop doc/requirements.txt
+  * Drop setup.py, setup.cfg
+  * Migrate dependencies to pyproject.toml
+  * Correct imports</comment>
+    <requestid>1408897</requestid>
+  </revision>
 </revisionlist>

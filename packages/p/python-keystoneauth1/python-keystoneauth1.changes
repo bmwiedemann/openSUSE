@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sun Dec 27 11:00:45 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 5.20.0:
+  * trivial: Resolve TODO
+  * Mask sensitive JSON fields in session debug request logs
+  * Allow use of Session as a context manager
+  * Revert "Drop setup.py, setup.cfg"
+  * oidc: Split device flow token polling out of
+    _get_access_token
+  * oidc: Fix UnboundLocalError when device code has expired
+  * Drop doc/requirements.txt
+  * Drop setup.py, setup.cfg
+  * Migrate dependencies to pyproject.toml
+  * Correct imports
+
+-------------------------------------------------------------------
 Sat Nov 21 21:27:38 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 5.19.0:
