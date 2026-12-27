@@ -18,7 +18,7 @@
 
 %global pythons %{primary_python}
 Name:           python-glanceclient
-Version:        4.13.0
+Version:        4.14.0
 Release:        0
 Summary:        Python API and CLI for OpenStack Glance
 License:        Apache-2.0
@@ -30,6 +30,7 @@ BuildRequires:  %{python_module ddt}
 BuildRequires:  %{python_module fixtures}
 BuildRequires:  %{python_module keystoneclient}
 BuildRequires:  %{python_module oslo.utils >= 3.33.0}
+BuildRequires:  %{python_module pbr >= 6.1.1}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pyOpenSSL >= 17.1.0}
 BuildRequires:  %{python_module requests-mock}

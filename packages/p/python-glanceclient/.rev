@@ -803,4 +803,17 @@ update to version 2.3.0
     <comment>- is now compatible with newer urllib3 as well</comment>
     <requestid>1397037</requestid>
   </revision>
+  <revision rev="48" vrev="1">
+    <srcmd5>969966c211971c18643b152023fccc09</srcmd5>
+    <version>4.14.0</version>
+    <time>1798404715</time>
+    <user>dimstar_suse</user>
+    <comment>- update to 4.14.0:
+  * Prefer JSON responses
+  * Fix parsing of Glance JSON error responses
+  * Add import info detail API support
+  * Update master for stable/2026.2
+  * Create image model object with input data</comment>
+    <requestid>1408903</requestid>
+  </revision>
 </revisionlist>

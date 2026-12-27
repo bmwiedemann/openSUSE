@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Sun Dec 27 11:17:35 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 4.14.0:
+  * Prefer JSON responses
+  * Fix parsing of Glance JSON error responses
+  * Add import info detail API support
+  * Update master for stable/2026.2
+  * Create image model object with input data
+
+-------------------------------------------------------------------
 Thu Nov 12 08:40:43 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - is now compatible with newer urllib3 as well
