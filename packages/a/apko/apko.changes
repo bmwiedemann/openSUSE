@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Thu Dec 24 15:42:59 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.5.26:
+  * Rewrite local references for export
+  * Export ee64e036b271032058ddb592aba1424088f96452
+- Update to version 1.5.25:
+  * Rewrite local references for export
+  * Export 532960e6cfb85b6a0ab3a8061238573276fb7b48
+  * Export 89cff55237c50956dfa53c2d8407c1db3bcf12aa
+
+-------------------------------------------------------------------
 Tue Dec 22 05:53:08 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.5.24:
