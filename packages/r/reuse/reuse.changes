@@ -1,4 +1,35 @@
 -------------------------------------------------------------------
+Sat Dec 26 21:32:06 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Document the reuse-tests Requires added with the
+  subpackage: %{name} = %{version}-%{release}, git-core,
+  python3-chardet, python3-charset-normalizer,
+  python3-freezegun, python3-pytest,
+  python3-pytest-lazy-fixtures >= 1.1.1 and sed.
+
+-------------------------------------------------------------------
+Sat Dec 26 21:12:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Mention the new reuse-rpmlintrc added with the
+  reuse-tests subpackage: its three filters cover
+  intentional fixtures under
+  tests/resources/fake_repository/ (zero-length custom
+  licence file, duplicate licence texts, C fixture
+  file).
+- Adjust the reuse-tests License tag to
+  Apache-2.0 AND CC0-1.0 AND GPL-3.0-or-later: the
+  test code is GPL-3.0-or-later, but shipped fixtures
+  under tests/resources/fake_repository/ declare
+  Apache-2.0 and CC0-1.0 as well.
+
+-------------------------------------------------------------------
+Mon Dec 14 03:18:19 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the reuse-tests subpackage with the upstream pytest suite;
+  the tests import the installed reuse package and drive the CLI
+  in-process. Run /usr/libexec/reuse-tests/run.
+
+-------------------------------------------------------------------
 Sun Nov  1 14:40:01 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 6.3.0:

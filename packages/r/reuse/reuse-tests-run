@@ -1,0 +1,65 @@
+#!/bin/sh
+# Run the upstream reuse test suite against the installed package.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+tests="$here/tests"
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+export LC_ALL=C.UTF-8
+export PYTHONDONTWRITEBYTECODE=1
+
+cd "$work" || exit 1
+
+xml="$work/junit.xml"
+log="$work/pytest.log"
+
+python3 -m pytest -p no:cacheprovider -q -o junit_logging=all \
+    --junitxml="$xml" "$tests" >"$log" 2>&1
+rc=$?
+
+if [ ! -s "$xml" ]; then
+    echo "pytest produced no result:"
+    sed 's/^/    /' "$log"
+    echo "SUMMARY: pass=0 fail=1 skip=0"
+    exit 1
+fi
+
+python3 - "$xml" "$rc" <<'PY'
+import sys
+import xml.etree.ElementTree as ET
+
+path, returncode = sys.argv[1], int(sys.argv[2])
+root = ET.parse(path).getroot()
+suites = root.findall("testsuite")
+if not suites and root.tag == "testsuite":
+    suites = [root]
+passed = failed = skipped = 0
+for suite in suites:
+    for case in suite.findall("testcase"):
+        name = "%s::%s" % (case.get("classname", ""), case.get("name", ""))
+        problems = case.findall("failure") + case.findall("error")
+        skips = case.findall("skipped")
+        if problems:
+            failed += 1
+            print("FAIL %s" % name)
+            text = problems[0].get("message") or problems[0].text or ""
+            for line in text.strip().splitlines():
+                print("    %s" % line)
+            for tag in ("system-out", "system-err"):
+                captured = (case.findtext(tag) or "").strip()
+                for line in captured.splitlines():
+                    print("    %s" % line)
+        elif skips:
+            skipped += 1
+            reason = (skips[0].get("message") or "skipped").strip().splitlines()[0]
+            print("skip %s (%s)" % (name, reason))
+        else:
+            passed += 1
+if returncode != 0 and failed == 0:
+    failed += 1
+    print("pytest exited %d without a failing test case" % returncode)
+print("SUMMARY: pass=%d fail=%d skip=%d" % (passed, failed, skipped))
+sys.exit(0 if failed == 0 and passed > 0 else 1)
+PY

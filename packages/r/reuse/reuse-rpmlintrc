@@ -1,0 +1,3 @@
+addFilter(r"zero-length .*reuse-tests/tests/resources/fake_repository/LICENSES/LicenseRef-custom\.txt")
+addFilter(r"files-duplicate .*reuse-tests/tests/resources/fake_repository/LICENSES/")
+addFilter(r"devel-file-in-non-devel-package .*reuse-tests/tests/resources/fake_repository/src/source_code\.c")

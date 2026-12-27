@@ -25,6 +25,8 @@ Summary:        A tool for compliance with the REUSE recommendations
 License:        Apache-2.0 AND CC-BY-SA-4.0 AND GPL-3.0-or-later AND CC0-1.0
 URL:            https://git.fsfe.org/reuse/tool
 Source:         https://files.pythonhosted.org/packages/source/r/reuse/reuse-%{version}.tar.gz
+Source1:        reuse-tests-run
+Source2:        reuse-rpmlintrc
 Patch0:         sphinx-docs.patch
 BuildRequires:  fdupes
 BuildRequires:  gettext
@@ -66,6 +68,23 @@ A tool for compliance with the REUSE recommendations.  Essentially,
 it is a linter that checks for a project's compliance, and a compiler that
 generates a project's bill of materials.
 
+%package tests
+Summary:        Upstream test suite for reuse
+License:        Apache-2.0 AND CC0-1.0 AND GPL-3.0-or-later
+Requires:       %{name} = %{version}-%{release}
+Requires:       git-core
+Requires:       python3-chardet
+Requires:       python3-charset-normalizer
+Requires:       python3-freezegun
+Requires:       python3-pytest
+Requires:       python3-pytest-lazy-fixtures >= 1.1.1
+Requires:       sed
+BuildArch:      noarch
+
+%description tests
+The upstream pytest suite for reuse, including its test data. Run
+%{_libexecdir}/reuse-tests/run to test the installed package.
+
 %prep
 %autosetup -p 1
 
@@ -83,6 +102,12 @@ export PYTHONPATH="$PWD/src"
 %pyproject_install
 %fdupes %{buildroot}%{python3_sitearch}
 install -D -m 0644 docs/_build/man/*.1 -t "%{buildroot}%{_mandir}/man1/"
+# Install the upstream test suite and its runner.
+test -f tests/conftest.py || { echo "tests/conftest.py is missing" >&2; exit 1; }
+install -d "%{buildroot}%{_libexecdir}/reuse-tests"
+cp -a tests "%{buildroot}%{_libexecdir}/reuse-tests/tests"
+find "%{buildroot}%{_libexecdir}/reuse-tests/tests" -name '__pycache__' -type d -prune -exec rm -rf {} +
+install -D -m 0755 "%{SOURCE1}" "%{buildroot}%{_libexecdir}/reuse-tests/run"
 
 %check
 # TestEncodingModule spawns `python -c "import reuse.extract"`, which needs the
@@ -100,5 +125,13 @@ IGNORED_CHECKS="${IGNORED_CHECKS} or test_version"
 %{_bindir}/reuse
 %{python3_sitearch}/reuse/
 %{python3_sitearch}/reuse-%{version}.dist-info
+
+%files tests
+%dir %{_libexecdir}/reuse-tests
+%{_libexecdir}/reuse-tests/run
+%dir %{_libexecdir}/reuse-tests/tests
+%{_libexecdir}/reuse-tests/tests/*.py
+%{_libexecdir}/reuse-tests/tests/resources
+%license LICENSES/GPL-3.0-or-later.txt
 
 %changelog
