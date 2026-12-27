@@ -1,4 +1,130 @@
 -------------------------------------------------------------------
+Sat Dec 26 20:54:00 UTC 2026 - Holden Fried <holden@opensuse.org>
+
+- Update to v0.86.0:
+
+  Exit nodes as their own resource, controlled by access policies:
+   - Access through policies: set the exit node as the destination
+     of an access control policy, and only the sources in that
+     policy can use it.
+   - High availability: add several routing peers to one exit node.
+     The enabled peer with the lowest metric is the primary, and
+     the others take over when it is unavailable.
+   - Automatic or user-selected: exit nodes apply automatically to
+     allowed peers by default. Set auto_apply to false to let users
+     choose them in the client.
+
+  Zero-touch enrollment with an MDM setup key:
+   - The key is ignored unless the policy also sets a valid
+     managementURL, so it is only sent to the server you pinned.
+   - Devices that are already registered do not spend a use of the
+     key.
+   - A device that is removed or logged out registers again while
+     the key is valid and still in the policy. To remove a device
+     for good, revoke the key or take it out of the policy first.
+   - Local users can read the key. Use a reusable key with a usage
+     limit, a short expiry and restricted auto-groups.
+
+   - SELinux policy for the client
+   - Rate limiting for the reverse proxy
+   - Post-quantum enforcement on relay servers
+
+  Security:
+   - Traefik v3.7.23: the installers and migration script now use
+     Traefik v3.7.23 (previously v3.7.18), which fixes three
+     advisories published on December 18. Existing deployments are
+     not updated automatically: set image: traefik:v3.7.23 on the
+     traefik service, or NETBIRD_TRAEFIK_TAG=v3.7.23 in .env for
+     Enterprise, then recreate the container. #9040
+   - Reverse proxy header authentication: services now limit failed
+     credential attempts, which were previously unlimited. #8852,
+     #8962
+
+  Behavior changes:
+   - SELinux hosts: installing netbird-selinux restarts a running
+     daemon. If you use SSH remote port forwarding or the local
+     metrics endpoint, run setsebool -P netbird_bind_all_ports=on.
+     To install the client without the policy, use
+     --setopt=install_weak_deps=False. #8416
+   - Reverse proxy header authentication: by default, five rejected
+     values from one source within five minutes block it for 15
+     minutes. Each service also allows a burst of 10 uncached
+     checks, refilled at one per second. Throttled requests get a
+     429. Tune the limits with the NB_PROXY_AUTH_* variables. If
+     the proxy runs behind a load balancer, configure trusted
+     proxies so that clients do not share one budget. #8852, #8962
+
+  Client:
+   - Added the disableUpdateNotifications MDM key and the
+     --disable-update-notifications service flag to hide new
+     version announcements. #8644
+   - The browser login popup now shows the login URL with a copy
+     button, so you can sign in from another browser or profile.
+     #8845
+   - Renamed the desktop Rosenpass toggle to "Enable Rosenpass".
+     #8902
+   - MDM key names are now matched case-insensitively on iOS and
+     Android. #8911
+   - Added allowGroups to the macOS policy script. #8919
+   - The macOS pkg installer can now replace a Homebrew install.
+     #8901
+   - Fixed macOS sending lookups outside the tunnel when a DHCP
+     server announces . as its domain. #8868
+   - Fixed connections from a macOS peer to its own NetBird
+     address. #8717
+   - Fixed Windows registering the NetBird address in DNS in the
+     moment before registration was disabled. #9024
+   - Fixed ML-KEM key rotation on iOS. #8891
+   - iOS now receives the IPv4 and IPv6 interface addresses
+     together. #9029
+   - Fixed traffic to a peer dropping in userspace mode when an
+     unused relay path closed while TURN was active. #8843
+   - Lazy connections now get a full inactivity window after
+     waking, and a data race in inactivity tracking is fixed.
+     #8940, #8927
+
+  Management:
+   - Added the peer_login_select_account_enabled account setting to
+     the API. It shows the identity provider's account picker when
+     a registered peer logs in, which helps Microsoft Entra ID
+     users with several accounts. #9052, #9065
+   - Nameserver groups can now contain more than three nameservers.
+     #8970
+   - Reduced the work done during a peer's initial sync. #8989
+   - Fixed a Management panic on the first peer sync when the Relay
+     or TURN configuration had no CredentialsTTL. #8987
+
+  Relay:
+   - Control messages over QUIC now use a reliable stream, so
+     packet loss can no longer drop authentication or peer status
+     messages. Client and relay both need v0.86.0; older versions
+     keep working as before. #8912
+   - Removed per-packet overhead from the peer activity metric.
+     #8749
+
+  Reverse proxy:
+   - The proxy now recovers without a restart after its embedded
+     peer is deleted in Management. #8755
+
+  Infrastructure and Miscellaneous:
+   - Fixed the Enterprise migration when local authentication is
+     disabled or when pasted license keys leave extra input. The
+     script now asks you to confirm the planned changes. #9000
+   - Added OCI labels to the Docker images. #8980
+   - Dependabot now updates the UBI base images. #9003
+
+  Also in v0.85.1 and v0.85.2:
+   - ML-KEM toggles in the desktop settings. #8924
+   - Preshared key fixes for lazy connections and kernel-mode
+     endpoint changes. #8893, #8894
+   - NB_DNS_KEEP_UPSTREAM_ORDER to keep the configured DNS upstream
+     order. #8985
+   - Ephemeral peer cleanup fixes. #8903, #8921
+   - Removal of legacy resource policy handling. #8915
+   - Validation of the SSH pty-req window size. #8900
+   - UBI base images refreshed to 9.9. #9002
+
+-------------------------------------------------------------------
 Sat Dec 19 18:59:56 UTC 2026 - Holden Fried <holden@opensuse.org>
 
 - Update to v0.85.2:
