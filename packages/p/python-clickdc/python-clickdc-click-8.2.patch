@@ -1,0 +1,33 @@
+From 906faf8dfc48ff4bde9b3e5eec19620fc5100927 Mon Sep 17 00:00:00 2001
+From: Alfred Wingate <parona@protonmail.com>
+Date: Sat, 25 Apr 2026 05:24:43 +0300
+Subject: [PATCH] mix_stderr doesn't exist in click>=8.2
+
+Signed-off-by: Alfred Wingate <parona@protonmail.com>
+---
+ tests/test.py | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/tests/test.py b/tests/test.py
+index fc008ed..eb96b6b 100644
+--- a/tests/test.py
++++ b/tests/test.py
+@@ -1,4 +1,5 @@
+ #!/usr/bin/env python3
++import inspect
+ import shlex
+ import traceback
+ from typing import Any, List, Optional, Tuple
+@@ -11,7 +12,11 @@
+ 
+ 
+ def invoke(*args, **kwargs):
+-    return CliRunner(mix_stderr=True).invoke(*args, **kwargs)
++    # https://github.com/pallets/click/pull/2523
++    if "mix_stderr" in inspect.signature(CliRunner).parameters:
++        return CliRunner(mix_stderr=True).invoke(*args, **kwargs) # pyright: ignore[reportCallIssue]
++    else:
++        return CliRunner().invoke(*args, **kwargs)
+ 
+ 
+ def run(arg_class, input: str, output: Any = None, fail: int = 0, toargs: bool = False):

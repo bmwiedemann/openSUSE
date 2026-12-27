@@ -1,0 +1,6 @@
+-------------------------------------------------------------------
+Thu Dec 24 04:26:36 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Initial package of clickdc 0.1.1, needed by mycli
+- Add python-clickdc-click-8.2.patch to fix the tests with
+  click >= 8.2
