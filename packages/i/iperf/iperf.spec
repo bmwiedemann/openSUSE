@@ -18,7 +18,7 @@
 
 %define soname  0
 Name:           iperf
-Version:        3.22
+Version:        3.22.2
 Release:        0
 Summary:        A tool to measure network performance
 License:        BSD-3-Clause
@@ -28,7 +28,6 @@ Source:         https://downloads.es.net/pub/iperf/iperf-%{version}.tar.gz
 Source1:        https://downloads.es.net/pub/iperf/iperf-%{version}.tar.gz.sha256
 # GH: https://github.com/esnet/iperf/releases/download/%%{version}/iperf-%%{version}.tar.gz
 # GH: https://github.com/esnet/iperf/releases/download/%%{version}/iperf-%%{version}.tar.gz.sha256
-Patch1:         iperf-pr2083.diff
 Requires:       lib%{name}%{soname} = %{version}-%{release}
 %if %{?sles_version} && %{?sles_version} <= 11
 BuildRequires:  libuuid-devel

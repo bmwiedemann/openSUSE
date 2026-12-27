@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec 22 07:52:34 CET 2026 - Arvin Schnell <aschnell@suse.com>
+
+- update to 3.22.2:
+  Fixed integer overflow / out-of-bounds access (CVE-2026-148288).
+  (bsc#1297163)
+  iperf-pr2083.diff: removed
+
+-------------------------------------------------------------------
 Tue Oct 06 09:36:13 CEST 2026 - Arvin Schnell <aschnell@suse.com>
 
 - fixed build with older openssl versions
