@@ -56,6 +56,22 @@
 %bcond_with	firebird
 %bcond_without	sodium
 
+#
+# The version of postgresqlXX-devel must match with the major version of libpq5
+# PHP searches for capabilities in libpq5 and the include headers must match
+# that version in order to prevent nasty surprises. Note that postgresql-devel
+# is unfortunately one or two versions behind the major version of libpq5).
+#
+%if 0%{?sle_version} <= 150500 && !0%{?is_opensuse}
+%global	pgver 17
+%else
+%if 0%{?suse_version} < 1699
+%global	pgver 18
+%else
+%global	pgver 19
+%endif
+%endif
+
 Name:           %{pprefix}%{php_name}%{psuffix}
 Version:        8.5.14
 Release:        0
@@ -113,24 +129,7 @@ BuildRequires:  net-snmp-devel
 BuildRequires:  openldap2-devel
 BuildRequires:  pkgconfig
 BuildRequires:  postfix
-#
-# The version of postgresqlXX-devel must match with the major version of libpq5
-# PHP searches for capabilities in libpq5 and the include headers must match
-# that version in order to prevent nasty surprises. Note that postgresql-devel
-# is unfortunately one or two versions behind the major version of libpq5)
-#
-%if 0%{?sle_version} <= 150500 && !0%{?is_opensuse}
-BuildRequires:  postgresql17-devel
-BuildRequires:  libpq5 >= 17, libpq5 < 18
-%else
-%if 0%{?suse_version} < 1699
-BuildRequires:  postgresql18-devel
-BuildRequires:  libpq5 >= 18, libpq5 < 19
-%else
-BuildRequires:  postgresql19-devel
-BuildRequires:  libpq5 >= 19, libpq5 < 20
-%endif
-%endif
+BuildRequires:  postgresql%{pgver}-devel
 BuildRequires:  re2c
 BuildRequires:  tcpd-devel
 BuildRequires:  update-alternatives
@@ -1043,6 +1042,13 @@ if test "x${vzend}" != "x%{zendver}"; then
     : Update the zendver macro and rebuild.
     exit 1
 fi
+# Safety check if libpq5 is the same major revision of postgresqlXX-devel (boo#1294533)
+vlibpq=$(rpm -q --qf '%%{VERSION}\n' libpq5 | cut -d. -f1)
+if test "x${vlibpq}" != "x%{pgver}"; then
+    : Error: The major version of libpq5 is ${vlibpq}, must match with postgresql%{pgver}-devel
+    : Make sure 'pgver' is set to ${vlibpq} for this target instead and rebuild.
+    exit 1
+fi
 
 %build
 %if 150000 <= 0%{?sle_version} && 0%{?sle_version} <= 150200
@@ -1055,8 +1061,8 @@ sed -i 's:|| test "$ac_cv_crypt_ext_des" = "no"::' ext/standard/config.m4
 ./buildconf --force
 
 # export flags
-CFLAGS="%{optflags} -O3 -fPIE -fPIC -DPIC -D_GNU_SOURCE -fno-strict-aliasing"
-CXXFLAGS="%{optflags} -O3 -fPIE -fPIC -DPIC -D_GNU_SOURCE -fno-strict-aliasing"
+CFLAGS="%{optflags} -O3 -fPIE -fPIC -DPIC -D_GNU_SOURCE -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=int-conversion"
+CXXFLAGS="%{optflags} -O3 -fPIE -fPIC -DPIC -D_GNU_SOURCE -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=int-conversion"
 %if %{with firebird}
 CFLAGS="$CFLAGS -I/usr/include/firebird"
 CXXFLAGS="$CXXFLAGS -I/usr/include/firebird"

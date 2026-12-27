@@ -2241,4 +2241,12 @@
     <comment>1</comment>
     <requestid>1407122</requestid>
   </revision>
+  <revision rev="120" vrev="3">
+    <srcmd5>fe6992857eefd25474cec87e74e627b0</srcmd5>
+    <version>8.5.14</version>
+    <time>1798409157</time>
+    <user>dimstar_suse</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1408778</requestid>
+  </revision>
 </revisionlist>

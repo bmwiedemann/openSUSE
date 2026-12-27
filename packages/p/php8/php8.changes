@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 19 17:02:32 UTC 2026 - Arjen de Korte <suse+build@de-korte.org>
+
+- Turn implicit-function-declaration and int-conversion warnings
+  into errors. Check for match of libpq5 and postgresqlXX-devel during
+  %prep phase instead,
+
+-------------------------------------------------------------------
 Fri Dec 18 19:11:41 UTC 2026 - Arjen de Korte <suse+build@de-korte.org>
 
 - The version of postgresqlXX-devel must match with the major version of
