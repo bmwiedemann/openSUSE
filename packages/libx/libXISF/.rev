@@ -189,4 +189,12 @@
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1398716</requestid>
   </revision>
+  <revision rev="18" vrev="1">
+    <srcmd5>2cfb6561e30b8501cf4b6223455bc221</srcmd5>
+    <version>0.2.18+git0.302de56</version>
+    <time>1798404736</time>
+    <user>dimstar_suse</user>
+    <comment>Update to 0.2.18</comment>
+    <requestid>1408944</requestid>
+  </revision>
 </revisionlist>

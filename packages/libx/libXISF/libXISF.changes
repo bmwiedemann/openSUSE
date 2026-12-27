@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sun Dec 27 16:30:20 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to version 0.2.18+git0.302de56:
+  * Release 0.2.18
+  * Write true/false instead of 1/0 for Boolean
+  * Return error if data can't be read
+  * Add malformed files tests
+  * Check image geometry on load
+  * Add missing MasterLight
+  * Do not write out uncompressable blocks
+  * Write full precision for complex numbers
+  * Harden against malformed inputs
+  * Clear thumbnail in XISFReader::close()
+  * Delete copy constructor
+
+-------------------------------------------------------------------
 Thu Nov 12 12:39:44 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
 
 - Update to version 0.2.17+git0.7d94f01:
