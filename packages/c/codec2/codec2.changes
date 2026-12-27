@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Sat Dec 26 15:56:14 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to version 1.3.0:
+  * New DATAC14 mode and support for custom OFDM raw data modes
+  * Memory safety fixes (OFDM unsync buffer, LDPC shortened-code
+    buffer, FreeDV data channel, lpc_to_lsp)
+  * LDPC decoder memory pool reduces heap fragmentation on embedded
+    targets
+  * Corrected Doppler spread in channel simulation
+  * Removed unused 450 bit/s codebooks
+- Update library package to libcodec2-1_3 and baselibs.conf for
+  the new SONAME 1.3
+- Drop obsolete Group tag
+
+-------------------------------------------------------------------
 Thu Jan 16 08:48:37 UTC 2025 - Martin Pluskal <mpluskal@suse.com>
 
 - Build AVX2 enabled hwcaps library for x86_64-v3
@@ -175,4 +190,3 @@ Sun Feb 15 20:52:50 UTC 2015 - wk@ire.pw.edu.pl
 Mon Apr 29 08:39:27 UTC 2013 - dl8fcl@darc.de
 
 - first try 
-

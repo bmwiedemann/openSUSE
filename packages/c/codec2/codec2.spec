@@ -16,12 +16,12 @@
 #
 
 
-%define libname lib%{name}-1_2
+%define libname lib%{name}-1_3
 Name:           codec2
-Version:        1.2.0
+Version:        1.3.0
 Release:        0
 Summary:        Low bit rate speech codec
-# octave/plot_fsk_demod_stats.py is GPL-3.0-or-later, unused
+# doc/codec2.tex is CC-BY-4.0, octave/plot_fsk_demod_stats.py GPL-3.0-or-later, both unshipped
 License:        LGPL-2.1-only
 URL:            https://rowetel.com/codec2.html
 Source:         https://github.com/drowe67/codec2/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
@@ -53,7 +53,6 @@ between 700 and 3200 bit/s.
 
 %package examples
 Summary:        Example code for Codec 2
-Group:          Productivity/Hamradio/Other
 BuildArch:      noarch
 
 %description examples

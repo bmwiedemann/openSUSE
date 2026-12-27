@@ -116,4 +116,12 @@
     <comment>- Build AVX2 enabled hwcaps library for x86_64-v3</comment>
     <requestid>1238184</requestid>
   </revision>
+  <revision rev="14" vrev="1">
+    <srcmd5>0d0d9ba2e9bf234a20df319dc7d24836</srcmd5>
+    <version>1.3.0</version>
+    <time>1798409155</time>
+    <user>dimstar_suse</user>
+    <comment>1</comment>
+    <requestid>1408776</requestid>
+  </revision>
 </revisionlist>
