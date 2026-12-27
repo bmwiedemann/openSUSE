@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Sun Dec 27 10:41:51 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to 15.3:
+  * Fix an internal inconsistency termination when removing from
+    the configuration a data disk sharing its UUID with another
+    one, such as Btrfs subvolumes of the same filesystem
+  * Fix a crash when building with AVX-512 compiler options, the
+    SIMD RAID kernels now require GCC 11 on x86 and GCC 9 on ARM
+  * Skip disks on network or virtual filesystems in 'up', 'down',
+    'smart' and 'probe' instead of failing
+  * Avoid creating a redundant Windows Job Object
+
+-------------------------------------------------------------------
 Wed Oct 28 07:32:46 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
 
 - Update to 15.1:
