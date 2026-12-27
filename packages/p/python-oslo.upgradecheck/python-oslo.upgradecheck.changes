@@ -1,0 +1,35 @@
+-------------------------------------------------------------------
+Wed Aug  5 14:43:21 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 2.8.0:
+  * zuul: Use openstack-python3-next-jobs template
+  * pre-commit: Bump versions
+  * Do not install code to build release notes
+  * Remove Python 3.10 support
+  * tox: Use new constraints option
+  * Update packaging configuration
+  * ruff: Configure hacking as external linter
+  * mypy: Disable import-untyped error code
+  * Update master for stable/2026.1
+
+-------------------------------------------------------------------
+Mon Mar  9 15:57:53 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 2.7.1:
+  * Add typing classifier
+  * Add missing py.typed file
+  * Enable logging related ruff checks
+  * Delay string interpolations at logging calls
+  * Add typing
+  * Add ruff
+  * reno: Update master for unmaintained/2024.1
+  * Bump pyupgrade target to 3.10+
+  * pre-commit: Bump dependencies
+  * Migrate setup configuration to pyproject.toml
+  * Drop Python 3.9 support
+  * Update master for stable/2025.2
+
+-------------------------------------------------------------------
+Sun Nov  9 18:06:21 UTC 2025 - Dirk Müller <dmueller@suse.com>
+
+- Initial package (2.6.0)
