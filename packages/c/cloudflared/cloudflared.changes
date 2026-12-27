@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec 24 14:11:17 UTC 2026 - Eduardo Minguez <e.minguez@gmail.com>
+
+- Set the version at build time. "cloudflared --version" printed an
+  empty version, because the Makefile takes it from git.
+
+-------------------------------------------------------------------
 Thu Sep 17 13:57:29 UTC 2026 - Hillwood Yang <hillwood@opensuse.org>
 
 - Update version to 2026.9.1

@@ -50,10 +50,11 @@ origins are available under cloudflared tunnel help.
 %autosetup -p1 -a1 -n %{name}-%{version}
 
 %build
-%make_build GOARCH=$(go env GOARCH)
+# The Makefile takes the version from git, which is empty when building from a tarball
+%make_build GOARCH=$(go env GOARCH) VERSION=%{version}
 
 %install
-%make_install GOARCH=$(go env GOARCH)
+%make_install GOARCH=$(go env GOARCH) VERSION=%{version}
 
 %files
 %doc README.md

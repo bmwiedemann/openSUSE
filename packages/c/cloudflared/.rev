@@ -206,4 +206,16 @@
   * Update golang.org/x/net to 0.55.0 (boo#1266794, boo#1265920, boo#CVE-2026-39821 (forwarded request 1378621 from hillwood)</comment>
     <requestid>1378622</requestid>
   </revision>
+  <revision rev="16" vrev="2">
+    <srcmd5>b9ce075df4864edb68fdbbcdfb016e2e</srcmd5>
+    <version>2026.9.1</version>
+    <time>1798404730</time>
+    <user>dimstar_suse</user>
+    <comment>Set the version at build time.
+
+`cloudflared --version` currently prints an empty version (&quot;cloudflared version  (built 2026-09-10-20:52 UTC)&quot;), because the Makefile takes it from `git describe` and the build uses a tarball. Programs that check the version, such as T3 Code, reject the package. This passes VERSION=%{version} to make.
+
+Could you also update the package when you have time? 2026.12.2 is out, and T3 Code needs at least 2026.10.3. Note that the new Makefile selects the exact Go version from go.mod, so an offline build probably needs GOTOOLCHAIN=local. (forwarded request 1408445 from eminguez)</comment>
+    <requestid>1408925</requestid>
+  </revision>
 </revisionlist>
