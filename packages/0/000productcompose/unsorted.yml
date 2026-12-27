@@ -5243,6 +5243,7 @@ unsorted:
   - geectl-bash-completion 
   - geectl-fish-completion 
   - geectl-osc-compat 
+  - geectl-source_validator 
   - geectl-zsh-completion 
   - geeqie 
   - geeqie-lang 
@@ -20918,6 +20919,7 @@ unsorted:
   - opensurge 
   - opensuse-migration-tool 
   - opensuse-mkosi-images-arch-deps 
+  - opensuse-source-check 
   - opentest4j 
   - opentest4j-javadoc 
   - opentimelineio-devel 
@@ -47236,6 +47238,7 @@ unsorted:
   - waf 
   - waffle 
   - waffle-devel 
+  - waffle-tests 
   - wait4x 
   - wall-broadcaster 
   - wall-broadcaster-gtk4 
