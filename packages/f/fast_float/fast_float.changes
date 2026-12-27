@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Thu Dec 24 22:16:46 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 9.0.2
+  * short_numbers: do not take the short path for a sign or space
+    decimal point
+  * short_numbers: cheaper test of the decimal point
+  * Integer parsing: count the digits instead of looping over them
+  * Give the lookup tables read at compile time an explicit bound
+
+-------------------------------------------------------------------
 Wed Dec 16 19:48:46 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 9.0.1
