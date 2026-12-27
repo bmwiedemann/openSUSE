@@ -294,4 +294,13 @@
 </comment>
     <requestid>1378098</requestid>
   </revision>
+  <revision rev="24" vrev="2">
+    <srcmd5>3f878272d5f6379c3e5fd0fdd1d55d2a</srcmd5>
+    <version>0.8.2</version>
+    <time>1798404608</time>
+    <user>dimstar_suse</user>
+    <comment>libcpuid: run all 501 tests in %check and ship test README.md files.
+- Follow-up to sr#1406904.</comment>
+    <requestid>1408798</requestid>
+  </revision>
 </revisionlist>

@@ -24,6 +24,7 @@ Summary:        Library providing x86 CPU identification
 License:        BSD-2-Clause
 URL:            https://github.com/anrieff/libcpuid
 Source0:        https://github.com/anrieff/libcpuid/releases/download/v%{version}/libcpuid-%{version}.tar.gz
+Source1:        libcpuid-tests-run.sh
 Patch1:         1001-fix-soversion.patch
 BuildRequires:  autoconf
 BuildRequires:  automake
@@ -59,13 +60,25 @@ Summary:        Library providing CPU identification for x86
 Libcpuid provides CPU identification for the x86 (and x86_64)
 architectures.
 
+%package tests
+Summary:        Upstream testsuite for %{name}
+Requires:       %{name}-tools = %{version}-%{release}
+Requires:       coreutils
+Requires:       grep
+Requires:       python3-base
+Requires:       sed
+BuildArch:      noarch
+
+%description tests
+The upstream CPU-database test suite for %{name}. It feeds recorded
+CPUID data to the installed cpuid_tool and compares the reported CPU
+information.
+
+Run it with:
+  %{_libexecdir}/libcpuid-tests/run
+
 %prep
 %autosetup -p1
-
-# The upstream release tarball ships the *.test.xz test-data files as
-# git-LFS pointer stubs (not the real compressed data), so the test
-# harness can't decompress them; drop them and run the rest.
-find tests -name '*.test.xz' -delete
 
 %build
 autoreconf -f -i
@@ -84,6 +97,30 @@ help2man ./cpuid_tool/cpuid_tool > cpuid_tool.1
 install -D -p -m 0644 cpuid_tool.1 \
   %{buildroot}%{_mandir}/man1/cpuid_tool.1
 
+# Install the upstream CPU-database testsuite for the installed run.
+install -D -m 0755 %{SOURCE1} %{buildroot}%{_libexecdir}/libcpuid-tests/run
+install -D -m 0755 tests/run_tests.py \
+  %{buildroot}%{_libexecdir}/libcpuid-tests/run_tests.py
+sed -i '1s|^#!%{_bindir}/env python3$|#!%{_bindir}/python3|' \
+  %{buildroot}%{_libexecdir}/libcpuid-tests/run_tests.py
+grep -q '^#!%{_bindir}/python3$' %{buildroot}%{_libexecdir}/libcpuid-tests/run_tests.py || {
+  echo "run_tests.py: python shebang was not rewritten" >&2; exit 1; }
+sed -i -e 's|@CPUID_TOOL@|%{_bindir}/cpuid_tool|' \
+       -e 's|@TESTS_DATADIR@|%{_datadir}/libcpuid-tests|' \
+  %{buildroot}%{_libexecdir}/libcpuid-tests/run
+if grep -q '@CPUID_TOOL@\|@TESTS_DATADIR@' \
+  %{buildroot}%{_libexecdir}/libcpuid-tests/run; then
+  echo "libcpuid-tests/run: placeholders were not substituted" >&2; exit 1
+fi
+# Ship the whole test-data tree from the pristine tarball so the
+# installed run covers all tests.
+mkdir -p %{buildroot}%{_datadir}/libcpuid-tests
+tar -xzf %{SOURCE0} --force-local \
+  -C %{buildroot}%{_datadir}/libcpuid-tests --strip-components=2 \
+  libcpuid-%{version}/tests/amd libcpuid-%{version}/tests/arm \
+  libcpuid-%{version}/tests/hygon libcpuid-%{version}/tests/intel \
+  libcpuid-%{version}/tests/via libcpuid-%{version}/tests/zhaoxin
+
 %check
 %make_build test
 
@@ -101,5 +138,9 @@ install -D -p -m 0644 cpuid_tool.1 \
 %{_includedir}/%{name}
 %{_libdir}/%{name}.so
 %{_libdir}/pkgconfig/%{name}.pc
+
+%files tests
+%{_libexecdir}/libcpuid-tests/
+%{_datadir}/libcpuid-tests/
 
 %changelog

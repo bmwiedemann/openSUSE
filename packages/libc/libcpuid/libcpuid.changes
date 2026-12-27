@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Sat Dec 26 21:16:48 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Name the libcpuid-tests requirements: %{name}-tools
+  = %{version}-%{release} (libcpuid-tools), coreutils,
+  grep, python3-base and sed.
+
+-------------------------------------------------------------------
+Sat Dec 26 21:09:45 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Stop deleting the *.test.xz fixtures during preparation, so
+  the build-time test run covers all 501 tests; drop the stale
+  git-LFS comment and update the matching install comment.
+- Ship the upstream README.md files in libcpuid-tests by
+  dropping their deletion during installation.
+
+-------------------------------------------------------------------
+Thu Dec 17 23:10:43 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Ship the upstream CPU-database test suite as libcpuid-tests.
+  Run /usr/libexec/libcpuid-tests/run to test the installed
+  cpuid_tool.
+
+-------------------------------------------------------------------
 Tue Sep 15 07:21:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.8.2:
