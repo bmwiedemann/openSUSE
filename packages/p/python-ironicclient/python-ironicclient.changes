@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sun Dec 27 11:14:32 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 6.4.0:
+  * Add "baremetal node console url open" command
+  * Add baremetal port group add and remove commands
+  * Show purpose and attachment in baremetal node vif list
+  * Add "baremetal node console url show" command
+  * reno: Update master for unmaintained/2025.1
+  * Migrate from wiki.openstack.org
+  * Fix baremetal port group create --node with node names
+  * Add --instance option to baremetal node list
+  * Declare Python 3.15 support
+  * Update master for stable/2026.2
+  * Add node_uuid and name to default port list columns
+
+-------------------------------------------------------------------
 Mon Sep  7 07:10:38 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 6.3.0:
