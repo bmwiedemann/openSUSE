@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sun Dec 27 15:22:22 UTC 2026 - David Mace <david@macemail.co.uk>
+
+- Update to 4.0.3
+  * Recommend libavcodec61 and libavformat61 in the built spotify-client
+    package, so Spotify can play local files. The old recommendations
+    matched no package. Thanks to @altocleffy (gh#megamaced/spotify-easyrpm#75)
+
+-------------------------------------------------------------------
 Thu Aug 20 19:15:02 UTC 2026 - David Mace <david@macemail.co.uk>
 
 - Update to 4.0.2

@@ -122,4 +122,14 @@ Full details in spotify-easyrpm.changes</comment>
 - Drop the wget requirement</comment>
     <requestid>1372638</requestid>
   </revision>
+  <revision rev="14" vrev="1">
+    <srcmd5>412313112b3ce42214d724445f8506fa</srcmd5>
+    <version>4.0.3</version>
+    <time>1798404733</time>
+    <user>dimstar_suse</user>
+    <comment>Update to 4.0.3
+
+- Recommend libavcodec61 and libavformat61 in the built spotify-client package, so Spotify can play local files. The old recommendations matched no package</comment>
+    <requestid>1408939</requestid>
+  </revision>
 </revisionlist>
