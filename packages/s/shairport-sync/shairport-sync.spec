@@ -17,7 +17,7 @@
 
 
 Name:           shairport-sync
-Version:        5.6.2
+Version:        5.9
 Release:        0
 Summary:        An AirPlay audio player
 License:        GPL-3.0-only
@@ -31,7 +31,7 @@ Patch1:         harden_shairport-sync.service.patch
 # PATCH-FIX-UPSTREAM shairport-sync-fix-get_info_response-plist.patch (gh#mikebrady/shairport-sync#2325):
 # stray </dict> in the AirPlay 2 info plist breaks libplist parsing at
 # runtime; fixed upstream on the development branch.
-Patch2:         shairport-sync-fix-get_info_response-plist.patch
+# Patch2:         shairport-sync-fix-get_info_response-plist.patch
 BuildRequires:  fdupes
 BuildRequires:  firewall-macros
 BuildRequires:  gcc-c++

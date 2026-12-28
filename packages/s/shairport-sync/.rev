@@ -323,4 +323,16 @@
     <comment>1</comment>
     <requestid>1397087</requestid>
   </revision>
+  <revision rev="29" vrev="1">
+    <srcmd5>55252cad1f1fe1e2149d51fcea553e5e</srcmd5>
+    <version>5.9</version>
+    <time>1798468907</time>
+    <user>anag_factory</user>
+    <comment>- Update version to 5.9
+  * Support Remote Control and Artwork on nearby Apple devices and in Apple Home
+    (AirPlay 2 only.)
+  * Fix bugs
+- Drop shairport-sync-fix-get_info_response-plist.patch, merged by upstream (forwarded request 1409050 from hillwood)</comment>
+    <requestid>1409063</requestid>
+  </revision>
 </revisionlist>

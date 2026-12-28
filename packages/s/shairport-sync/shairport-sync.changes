@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Mon Dec 28 12:52:12 UTC 2026 - Hillwood Yang <hillwood@opensuse.org>
+
+- Update version to 5.9
+  * Support Remote Control and Artwork on nearby Apple devices and in Apple Home
+    (AirPlay 2 only.)
+  * Fix bugs
+- Drop shairport-sync-fix-get_info_response-plist.patch, merged by upstream
+
+-------------------------------------------------------------------
 Thu Nov 12 11:16:36 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
 
 - BuildRequire pkgconfig(libavcodec) and libavformat
