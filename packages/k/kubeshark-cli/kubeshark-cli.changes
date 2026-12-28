@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Mon Dec 28 06:36:29 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 53.7.0:
+  Large release with lots of changes and security fixes (for
+  Kubeshark itself, not the CLI):
+  https://github.com/kubeshark/kubeshark/releases/tag/v53.7.0
+  CLI-related changes or dependency updates:
+  * cli: update an existing script in place instead of adding a
+    duplicate (#1983)
+  * Bump klauspost/compress to v1.18.7 and grpc to v1.83.2 for
+    security fixes (#1982)
+
+-------------------------------------------------------------------
 Fri Oct 23 16:05:40 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 53.6.0:
