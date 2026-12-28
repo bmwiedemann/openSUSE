@@ -104,4 +104,13 @@
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1408811</requestid>
   </revision>
+  <revision rev="8" vrev="4">
+    <srcmd5>8482423797b18fbb4d623a7798e0063d</srcmd5>
+    <version>2.1.0</version>
+    <time>1798468790</time>
+    <user>anag_factory</user>
+    <comment>spatialindex: resolve vendored gtest by pattern, build tests tree directly, relax lib pin in tests.
+- Follow-up to sr#1407233, applying the four spec points named in its accept comment.</comment>
+    <requestid>1408958</requestid>
+  </revision>
 </revisionlist>

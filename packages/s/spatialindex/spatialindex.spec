@@ -16,9 +16,13 @@
 #
 
 
+%global __requires_exclude ^libgtest\.so\.
 Name:           spatialindex
 Version:        2.1.0
 Release:        0
+# Keep the vendored gtest private to -tests: its generic soname must
+# not resolve outside the paths the runner sets up.
+%global __provides_exclude_from ^%{_libexecdir}/%{name}-tests/bin/libgtest\.so\.
 Summary:        A library for spatial indexing
 License:        MIT
 URL:            https://libspatialindex.org/
@@ -32,13 +36,6 @@ BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  make
 BuildRequires:  pkgconfig
-
-# The vendored gtest is private to the -tests package: the runner adds
-# its directory to LD_LIBRARY_PATH. Keep its generic soname out of the
-# automatic provides and requires so nothing resolves against a library
-# it cannot load from the standard paths.
-%global __provides_exclude_from ^%{_libexecdir}/%{name}-tests/bin/libgtest\.so\.
-%global __requires_exclude ^libgtest\.so\.
 
 %description
 An extensible framework that will support robust spatial indexing methods.
@@ -58,6 +55,7 @@ supported. Clustered and non-clustered indices should be easy to be persisted.
 
 %package -n lib%{name}8
 Summary:        A library for spatial indexing
+License:        MIT
 
 %description -n lib%{name}8
 libspatialindex provides a general framework for developing spatial indices.
@@ -67,6 +65,7 @@ and a TPR-tree.
 
 %package        devel
 Summary:        Development files for %{name}
+License:        MIT
 Requires:       lib%{name}8 = %{version}
 Provides:       lib%{name}-devel = %{version}
 
@@ -80,8 +79,8 @@ License:        MIT AND BSD-3-Clause
 Requires:       coreutils
 Requires:       diffutils
 Requires:       gawk
+Requires:       lib%{name}8 = %{version}
 Requires:       sed
-Requires:       lib%{name}8 = %{version}-%{release}
 
 %description    tests
 The upstream functional test programs for libspatialindex. They build
@@ -99,20 +98,21 @@ Run the installed tests with:
 # with ${prefix}, absolute paths yield double slashes (rpmlint E)
 %cmake -DLIB_INSTALL_DIR:PATH=%{_lib} -DINCLUDE_INSTALL_DIR:PATH=include -DBUILD_TESTING=ON
 %cmake_build
-# Second tree for the installable tests. The build-tree binaries of the
-# main build carry an RPATH into the source tree; this tree is built
-# without a build RPATH so the installed copies load the installed
-# libspatialindex (the runner sets LD_LIBRARY_PATH).
+# Second tree without build RPATH, so the installed tests load the
+# installed library (the runner sets LD_LIBRARY_PATH).
 cd %{_builddir}/%{name}-src-%{version}
-%global __builddir tests-build
-# Map the source root out of __FILE__ strings (gtest assertions) and the
-# debug info; keep the main build flags and hardening.
+# Map the source root out of __FILE__ strings and debug info.
 %global tests_prefix_flags -ffile-prefix-map=%{_builddir}/%{name}-src-%{version}=. -fmacro-prefix-map=%{_builddir}/%{name}-src-%{version}=.
-%cmake -DBUILD_TESTING=ON -DCMAKE_SKIP_BUILD_RPATH=ON \
+# FIXME: you should use the %%cmake macros
+cmake -S . -B tests-build -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_SHARED_LIBS=ON \
+    -DBUILD_STATIC_LIBS=OFF -DBUILD_TESTING=ON -DCMAKE_SKIP_BUILD_RPATH=ON \
+    -DCMAKE_EXE_LINKER_FLAGS="%{?build_ldflags} -Wl,--as-needed -Wl,--no-undefined -Wl,-z,now" \
+    -DCMAKE_SHARED_LINKER_FLAGS="%{?build_ldflags} -Wl,--as-needed -Wl,--no-undefined -Wl,-z,now" \
+    -DCMAKE_MODULE_LINKER_FLAGS="%{?build_ldflags} -Wl,--as-needed" \
     -DCMAKE_C_FLAGS="%{?build_cflags}%{!?build_cflags:%{optflags}} %{tests_prefix_flags}" \
     -DCMAKE_CXX_FLAGS="%{?build_cflags}%{!?build_cflags:%{optflags}} %{tests_prefix_flags}"
-%cmake_build
-%global __builddir build
+# FIXME: you should use the %%cmake macros
+cmake --build tests-build
 
 %check
 %ctest
@@ -135,8 +135,10 @@ for b in \
     install -m 0755 "tests-build/test/$b" "$testsdir/bin/$b"
 done
 install -m 0755 "tests-build/bin/libsidxtest" "$testsdir/bin/libsidxtest"
-# gtest is built shared (BUILD_SHARED_LIBS) and libsidxtest needs it at run time.
-install -m 0644 "tests-build/lib/libgtest.so.1.14.0" "$testsdir/bin/libgtest.so.1.14.0"
+# libsidxtest needs the shared gtest at run time.
+gtest_lib=$(find tests-build/lib -maxdepth 1 -name 'libgtest.so.*' -type f | head -n 1)
+test -n "$gtest_lib" || { echo "libgtest.so not found" >&2; exit 1; }
+install -m 0644 "$gtest_lib" "$testsdir/bin/$(basename "$gtest_lib")"
 for d in geometry/test1 rtree/test1 rtree/test2 rtree/test3 rtree/test4 mvrtree/test1 mvrtree/test2 ; do
     install -d "$testsdir/$d"
     install -m 0755 "test/$d/run" "$testsdir/$d/run"
@@ -144,9 +146,10 @@ done
 install -m 0755 "%{SOURCE2}" "$testsdir/run"
 grep -q '@LIBDIR@' "$testsdir/run" || { echo "LIBDIR placeholder missing in run" >&2; exit 1; }
 sed -i 's|@LIBDIR@|%{_libdir}|' "$testsdir/run"
-# The vendored gtest is BSD-3-Clause and ships no separate license file;
-# keep its notice from the source header for the license file below.
-sed -n '1,31p' test/gtest/gtest-1.14.0/src/gtest-all.cc > gtest.LICENSE
+# gtest ships no separate license file; keep its source-header notice.
+gtest_src=$(find test/gtest -name gtest-all.cc | head -n 1)
+test -n "$gtest_src" || { echo "gtest-all.cc not found" >&2; exit 1; }
+sed -n '1,31p' "$gtest_src" > gtest.LICENSE
 grep -q 'Redistribution and use in source and binary forms' gtest.LICENSE || {
     echo "gtest license header not found" >&2; exit 1; }
 
