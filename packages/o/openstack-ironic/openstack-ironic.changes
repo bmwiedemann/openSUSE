@@ -1,0 +1,580 @@
+-------------------------------------------------------------------
+Sun Dec 27 11:25:43 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 40.0.0:
+  * Update devstack build docs
+  * Add release mapping for ironic 40.0
+  * Add note about file being copied over to Nova
+  * Security: Prevent agent token from being leaked
+  * Increase native thread stack size to support Python 3.14
+  * Pass BOOTIF to the agent when booting with UEFI GRUB
+  * Move step_id() to conductor utils
+  * Add core_count and thread_count to the cpu inventory
+  * Skip bootc detection when the node has no image source
+  * Preserve fast-track eligibility while waiting for the agent
+  * Skip invalid switch entries during startup
+  * Close neutron client connections on error paths
+  * api: Add missing api_version decorators
+  * api: Make min_version, max_version positional-only
+  * api: Handle missing request parameters
+  * api: Restore rejection of unexpected query parameters
+  * api: Skip body kwarg during qs validation
+  * devstack: Use common function to manage keystoneauth options
+  * ci: Fix jobs by disabling neutron rootwrap
+  * Revert "Move Ironic CI hosts to Ubuntu Resolute"
+  * Fail servicing when steps cannot be composed without a
+    ramdisk
+  * Support TLS params in AsyncRedfishClient
+  * End the post-reboot hold once the firmware version changes
+  * Follow-up for I0fbc63eab07d47f4857479db5dbf577f66cf2d38
+  * Write ephemeral mount after DIB generates fstab
+  * fix: grub pxe resulting in pxe_enabled=false
+  * typing: Disallow untyped decorators
+  * Add types dependency group
+  * typing: Disallow incomplete defs
+  * typing: Add missing types for validation decorators
+  * typing: Fix incomplete defs in BaseInterface
+  * Move Ironic CI hosts to Ubuntu Resolute
+  * typing: Disallow generics with missing type parameters
+- drop fix-redfish-firmware-tests.patch (merged upstream)
+
+-------------------------------------------------------------------
+Wed Dec 16 08:45:00 UTC 2026 - Nicolas Belouin <nicolas.belouin@suse.com>
+
+- update to 39.1.0:
+  * Security and bug fix release: see upstream release notes
+    (maintenance policy fixes, configdrive gzip limits, masking of
+    step arguments in logs/notifications, agent token leak fix in
+    lookup, several Redfish/iDRAC/Lenovo fixes, traits-based-networking
+    fixes, OCI redirect and pagination hardening)
+
+-------------------------------------------------------------------
+Tue Nov 17 14:57:05 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 39.0.0:
+  * Fix file descriptor leak in neutron client connections
+  * Exit non-zero when the certificate override cannot be built
+  * Install curl in the console container images
+  * Create the console browser profile in a known directory
+  * Fail loudly when the console browser does not start
+  * Enable polling of virtual media insert
+  * Fix device class detection for PCI devices during Redfish
+    inspection
+  * Improve compatibility between IPA and Redfish inspection
+  * Mask secrets in API notification payload
+  * Guard inspection PCIe devices against MissingAttributeError
+  * Replace deprecated pyparsing interface
+  * doc: Route "evaluate ironic" readers to deployment scenarios
+  * Fix oslo.service version to >= 4.5.0
+  * Validate [glance] allowed_direct_url_schemes
+  * Don't fail publishing an already published image
+  * json-rpc: Clarify upgrade impact for ksa 5.17.0
+  * Add short timeout for image URL validation
+  * ovo: Drop deprecated item_cls argument
+  * json-rpc: Rename TLS options
+  * Adopt port physical network for empty portgroups
+  * doc: Replace remaiming reference to legacy sensor_data
+    options
+  * Clean up deprecated send_sensor_data options
+  * Don't wrap a console container error twice
+  * Catch a possible OSError from a missing CLI binary
+  * devstack: Fix multinode CI failures with unreachable API
+    endpoint
+  * Make AutoDetectDeploy act more consistently
+  * Expose new node history fields in API v1.115
+  * Start Xvfb and pass running display to x11vnc
+  * Refactor firmware update SimpleUpdate submission and error
+    dispatch
+  * Add image_server_auth_hosts to restrict credential scope
+  * Document inspection rule operation arguments explicitly
+  * Deprecate list-style args for inspection rule operations
+  * Parametize user running firefox
+  * Fix periodic task processing a node via the wrong interface
+  * Let boot interfaces declare image publisher settings
+  * Pass explicit virtual media protocol to Sushy
+  * Add request context user tracking to node history records
+  * trivial: Remove x11vnc -ncache flag inflating framebuffer
+    height
+  * dev/test: Enable graphical console in localdev config
+  * docs: add deployment scenarios and user personas guide
+  * Populate node_history state fields
+  * Add state, target_provision_state, and duration_seconds to
+    node history
+  * Redfish: retry transient 409 conflict on power-on
+  * Add [api] enable_ramdisk_endpoints config option
+  * Refresh the scaling guide in the reference architecture
+  * Fix dbsync upgrade crash with missing tables from newer
+    releases
+  * Fix BIOS firmware update failure detection on Dell iDRAC
+  * Allow disable_ramdisk to be updated via runbook PATCH
+  * fix runbook create notifications
+  * Document ansible deploy interface SSH host key checking
+  * Extend the RBAC policy matrix to steps
+  * Interpolate values for comparison operators in inspection
+    rules
+  * Fix fast-track deployment failure with autodetect deploy
+    interface
+  * Verify registry TLS by default for agent containers
+  * doc: Fix the container-based steps guide
+  * Drop the unused container_conf_file option
+  * Fix Redfish inspection without Storage API
+  * Fix socat console broken by shell-quoting
+  * Portgroup shard filter bypasses scope to project
+  * api: Add schema for drivers API
+  * api: Add schema for deploy templates API
+  * bindep: Remove stale markers
+- drop 0001-Fix-Redfish-inspection-without-Storage-API.patch,
+  0001-json-rpc-Rename-TLS-options.patch,
+  0002-Fix-fast-track-deployment-failure-with-autodetect-de.patch,
+  0003-Fix-BIOS-firmware-update-failure-detection-on-Dell-i.patch,
+  0004-Redfish-retry-transient-409-conflict-on-power-on.patch: all
+  included in upstream
+- add fix-redfish-firmware-tests.patch to stop the Redfish firmware tests
+  from making real network calls and hanging the test suite
+
+-------------------------------------------------------------------
+Mon Sep  7 21:12:17 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- add 0001-json-rpc-Rename-TLS-options.patch
+
+-------------------------------------------------------------------
+Thu Aug 20 13:30:46 UTC 2026 - Nicolas Belouin <nicolas.belouin@suse.com>
+
+- Backport needed patches not yet into a release
+  * Fix two Redfish related bugs
+  * Fix two fast-track related bugs
+
+-------------------------------------------------------------------
+Wed Aug  5 15:09:58 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 38.0.0:
+  * Enable `oslo_versionedobjects.mypy` plugin for mypy
+  * Power off before ejecting redfish virtual media on ramdisk
+    cleanup
+  * Another attempt to fix fast-track after inspection
+  * Switch Metal3 functional jobs to 16GiB nodeset
+  * Remove remaining referemce to python-dracclient
+  * doc: provide definitions of hardware types, drivers and
+    interfaces
+  * Add supports_deploy to AnsibleDeploy for autodetect
+  * Fix ironic-standalone-redfish POST_FAILURE
+  * Replace deprecated datetime.datetime.utcnow
+  * Remove Python 3.10 support
+  * Add TLS hardening for kickstart configdrive and inspection
+    rule connections
+  * Fix destroy_node race condition
+  * Maintain driver dependencies as optional dependencies
+  * Fix Redfish firmware update handling of NEW task state
+  * Fix autodetect deploy interface failing during node adoption
+  * security: Fix poisoning of the allowed origin list
+  * Use service auth for Neutron port operations
+  * Drop unused bandit
+  * Remove disabling the scope enforcement
+  * Ensure docker-buildx is installed on dpkg platforms
+  * Conditional check of remaining pending attributes
+  * Remove setting of oslo_policy[enforce_scope] flag
+  * CVE-2026-44918: Prevent rehoming resources to nodes with
+    different owner
+  * Trivial: fix pep8 violations in redfish/firmware.py
+  * security: block vendor.send_raw (CVE-2026-54423)
+  * Move RFB readiness wait to BaseConsoleContainer
+  * Fix BIOS firmware update not applied when TaskMonitor
+    disappears
+  * add types to hardware types for supported interfaces
+  * Only query Glance image members for shared images
+  * add a mypy tox environment and CI job
+  * add ironic-manage to CLI references doc section
+  * Limit LLDP TLV value length and interfaces
+  * fix manual-management hardware type to use noop per the docs
+  * Add ironic-manage command for driver discoverability
+  * api: Add schema for volume API
+  * api: Add schema for conductors API
+  * add type hints to arginfo for the steps and annotate step
+    helpers
+  * annotate the base driver/interface methods as stubs
+  * add types to driver interfaces base class for steps and task
+  * Add a ParsedKernelCommandLine type
+  * Fix release codename in webapi version history
+  * Replace deprecated remotable_classmethod
+  * Modernize the Metal3 functional jobs
+  * Switch jobs to build centos10 IPA images
+  * Fix METRICS logger not refreshed after spawn unpickle
+  * docs: Add a Getting Started map to the landing page
+  * fix broken project scoping
+  * Document the owner/lessee trust model
+  * Fix autodetect ramdisk deploy with vmedia via Nova
+  * Add project field to node history
+  * api: Add schema for volume_target/_connector API
+  * api: Add schema for portgroups API
+  * Fix bootfile_name_by_arch to consider boot mode
+  * Clarify the ordering in [ipmi]cipher_suite_versions
+  * Stop reimporting middleware modules
+  * docs: Augment bootc docs
+  * Add releasenote for disallow-steps feature
+  * Allow disabling port pre-creation during inspection
+  * Stop skipping Redfish vmedia insert on stale BMC state
+  * Fix kernel parameter parsing for quoted values and whitespace
+  * Default TLS minimum version to 1.3
+  * Consolidate duplicated TLS code into ironic/common/tls_utils
+  * Fix send_sensor_data periodic with oslo.service spawn workers
+  * follow-up: tls getattr cleanup
+  * Set bound for failure reason from RFB
+  * Add release mappings for ironic 36.0 and 37.0
+  * OSSN-0099: Add JSON body depth and size limiting middleware
+  * Security: Fix sensitive properties returned on volume targets
+  * Fix Redfish interop profile Storage requirements
+  * security: disable driver_info level pxe_template override
+  * security: directory transversal ISO9660 support
+  * Ensure kernel_append_params are valid kernel parameters
+  * Add an agent flag to disable installing boatloaders
+  * Add operator-configurable step disallow lists
+  * Imported Translations from Zanata
+  * Add TLS hardening for Ansible stream_url module
+  * Add TLS hardening options for Redfish BMC connections
+  * Add TLS hardening for OCI registry connections
+  * Add TLS hardening for HTTP image service connections
+  * Retry on Redfish vmedia insert server errors
+  * Improve vmedia insertion error messages
+  * api: Add schema for events API
+  * Fix accumulation of any_left flag across storage controllers
+  * Add a Metal3 baremetal-operator functional job
+  * Document the Metal3 ironic-standalone-operator job
+  * doc: highlight firmware interface and deprecate management
+    for updates
+  * Correct the change number linked in docs for is_root_volume
+  * Notes can be silently dropped from the rendered HTML
+  * devstack: Honor global ENABLE_DEBUG_LOG_LEVEL
+  * fix: skip storage controllers without Volumes link
+  * tox: Drop conflicting constraints opts
+  * novncproxy - Standardize ssl->tls for parameters
+  * Add initial docs for TLS hardening options
+  * doc: Remove VirtualPDU from query string
+  * Fix unit tests errors caused by keystonemiddleware 13.0.0
+  * Update note on autodoc issue
+  * doc: Ignore ironic.wsgi module
+  * Drop reference to legacy keystonemiddleware options
+  * Add TLS hardening for agent client connections
+  * Add TLS hardening options for JSON-RPC service
+  * Add TLS hardening options for the API service
+  * Fix docs build breakage caused by new o.vo
+  * Follow-Up: Keep anaconda on provisioning network
+  * Fix periodic tasks not running after pickle/unpickle
+  * Update packaging for package discovery
+  * Convert string values in BIOS settings before sending them to
+    the BMC
+  * security: move file url validation up into deploy_utils main
+    path
+  * CI: fix discrepancy: all votings jobs must be in the gate
+  * Fix Redfish BIOS settings on systems without BootProgress
+  * Fix anaconda deploy on multitenant networks
+  * Fix healthcheck intercepting all API routes
+  * Clean up example local.conf
+  * Repair the ironic-standalone-operator job
+  * ci: mark metal3-integration non-voting
+  * Fix redfish sensor data crash when redfish_system_id is None
+  * fix: oci image service handling webserver_verify_ca when it's
+    string
+  * Graceful browser shutdown for graphical console
+  * security: Use sandbox rendering for jinja2
+  * Document provisioning a riscv machine
+  * Cleanup [conductor]file_url_allowed_path
+- drop
+  0001-OSSN-0099-Add-JSON-body-depth-and-size-limiting-midd.patch:
+  (upstream)
+
+-------------------------------------------------------------------
+Mon Jun  8 11:13:34 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- add 0001-OSSN-0099-Add-JSON-body-depth-and-size-limiting-midd.patch
+  (bsc#1267873, CVE-2026-50589)
+- add the newly added middleware to the SOURCES.txt
+
+-------------------------------------------------------------------
+Tue Jun  2 14:57:20 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 36.0.0 (bsc#1268089, CVE-2026-48681):
+  * ci: fix CI (aki/ari && novncproxy containers)
+  * Remove deprecated configuration molds feature
+  * security: validate molds url against swift in keystone
+    catalog
+  * Shell-quote console command passed to `socat`
+  * CI: Set multinode jobs to fail if binding fails
+  * docs: add full rule example to inspection rules documentation
+  * objects: Prepare for oslo.versionedobjects 3.10.0
+  * Revert "Soft power off before ejecting virtual media
+    regardless of CONF.inspector.power_off"
+  * Drop unnecessary import_exceptions
+  * fix: bios.apply_configuration needs to validate before
+    starting
+  * ci: Tune multinode CI job VM resources for stability
+  * ci: fix guarding logic ovs qrouter logic
+  * build runbook traits via ORM relationship in create_runbook
+  * Fix IPA boot during out-of-band service steps
+  * devstack: skip qrouter namespace config for ovn
+  * runbooks: add traits support, description field, and v1.112
+    API
+  * Improve search experience in Ironic docs
+  * devstack: Drop dead reference to pyghmi
+  * fix ip route call to be idempotent
+  * devstack: fix qrouter used in iptables calls
+  * gracefully handle plugging the port for a test node
+  * Remove iLO hardware type and interfaces
+  * Remove IRONIC_RAMDISK_TYPE devstack setting
+  * Limit interfaces to fake-graphical for testing
+  * Log node history on vif_attach and vif_detach failures
+  * Add missing test coverage for node history API
+  * Firmware caching before OS boot complete
+  * Clear affinity before deleting stale conductor
+  * Fix idrac-redfish SKU to serial_number override to run before
+    rule evaluation
+  * Fix nova rebuilds w/ramdisk driver
+  * Drop unnecessary allowlist_externals
+  * Soft power off before ejecting virtual media regardless of
+    CONF.inspector.power_off
+  * make target_datetime optional for set_bmc_clock step
+  * Remove pysnmp and related dependencies
+  * Remove the SNMP hardware type and power interface
+  * Remove the iRMC hardware type and all interfaces
+  * Make CONF picklable for oslo.service's spawn probe
+  * Fix pickle error when oslo.service uses spawn mode
+  * Fix Premature reboot interrupting NIC update
+  * Update master for stable/2026.1
+
+-------------------------------------------------------------------
+Tue Mar 24 14:24:48 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- switch to 35.0.0 (no difference over last change)
+
+-------------------------------------------------------------------
+Wed Mar 18 21:01:53 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to master git tree
+- drop 0001-Fix-CI-One-unit-One-CI-job.patch (upstream)
+
+-------------------------------------------------------------------
+Tue Mar 17 09:36:59 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- add 0001-Fix-CI-One-unit-One-CI-job.patch
+
+-------------------------------------------------------------------
+Mon Mar  9 21:13:27 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 34.0.0:
+  * OciImageService detect bootc image
+  * Speed the slowest tests
+  * [doc] Releasenote for iDRAC LLDP
+  * Add hardware health monitoring via management interface
+  * Refactor firmware update temp field handling
+  * Improve image download performance
+  * Add LLDP collect for DRAC Redfish inspection
+  * docs: refactor the inspection docs
+  * Adapt bindep for debian-trixie
+  * Support \`disable\_ramdisk\` during servicing
+  * Add configuration options for Trait Based Networking
+  * Rip out check for multiple physnets in vif\_attach
+  * Fix introspection failure handling
+  * Add positive port api category/vendor field test
+  * Simplify ovn vtep microversion logic
+  * fix: port endpoints did not return vendor and category and
+    fix docs
+  * Add retry logic for boot device changes during POST
+  * Fix heartbeat for steps with requires\_ramdisk=False
+  * Fix BMC resource validation to catch all sushy exceptions
+  * Fix BIOS firmware not flashing when task completes before
+    first poll
+  * Fix firmware update failure when task remains in RUNNING
+    state
+  * Make post-firmware-update reboot conditional on component
+  * Fix order of \`disable\_ramdisk\` validation
+  * Add release mapping alias for 2025.2
+  * fix: bios fields could not be fetched via the API
+  * Silence loud logging when no NetworkAdapters
+  * fix: report a better error in validate-interfaces
+  * Fix async periodic on redfish for servicewait
+  * Soft power off before cleaning up inspection ramdisk
+  * Use common utility to wrap IPv6 address
+  * Adjust url to pull dnsmasq
+  * Use oslo.config to split [console] port\_range
+  * Validate [molds] storage while loading config files
+  * Use common request\_id middleware
+  * Support filtering portgroups by shard
+  * fix: iPXE boot interface PXE capability detection
+  * fix loading of built-in inspection rules
+  * fix: inspection rules docs to match the code
+  * Omit \`CapacityBytes\` for Redfish RAID MAX size\_gb
+  * fix redfish inspect system product name
+  * update inspection rules docs and code to the same order
+  * Add generic switch driver support
+  * Introduce switch driver base class
+  * Add two phase driver factor initialization
+  * OCI Basic Auth/Tag access
+  * OCI: Add an option to fallback to HTTP
+  * Use native override of RequestContext.from\_environ
+  * fix: agent inspection hooks failure does not clean up
+  * Add Redfish LLDP data collection support to the Redfish
+    inspection interface
+  * Replace remaining usage of policy.json
+  * remove sushy\_oem\_idrac usage
+  * [api-ref] Fix api-ref to mention list port by cg
+  * Include all relevant error messages in exception
+  * \`is-empty\` inspection rule to handle missing field
+  * Move \`check\_image\_size\` to \`deploy\_utils\`
+  * fix: do not allow nested paths in loader\_file\_paths
+  * Separate states code from states constants
+  * Remove ovn vtep support
+  * Trivial: Fix \`instance\_name\` policy name
+  * Add PCIe function fields to redfish inspection
+  * Trait Based Networking Simulator
+  * Implement networking service RPC API methods
+  * Add a kubernetes provider for console container
+  * Switch graphical console image to ubuntu by default
+  * Use per-node external\_http\_url for configdrive ISO
+  * Generate network plan based on trait based networking config
+  * Add documentation regarding the is\_root\_volume RAID config
+  * Add networking driver framework infrastructure
+  * Add a conductor liveness check utility script
+  * Trivial: Fix typo in documentation
+  * Drop xinetd/tftpd on CentOS 9
+  * Use new bifrost ci job name
+  * drac: Deprecate unused options
+  * Add standalone networking service for ironic
+  * Remove ironic-inspector jobs and leftovers from zuul settings
+  * Drop remaining references to ironic-inspector
+  * fix: ensure that the bootloader path exists
+  * fix: use the correct path to the image when deep image
+    inspection is off
+  * Update release mappings for new ironic release 33.0
+  * split error messages in image cache for more clarity
+  * ci: remove metalsmith ci job invocation
+  * Move configdrive code to configdrive\_utils
+  * Minimize json-rpc client logging
+  * chore: bump to latest pre-commit tools
+  * chore: fix spelling mistakes
+  * chore: disable pycodestyle and pyflakes double runs
+  * fix: remove unnecessary trailing slash
+  * fix: grammar Ideall -> Ideally
+  * fix: sphinx-lint unbalanced backticks
+  * Drop reference to TripleO
+  * Remove inspector inspect interface
+  * fix: glance image member lookup resulted in an empty list
+    always
+  * Configuration file for Trait Based Networking
+  * Trait Based Networking Filter Expression Parsing and Base
+    Models
+  * Fix singleprocess launcher compatibility with oslo.service
+    4.4+
+  * doc: trivial: Quick revision of README
+  * Fail flat driver rebind when no VIFs are bound
+  * Support segmented port ranges
+  * Follow-up: Document \`noop\` deploy interface
+  * Skip BMC detection in IPA for out-of-band management
+  * docs: Fix typos and a wrong URL
+  * Drop remaining inspector job
+  * Clear image cache on deployment failure
+  * ci: disable multinode subnode running n-cpu
+  * Fix spelling errors in unit test files
+  * Improve pre-commit configuration
+  * Update devstack guides to raise RAM requirement
+  * Add a script to copy inspection data between Swift buckets
+  * Nit: Fix typo in Migrating from ironic-inspector
+  * Deprecate iRMC hardware type and interfaces
+  * Add node.instance\_name
+  * pass along physical\_network to neutron from the baremetal
+    port
+  * Add a \`noop\` deploy interface
+  * Filter null NIC firmware versions from cache
+  * docs: a little more clarity around the state of ipxe+uefi
+  * fix: ensure that portgroup physical\_network is updated for
+    tests
+  * fix: local\_link\_connection inspection hook does not fail on
+    missing port
+  * Fix storing inventory and plugin data in Swift
+  * Make sure [cors] allowed\_origin accepts a list value
+  * Fix docstring for SystemdConsoleContainer.start\_container
+  * Add IPMI address validation to node validation
+  * Replace Chrome/Selenium console with Firefox extension
+  * Improve logging when console unit doesn't start
+  * Add a new 'category' field to the Portgroup object
+  * Handle HTTP 400 and 409 race condition in Redfish power
+    operations
+  * docs: cover what happens if someone changes iscsi passwords
+  * reno: Update master for unmaintained/2024.1
+  * Apply naming standards to Ironic install guide sections
+  * Remove sushy-oem-idrac from driver requirements
+  * Add Release Schedule to release how to
+  * Add upgrade check for iLO/iLO5 driver deprecation
+  * CI: make multinode runtime check sane
+  * docs: add a "i want a pony" bit of text
+  * docs: provide a little more clarity/guidance w/r/t redfish
+  * Add generic redfish compatible vendor name
+  * Fix power sync timeouts after BMC firmware update
+  * Run metal3 integration job using UEFI boot (default)
+  * More RAM for Anaconda job
+  * Add force\_dhcp option for managed inspection
+  * Add support for multiple JSON-RPC configuration groups
+  * Document instance\_uuid JSON PATCH non-compliance
+  * Fixes for console containers functional testing
+  * Enable fake-graphical console for all hardware types
+  * Remove bespoke logic for handling redirects while validating
+    URLs
+  * Fix cleaning example in docs that sets the BMC clock to use
+    correct arg
+  * Add a new 'physical\_network' field to the Portgroup object
+  * CI: temporary mark OVN jobs as non-voting
+  * docs: add context around bmc password changes
+  * Fix IPA external inspection callback url override
+  * Check \_by\_arch values with redfish vmedia
+  * api: Allow bios values to be None
+  * api: Catch correct exception on schema validation error
+  * ci: remove snmp ci job
+  * ci: remove tinyipa job alias usage
+  * Make cache\_firmware\_components more resilient during
+    upgrades
+  * Fix intermittent Redfish firmware update failures with BMC
+    validation
+  * Allow multiple HTTP redirects for image source
+  * Drop explicit description about default values
+  * Docs: play down the role of is\_root\_volume in RAID
+  * fix idrac9 version handling in redfish vmedia boot interface
+  * docs: More legacy version references removals
+  * docs: more legacy references
+  * docs: remove metalsmith and molteniron references
+  * docs: remove severely outdated mutlitenancy docs
+  * docs: some more outdated reference fixes
+  * docs: Add some meta tags to key docs
+  * docs: remove backwards looking notes
+  * docs: Detail availability zone modeling in ironic
+  * Add ipa-builder branching warning
+  * Force Virtual Media Slot 1 on iDRAC10
+  * Increase default sync\_power\_state\_interval
+  * Fix cache image hard link between different file systems
+  * Fix incorrect arg while getting ports by portgroup
+  * Fix inspection IB port client-id
+  * docs: further revise OCI image checksum note
+  * Migrate setup configuration to pyproject.toml
+  * Fix OCI artifacts pointing to a single manifest
+  * Add WSGI alias under ironic.wsgi.api
+  * Documentation: image\_checksum is ignored for OCI URL's
+  * Add SKU field to Redfish inspection
+  * CI: replace the outdated Bifrost job
+  * Imported Translations from Zanata
+  * Fix : AsRockRack Management via Redfish
+  * Update master for stable/2025.2
+  * Add cross-gating job with openstacksdk
+- drop 0001-Fix-singleprocess-launcher-compatibility-with-oslo.s.patch
+  (upstream)
+
+-------------------------------------------------------------------
+Fri Nov 21 10:01:40 UTC 2025 - Dirk Müller <dmueller@suse.com>
+
+- add missing zeroconf runtime dependency
+
+-------------------------------------------------------------------
+Thu Nov 20 17:14:54 UTC 2025 - Dirk Müller <dmueller@suse.com>
+
+- add 0001-Fix-singleprocess-launcher-compatibility-with-oslo.s.patch
+
+-------------------------------------------------------------------
+Sun Nov  9 19:31:28 UTC 2025 - Dirk Müller <dmueller@suse.com>
+
+- Initial package (32.0.0)
