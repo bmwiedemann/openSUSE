@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec 17 13:40:18 UTC 2026 - Nicolas Morey <nicolas.morey@suse.com>
+
+- Remove openmpi4 build
+- Add openmpi6 build
+
+-------------------------------------------------------------------
 Sat Feb  7 19:00:05 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Bump chosen standard to C++14 because Eigen 5.x requires it now.

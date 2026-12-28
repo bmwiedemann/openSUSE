@@ -20,13 +20,6 @@
 
 %define so_ver 2
 
-%if 0%{?sle_version} >= 150200
-%define DisOMPI1 ExclusiveArch:  do_not_build
-%endif
-%if !0%{?is_opensuse} && 0%{?sle_version:1} && 0%{?sle_version} < 150200
-%define DisOMPI3 ExclusiveArch:  do_not_build
-%endif
-
 %if "%flavor" == ""
 ExclusiveArch:  do_not_build
 %endif
@@ -37,15 +30,15 @@ ExclusiveArch:  do_not_build
 %{bcond_with hpc}
 %endif
 
-%if "%flavor" == "openmpi4"
-%define mpi_family openmpi
-%define mpi_ver 4
-%{bcond_with hpc}
-%endif
-
 %if "%flavor" == "openmpi5"
 %define mpi_family openmpi
 %define mpi_ver 5
+%{bcond_with hpc}
+%endif
+
+%if "%flavor" == "openmpi6"
+%define mpi_family openmpi
+%define mpi_ver 6
 %{bcond_with hpc}
 %endif
 
