@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 14 08:50:26 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add OpenColorIO-tests with the upstream Python test suite.
+  Run /usr/libexec/OpenColorIO-tests/run to test the installed
+  Python bindings.
+
+-------------------------------------------------------------------
 Thu Oct 15 10:34:18 UTC 2026 - Hans-Peter Jansen <hpj@urpla.net>
 
 - Fix a build issue fallout of last change

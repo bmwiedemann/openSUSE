@@ -41,6 +41,8 @@ License:        BSD-3-Clause
 Group:          Productivity/Graphics/Other
 URL:            https://opencolorio.org/
 Source0:        https://github.com/AcademySoftwareFoundation/OpenColorIO/archive/v%{version}.tar.gz
+Source1:        OpenColorIO-tests.run
+Source2:        OpenColorIO-tests.runner.py
 BuildRequires:  cmake >= 3.12
 BuildRequires:  doxygen
 BuildRequires:  gcc-c++
@@ -125,6 +127,22 @@ Obsoletes:      python-OpenColorIO < %{version}
 %description -n python3-OpenColorIO
 This package contains python bindings for OpenColorIO.
 
+%if "%{build_flavor}" == ""
+%package tests
+Summary:        Upstream Python test suite for OpenColorIO
+Group:          Development/Libraries/Python
+BuildArch:      noarch
+Requires:       coreutils
+Requires:       python3
+Requires:       python3-OpenColorIO = %{version}-%{release}
+Requires:       python3-numpy
+
+%description tests
+The upstream OpenColorIO Python test suite, run against the installed
+PyOpenColorIO bindings. Run /usr/libexec/OpenColorIO-tests/run to test the
+installed library.
+%endif
+
 %prep
 %autosetup -p1 -n %{pkg_name}-%{version}
 
@@ -162,6 +180,34 @@ cp *.md  %{buildroot}%{_docdir}/%{pkg_name}
 
 # This shouldn't be needed
 rm %{buildroot}%{_datadir}/ocio/setup_ocio.sh
+
+%if "%{build_flavor}" == ""
+# Install the upstream Python test suite and the fixtures it reads.  The
+# large C++-only fixtures under tests/data/files are not shipped.
+install -d %{buildroot}%{_libexecdir}/OpenColorIO-tests/python
+cp -a tests/python/. %{buildroot}%{_libexecdir}/OpenColorIO-tests/python/
+rm -f %{buildroot}%{_libexecdir}/OpenColorIO-tests/python/CMakeLists.txt
+rm -f %{buildroot}%{_libexecdir}/OpenColorIO-tests/python/requirements.txt
+find %{buildroot}%{_libexecdir}/OpenColorIO-tests -name '__pycache__' -type d -exec rm -rf {} +
+find %{buildroot}%{_libexecdir}/OpenColorIO-tests -name '*.pyc' -delete
+# Upstream ships some modules mode 0755 without a shebang; they are
+# imported, not executed.
+find %{buildroot}%{_libexecdir}/OpenColorIO-tests/python -name '*.py' -exec chmod 0644 {} +
+datadir=%{buildroot}%{_libexecdir}/OpenColorIO-tests/data/files
+install -d "$datadir"
+cp -a tests/data/files/configs "$datadir/"
+for f in cdl_test1.cc cdl_test1.ccc cdl_test1.cdl lut1d_1.spi1d lut1d_green.ctf; do
+    test -f "tests/data/files/$f" || { echo "missing test data: $f" >&2; exit 1; }
+    install -m 0644 "tests/data/files/$f" "$datadir/"
+done
+install -d "$datadir/clf"
+for f in lut1d_lut3d_lut1d.clf xyz_to_rgb.clf; do
+    test -f "tests/data/files/clf/$f" || { echo "missing test data: clf/$f" >&2; exit 1; }
+    install -m 0644 "tests/data/files/clf/$f" "$datadir/clf/"
+done
+install -D -m 0755 %{SOURCE1} %{buildroot}%{_libexecdir}/OpenColorIO-tests/run
+install -D -m 0755 %{SOURCE2} %{buildroot}%{_libexecdir}/OpenColorIO-tests/runner.py
+%endif
 
 %if %{without ocio_tools}
 rm -rf %{buildroot}%{_docdir}/%{pkg_name}/
@@ -204,6 +250,18 @@ rm -rf %{buildroot}%{_includedir}
 %files -n python3-OpenColorIO
 %license LICENSE
 %{python3_sitearch}/PyOpenColorIO/
+
+%if "%{build_flavor}" == ""
+%files tests
+%license LICENSE
+%dir %{_libexecdir}/OpenColorIO-tests
+%dir %{_libexecdir}/OpenColorIO-tests/python
+%{_libexecdir}/OpenColorIO-tests/python/*.py
+%dir %{_libexecdir}/OpenColorIO-tests/data
+%{_libexecdir}/OpenColorIO-tests/data/files
+%{_libexecdir}/OpenColorIO-tests/run
+%{_libexecdir}/OpenColorIO-tests/runner.py
+%endif
 %endif
 
 %changelog
