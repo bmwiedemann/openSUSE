@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Sun Dec 27 22:52:51 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 6.4.0:
+  * Migrate setup configuration to pyproject.toml
+  * setup.cfg: Remove unused options
+  * Add --include-output to execution and action execution lists
+  * Add --all-projects to list commands that support it
+  * Add a command to show workflow execution params
+  * Honour the client certificate of a keystoneauth session
+  * Report the response body when an API error has no faultstring
+  * Honour the SSL settings of a keystoneauth session
+  * reno: Update master for unmaintained/2025.1
+  * Bump hacking to the latest release
+  * Remove unused docutils
+  * Add minimum pyproject.toml
+  * Remove unused functional test script
+  * tox: Drop redundant passenv
+  * Update master for stable/2026.2
+  * Add openstack-python3-next-jobs
+  * Enable H904 check
+  * Remove unused IDENTITY_API_VERSION env
+
+-------------------------------------------------------------------
 Mon Sep  7 09:51:33 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 6.3.0:

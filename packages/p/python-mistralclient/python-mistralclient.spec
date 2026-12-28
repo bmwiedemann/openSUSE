@@ -18,7 +18,7 @@
 
 %global pythons %{primary_python}
 Name:           python-mistralclient
-Version:        6.3.0
+Version:        6.4.0
 Release:        0
 Summary:        Python API and CLI for OpenStack Mistral
 License:        Apache-2.0
@@ -31,6 +31,7 @@ BuildRequires:  %{python_module openstackclient}
 BuildRequires:  %{python_module osc-lib >= 1.8.0}
 BuildRequires:  %{python_module oslotest}
 BuildRequires:  %{python_module osprofiler}
+BuildRequires:  %{python_module pbr >= 6.1.1}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module requests-mock}
 BuildRequires:  %{python_module stestr}
@@ -43,6 +44,7 @@ Requires:       python-osc-lib >= 1.8.0
 Requires:       python-oslo.i18n >= 3.15.3
 Requires:       python-oslo.utils >= 3.33.0
 Requires:       python-osprofiler
+Requires:       python-pbr >= 6.1.1
 Requires:       python-requests >= 2.14.2
 Requires:       python-stevedore >= 1.20.0
 BuildArch:      noarch
