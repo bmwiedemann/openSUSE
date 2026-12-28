@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Mon Dec 21 08:10:29 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Add jag-sdl-no-signal-handlers.patch to let SIGINT/SIGTERM stop the game
+- Install the jag.6 man page
+
+-------------------------------------------------------------------
 Fri Apr 16 17:21:50 UTC 2021 - Christophe Giboudeaux <christophe@krop.fr>
 
 - Stop owning directories provided by the filesystem package (boo#1184786)

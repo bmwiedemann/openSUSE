@@ -53,4 +53,12 @@
     <comment>- Stop owning directories provided by the filesystem package (boo#1184786)</comment>
     <requestid>886089</requestid>
   </revision>
+  <revision rev="6" vrev="3">
+    <srcmd5>2bc8b1f880016e44dcb9a04b507f8683</srcmd5>
+    <version>0.3.8</version>
+    <time>1798468893</time>
+    <user>anag_factory</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1409026</requestid>
+  </revision>
 </revisionlist>

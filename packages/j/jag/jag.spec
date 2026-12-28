@@ -26,6 +26,7 @@ Group:          Amusements/Games/Logic
 URL:            https://gitlab.com/coringao/jag
 Source0:        https://gitlab.com/coringao/jag/-/archive/%{version}/%{name}-%{version}.tar.bz2
 Source2:        %{name}.appdata.xml
+Patch0:         jag-sdl-no-signal-handlers.patch
 BuildRequires:  gcc-c++
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  pkgconfig
@@ -77,7 +78,7 @@ have beaten the last level and won the game.
 This package contains the level editor for JAG.
 
 %prep
-%setup -q
+%autosetup -p1
 
 # qmake...
 sed -i 's#target.path = %{_prefix}/games/#target.path = %{_bindir}#' game.pro
@@ -105,6 +106,8 @@ install -Dm 0644 src/jag.desktop %{buildroot}%{_datadir}/applications/%{name}.de
 
 %suse_update_desktop_file -c %{name}-editor "JAG Level Editor" JAG jag-editor jag-editor "Game;LogicGame;"
 
+install -Dm 0644 src/jag.6 %{buildroot}%{_mandir}/man6/jag.6
+
 # Install icons for applications menus
 install -Dm 0644 src/images/jag.png %{buildroot}%{_datadir}/pixmaps/jag.png
 install -Dm 0644 src/editor/jag-editor.png %{buildroot}%{_datadir}/pixmaps/jag-editor.png
@@ -119,6 +122,7 @@ install -Dm 0644 %{SOURCE2} %{buildroot}%{_datadir}/appdata/%{name}.appdata.xml
 %{_datadir}/appdata/%{name}.appdata.xml
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/pixmaps/jag.png
+%{_mandir}/man6/jag.6%{?ext_man}
 
 %files data
 %license LICENSE

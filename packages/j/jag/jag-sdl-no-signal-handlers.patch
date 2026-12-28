@@ -1,0 +1,21 @@
+From: openSUSE games packagers
+Subject: Let SIGINT and SIGTERM terminate jag
+
+jag only uses SDL for audio and runs the Qt event loop. SDL_Init()
+installs SIGINT/SIGTERM handlers that turn the signals into SDL_QUIT
+events, but nothing polls SDL events, so Ctrl+C in a terminal, kill
+and pkill are silently ignored and only SIGKILL stops the game.
+Ask SDL not to install its signal handlers.
+
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -76,6 +76,9 @@
+     DisplayWrapper::init();
+ 
+     // SDL sound initialization
++    // Qt runs the event loop, so SDL must not turn SIGINT/SIGTERM into
++    // SDL_QUIT events that nobody reads.
++    SDL_SetHint(SDL_HINT_NO_SIGNAL_HANDLERS, "1");
+     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) != 0) {
+         qDebug() << "Unable to initialize SDL: " << SDL_GetError();
+         //fprintf(stderr, "Unable to initialize SDL: %s\n", SDL_GetError());
