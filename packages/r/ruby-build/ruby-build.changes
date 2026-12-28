@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Sun Dec 27 19:51:20 UTC 2026 - Lukas Müller <expeehaa@outlook.com>
+
+- Update to version 20261226.
+  Changelog: https://github.com/rbenv/ruby-build/releases/tag/v20261226
+  * Add mruby-4.1.1 by @hasumikin in #2660
+  * README: replace dead git.io URL in patch example by @Kernel-Hunter in #2662
+  * Added 4.1.0 and switch 4.1 branch by @sferik in #2667
+  * Add PicoRuby 4.1.0 by @hasumikin in #2666
+
+-------------------------------------------------------------------
 Tue Dec  8 21:34:36 UTC 2026 - Lukas Müller <expeehaa@outlook.com>
 
 - Update to version 20261209.
