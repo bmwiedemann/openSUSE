@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec 23 22:32:39 UTC 2026 - Herbert Graeber <herbert@graeber-clan.de>
+
+- Apply hardening to wsdd.service: no capabilities,
+  no devices, restricted address families and system calls
+- wsdd-init.sh: use a umask that creates a normal 0644 env-vars file
+
+-------------------------------------------------------------------
 Tue Sep 22 12:01:42 UTC 2026 - Branislav Klocok <branislav.klocok@orava.sk>
 
 - Do not chroot into /run/wsdd (boo#1282139): CPython imports parts

@@ -1,6 +1,6 @@
 #!/bin/sh
 
-umask 0644
+umask 0022
 
 WSDD_CONFIG=/etc/sysconfig/wsdd
 if test -r "${WSDD_CONFIG}"; then

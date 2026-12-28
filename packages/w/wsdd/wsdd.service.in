@@ -3,7 +3,16 @@ Description=Web Services Dynamic Discovery host daemon
 After=network-online.target
 Wants=network-online.target
 
-[Service]
+[Service]                                                                                                                         
+LockPersonality=true                                                                                                                                           
+NoNewPrivileges=true                                                                                                                                           
+PrivateDevices=true                                                                                                                                            
+ProtectClock=true                                                                                                                                              
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK                                                                                                    
+RestrictNamespaces=true                                                                                                                                        
+RestrictSUIDSGID=true                                                                                                                                          
+SystemCallArchitectures=native                                                                                                                                 
+SystemCallErrorNumber=EPERM                                                                                                                                    
 ProtectSystem=full
 ProtectHome=true
 ProtectHostname=true
