@@ -1,4 +1,53 @@
 -------------------------------------------------------------------
+Mon Dec 28 06:37:18 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.1.6:
+  * This release introduces a new simdjson adapter and support for
+    draft 6:
+    - Add a simdjson DOM adapter #288
+    - Support JSON Schema draft 6 #278
+  * Contributed bug fixes and improvements:
+    - Run the reorganised JSON-Schema-Test-Suite in #270
+    - Check multipleOf with the remainder when the quotient
+      overflows in #282
+    - Run local test files with the JSON-Schema-Test-Suite runner
+      in #281
+    - Avoid underflow when reporting RapidJSON parse errors near
+      the start of a file in #277
+    - Resolve the types of yaml-cpp scalars in #286
+    - Fuzz remote references, drafts 3 and 6 and weak type checking
+      in #287
+    - Do not treat numbers with a zero fractional part as integers
+      in drafts 3 and 4 in #279
+    - Avoid null pointer arithmetic when looking up RapidJSON
+      object members in #276
+    - Treat URIs with any scheme as absolute when resolving
+      references in #271
+    - Do not accept fractions as multiples of an integer in #290
+    - Report an error when a property name fails 'propertyNames' in
+      #291
+    - Fetch each remote document once when resolving references in
+      #285
+    - Avoid casting 2^63 to int64_t in multipleOf check in #292
+    - Reject malformed JSON Pointer array-index and percent-encoded
+      tokens in #293
+    - Detect JSON reference cycles that start at the root schema in
+      #272
+  * Compatibility Notes
+    - Native NaN and infinities remain numbers in the nlohmann/json
+      adapter and now fail "type": "null" checks.
+    - NaN and infinities can be treated as non-numeric by enabling
+      strict number mode (see notes on kStrictNumbers in
+      README.md).
+    - CMake 3.14 or newer is required for Valijson and JSON
+      Inspector. C++17 is still supported.
+    - Draft 3 and 4 integer checks now reject values such as 1.0 in
+      strong mode when the adapter distinguishes floats from
+      integers. Use
+      SchemaParser::setIntegralNumbersAreIntegers(true) to restore
+      the previous behavior.
+
+-------------------------------------------------------------------
 Fri Nov 27 05:44:24 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.1.5:
