@@ -1,4 +1,83 @@
 -------------------------------------------------------------------
+Mon Dec 28 01:44:27 UTC 2026 - Gerald Chen <gerald_chen@foxmail.com>
+
+- Update to version 0.4.0
+  * Session persistence
+    * Run `ms` without arguments in a project to pick up where you
+      left off. Mitos reopens your files and splits, returns the
+      cursor to its previous position in each file, and remembers
+      whether the file explorer was open. Your jumplists,
+      quicklist, and recorded macros come back too.
+    * Use `ms --no-restore` to start a fresh session instead.
+      Opening a file directly with `ms README.md` leaves your saved
+      session available for next time.
+    * Reopen your layout and run `:recover` to compare a draft with
+      the file on disk. Press `r` to load it into the buffer, then
+      save when you're ready.
+    * Open `:recent-files` or use `g;` and `g,` to move between
+      recent edits in the current file.
+    * To undo changes after reopening a saved file, set
+      `persistent-undo = true` under `[editor.files]`.
+    * Mitos also supports the Program Resume Protocol (OSC 7577).
+      If you use Rex, it can automatically reopen Mitos with your
+      files and splits after the terminal restarts. See Resume with
+      Rex for setup instructions.
+  * Plugins
+    * Plugin support is experimental and under active development.
+      Expect breaking changes to the plugin API. You may need to
+      update or rebuild plugins when you upgrade Mitos.
+    * WebAssembly plugins can add commands, pickers, completions,
+      diagnostics, formatters, themes, and language support. For
+      inspiration, see how github.ms uses pickers to browse GitHub
+      issues and pull requests inside Mitos.
+    * Only install plugins you trust. They can read open documents
+      even in untrusted workspaces.
+    * Install a plugin from a GitHub release with
+      `ms --install-plugin <owner>/<repository>`. In Mitos, run
+      `:plugins` to inspect its commands, check for errors, or
+      reload it. To use the same plugins on another machine, pin
+      their versions in `config.toml` and run `ms --sync-plugins`.
+  * Breaking changes and upgrading
+    * Keyboard shortcuts. `Ctrl-C` now dismisses prompts and
+      pickers or cancels the latest cancellable command. Use
+      `Space c` to toggle comments.
+    * Recovery drafts are on by default. Mitos stores unsaved file
+      contents locally as plain text and clears active drafts on
+      normal exit. Use `:recover-policy` for one workspace or set
+      `recover-unsaved = false` under `[editor.files]` in your user
+      configuration to disable drafts everywhere.
+    * Session restore is on by default in detected workspaces. To
+      turn it off, set `restore-session = false` under `[editor]`.
+    * File and search history persist across runs. To stop
+      remembering recent files and edit locations, set
+      `history = false` under `[editor.files]`. For searches, set
+      `search = false` under `[editor.history]`.
+    * Nightly plugin users. Update plugins built for earlier APIs.
+      Plugin authors should rebuild with the 0.4 SDK.
+  * Editing and fixes
+    * Search highlights other matches while you type. Set
+      `editor.search.highlight` to `"persistent"` to keep them
+      visible or `"off"` to hide them.
+    * Use `:color-presentation` to choose another way to write a
+      color when your language server supports it. Inlay hints stay
+      visible while the server refreshes them.
+    * Slow file opens and saves show progress in the status line.
+      Supported terminals also show command activity.
+    * Long lines scroll more efficiently, Git blame works in
+      shallow clones, and clipboard helpers time out if they stop
+      responding.
+  * Languages, themes, and configuration
+    * Added support for Roc, `go.sum`, and sudoers files, rainbow
+      brackets for Typst and Make, and a language server
+      configuration for D2.
+    * Try the `ocean-space`, `jbrouant-dark`, and `jbrouant-light`
+      themes. Set `native-color = "theme"` under `[editor.cursor]`
+      to change the terminal cursor color by mode on supported
+      terminals.
+    * Release downloads include JSON schemas for `config.toml`,
+      `languages.toml`, and `snippets.toml`.
+
+-------------------------------------------------------------------
 Sat Dec 12 01:28:08 UTC 2026 - Gerald Chen <gerald_chen@foxmail.com>
 
 - Use --offline directly for grammar-build, as older cargo-packaging

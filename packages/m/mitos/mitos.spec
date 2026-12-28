@@ -17,7 +17,7 @@
 
 
 Name:           mitos
-Version:        0.3.0
+Version:        0.4.0
 Release:        0
 Summary:        A fast and minimal modal text editor
 License:        MPL-2.0
@@ -29,6 +29,7 @@ BuildRequires:  c++_compiler
 BuildRequires:  c_compiler
 BuildRequires:  cargo >= 1.97.1
 BuildRequires:  cargo-packaging
+BuildRequires:  fdupes
 BuildRequires:  fish
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  zsh
@@ -83,6 +84,7 @@ sed -e 's/__ms/__mitos/g' -e 's/\bms\b/mitos/g' contrib/completion/ms.fish \
 install -d %{buildroot}%{_datadir}/zsh/site-functions
 sed -e 's/_ms/_mitos/g' -e 's/\bms\b/mitos/g' contrib/completion/ms.zsh \
     > %{buildroot}%{_datadir}/zsh/site-functions/_mitos
+%fdupes %{buildroot}
 
 %files
 %license LICENSE
