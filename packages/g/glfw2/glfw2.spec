@@ -17,7 +17,7 @@
 
 
 Name:           glfw2
-Version:        2.7.6
+Version:        2.7.9
 Release:        0
 Summary:        Portable framework for OpenGL application development
 License:        Zlib
@@ -72,7 +72,8 @@ pushd lib/x11
     libglfw.so \
     libglfw.pc
 popd
-sed -i -e 's,libdir=.*,libdir=%_libdir/glfw2,' lib/x11/libglfw.pc
+sed -i -e 's,libdir=.*,libdir=%_libdir/glfw2,' -e 's,^Version:.*,Version: %version,' \
+    lib/x11/libglfw.pc
 
 %install
 install -d %{buildroot}%{_libdir}

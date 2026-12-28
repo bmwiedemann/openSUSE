@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Mon Dec 21 08:25:06 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Update to 2.7.9 (final 2.x release, X11 fixes):
+  * GLX_EXT_swap_control and GLX_MESA_swap_control support,
+    so glfwSwapInterval(0) can disable vsync on Mesa
+  * size hints were not set by glfwSetWindowSize on a
+    non-resizable window
+  * fallback for broken GLX_ARB_create_context_profile in Mesa
+  * clock_gettime link flags added to the pkg-config file
+- Set the pkg-config Version, upstream left it at 2.7.4
+
+-------------------------------------------------------------------
 Fri Mar  8 08:56:03 UTC 2024 - Jan Engelhardt <jengelh@inai.de>
 
 - Modernize specfile constructs; partially copy from glfw3's spec
