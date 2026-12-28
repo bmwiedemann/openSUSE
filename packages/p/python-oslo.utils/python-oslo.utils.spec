@@ -17,14 +17,13 @@
 
 
 Name:           python-oslo.utils
-Version:        10.3.0
+Version:        10.4.0
 Release:        0
 Summary:        OpenStack Utils Library
 License:        Apache-2.0
 Group:          Development/Languages/Python
 URL:            https://docs.openstack.org/oslo.utils
 Source0:        https://files.pythonhosted.org/packages/source/o/oslo_utils/oslo_utils-%{version}.tar.gz
-Patch0:         0001-Refactor-TimeFixture-to-use-unittest.mock.patch
 BuildRequires:  %{python_module Babel}
 BuildRequires:  %{python_module cryptography >= 43.0.3}
 BuildRequires:  %{python_module ddt}

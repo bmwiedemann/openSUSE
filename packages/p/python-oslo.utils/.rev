@@ -756,4 +756,19 @@
   * Replace deprecated pyparsing interface</comment>
     <requestid>1398203</requestid>
   </revision>
+  <revision rev="42" vrev="1">
+    <srcmd5>991f35b65af935248440b73d77e8329d</srcmd5>
+    <version>10.4.0</version>
+    <time>1798468797</time>
+    <user>anag_factory</user>
+    <comment>- update to 10.4.0:
+  * Fix AES-128-XTS key handling in LUKS decryption
+  * Deprecate unused flatten_dict_to_keypairs
+  * excutils: Add support for native exception chaining
+  * Make use of Self
+  * Replace errno check by OSError subclass
+- drop 0001-Refactor-TimeFixture-to-use-unittest.mock.patch
+  (obsolete)</comment>
+    <requestid>1409019</requestid>
+  </revision>
 </revisionlist>

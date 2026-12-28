@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Mon Dec 28 07:38:52 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 10.4.0:
+  * Fix AES-128-XTS key handling in LUKS decryption
+  * Deprecate unused flatten_dict_to_keypairs
+  * excutils: Add support for native exception chaining
+  * Make use of Self
+  * Replace errno check by OSError subclass
+- drop 0001-Refactor-TimeFixture-to-use-unittest.mock.patch
+  (obsolete)
+
+-------------------------------------------------------------------
 Tue Nov 17 15:16:35 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 10.3.0:
