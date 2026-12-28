@@ -16,6 +16,11 @@
 #
 
 
+%if 0%{?suse_version} >= 1699
+%bcond_without xemacs
+%else
+%bcond_with xemacs
+%endif
 Name:           gnugo
 Version:        1371149103.84a32e9c
 Release:        0
@@ -28,12 +33,14 @@ Source1:        suse-start-gnugo.el
 Source2:        xemacs-auto-autoloads.el
 Patch0:         xemacs.patch
 Patch1:         mouse-2-dont-insert-junk.patch
+Patch2:         gnugo-el-unintern-obarray.patch
 BuildRequires:  emacs-x11
 BuildRequires:  fdupes
 BuildRequires:  ncurses-devel
-BuildRequires:  xemacs
 BuildRequires:  xz
-Requires(pre):  info
+%if %{with xemacs}
+BuildRequires:  xemacs
+%endif
 BuildRoot:      %{_tmppath}/%{name}-%{version}-build
 
 %description
@@ -55,9 +62,11 @@ popd
 %install
 make DESTDIR=%{buildroot} install %{?_smp_mflags}
 rm -f %{buildroot}%{_infodir}/dir*
+elfiles="interface/gnugo.el interface/xpms/gnugo-xpms.el interface/gnugo-big-xpms.el
+         interface/make-xpms-file.el patterns/gnugo-db.el"
 # GNU Emacs:
 mkdir -p %{buildroot}%{_datadir}/emacs/site-lisp/gnugo
-for i in $(find . -name "*.el")
+for i in $elfiles
 do
     emacs -no-site-file -q -batch -f batch-byte-compile $i
     install -m 644 ${i} ${i}c \
@@ -65,10 +74,11 @@ do
 done
 install -m 644 %{SOURCE1} \
 	%{buildroot}%{_datadir}/emacs/site-lisp
+%if %{with xemacs}
 # XEmacs:
 find . -name "*.elc" | xargs rm
 mkdir -p %{buildroot}%{_datadir}/xemacs/site-packages/lisp/gnugo
-for i in $(find . -name "*.el")
+for i in $elfiles
 do
     xemacs -no-site-file -q -batch -f batch-byte-compile $i
     install -m 644 ${i} ${i}c \
@@ -76,14 +86,9 @@ do
 done
 install -m 644 %{SOURCE2} \
 	%{buildroot}%{_datadir}/xemacs/site-packages/lisp/gnugo/auto-autoloads.el
+%endif
 
 %fdupes %{buildroot}%{_prefix}/share
-
-%post
-%install_info --info-dir=%{_infodir} %{_infodir}/%{name}.info.gz
-
-%postun
-%install_info_delete --info-dir=%{_infodir} %{_infodir}/%{name}.info.gz
 
 %files
 %defattr(-,root,root)
@@ -95,9 +100,11 @@ install -m 644 %{SOURCE2} \
 %dir %{_datadir}/emacs/site-lisp/gnugo/
 %{_datadir}/emacs/site-lisp/gnugo/*
 %{_datadir}/emacs/site-lisp/suse-start-gnugo.el
+%if %{with xemacs}
 %dir %{_datadir}/xemacs/site-packages/
 %dir %{_datadir}/xemacs/site-packages/lisp/
 %dir %{_datadir}/xemacs/site-packages/lisp/gnugo/
 %{_datadir}/xemacs/site-packages/lisp/gnugo/*
+%endif
 
 %changelog

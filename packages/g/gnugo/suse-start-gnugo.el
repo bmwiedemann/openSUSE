@@ -1,4 +1,4 @@
-;; /usr/share/emacs/site-lisp/suse-start-gnugo.el
+;; /usr/share/emacs/site-lisp/suse-start-gnugo.el  -*- lexical-binding: t -*-
 
 (autoload 'gnugo "gnugo" "GNU Go" t)
 (autoload 'gnugo-xpms "gnugo-xpms" "GNU Go" t)

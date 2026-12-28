@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Mon Dec 21 07:44:52 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Install interface/gnugo.el again: the find loop let
+  interface/gtp_examples/gnugo.el overwrite it, which fails on
+  M-x gnugo (void-function move-to-column-force) and left both
+  patches without effect
+- Build the XEmacs files only where xemacs exists (not Leap 16)
+- suse-start-gnugo.el: add lexical-binding cookie, Emacs 31 warns
+  on every start without it
+- Drop no-op install_info scriptlets and Requires(pre): info
+- Add gnugo-el-unintern-obarray.patch: quitting a game failed
+  on Emacs 31
+
+-------------------------------------------------------------------
 Tue Feb 27 11:04:50 UTC 2024 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Use %autosetup macro. Allows to eliminate the usage of deprecated

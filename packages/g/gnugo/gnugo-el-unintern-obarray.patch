@@ -1,0 +1,21 @@
+From: Bernhard AI Wiedemann <obsclaudebmw@lsmod.de>
+Subject: gnugo.el: pass obarray to unintern
+
+Emacs 31 made the OBARRAY argument of unintern mandatory (it was
+obsolete-optional since 23.3).  gnugo-cleanup runs from
+kill-buffer-hook, so q, Q and C-x k on the board buffer failed with
+(wrong-number-of-arguments unintern 1), leaving the buffer and the
+gnugo process alive.  The symbols come from plain intern, so the
+global obarray is the right one; XEmacs accepts it as well.
+
+--- a/interface/gnugo.el
++++ b/interface/gnugo.el
+@@ -1066,7 +1066,7 @@
+       (message "Thank you for playing GNU Go."))
+     (mapc (lambda (sym)
+             (setplist sym nil)          ; "...is next to fordliness." --Huxley
+-            (unintern sym))
++            (unintern sym obarray))
+           (append (gnugo-get :all-yy)
+                   (mapcar 'gnugo-f
+                           '(anim
