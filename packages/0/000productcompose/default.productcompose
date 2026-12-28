@@ -1810,8 +1810,8 @@ packagesets:
    - libclutter-gtk-1_0-0 # reason: dvd:patterns-xfce-xfce
    - libcmark0_31_1 # reason: dvd:patterns-gnome-gnome
    - libcmis-0_6-6 # reason: dvd:openSUSE-release
-   - libcodec2-1_2 # reason: dvd:openSUSE-release
-   - libcodec2-1_2-x86-64-v3 # reason: dvd:patterns-media-rest_dvd
+   - libcodec2-1_3 # reason: dvd:openSUSE-release
+   - libcodec2-1_3-x86-64-v3 # reason: dvd:patterns-media-rest_dvd
    - libcogl-pango20 # reason: dvd:patterns-xfce-xfce
    - libcogl20 # reason: dvd:patterns-xfce-xfce
    - libcolamd3 # reason: dvd:patterns-gnome-gnome
@@ -3557,6 +3557,7 @@ packagesets:
    - python313-argon2-cffi-bindings # reason: dvd:salt-master
    - python313-argparse-manpage # reason: dvd:patterns-media-rest_dvd
    - python313-attrs # reason: dvd:salt-master
+   - python313-backports.zstd # reason: dvd:patterns-gnome-gnome
    - python313-base # reason: dvd:openSUSE-release
    - python313-base-x86-64-v3 # reason: dvd:patterns-media-rest_dvd
    - python313-bcrypt # reason: dvd:patterns-gnome-gnome
@@ -3666,7 +3667,6 @@ packagesets:
    - python313-x86-64-v3 # reason: dvd:patterns-media-rest_dvd
    - python313-zope.event # reason: dvd:salt-master
    - python313-zope.interface # reason: dvd:salt-master
-   - python313-zstandard # reason: dvd:patterns-gnome-gnome
    - python313-zypp-plugin # reason: dvd:salt-master
    - qalculate-data # reason: dvd:patterns-kde-kde
    - qca-qt5 # reason: common_locks:expansion
@@ -5357,7 +5357,7 @@ packagesets:
    - libcddb2 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libchromaprint1 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libcjson1 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
-   - libcodec2-1_2 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
+   - libcodec2-1_3 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libcolord2 # reason: opensuse_microos:patterns-microos-onlyDVD
    - libcom_err2 # reason: opensuse_microos:patterns-containers-runtime_podman
    - libcomposefs1 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
@@ -7114,7 +7114,7 @@ packagesets:
    - libcddb2 # reason: opensuse_kalpa:patterns-kalpa-base
    - libchromaprint1 # reason: opensuse_kalpa:patterns-kalpa-base
    - libcjson1 # reason: opensuse_kalpa:patterns-kalpa-base
-   - libcodec2-1_2 # reason: opensuse_kalpa:patterns-kalpa-base
+   - libcodec2-1_3 # reason: opensuse_kalpa:patterns-kalpa-base
    - libcolord2 # reason: opensuse_kalpa:patterns-kalpa-base
    - libcom_err2 # reason: opensuse_kalpa:patterns-kalpa-base
    - libcomposefs1 # reason: opensuse_kalpa:patterns-kalpa-base
