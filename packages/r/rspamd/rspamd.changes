@@ -1,7 +1,110 @@
 -------------------------------------------------------------------
+Sun Dec 27 21:09:18 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to 4.3.5
+  - Incompatible changes
+    - Controller access without a password: secure_ip or an unset
+      password no longer gives access to browser pages of other
+      sites. A browser must open the controller by IP address,
+      localhost, the machine name, or a name from allowed_origins
+      or neighbours. Commands that change data need POST if there
+      is no Password header, and allowed_origins, if set, also
+      limits CORS
+    - Forged proxy headers: all addresses in all X-Forwarded-For
+      lines must be in secure_ip for access without a password, and
+      a request with the Forwarded header always needs one
+    - Enable password required: the read-only password is no longer
+      enough to sign with DKIM/ARC, train neural networks, learn
+      statistics or read server files in a scan, or to dump dynconf
+    - Controller API: custom commands refuse file and shm sources
+      in query arguments, and a message that cannot be learned now
+      gets a 422 reply instead of 204
+    - Lua API: rspamd_archive.unpack no longer unpacks 7z archives
+      (132 bytes could hang a worker for good) and refuses unknown
+      formats; packing 7z still works. The pool_var selector
+      accepts only string, double, int, int64 and bool types, as
+      other types crashed the process
+    - WebUI: inline scripts, handlers and styles are removed for a
+      strict Content-Security-Policy, and POST is used to reset
+      history and delete fuzzy hashes
+  - Features
+    - Controller security headers: send Content-Security-Policy,
+      X-Frame-Options, X-Content-Type-Options and Referrer-Policy,
+      with the new frame_ancestors and content_security_policy
+      options
+    - Proxy: use a valid client log tag for the whole session and
+      in /checkv3 metadata, pass the queue id to the compare script
+      and call that script for /checkv3, and keep request bodies in
+      anonymous shared memory when no upstream or mirror may read
+      them by name (a full /dev/shm killed workers with SIGBUS)
+    - PDF limits per message: add max_message_text_size (16 MB),
+      pdf_message_timeout (twice pdf_process_timeout) and
+      max_message_memory (256 MB) for all PDF files of a message
+    - Lua API: add the html_tag:has_anchor_parent() method
+  - Bug fixes
+    - Fuzzy check: fix a use after free in learning and deleting by
+      the controller (triggered by two silent storages or a client
+      that disconnected early), build the reply from the results of
+      all storages, report inactive or unresolved storages as
+      failed, and fix TCP session handling
+    - Proxy and HTTP: fix a crash on mirror replies with keepalive,
+      a socket leak per mirror and request, requests of different
+      users being mixed up on a kept connection, and a use after
+      free when a router closes a connection
+    - Symcache and upstreams: do not use a freed task in the slow
+      rule timer (self-scan proxy in milter mode), do not add a
+      revived upstream to the active list twice, and do not skip
+      the next upstream when a failed one is removed
+    - IP lists and maps: fix netmasks leaking between list elements
+      (fd00::/8, 1.2.3.4 matched 1.0.0.0/8) and invalid masks
+      matching everything (127.0.0.1/ matched all IPv4), do not
+      lose or misread map entries between two 1 MB reads, parse a
+      last line with no newline, and hide map URL credentials in
+      logs and controller replies
+    - 7z and RAR archives: limit 7z header sizes (a tiny attachment
+      could hang a worker for good), read 7z headers as 7-Zip does
+      so that senders cannot hide file names, mark archives with
+      unread names as unreadable, and avoid repeated scans of 7z
+      and RAR 5 data
+    - DKIM and S/MIME: check the key type before a public key is
+      decoded, refuse ECDSA keys with explicit curve parameters,
+      use only valid signatures for the reputation whitelist, and
+      scan signed S/MIME content even if its certificates or signer
+      infos are not known
+    - HTML, URL, Unicode and PDF parsing: read links, CSS, URL
+      candidates and PDF objects in fewer passes, check the PDF
+      time limit while drawing text and searching for URLs, find
+      PDF text after unclosed or deeply nested brackets, join links
+      to IPv6 base URLs correctly, and mark URLs with long rows of
+      combining marks as obscured
+    - Rules and performance: avoid repeated scans of message data
+      in many rules and modules, use seeded hash functions for
+      headers, arguments, HTML and UCL keys and DKIM/SPF caches,
+      check attachments with a bad extension for every fuzzy rule,
+      and compare whole addresses in HEADER_RCONFIRM_MISMATCH
+    - UCL, Lua, settings and milter: fix copies and merges of
+      repeated keys, nested includes and empty or extended msgpack
+      (rspamc --msgpack without metadata was refused), fix memory
+      handling of wrapped UCL objects and radix maps, and keep all
+      values of repeated settings keys and milter reply headers
+    - Controller and history: fix a crash on fuzzy learning, fuzzy
+      hashes and selectors for a GTUBE message, escape errors in
+      JSON replies, restore the documented 60 second I/O timeout
+      (it was 60000), and limit the size of fields stored by
+      history_redis
+    - WebUI and rspamc: do not render data from messages and
+      servers as HTML (a crafted Message-ID could run a script in
+      the session of whoever learned the message), keep unsaved
+      changes when a password is needed, explain 403 refusals, and
+      use POST for stat_reset and fuzzy_delhash in rspamc
+    - Logging and build: apply max_tag_len to every log tag, do not
+      log broken MIME encodings as errors, and fix the release base
+      in cmake (4.3.2 to 4.3.4 builds reported a -dev version)
+
+-------------------------------------------------------------------
 Sat Dec 19 13:42:27 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
-- Update to 4.3.4 
+- Update to 4.3.4
   - Incompatible changes
     - File and shm inputs: File, Path and Shm arguments are now
       taken only from request headers. The scanner and the
