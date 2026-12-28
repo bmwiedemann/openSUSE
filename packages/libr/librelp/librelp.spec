@@ -2,6 +2,7 @@
 # spec file for package librelp
 #
 # Copyright (c) 2026 SUSE LLC and contributors
+# Copyright (c) 2026 Andreas Stieger <Andreas.Stieger@gmx.de>
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,16 +19,16 @@
 
 %define library_name librelp0
 Name:           librelp
-Version:        1.14.0
+Version:        2.0.0
 Release:        0
 Summary:        A reliable logging library
-License:        Apache-2.0 AND GPL-3.0-or-later
+License:        Apache-2.0
 Group:          Development/Libraries/C and C++
 URL:            https://www.librelp.com/
 Source:         https://download.rsyslog.com/librelp/%{name}-%{version}.tar.gz
 BuildRequires:  pkgconfig
-BuildRequires:  pkgconfig(gnutls) >= 2.0.0
-BuildRequires:  pkgconfig(openssl)
+BuildRequires:  pkgconfig(gnutls) >= 3.6.5
+BuildRequires:  pkgconfig(openssl) >= 1.1.1
 
 %description
 librelp is an easy to use library for the RELP protocol. RELP in turn provides
@@ -52,6 +53,8 @@ applications.
 %package -n %{library_name}
 Summary:        A reliable logging library
 Group:          Development/Libraries/C and C++
+Requires:       pkgconfig(gnutls) >= 3.6.5
+Requires:       pkgconfig(openssl) >= 1.1.1
 
 %description -n %{library_name}
 librelp is an easy to use library for the RELP protocol. RELP in turn provides
@@ -123,7 +126,7 @@ rm %{buildroot}%{_libdir}/librelp.la
 
 %files devel
 %license COPYING COPYING.ASL20
-%doc AUTHORS ChangeLog NEWS README doc/*.html
+%doc AUTHORS ChangeLog NEWS README
 %{_includedir}/librelp.h
 %{_libdir}/librelp.so
 %{_libdir}/pkgconfig/relp.pc

@@ -1,21 +1,32 @@
 -------------------------------------------------------------------
+Mon Dec 14 18:51:06 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
+
+- update to 2.0.0:
+  * Requires current TLS libraries; code for old OpenSSL and GnuTLS versions has been removed
+  * CVE-2026-146709: TLS: a permitted-peer list is now enforced when no auth mode is set (boo#1295820)
+  * CVE-2026-146710: OpenSSL: fix a memory leak per connection when tls.tlscfgcmd is set (boo#1295821)
+  * CVE-2026-146711: server: reverse DNS lookups no longer block the event loop (bsc#1295899)
+  * relp: transaction number wraps to 1 after 999,999,999 as specified
+  * OpenSSL: a TLS close by the peer while sending is now an I/O error
+  * tcp: sockets are now close-on-exec
+  * bug fixes and code clean-ups
+  * now licensed Apache-2.0
+
+-------------------------------------------------------------------
 Mon Dec 14 17:27:42 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - update to 1.14.0:
-  * TLS client: select credentials according to the configured auth
-    mode, so a client without its own certificate still verifies the
-    server.
+  * CVE-2026-146714: TLS client: select credentials according to the configured auth mode, so a client without its own certificate still verifies the server. (bsc#1295900)
   * OpenSSL: do not trust the local certificate chain as CA
-  * OpenSSL: do not load the system default CA store when no CA file
-    is set
+  * CVE-2026-146715: OpenSSL: do not load the system default CA store when no CA file is set (bsc#1295901)
   * relp: limit the number of values accepted in an "open" offer
   * bug fixes for correctess
   * licensing: start moving librelp to the Apache License 2.0:
     Files without external contributions, plus files whose external
     changes were replaced, are now under Apache-2.0 and carry SPDX
     identifiers.
-- drop previously patched CVE-2026-132888 bsc#1292059
-  * add 0001-Fix-GnuTLS-certvalid-verification.patch
+  * drop previously patched CVE-2026-132888 bsc#1292059
+    add 0001-Fix-GnuTLS-certvalid-verification.patch
 
 -------------------------------------------------------------------
 Fri Nov 27 12:54:30 UTC 2026 - Thomas Blume <Thomas.Blume@suse.com>
