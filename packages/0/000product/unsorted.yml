@@ -175,6 +175,7 @@ unsorted:
   - NetworkManager-applet-iodine 
   - NetworkManager-applet-l2tp 
   - NetworkManager-applet-libreswan 
+  - NetworkManager-applet-shadowsocks 
   - NetworkManager-applet-strongswan 
   - NetworkManager-branding-upstream 
   - NetworkManager-cloud-setup 
@@ -191,6 +192,9 @@ unsorted:
   - NetworkManager-libreswan-lang 
   - NetworkManager-ovs 
   - NetworkManager-pppoe 
+  - NetworkManager-shadowsocks 
+  - NetworkManager-shadowsocks-lang 
+  - NetworkManager-shadowsocks-tools 
   - NetworkManager-strongswan 
   - NetworkManager-strongswan-lang 
   - NsCDE 
@@ -5260,6 +5264,7 @@ unsorted:
   - genders-perl-compat 
   - geners-devel 
   - gengetopt 
+  - gengetopt-tests 
   - genius 
   - genius-devel 
   - genius-lang 
@@ -10717,6 +10722,7 @@ unsorted:
   - lame 
   - lame-doc 
   - lame-mp3rtp 
+  - lame-tests 
   - lammps 
   - lammps-data 
   - lammps-devel 
@@ -12626,7 +12632,7 @@ unsorted:
   - libcoap-utils 
   - libcoap3-3 
   - libcob4 
-  - libcodec2-1_2-32bit 
+  - libcodec2-1_3-32bit 
   - libcodecore0 
   - libcoeurl0_3 
   - libcogl-gles2-20 
@@ -12678,6 +12684,7 @@ unsorted:
   - libcppunit_subunit0-devel 
   - libcpr1 
   - libcpuid-devel 
+  - libcpuid-tests 
   - libcpuid-tools 
   - libcpuid18 
   - libcpuinfo-suse0 
@@ -13738,7 +13745,7 @@ unsorted:
   - libgsm-devel-32bit 
   - libgsm-utils 
   - libgsm1-32bit 
-  - libgsoap-2_8_148 
+  - libgsoap-2_8_149 
   - libgssdp-1_6-0-32bit 
   - libgssdp-devel 
   - libgstadaptivedemux-1_0-0-32bit 
@@ -14658,6 +14665,7 @@ unsorted:
   - libmetacity3 
   - libmetaio1 
   - libmetal-devel 
+  - libmetal-tests 
   - libmetal1 
   - libmetalink-devel 
   - libmetee6_2_6_0 
@@ -16257,6 +16265,7 @@ unsorted:
   - libsmdev1 
   - libsmi 
   - libsmi-devel 
+  - libsmi-tests 
   - libsmi2 
   - libsmooth-0_9-0 
   - libsmpeg-0_4-0 
@@ -16434,6 +16443,7 @@ unsorted:
   - libstoragemgmt-nfs-plugin 
   - libstoragemgmt-smis-plugin 
   - libstoragemgmt-targetd-plugin 
+  - libstoragemgmt-tests 
   - libstoragemgmt-udev 
   - libstoragemgmt1 
   - libstp2_4 
@@ -17052,6 +17062,7 @@ unsorted:
   - libvulkan_radeon-32bit 
   - libvulkan_virtio 
   - libwacom-devel 
+  - libwacom-tests 
   - libwacom-tools 
   - libwacom9-32bit 
   - libwaffle-1-0 
@@ -20813,6 +20824,7 @@ unsorted:
   - openjpeg2 
   - openjpeg2-devel 
   - openjpeg2-devel-doc 
+  - openjpeg2-tests 
   - openjph 
   - openjph-devel 
   - openkim-models 
@@ -21554,6 +21566,7 @@ unsorted:
   - pcre2-devel 
   - pcre2-devel-static 
   - pcre2-doc 
+  - pcre2-tests 
   - pcre2-tools 
   - pcsc-acr38-devel 
   - pcsc-acsccid 
@@ -24057,6 +24070,7 @@ unsorted:
   - python-oslo.rootwrap-doc 
   - python-oslo.serialization-doc 
   - python-oslo.service-doc 
+  - python-oslo.upgradecheck-doc 
   - python-oslo.utils-doc 
   - python-oslo.versionedobjects-doc 
   - python-osprofiler-doc 
@@ -24266,6 +24280,7 @@ unsorted:
   - python3-manifold 
   - python3-manilaclient-doc 
   - python3-masakariclient-doc 
+  - python3-microversion-parse-doc 
   - python3-mlt 
   - python3-monitoring-plugins-http_json 
   - python3-morecvutils 
@@ -24292,6 +24307,7 @@ unsorted:
   - python3-openwsman 
   - python3-os-traits-doc 
   - python3-osdlyrics 
+  - python3-oslo.db-doc 
   - python3-oslo.messaging-doc 
   - python3-oslo.middleware-doc 
   - python3-oslo.vmware-doc 
@@ -25306,7 +25322,6 @@ unsorted:
   - python313-backoff 
   - python313-backports.entry_points_selectable 
   - python313-backports.tarfile 
-  - python313-backports.zstd 
   - python313-backrefs 
   - python313-baize 
   - python313-barbicanclient 
@@ -25464,6 +25479,7 @@ unsorted:
   - python313-click-spinner 
   - python313-click-threading 
   - python313-click81 
+  - python313-clickdc 
   - python313-cliff 
   - python313-cligj 
   - python313-clikit 
@@ -26683,6 +26699,7 @@ unsorted:
   - python313-methodtools 
   - python313-micropipenv 
   - python313-microsoft-security-utilities-secret-masker 
+  - python313-microversion-parse 
   - python313-mimesis 
   - python313-minidb 
   - python313-minidump 
@@ -26939,6 +26956,7 @@ unsorted:
   - python313-oslo.concurrency 
   - python313-oslo.config 
   - python313-oslo.context 
+  - python313-oslo.db 
   - python313-oslo.i18n 
   - python313-oslo.log 
   - python313-oslo.messaging 
@@ -26950,6 +26968,7 @@ unsorted:
   - python313-oslo.rootwrap 
   - python313-oslo.serialization 
   - python313-oslo.service 
+  - python313-oslo.upgradecheck 
   - python313-oslo.utils 
   - python313-oslo.versionedobjects 
   - python313-oslo.vmware 
@@ -28527,6 +28546,7 @@ unsorted:
   - python313-zope.testing 
   - python313-zope.testrunner 
   - python313-zopfli 
+  - python313-zstandard 
   - python313-zstd 
   - python313-zxcvbn 
   - python313-zxcvbn-rs-py 
@@ -29592,6 +29612,7 @@ unsorted:
   - python314-click-spinner 
   - python314-click-threading 
   - python314-click81 
+  - python314-clickdc 
   - python314-cliff 
   - python314-cligj 
   - python314-clikit 
@@ -30843,6 +30864,7 @@ unsorted:
   - python314-methodtools 
   - python314-micropipenv 
   - python314-microsoft-security-utilities-secret-masker 
+  - python314-microversion-parse 
   - python314-mimesis 
   - python314-minidb 
   - python314-minidump 
@@ -31101,6 +31123,7 @@ unsorted:
   - python314-oslo.concurrency 
   - python314-oslo.config 
   - python314-oslo.context 
+  - python314-oslo.db 
   - python314-oslo.i18n 
   - python314-oslo.log 
   - python314-oslo.messaging 
@@ -31112,6 +31135,7 @@ unsorted:
   - python314-oslo.rootwrap 
   - python314-oslo.serialization 
   - python314-oslo.service 
+  - python314-oslo.upgradecheck 
   - python314-oslo.utils 
   - python314-oslo.versionedobjects 
   - python314-oslo.vmware 
@@ -33714,6 +33738,7 @@ unsorted:
   - retry 
   - retsnoop 
   - reuse 
+  - reuse-tests 
   - revelation 
   - revelation-lang 
   - reveng 
@@ -34826,6 +34851,7 @@ unsorted:
   - silver-surfer 
   - simde-devel 
   - simdjson-devel 
+  - simdjson-tests 
   - simdutf-devel 
   - simdutf-tests 
   - simh 
@@ -35095,6 +35121,7 @@ unsorted:
   - spatial4j 
   - spatial4j-javadoc 
   - spatialindex-devel 
+  - spatialindex-tests 
   - spawn-fcgi 
   - spdlog-devel 
   - spdx-sbom-generator 
@@ -46742,6 +46769,7 @@ unsorted:
   - unicode-ucd-unihan 
   - unicorn-devel 
   - unifdef 
+  - unifdef-tests 
   - unified-memory-framework-devel 
   - unified-memory-framework-doc 
   - unified-runtime 
@@ -47183,6 +47211,7 @@ unsorted:
   - voms-clients 
   - voms-devel 
   - voms-doc 
+  - vorbis-tools-tests 
   - vorbisgain 
   - voro++ 
   - voro++-devel 
@@ -48201,6 +48230,7 @@ unsorted:
   - zaz 
   - zbar 
   - zbar-lang 
+  - zbar-tests 
   - zcfan 
   - zchunk 
   - zchunk-tests 
