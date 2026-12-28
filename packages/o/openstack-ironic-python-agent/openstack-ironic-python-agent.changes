@@ -1,0 +1,47 @@
+-------------------------------------------------------------------
+Wed Dec 16 08:45:00 UTC 2026 - Nicolas Belouin <nicolas.belouin@suse.com>
+
+- update to 13.0.1:
+  * Major update from 11.5.0; see upstream release notes
+  * New dependency: python-pyparsing >= 3.0.0
+  * Disabled by default: mDNS, MD5 checksums, installing bootloaders
+  * Container step allowlist enforcement and TLS verification
+  * Fix NTP server shell injection, bootc auth handling, ESP/RAID
+    handling and late-binding agent token gate
+  * TLS certificate curve support, SHA512 and TLS version enforcement
+  * Dropped Python 3.10 support
+
+-------------------------------------------------------------------
+Wed Apr  1 20:01:15 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 11.5.0:
+  * tox: Drop redundant injection of VIRTUAL\_ENV variable
+  * bootc install: Treat SELinux Permissive like Enforcing
+  * enable\_vlan\_interfaces: support identifying interfaces by
+    MAC
+  * Add request logging for API requests
+  * Fix slow test\_find\_routable\_addr\_no\_reachable\_urls
+  * Trivial: report the slowest unit tests
+  * ci: disable vnc on IPA jobs
+  * Skip BMC detection when using out-of-band management
+  * Fix API URL reachability test to use full URL with port
+  * Fix RuntimeError when stopping heartbeater in rescue mode
+  * Build and publish updated debian images
+  * Test advertised ip reachability before assigning it
+  * Implement functionality for the is\_root\_volume RAID config
+  * Fix for matching hints with lists of strings
+  * reno: Update master for unmaintained/2024.1
+  * Deprecate PReP partition support?
+  * fix: docs(troubleshooting) update deprecated password hash
+    algorithm
+  * Remove the metalsmith job
+  * Remove testing for pending-EOL items
+  * Fix skip block devices for RAID arrays
+  * Remove support for Python 3.9
+  * Fix erasable devices check
+  * Update master for stable/2025.2
+
+-------------------------------------------------------------------
+Mon Nov 10 09:53:15 UTC 2025 - Dirk Müller <dmueller@suse.com>
+
+- Initial package
