@@ -24,16 +24,6 @@
 %define pname hypre
 %define PNAME %(echo %{pname} | tr [a-z] [A-Z])
 
-%if 0%{?sle_version} >= 150200
-%define DisOMPI1 ExclusiveArch:  do_not_build
-%endif
-%if !0%{?is_opensuse} && 0%{?sle_version:1} && 0%{?sle_version} < 150200
-%define DisOMPI3 ExclusiveArch:  do_not_build
-%endif
-%if 0%{?sle_version:1} && 0%{?sle_version} < 150300
-%define DisOMPI4 ExclusiveArch:  do_not_build
-%endif
-
 %if "%flavor" == ""
 %define package_name %{pname}
 ExclusiveArch:  do_not_build
@@ -43,21 +33,19 @@ ExclusiveArch:  do_not_build
 %undefine mpi_family
 %endif
 
-%if "%{flavor}" == "openmpi4"
-%global mpi_family  openmpi
-%define mpi_vers 4
-%{?DisOMPI4}
-%endif
-
 %if "%{flavor}" == "openmpi5"
 %global mpi_family  openmpi
 %define mpi_vers 5
-%{?DisOMPI5}
 ExcludeArch:    i586 %arm s390
 %endif
 
-%if "%{flavor}" == "mvapich2"
-%global mpi_family  mvapich2
+%if "%{flavor}" == "openmpi6"
+%global mpi_family  openmpi
+%define mpi_vers 6
+%endif
+
+%if "%{flavor}" == "mvapich5"
+%global mpi_family  mvapich5
 %endif
 
 %if "%{flavor}" == "mpich"

@@ -152,4 +152,14 @@
 * Drop baselibs.conf: not used by any application/library. (forwarded request 1339559 from badshah400)</comment>
     <requestid>1339579</requestid>
   </revision>
+  <revision rev="16" vrev="2">
+    <srcmd5>23505428954280580bc9dfe79723a77d</srcmd5>
+    <version>3.1.0</version>
+    <time>1798468858</time>
+    <user>anag_factory</user>
+    <comment>Forwarded request #1407773 from NMorey
+
+Update MPI libraries used</comment>
+    <requestid>1408932</requestid>
+  </revision>
 </revisionlist>

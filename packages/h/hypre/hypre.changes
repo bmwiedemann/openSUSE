@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Thu Dec 17 09:18:16 UTC 2026 - Nicolas Morey <nicolas.morey@suse.com>
+
+- Update MPI implementation
+  - Remove obsolete:
+    - openmpi4
+    - mvapich2
+  - Add newer versions:
+    - openmpi6
+    - mvapich5
+
+-------------------------------------------------------------------
 Tue Mar 17 09:41:26 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
 
 - Update to version 3.1.0:
