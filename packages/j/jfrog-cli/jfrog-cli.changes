@@ -1,4 +1,71 @@
 -------------------------------------------------------------------
+Thu Dec 24 15:43:23 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 2.139.0:
+  No changes in: build-info-go, jfrog-cli-application,
+  jfrog-cli-evidence, jfrog-cli-platform-services
+  * Breaking Changes
+    - [gofrog] RTECO-2492 - Create links outside the destination
+      when BypassInspection is set #84
+  * New Features
+    - [archiver] RTECO-2492 - Add opt-in
+      AllowLinksOutsideDestination to Tar and Zip #12
+    - [jfrog-cli] RTECO-0000 - Add non-recursive exclusion tests
+      for copy, move and delete #3776
+    - [jfrog-cli] RTECO-2727 - Add E2E tests for config add with a
+      scoped token as the password #3809
+    - [jfrog-cli] JFMIG-100 - Add --config-transfer-method flag to
+      transfer-config #3794
+    - [jfrog-cli-core] JFMIG-164 - Add configurable AQL timeout and
+      retries to transfer settings #1651
+  * Bug Fixes
+    - [jfrog-cli] RTECO-0000 - Fix jf rt user-create --admin being
+      ignored #3775
+    - [jfrog-cli] RTECO-1727 - Add e2e test for build-docker-create
+      with a stale manifest in the tag folder #3806
+    - [jfrog-cli-artifactory] RTECO-2488 - Find base image layers
+      in smart remote caches for docker build #620
+    - [jfrog-cli-artifactory] XRAY-172680 - CI vcs snapshot tagging
+      #616
+    - [jfrog-cli-artifactory] RTECO-1727 - Fix panic in
+      build-docker-create when the tag folder holds a stale
+      manifest #625
+    - [jfrog-cli-core] RTECO-2492 - Bump gofrog to v1.7.8 #1648
+    - [jfrog-cli-security] XRAY-171572 - Use a per-run random env
+      var for the yarn jf c fallback token #953
+    - [jfrog-cli-security] XRAY-170839 - Support --solution-path
+      outside the working dir #956
+    - [jfrog-cli-security] XRAY-172368 - Use a per-run random env
+      var for the npm jf c credentials #966
+    - [jfrog-cli-security] XRAY-167968 - Get the scan results UI
+      route after the scan completed #973
+    - [jfrog-cli-security] XRAY-169067 - Add transitive ca evidence
+      #957
+    - [jfrog-cli-security] XRAY-175108 - Bump gradle-dep-tree to
+      3.3.3
+    - [jfrog-client-go] RTECO-2492 - Bump gofrog to v1.7.8 #1419
+  * Internal Changes
+    - [jfrog-cli-artifactory] RTECO-2492 - Bump gofrog to v1.7.8,
+      say to use --bypass-archive-inspection only for trusted
+      archives #626
+    - [jfrog-cli-core] RTECO-0000 - Bump jfrog-client-go to latest
+      master #1652
+    - [jfrog-cli-security] Update dependencies #982
+  * Other Changes
+    - [jfrog-cli-core] JFMIG-101 - Native config import for
+      config-transfer depreca… #1646
+    - [jfrog-cli-core] JFMIG-162 - Reset directory totals when a
+      transfer restarts exploring it #1649
+    - [jfrog-cli-security] XRAY-173717 - Skip file/link/workspace
+      for npm #976
+    - [jfrog-cli-security] Skip Remote Checksum Verification For
+      Cached Dependencies #981
+    - [jfrog-client-go] RTECO-0000 - Honor exclusions for files
+      inside folders in copy, move and delete #1410
+    - [jfrog-client-go] Show the server error message on failed
+      file downloads #1417
+
+-------------------------------------------------------------------
 Sat Dec 19 07:10:18 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 2.138.1:
