@@ -18,7 +18,7 @@
 
 %global pythons %{primary_python}
 Name:           python-openstackdocstheme
-Version:        3.6.0
+Version:        3.7.1
 Release:        0
 Summary:        OpenStack Docs Theme
 License:        Apache-2.0
@@ -26,13 +26,14 @@ Group:          Development/Languages/Python
 URL:            https://docs.openstack.org/openstackdocstheme
 Source0:        https://files.pythonhosted.org/packages/source/o/openstackdocstheme/openstackdocstheme-%{version}.tar.gz
 BuildRequires:  %{python_module dulwich >= 0.15.0}
-BuildRequires:  %{python_module pbr}
+BuildRequires:  %{python_module pbr >= 6.1.1}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  openstack-macros
-BuildRequires:  python3-Sphinx
-Requires:       python-Sphinx
+BuildRequires:  python3-Sphinx >= 8.0.0
+Requires:       python-Sphinx >= 8.0.0
 Requires:       python-dulwich >= 0.15.0
+Requires:       python-pbr >= 2.0.0
 BuildArch:      noarch
 %python_subpackages
 
