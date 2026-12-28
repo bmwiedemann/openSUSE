@@ -17,14 +17,14 @@
 
 
 Name:           kubectl-cost
-Version:        0.6.7
+Version:        0.7.0
 Release:        0
 Summary:        CLI for determining the cost of Kubernetes workloads
 License:        Apache-2.0
 URL:            https://github.com/kubecost/kubectl-cost
 Source:         %{name}-%{version}.tar.gz
 Source1:        vendor.tar.gz
-BuildRequires:  golang(API) >= 1.26
+BuildRequires:  golang(API) >= 1.27
 
 %description
 kubectl-cost is a kubectl plugin that provides easy CLI access to Kubernetes
