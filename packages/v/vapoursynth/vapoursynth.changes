@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Mon Dec 28 05:43:49 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to R83:
+  * Fix many GPU resize issues; GPU resize now much better matches
+    CPU resize in accepted/rejected options and frame properties
+  * Fix vsscript not finding its configuration when loaded via a
+    symlink (e.g. libvapoursynth-script.so from some distributions)
+  * Fix bob doubling _SARNum/_SARDen and keeping _Field: frames now
+    keep the source SAR and are marked progressive for later resize
+  * Fix resize converting transfer/primaries of a gray frame
+    without a matrix once one with a matrix was resized (now fails
+    alone, also on GPU), and dropping the last row of odd-height
+    field frames (now an error)
+  * Fix linking on targets without 8-byte atomics, such as 32-bit
+    PowerPC, by linking libatomic when needed
+  * Fix threads waiting for the GPU when a GPU resident frame is
+    released early, slowing mixed CPU/GPU scripts such as vspipe
+  * Fix splitplanes terminating the process on varying dimensions
+    and leaking a clip refused for varying format
+- No ABI/soname change: 83 is the release counter, API stays 4
+- Rebase vapoursynth-fhs-install.patch for R83 meson.build offsets
+  (libatomic probe; no semantic change)
+
+-------------------------------------------------------------------
 Mon Nov  2 13:25:43 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to R82:

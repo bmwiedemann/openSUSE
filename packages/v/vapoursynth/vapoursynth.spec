@@ -18,7 +18,7 @@
 
 %define sover 4
 Name:           vapoursynth
-Version:        82
+Version:        83
 Release:        0
 Summary:        A video processing framework
 # upstream's meson.build declares license: 'LGPL-2.1-or-later' and

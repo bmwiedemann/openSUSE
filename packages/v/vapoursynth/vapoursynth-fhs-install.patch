@@ -1,8 +1,8 @@
 --- a/meson.build
 +++ b/meson.build
-@@ -183,10 +183,15 @@
-     dependency('zimg', version: '>=3.0.5'),
- ]
+@@ -219,10 +219,15 @@
+     deps += atomic_dep
+ endif
  
 -# Runtime GLSL to SPIR-V compilation: glslang is embedded statically and always present,
 -# taken from the wrap rather than the system so the accepted dialect stays a pinned
@@ -20,7 +20,7 @@
  
  soversion = is_win ? '' : run_command(
      'grep',
-@@ -287,7 +286,7 @@
+@@ -323,7 +328,7 @@
      gnu_symbol_visibility: 'hidden',
      include_directories: incdir,
      install: true,
@@ -29,7 +29,7 @@
      name_prefix: '',
      soversion: soversion,
  )
-@@ -330,7 +329,8 @@
+@@ -366,7 +371,8 @@
      gnu_symbol_visibility: 'hidden',
      include_directories: incdir,
      install: true,
@@ -39,7 +39,7 @@
  )
  
  vsscript_dep = declare_dependency(
-@@ -358,7 +358,7 @@
+@@ -394,7 +400,7 @@
      dependencies: vsscript_dep,
      gnu_symbol_visibility: 'hidden',
      install: true,
@@ -48,7 +48,7 @@
      install_rpath: '$ORIGIN',
      link_args: link_args,
  )
-@@ -569,15 +569,20 @@
+@@ -605,15 +611,20 @@
  install_subdir(
      'include',
      exclude_directories: 'cython',

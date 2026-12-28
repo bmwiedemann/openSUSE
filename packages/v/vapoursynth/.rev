@@ -427,4 +427,12 @@ Rebase vapoursynth-fhs-install.patch: use system glslang instead of wrap-git. Bu
     <comment>Update vapoursynth to R82: vspipe matroska fixes, GPU memory placement fix, no ABI change.</comment>
     <requestid>1394470</requestid>
   </revision>
+  <revision rev="41" vrev="1">
+    <srcmd5>612390a3c906b052203ca3c84a7b6304</srcmd5>
+    <version>83</version>
+    <time>1798468814</time>
+    <user>anag_factory</user>
+    <comment>Update vapoursynth to R83: GPU resize fixes, bob/resize/splitplanes fixes, no ABI change.</comment>
+    <requestid>1408981</requestid>
+  </revision>
 </revisionlist>
