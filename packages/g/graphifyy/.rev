@@ -266,4 +266,12 @@
     <comment>Update graphifyy to 0.9.134: receiver resolution for Scala, Ruby, Zig, Rust, Dart, OCaml and PowerShell; schema 72.</comment>
     <requestid>1408851</requestid>
   </revision>
+  <revision rev="34" vrev="1">
+    <srcmd5>1ab636e71209a7015e0f16658d29851d</srcmd5>
+    <version>0.9.137</version>
+    <time>1798468851</time>
+    <user>anag_factory</user>
+    <comment>Update graphifyy to 0.9.137: bitemporal history layer, Blood extractor with optional AST pass, constructor call edges.</comment>
+    <requestid>1408998</requestid>
+  </revision>
 </revisionlist>

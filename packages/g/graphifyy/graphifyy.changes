@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Mon Dec 28 05:41:29 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.9.137 (folds the 0.9.135 and 0.9.136 trains):
+  * Bitemporal history (0.9.136): --history folds rebuilds
+    into an append-only history.json across valid-time,
+    transaction-time and git-commit axes (facts closed,
+    never deleted); history as-of/at-commit/cite/neighbors/
+    timeline/stats/ingest and export-sqlite commands;
+    graph.json unchanged
+  * Blood (.blood) is new in 0.9.135 (structs, enums,
+    traits, manifests, references edges); 0.9.137 adds an
+    optional tree-sitter-blood AST pass with the regex
+    extractor as fallback, plus dotted-call resolution
+  * Construction calls in Python, JavaScript, TypeScript,
+    PHP and Ruby link to the class constructor when defined
+    (__init__, constructor, __construct, initialize), else
+    to the class; also on incremental rebuilds
+  * Raise pypdf floor in the optional pdf/all extras to
+    7.2.0 (crafted CMap memory-exhaustion DoS); no core
+    dependency changes; AST cache schema stays 72
+
+-------------------------------------------------------------------
 Sun Dec 27 05:35:32 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.9.134:
