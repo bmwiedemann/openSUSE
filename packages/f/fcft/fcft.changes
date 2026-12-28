@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Mon Dec 28 05:42:44 UTC 2026 - Arnav Singh <opensuse@arnavion.dev>
+
+- Update to 3.4.0:
+  * Updated unicode data files updated to Unicode 17.
+  * OT-SVG backend changed from nanosvg to resvg.
+  * Added support for COLRv0 and COLRv1 fonts.
+  * The color_glyphs.srgb_decode option in struct fcft_font_options is now
+    an enum instead of a boolean.
+  * Removed fcft_set_scaling_filter().
+    Use fcft_font_options::scaling_filter instead.
+  * Removed fcft_set_emoji_presentation().
+    Use fcft_font_options::emoji_presentation instead.
+
+-------------------------------------------------------------------
 Sat Dec 27 18:48:51 UTC 2025 - Arnav Singh <opensuse@arnavion.dev>
 
 - Update to 3.3.3:

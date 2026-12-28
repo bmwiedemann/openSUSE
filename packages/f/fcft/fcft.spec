@@ -1,7 +1,7 @@
 #
 # spec file for package fcft
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,7 +18,7 @@
 
 %define libname libfcft4
 Name:           fcft
-Version:        3.3.3
+Version:        3.4.0
 Release:        0
 Summary:        A library for font loading and glyph rasterization using FreeType/pixman
 License:        MIT
@@ -36,12 +36,12 @@ BuildRequires:  meson >= 0.58
 BuildRequires:  pkgconfig
 BuildRequires:  python3
 BuildRequires:  scdoc
-BuildRequires:  cmake(NanoSVG)
 BuildRequires:  pkgconfig(fontconfig)
 BuildRequires:  pkgconfig(freetype2) >= 2.12
 BuildRequires:  pkgconfig(harfbuzz) >= 5.2
 BuildRequires:  pkgconfig(libutf8proc)
 BuildRequires:  pkgconfig(pixman-1)
+BuildRequires:  pkgconfig(resvg)
 BuildRequires:  pkgconfig(tllist) >= 1.0.1
 # Test dependencies, including serif and emoji font
 BuildRequires:  pkgconfig(check)
@@ -81,8 +81,7 @@ export CC=gcc-11
 	-Dexamples=false \
 	-Dgrapheme-shaping=enabled \
 	-Drun-shaping=enabled \
-	-Dsvg-backend=nanosvg \
-	-Dsystem-nanosvg=enabled \
+	-Dsvg-backend=resvg \
 	-Dtest-text-shaping=true
 %meson_build
 
