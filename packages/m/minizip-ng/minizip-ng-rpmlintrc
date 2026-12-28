@@ -1,0 +1,6 @@
+# empty.txt is upstream test data: the CLI tests add an empty file to
+# the archive on purpose.
+addFilter("minizip-ng-tests.*zero-length.*/test/empty.txt")
+# The two seed archives are intentionally password protected.
+addFilter("minizip-ng-tests.*unable-to-read-zip.*encrypted_pkcrypt.zip")
+addFilter("minizip-ng-tests.*unable-to-read-zip.*encrypted_wzaes.zip")

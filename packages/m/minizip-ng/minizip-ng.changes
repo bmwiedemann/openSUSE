@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec 18 03:51:52 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the minizip-ng-tests subpackage with the upstream ctest
+  suite. Run the installed minizip-ng-tests runner to test the
+  installed library with the shipped test copies of the minizip
+  and minigzip tools.
+
+-------------------------------------------------------------------
 Mon Apr 20 21:34:29 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 4.1.0:

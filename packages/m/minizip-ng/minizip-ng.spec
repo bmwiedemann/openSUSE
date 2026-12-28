@@ -36,6 +36,8 @@ Summary:        Companion library to zlib-ng for reading and writing ZIP files
 License:        Zlib
 URL:            https://github.com/zlib-ng/minizip-ng
 Source:         https://github.com/zlib-ng/minizip-ng/archive/refs/tags/%version.tar.gz
+Source1:        minizip-ng-tests.run
+Source2:        minizip-ng-rpmlintrc
 BuildRequires:  cmake >= 3.11.0
 BuildRequires:  gcc-c++
 BuildRequires:  gtest
@@ -85,6 +87,25 @@ It has support for:
 * Follow/store symbolic links
 * UTF-8, cp437, cp932, cp936 and cp950 filename character set support
 
+%if "%{build_flavor}" == ""
+%if ! 0%{?debug_build} && ! 0%{?asan_build}
+%package tests
+Summary:        Upstream testsuite for %{name}
+Requires:       %{soname} = %{version}-%{release}
+Requires:       cmake >= 3.21
+Requires:       coreutils
+Requires:       grep
+Requires:       sed
+
+%description tests
+The upstream minizip-ng test suite, run against the installed library
+with the minizip and minigzip copies that this package ships.
+
+Run %{_libexecdir}/minizip-ng-tests/run to execute the suite against the
+installed package and print a pass, fail and skip summary.
+%endif
+%endif
+
 %prep
 %autosetup -p1 -n %{pkg_name}-%{version}
 
@@ -99,8 +120,65 @@ It has support for:
 
 %cmake_build
 
+%if "%{build_flavor}" == ""
+%if ! 0%{?debug_build} && ! 0%{?asan_build}
+# Build the test executables a second time without a build tree RPATH so
+# that the installed copies resolve the library from the system library
+# directory.
+cd ..
+# gtest records __FILE__ and debug info in the shipped binaries; map the
+# build tree to a stable debug path so no build path leaks into the
+# payload.
+testsprefix=/usr/src/debug/%{name}-%{version}
+export CFLAGS="${CFLAGS:-%{optflags}} -ffile-prefix-map=$PWD=$testsprefix"
+export CXXFLAGS="${CXXFLAGS:-%{optflags}} -ffile-prefix-map=$PWD=$testsprefix"
+%cmake -B ../build-tests \
+    -DCMAKE_SKIP_BUILD_RPATH:BOOL=ON \
+    -DMZ_COMPAT:BOOL=%{compat_mode} \
+    -DSKIP_INSTALL_BINARIES:BOOL=ON \
+    -DMZ_SIGNING:BOOL=ON \
+    -DMZ_FORCE_FETCH_LIBS:BOOL=OFF \
+    -DMZ_BUILD_TESTS:BOOL=ON \
+    -DMZ_BUILD_UNIT_TESTS:BOOL=ON
+cd ../build-tests
+%cmake_build
+%endif
+%endif
+
 %install
+src=$PWD
 %cmake_install
+
+%if "%{build_flavor}" == ""
+%if ! 0%{?debug_build} && ! 0%{?asan_build}
+testsroot=%{_libexecdir}/minizip-ng-tests
+testsbuild=$src/build-tests
+install -d "%{buildroot}$testsroot/test/fuzz/unzip_fuzzer_seed_corpus"
+install -m 0755 "$testsbuild/minizip" "$testsbuild/minigzip" "%{buildroot}$testsroot/"
+install -m 0755 "$testsbuild/test/gtest_minizip" "%{buildroot}$testsroot/test/"
+install -m 0644 test/empty.txt test/single.txt test/random.bin test/uniform.bin "%{buildroot}$testsroot/test/"
+for seed in tiny bzip2 lzma encrypted_pkcrypt encrypted_wzaes; do
+    install -m 0644 "test/fuzz/unzip_fuzzer_seed_corpus/$seed.zip" "%{buildroot}$testsroot/test/fuzz/unzip_fuzzer_seed_corpus/"
+done
+for f in CTestTestfile.cmake test/CTestTestfile.cmake; do
+    out="%{buildroot}$testsroot/$f"
+    cp "$testsbuild/$f" "$out"
+    sed -i -e "s|$testsbuild|$testsroot|g" -e "s|$src|$testsroot|g" "$out"
+    if grep -q -e "$testsbuild" -e "$src" "$out"; then
+        echo "build path left in $out" >&2
+        exit 1
+    fi
+done
+install -m 0755 %{SOURCE1} "%{buildroot}$testsroot/run"
+sed -i -e "s|@LIBDIR@|%{_libdir}|" \
+    -e "s|@LICENSEFILE@|%{_datadir}/licenses/%{name}-tests/LICENSE|" \
+    "%{buildroot}$testsroot/run"
+if grep -q -e '@LIBDIR@' -e '@LICENSEFILE@' "%{buildroot}$testsroot/run"; then
+    echo 'runner placeholders not substituted' >&2
+    exit 1
+fi
+%endif
+%endif
 
 %check
 cd build && ctest --output-on-failure %{version}
@@ -119,5 +197,13 @@ cd build && ctest --output-on-failure %{version}
 %files -n %{soname}
 %license LICENSE
 %{_libdir}/libminizip*.so.*
+
+%if "%{build_flavor}" == ""
+%if ! 0%{?debug_build} && ! 0%{?asan_build}
+%files tests
+%license LICENSE
+%{_libexecdir}/minizip-ng-tests/
+%endif
+%endif
 
 %changelog
