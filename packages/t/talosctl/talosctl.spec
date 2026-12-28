@@ -17,7 +17,7 @@
 
 
 Name:           talosctl
-Version:        1.14.9
+Version:        1.15.0
 Release:        0
 Summary:        CLI to interact with Talos Linux
 License:        MPL-2.0
@@ -26,7 +26,7 @@ Source:         %{name}-%{version}.tar.gz
 Source1:        vendor.tar.gz
 BuildRequires:  bash-completion
 BuildRequires:  fish
-BuildRequires:  go1.26 >= 1.26.12
+BuildRequires:  go1.27 >= 1.27.0
 BuildRequires:  zsh
 
 %description

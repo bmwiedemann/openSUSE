@@ -1,4 +1,127 @@
 -------------------------------------------------------------------
+Mon Dec 28 06:43:11 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- update to 1.15.0:
+  https://github.com/siderolabs/talos/releases/tag/v1.15.0
+  * talosctl
+    * Upgrade
+      For nodes running Talos 1.14 and newer the upgrade image is
+      now automatically detected for each node.
+      Each node keeps its own Image Factory host, schematic,
+      platform and SecureBoot setting, so nodes with different
+      images can be upgraded with a single command.
+      Any of these, except the platform, can be changed with the
+      CLI flags.
+      Upgrade to a new Talos version, keeping everything else as it
+      is:
+
+        talosctl upgrade -n <NODES> --talos-version 1.15.0
+
+      Upgrade to a different schematic, e.g. to add a system
+      extension:
+
+        talosctl upgrade -n <NODES> --schematic-id <SCHEMATIC_ID> --talos-version 1.15.0
+
+      --talos-version defaults to the version of talosctl, so set
+      it explicitly to stay on the Talos version the nodes are
+      running.
+
+      Upgrade to an exact installer image (it can't be combined
+      with the flags above):
+
+        talosctl upgrade -n <NODES> --image factory.talos.dev/metal-installer/<SCHEMATIC_ID>:v1.15.0
+
+      The --image flag is now mandatory when upgrading nodes
+      running Talos versions before 1.14.
+    - Removed Commands and Legacy API Fallbacks
+      The following talosctl gen subcommands have been removed:
+      talosctl gen ca, talosctl gen crt, talosctl gen csr, talosctl
+      gen key and talosctl gen keypair.
+      These commands were historically used to generate pieces of
+      Talos PKI, but they are no longer needed as talosctl gen
+      config and talosctl gen secrets generate all required PKI
+      material automatically.
+      talosctl image list, talosctl image pull and talosctl debug
+      no longer fall back to the legacy MachineService.ImageList
+      and MachineService.ImagePull APIs.
+      They now require the ImageService API, which is available in
+      Talos 1.13 and later.
+    - Permissions of the Generated Files
+      talosctl now writes every file which might contain secrets
+      with 0600 permissions (owner read/write only), and it
+      restricts the permissions of the files it overwrites as well.
+      This affects the machine configuration (talosctl gen config,
+      talosctl machineconfig patch, talosctl cluster create
+      --skip-injecting-config), talosconfig and kubeconfig.
+    - Disk Free
+      A new talosctl diskfree command (aliased to df) reports
+      storage and inode usage for mounted volumes.
+  * Talos Containers
+    Talos can now run OCI containers independently of Kubernetes.
+    Containers are declared with ContainerConfig documents.
+    They are managed through the taloscontainers containerd
+    namespace, and their state is reported in the corresponding
+    ContainerStatus resources.
+    Also, talosctl dashboard ships a new Containers tab.
+    talosctl containers, logs, stats and restart select these
+    containers with --namespace taloscontainers.
+  * Virtual Machines
+    - Power Control
+      New talosctl hypervisor start|stop|reboot <vm-name> commands
+      control the power state of Talos-managed virtual machines.
+      start and stop override the virtual machine's power state
+      until the node reboots, without changing the machine
+      configuration.
+      After a reboot, the virtual machine follows the powerState of
+      its VirtualMachineConfig again.  reboot restarts a running
+      guest and leaves the power state unchanged.
+      stop and reboot ask the guest to shut down or restart by
+      default. Pass --graceful=false to destroy the domain instead.
+      The commands require the os:admin or os:operator role.
+    - Serial Console
+      Talos-managed virtual machines now expose their serial
+      console over the Talos API, with no host shell access
+      required.
+      talosctl hypervisor console <vm-name> attaches to the live
+      serial console of a running VM.
+      Press Ctrl-] to detach without stopping the VM; Ctrl-C is
+      forwarded to the guest.
+      Only one session can be attached to a VM at a time, and
+      previous output is not replayed.
+      The command is supported on Unix clients only.
+      Serial output is also persisted on the host (with bounded
+      retention), and can be read with talosctl logs --kind=vm
+      <vm-name>,
+      including --tail and --follow. The new --kind flag
+      (container, vm or service) selects the log source explicitly;
+      omitting it keeps the previous service/container routing.
+      Both the console and the VM logs require the os:admin role
+      and a single target node.
+    - VNC Console
+      The new talosctl hypervisor vnc <vm-name> command forwards a
+      virtual machine's graphical console to a local loopback TCP
+      port.
+      Enable console.vnc.enabled in its VirtualMachineConfig;
+      access requires the os:admin role and exactly one target
+      node.
+      The listener accepts one viewer at a time and supports
+      reconnecting without restarting the command.
+      Use a viewer that supports unauthenticated RFB.
+      Talos authenticates the tunnel, and no VNC TCP port is opened
+      on the node.
+    - Dashboard
+      talosctl dashboard ships a new VMs tab: a list of the virtual
+      machines of the node with their power state, stage, resources
+      and guest addresses.
+      Drilling into a virtual machine shows its configuration, its
+      disks and interfaces, and follows its serial console log.
+      The selected virtual machine can be started, stopped
+      (gracefully or forced) and rebooted with the S, T, K and R
+      keys; stopping and rebooting ask for confirmation.
+      These are the same operations as talosctl hypervisor start,
+      stop and reboot, and need the os:operator or os:admin role.
+
+-------------------------------------------------------------------
 Tue Dec 22 17:25:25 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - update to 1.14.9:
