@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Fri Dec 18 18:20:12 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the partio-tests subpackage with the upstream test suite and
+  partio-test-datadir.patch for the installed data directory and
+  path-free test binaries. It needs partio, python3-partio,
+  python3-pytest, coreutils, grep and sed. The installed run passes
+  with pass=12 fail=0 skip=0. Run /usr/libexec/partio-tests/run
+  (Tumbleweed) or /usr/lib/partio-tests/run (15.7).
+
+-------------------------------------------------------------------
 Mon Nov 16 14:19:00 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Add partio-swig-py3.patch: replace obsolete Python 2 calls

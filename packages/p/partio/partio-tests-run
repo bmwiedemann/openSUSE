@@ -1,0 +1,70 @@
+#!/bin/sh
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+bin="$here/bin"
+data="$here/data"
+partjson="@BINDIR@/partjson"
+python="@BINDIR@/python3"
+
+LC_ALL=C.UTF-8
+export LC_ALL
+
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/partio-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+if [ -r "$partjson" ]; then
+    cp "$partjson" "$work/partjson.py"
+fi
+PYTHONPATH="$work${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH
+PYTEST_ADDOPTS="-p no:cacheprovider -o python_files=test*.py"
+export PYTEST_ADDOPTS
+
+pass=0
+fail=0
+skip=0
+
+tests="makecircle makeline testcache testclonecopy testcluster testio testiterator testkdtree testmerge testpartio.py testpartjson.py teststr"
+
+if [ ! -d "$data" ]; then
+    echo "FAIL data (missing $data)"
+    fail=$((fail + 1))
+fi
+
+for name in $tests; do
+    prog="$bin/$name"
+    log="$work/$name.log"
+    if [ ! -f "$prog" ]; then
+        echo "FAIL $name (missing $prog)"
+        fail=$((fail + 1))
+        continue
+    fi
+    first=$(head -c 2 "$prog" 2>/dev/null || :)
+    if [ "$first" = "#!" ]; then
+        (cd "$work" && timeout 600 "$python" -B "$prog") >"$log" 2>&1
+    else
+        (cd "$work" && timeout 600 "$prog") >"$log" 2>&1
+    fi
+    rc=$?
+    if [ "$rc" -eq 77 ]; then
+        skip=$((skip + 1))
+        reason=$(grep -m1 -i 'skip' "$log" | sed 's/^[[:space:]]*//')
+        [ -n "$reason" ] || reason="test reported skip (exit 77)"
+        echo "skip $name ($reason)"
+    elif [ "$rc" -ne 0 ]; then
+        fail=$((fail + 1))
+        echo "FAIL $name (exit $rc)"
+        sed 's/^/    /' "$log"
+    elif grep -q -e '^not ok' -e '^TEST FAILED' -e '^teststr failed' "$log"; then
+        fail=$((fail + 1))
+        echo "FAIL $name (failure marker in output)"
+        sed 's/^/    /' "$log"
+    else
+        pass=$((pass + 1))
+        echo "pass $name"
+    fi
+done
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]
