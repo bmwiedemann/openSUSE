@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Sun Dec 27 21:16:04 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 4.5.0:
+  * Support sqlite backend
+  * Use oslotest + config fixture
+  * Fix incomplete compatibility with SQLAlchemy 2.0
+  * Use extra to install oslo.messaging
+  * Fix missing osprofiler command in CI
+  * Do not install code to build release notes
+  * tox: Use extras to install optional dependencies
+  * Use pyproject.toml to maintain coverage options
+  * Declare Python 3.15 support
+  * Remove unused tools
+  * docs: Add doc on testing
+  * Ensure recursive detection of package files
+  * Upgrade trace signing from HMAC-SHA1 to HMAC-SHA256
+  * zuul: Use openstack-python3-next-jobs template
+  * pre-commit: Bump versions
+  * Drop Python 3.10 support
+  * Deprecate version attribute
+
+-------------------------------------------------------------------
 Sun Oct 25 19:31:42 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - add requires for filelist check

@@ -17,7 +17,7 @@
 
 
 Name:           python-osprofiler
-Version:        4.4.0
+Version:        4.5.0
 Release:        0
 Summary:        OpenStack Profiler Library
 License:        Apache-2.0
@@ -25,6 +25,7 @@ Group:          Development/Languages/Python
 URL:            https://docs.openstack.org/osprofiler
 Source0:        https://files.pythonhosted.org/packages/source/o/osprofiler/osprofiler-%{version}.tar.gz
 BuildRequires:  %{python_module PrettyTable >= 0.7.2}
+BuildRequires:  %{python_module SQLAlchemy >= 2.0.0}
 BuildRequires:  %{python_module WebOb >= 1.7.1}
 BuildRequires:  %{python_module ddt >= 1.0.1}
 BuildRequires:  %{python_module docutils >= 0.14}
@@ -38,6 +39,7 @@ BuildRequires:  %{python_module oslo.config >= 5.2.0}
 BuildRequires:  %{python_module oslo.log}
 BuildRequires:  %{python_module oslo.serialization >= 2.18.0}
 BuildRequires:  %{python_module oslo.utils >= 3.33.0}
+BuildRequires:  %{python_module oslotest >= 3.2.0}
 BuildRequires:  %{python_module pbr >= 6.1.1}
 BuildRequires:  %{python_module pip}
 BuildRequires:  %{python_module pymongo >= 3.0.2}
@@ -45,7 +47,6 @@ BuildRequires:  %{python_module python-subunit}
 BuildRequires:  %{python_module redis >= 2.10.0}
 BuildRequires:  %{python_module requests >= 2.14.2}
 BuildRequires:  %{python_module stestr >= 2.0.0}
-BuildRequires:  %{python_module testtools >= 2.2.0}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  openstack-macros
 Requires:       python-PrettyTable >= 0.7.2
