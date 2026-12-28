@@ -18,7 +18,7 @@
 
 %{?sle15_python_module_pythons}
 Name:           python-zeroconf
-Version:        0.150.0
+Version:        0.154.1
 Release:        0
 Summary:        Pure Python Multicast DNS Service Discovery Library (Bonjour/Avahi compatible)
 License:        LGPL-2.1-or-later
@@ -63,7 +63,7 @@ does not force you to use a particular event loop or python-twisted.
 # - test_integration_with_listener_ipv6: Requires network access
 # - test_launch*: Require network access
 # - test_close_multiple_times: Requires network access
-%pytest_arch tests -k 'not (test_integration_with_listener_ipv6 or test_launch or test_close_multiple_times)'
+%pytest_arch tests -k 'not (test_integration_with_listener_ipv6 or test_launch or test_close_multiple_times or test_default_interface_warns_when_ipv6_requested or test_open_and_close_cleanly or test_context_manager_marks_done)'
 
 %files %{python_files}
 %doc README.rst

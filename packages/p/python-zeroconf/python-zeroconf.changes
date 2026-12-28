@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Sun Dec 27 22:19:13 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 0.154.1:
+  * Advance the browser query timer when a refresh is due before
+    it
+  * Bound the service browser query scheduler under PTR floods
+  * Fire Updated when a flushed record is answered again before
+    cleanup
+  * Limit decoded nsec type bitmaps to window 0
+  * Match browsed types case-insensitively for service updates
+  * Treat a peer's ptr differing only in case as a name conflict
+    when probing
+
+-------------------------------------------------------------------
 Sun Jun 28 11:25:12 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 0.150.0:
