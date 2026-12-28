@@ -206,6 +206,7 @@ unsorted:
   - OpenCSD-devel 
   - OpenCSD-doc 
   - OpenColorIO-devel 
+  - OpenColorIO-tests 
   - OpenColorIO-tools 
   - OpenIPMI 
   - OpenIPMI-devel 
@@ -3828,8 +3829,8 @@ unsorted:
   - elixir-hex 
   - elk 
   - elk-data 
-  - elk-openmpi4 
   - elk-openmpi5 
+  - elk-openmpi6 
   - elk-utils 
   - ell-devel 
   - elua 
@@ -3848,6 +3849,7 @@ unsorted:
   - emacs-w3m 
   - emacs-x11 
   - embree-devel 
+  - embree-tests 
   - emf2svg-conv 
   - emojione-color-font 
   - emptyepsilon 
@@ -8491,15 +8493,15 @@ unsorted:
   - hypre-mpich-devel 
   - hypre-mpich-doc 
   - hypre-mpich-examples 
-  - hypre-mvapich2-devel 
-  - hypre-mvapich2-doc 
-  - hypre-mvapich2-examples 
-  - hypre-openmpi4-devel 
-  - hypre-openmpi4-doc 
-  - hypre-openmpi4-examples 
+  - hypre-mvapich5-devel 
+  - hypre-mvapich5-doc 
+  - hypre-mvapich5-examples 
   - hypre-openmpi5-devel 
   - hypre-openmpi5-doc 
   - hypre-openmpi5-examples 
+  - hypre-openmpi6-devel 
+  - hypre-openmpi6-doc 
+  - hypre-openmpi6-examples 
   - hyprgraphics-devel 
   - hypridle 
   - hyprland 
@@ -11070,9 +11072,9 @@ unsorted:
   - libHX-devel 
   - libHYPRE301 
   - libHYPRE301-mpich 
-  - libHYPRE301-mvapich2 
-  - libHYPRE301-openmpi4 
+  - libHYPRE301-mvapich5 
   - libHYPRE301-openmpi5 
+  - libHYPRE301-openmpi6 
   - libHepMC3-4 
   - libHepMC3search5 
   - libHepMC4 
@@ -15312,8 +15314,8 @@ unsorted:
   - libpari-gmp-tls10 
   - libparlatype-devel 
   - libparlatype7 
-  - libparpack2-openmpi4 
   - libparpack2-openmpi5 
+  - libparpack2-openmpi6 
   - libparquet2600 
   - libparserutils-devel 
   - libparserutils0 
@@ -19086,6 +19088,7 @@ unsorted:
   - minizinc 
   - minizip-devel 
   - minizip-ng-devel 
+  - minizip-ng-tests 
   - minlog 
   - minlog-javadoc 
   - mint-x-icon-theme 
@@ -20927,6 +20930,12 @@ unsorted:
   - openssl-provider-libp11 
   - openssl_tpm2_engine 
   - openssl_tpm_engine 
+  - openstack-ironic 
+  - openstack-ironic-api 
+  - openstack-ironic-conductor 
+  - openstack-ironic-doc 
+  - openstack-ironic-python-agent 
+  - openstack-ironic-python-agent-doc 
   - openstack-macros 
   - opensurge 
   - opensuse-migration-tool 
@@ -21331,8 +21340,8 @@ unsorted:
   - parlatype 
   - parlatype-lang 
   - parole-devel 
-  - parpack-openmpi4-devel 
   - parpack-openmpi5-devel 
+  - parpack-openmpi6-devel 
   - partclone 
   - partclone-bash-completion 
   - partclone-lang 
@@ -21341,6 +21350,7 @@ unsorted:
   - partio 
   - partio-devel 
   - partio-doc 
+  - partio-tests 
   - partitionmanager-lang 
   - parzip 
   - pass-import 
@@ -24222,6 +24232,8 @@ unsorted:
   - python3-imobiledevice 
   - python3-inspektor 
   - python3-ipa_hbac 
+  - python3-ironic 
+  - python3-ironic-python-agent 
   - python3-kea 
   - python3-kf6-kcalendarcore 
   - python3-kf6-kcoreaddons 
@@ -34558,6 +34570,7 @@ unsorted:
   - sblg-doc 
   - sblim-sfcc-devel 
   - sbsigntools 
+  - sbsigntools-tests 
   - sbt-boilerplate 
   - sbt-boilerplate-javadoc 
   - sc-controller 
