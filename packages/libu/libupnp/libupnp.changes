@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sun Dec 27 08:31:04 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 22.5.0
+  * Keep sending events after the send thread pool
+    was full.
+  * Answer only the searches that come from the local
+    network.
+  * Escape the variable values in GENA events.
+  * Refuse a URL with a host and port longer than 255 chars.
+
+-------------------------------------------------------------------
 Sat Dec 12 16:38:22 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 22.4.1
