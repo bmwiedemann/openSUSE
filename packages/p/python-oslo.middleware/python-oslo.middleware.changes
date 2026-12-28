@@ -1,4 +1,37 @@
 -------------------------------------------------------------------
+Sun Dec 27 22:29:55 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 8.3.0:
+  * reno: Update master for unmaintained/2025.1
+  * Use middleware-owned provider for API tracing
+  * Make bcrypt an optional dependency
+  * Deprecate basic auth middleware
+  * Drop unnecessary override of extras for release note build
+  * Simplify coverage command options
+  * Do not generate bytecode in tests
+  * Reuse test commands in cover target
+  * Use pyproject.toml to maintain coverage options
+  * Declare Python 3.15 support
+  * Use consistent import for typing module
+  * Use built-in typing.Self
+  * Ensure recursive detection of package files
+  * Update master for stable/2026.2
+
+-------------------------------------------------------------------
+Tue Nov 17 15:34:37 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 8.2.0:
+  * Add OpenTelemetry tracing middleware
+  * Use typing objects directly
+  * zuul: Use openstack-python3-next-jobs template
+  * pre-commit: Bump versions
+  * Fix broken cover target
+  * Do not install code to build release notes
+  * Remove Python 3.10 support
+  * Fixes for typed oslo.config
+  * Deprecate version module
+
+-------------------------------------------------------------------
 Sun Jun 14 21:13:39 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 8.1.0:

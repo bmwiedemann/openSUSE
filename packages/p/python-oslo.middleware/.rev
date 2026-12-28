@@ -452,4 +452,37 @@
   * Update master for stable/2026.1</comment>
     <requestid>1359326</requestid>
   </revision>
+  <revision rev="26" vrev="1">
+    <srcmd5>868d59dfa0febd5934ccb0ead8fa81aa</srcmd5>
+    <version>8.3.0</version>
+    <time>1798468796</time>
+    <user>anag_factory</user>
+    <comment>- update to 8.3.0:
+  * reno: Update master for unmaintained/2025.1
+  * Use middleware-owned provider for API tracing
+  * Make bcrypt an optional dependency
+  * Deprecate basic auth middleware
+  * Drop unnecessary override of extras for release note build
+  * Simplify coverage command options
+  * Do not generate bytecode in tests
+  * Reuse test commands in cover target
+  * Use pyproject.toml to maintain coverage options
+  * Declare Python 3.15 support
+  * Use consistent import for typing module
+  * Use built-in typing.Self
+  * Ensure recursive detection of package files
+  * Update master for stable/2026.2
+
+- update to 8.2.0:
+  * Add OpenTelemetry tracing middleware
+  * Use typing objects directly
+  * zuul: Use openstack-python3-next-jobs template
+  * pre-commit: Bump versions
+  * Fix broken cover target
+  * Do not install code to build release notes
+  * Remove Python 3.10 support
+  * Fixes for typed oslo.config
+  * Deprecate version module</comment>
+    <requestid>1408965</requestid>
+  </revision>
 </revisionlist>
