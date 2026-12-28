@@ -1,0 +1,33 @@
+From: openSUSE games maintainers
+Subject: Install top-level docs to the configured docdir
+
+The top-level Makefile.am hardcodes docdir to $(datadir)/doc/enigma, so
+"configure --docdir=..." moves only the docs installed from doc/ and the
+DOCDIR compiled into the game, while README, CHANGES, COPYING and
+ACKNOWLEDGEMENTS still land in the hardcoded place. A distribution with
+a different docdir then has to move the files after "make install",
+which leaves the game's Help > Documentation button pointing at a
+directory that no longer exists. Use the configured docdir; the default
+is unchanged.
+
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -6,7 +6,6 @@
+ SUBDIRS = m4 lib-src tools intl src data doc etc
+ EXTRA_DIST = enigma CHANGES ACKNOWLEDGEMENTS
+ 
+-docdir = @datadir@/doc/enigma
+ doc_DATA = README CHANGES COPYING ACKNOWLEDGEMENTS
+ 
+ ACLOCAL_AMFLAGS = -I m4
+--- a/Makefile.in
++++ b/Makefile.in
+@@ -361,7 +361,7 @@
+ builddir = @builddir@
+ datadir = @datadir@
+ datarootdir = @datarootdir@
+-docdir = @datadir@/doc/enigma
++docdir = @docdir@
+ dvidir = @dvidir@
+ exec_prefix = @exec_prefix@
+ host = @host@

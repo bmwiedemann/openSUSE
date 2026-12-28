@@ -31,6 +31,7 @@ Source4:        %{name}-help.png
 Source5:        enigma_de.pdf
 Source6:        french_russian.tar.bz2
 Patch0:         enigma-imagemagick-policy.patch
+Patch1:         enigma-docdir.patch
 BuildRequires:  ImageMagick
 BuildRequires:  enet-devel
 BuildRequires:  fdupes
@@ -52,11 +53,11 @@ BuildRequires:  pkgconfig(xerces-c)
 Enigma is similar to the well known game Oxyd.
 
 %prep
-%setup -q
-%patch -P 0 -p1
+%autosetup -p1
 
 %build
 %configure \
+    --docdir=%{_docdir}/%{name} \
     --with-system-enet
 make %{?_smp_mflags}
 
@@ -67,15 +68,13 @@ install -D -m 644 %{_sourcedir}/%{name}-help.png %{buildroot}%{_datadir}/pixmaps
 %suse_update_desktop_file -i %{name}
 %suse_update_desktop_file -i %{name}-help
 
-mkdir -p %{buildroot}%{_defaultdocdir}
-mv %{buildroot}%{_datadir}/doc/enigma/ %{buildroot}%{_defaultdocdir}/%{name}
-install -m 644 %{SOURCE5} %{buildroot}%{_defaultdocdir}/%{name}
-tar -xjf %{SOURCE6} -C %{buildroot}%{_defaultdocdir}/%{name}
+install -m 644 %{SOURCE5} %{buildroot}%{_docdir}/%{name}
+tar -xjf %{SOURCE6} -C %{buildroot}%{_docdir}/%{name}
 %png_fix_dir %{buildroot}/%{_datadir}/enigma
 %fdupes %{buildroot}%{_datadir}
 
 %files
-%doc %{_defaultdocdir}/%{name}
+%doc %{_docdir}/%{name}
 %{_bindir}/enigma
 %{_mandir}/man6/enigma.6%{?ext_man}
 %{_datadir}/enigma/

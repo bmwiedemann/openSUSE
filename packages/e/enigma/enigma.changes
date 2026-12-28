@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 21 07:47:43 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Add enigma-docdir.patch and configure with the distro docdir:
+  the in-game Help > Documentation button opened
+  /usr/share/doc/enigma, which the package does not ship
+
+-------------------------------------------------------------------
 Thu Jul 16 11:46:14 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Add enigma-imagemagick-policy.patch: Fix build failure caused by
