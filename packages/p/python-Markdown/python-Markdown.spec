@@ -32,7 +32,7 @@
 %endif
 %{?sle15_python_module_pythons}
 Name:           python-Markdown%{psuffix}
-Version:        3.11.4
+Version:        3.11.5
 Release:        0
 Summary:        Python implementation of Markdown
 License:        BSD-3-Clause

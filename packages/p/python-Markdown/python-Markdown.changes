@@ -1,4 +1,95 @@
 -------------------------------------------------------------------
+Fri Dec 25 13:14:52 UTC 2026 - Benoît Monin <benoit.monin@gmx.fr>
+
+- update to version 3.11.5:
+  * Fixed
+    + The smarty extension now closes a quote which stands
+      alone after an inline element at the end of a block or
+      line, as in "*text*" or "[text](url)". It was rendered
+      as a second opening quote (#1757).
+    + The toc extension no longer takes the heading label from
+      the wrong part of the rendered heading when one of the
+      heading’s own attributes holds an escaped >, as in #
+      head {: title='a \> b' }. Escapes are now removed after
+      the parent tag is stripped rather than before (#1754).
+    + Escape the name of each heading in the toc extension’s
+      toc_tokens, as the value of data-toc-label already
+      was. Stripping the tags of a rendered heading leaves raw
+      HTML which was never a complete tag as it was written,
+      and removing the tags around it can leave a complete tag
+      behind, so a heading could put an element into the name
+      which the documentation describes as sanitized. The
+      rendered table of contents and the heading ids are
+      unchanged (#1748).
+    + An abbreviation that begins or ends with a symbol,
+      such as C++, C# or .NET, is now found when it stands
+      on its own. It was only matched when a letter or digit
+      touched the symbol, as in C++x (#1744).
+    + The separator of the toc extension is escaped before it is
+      used in a regular expression in slugify. A separator such
+      as ^ no longer turns the words of the id into separators,
+      and a separator of \ no longer raises an error (#1747).
+    + Apply the rule of 3 consistently: when the opener can
+      both open and close (a**a*), text after several spans that
+      close together ends up in the right span, and a hard line
+      break next to a delimiter counts as white space (#1743).
+    + An attribute list that holds only a colon, such as {:
+      }, {:} or {: :}, is left as text like { }, instead of
+      adding an attribute named :. The name of an attribute
+      cannot start with a colon (#1734).
+    + Fix code spans after a run of backticks with no closing
+      run of the same length in BacktickInlineProcessor,
+      and no longer rescan the text for each such run (#1686).
+    + Fix a doubled mailto: in automatic email links which
+      write the scheme in upper or mixed case, such as
+      <MAILTO:foo@example.com> (#1733).
+    + The toc and meta extensions no longer take quadratic
+      time in the number of headings and meta-data lines. Both
+      took their items off the front of a list, which moves
+      every item still waiting behind it (#1736).
+    + Fix quadratic rendering time for documents with many
+      links or images, a regression in 3.11.4. The closing
+      bracket for each index of the text is now found only
+      when a link’s bracket does not close, rather than
+      once for every link (#1664).
+    + The inline treeprocessor no longer takes quadratic time
+      when it runs over a paragraph which already has many
+      inline elements, as with the smarty extension. The tail
+      of each element was placed by searching its parent for
+      the element (#1742).
+    + Fix cubic processing time in the legacy_attrs extension
+      for text with many {@ that are not closed by a } (#1721).
+    + Footnote definitions are no longer recognized within
+      a footnote definition, matching PHP Markdown Extra:
+      an indented definition nested in another footnote’s
+      content now remains as text in the parent footnote
+      instead of being silently dropped and leaving references
+      pointing at a missing #fn: anchor. When the footnotes
+      extension is enabled, link reference definitions can
+      no longer use an identifier starting with ^, which is
+      footnote definition syntax; without the extension the
+      core behavior is unchanged (#1681).
+    + The fenced_code extension no longer raises TypeError
+      for boolean options (e.g. linenums=true) set with
+      attr_list when codehilite is not enabled. The values
+      are now serialized like any other attribute (#1713).
+    + The codehilite extension now escapes the CSS class of
+      its non-Pygments output, so that additional classes of
+      a fenced code block are escaped when fenced_code passes
+      them on as css_class, matching the output when codehilite
+      is not enabled. Pygments escapes cssclass itself as of
+      version 2.20.0, so users who rely on Pygments should
+      update to at least that version to have class names
+      properly escaped (#1732).
+    + Replace call to codecs.open with call to open as
+      codecs.open has been deprecated in Python 3.14 (#1737).
+    + Fix cubic time when a paragraph contains many HTML
+      comments inside many unclosed raw inline tags (#1684).
+    + Fix quadratic processing time for documents with many
+      unclosed HTML start tags, such as a<b with no > after it
+      (#1707).
+
+-------------------------------------------------------------------
 Wed Nov 25 20:09:13 UTC 2026 - Benoît Monin <benoit.monin@gmx.fr>
 
 - update to version 3.11.4:
