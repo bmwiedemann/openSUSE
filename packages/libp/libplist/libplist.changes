@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sun Dec 27 05:37:28 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.9.1:
+  * Fix hash-flooding in dictionary handling: use a keyed hash
+    (SipHash-2-4) with a random per-table seed and grow the
+    hash table dynamically; this also speeds up parsing and
+    writing of large dictionaries
+  * jplist: make JSON tokenization and string unescaping
+    linear-time
+  * xplist: unescape XML entities in a single linear pass
+  * Fix signed overflow in date conversion for extreme date
+    values and no longer write an empty <date/> in XML output
+  * xplist: reject dictionary keys without values
+  * No SONAME change (libtool 13:0:1 to 13:1:1, still .so.12)
+
+-------------------------------------------------------------------
 Tue Dec 22 11:50:16 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - description fix

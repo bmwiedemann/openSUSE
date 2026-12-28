@@ -387,4 +387,12 @@ LGPL-2.1 can be relicensed to GPL without further permission. No need to explici
     <comment>1</comment>
     <requestid>1408054</requestid>
   </revision>
+  <revision rev="45" vrev="1">
+    <srcmd5>445ef7b1496352743edef278d112b7da</srcmd5>
+    <version>2.9.1</version>
+    <time>1798468781</time>
+    <user>anag_factory</user>
+    <comment>Update libplist to 2.9.1: keyed-hash (SipHash) dictionary fix, linear-time JSON/XML unescaping, date overflow fix.</comment>
+    <requestid>1408831</requestid>
+  </revision>
 </revisionlist>
