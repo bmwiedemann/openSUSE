@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Thu Dec 24 15:42:36 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 3.17.155:
+  * chore(deps): upgrade jenkins-x-plugins/jx-changelog to version
+    0.10.35
+- Update to version 3.17.154:
+  * chore(deps): upgrade jenkins-x-plugins/jx-admin to version
+    0.3.40
+
+-------------------------------------------------------------------
 Wed Dec 23 05:50:30 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 3.17.153:
