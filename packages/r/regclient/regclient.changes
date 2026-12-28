@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Mon Dec 28 06:36:37 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.12.1:
+  * Security:
+    - GHSA-v82w-3cq3-mx3g (PR 1166)
+      https://github.com/regclient/regclient/security/advisories/GHSA-v82w-3cq3-mx3g
+    - GHSA-58fq-2q7p-8m99 (PR 1166)
+      https://github.com/regclient/regclient/security/advisories/GHSA-58fq-2q7p-8m99
+  * Features:
+    - regsync stats. (PR 1165)
+  * Fixes:
+    - Add retries to curl commands. (PR 1167)
+  * Other changes:
+    - Remove tidelift. (PR 1164)
+
+-------------------------------------------------------------------
 Fri Dec 04 17:23:43 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.12.0:
