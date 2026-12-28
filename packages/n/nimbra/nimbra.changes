@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Mon Dec 28 05:51:16 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.89 (0.1.84, 0.1.85, 0.1.86, 0.1.87, 0.1.88;
+  nimbra-core 0.1.135): scam and look-alike warnings,
+  Gatekeeper, filters sorting new mail, templates, colour
+  rules, private notes, merged duplicate emails.
+  * Sidebar sections stay in view, labels mute, sender
+    history, Files list, one-key multi-step quick actions.
+  * First IMAP download 12 to 19 times faster; faster,
+    lighter Linux start; see-through sidebar where the
+    desktop blurs.
+  * Fixes: remote images wait in Spam/Trash and in mail
+    decrypted with S/MIME, an assistant's reply to
+    encrypted mail stays encrypted, IMAP Archive and Delete
+    hit no wrong mail, drafts survive expired sign-in.
+  * Regenerate vendor.tar.zst for nimbra-core 0.1.135,
+    keeping the freetype2 unbundle; update gpui.patch
+    (gpui_renderer_wgpu, cosmic-text added); raise a new
+    test's flush deadline for slow ARM workers
+    (nimbra-tests-flush-deadline.patch).
+  * Many more fixes and improvements; see upstream's
+    release notes for the full list.
+
+-------------------------------------------------------------------
 Wed Dec 23 06:44:53 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.83 (0.1.81, 0.1.82; nimbra-core

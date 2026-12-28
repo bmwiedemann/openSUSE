@@ -53,4 +53,12 @@
     <comment>Update nimbra to 0.1.83: nimbra-core 0.1.117, OpenPGP sign/encrypt, screen-reader accessibility, assistant context.</comment>
     <requestid>1408793</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>4e0d07e680a7729d3f73ef329e96c094</srcmd5>
+    <version>0.1.89</version>
+    <time>1798468895</time>
+    <user>anag_factory</user>
+    <comment>Update nimbra to 0.1.89: scam warnings, Gatekeeper, filters and templates; re-vendored for nimbra-core 0.1.135.</comment>
+    <requestid>1409031</requestid>
+  </revision>
 </revisionlist>

@@ -1,0 +1,19 @@
+Raise the flush_store deadline in the new server_waits test from 5s
+to 60s: on slow shared ARM CI workers the 5s budget is exceeded under
+parallel-test load (OBS aarch64 failed this assertion three times in
+0.1.89; x86_64 passes the same shard in ~100s vs ~160s on ARM).
+Test only; no production code changes.
+
+PATCH-FIX-UPSTREAM: https://github.com/nimbra-mail/desktop/pull/1519
+
+--- a/src/server_waits.rs
++++ b/src/server_waits.rs
+@@ -344,7 +344,7 @@
+         release.send(()).unwrap();
+         assert!(crate::store::flush_store(
+             &held,
+-            std::time::Instant::now() + Duration::from_secs(5)
++            std::time::Instant::now() + Duration::from_secs(60)
+         ));
+         // It has read the feed, and is not over: what changed next is not in its answer.
+         while !servers[1].changes.lock().unwrap().latest.is_empty() {

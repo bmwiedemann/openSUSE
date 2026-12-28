@@ -17,7 +17,7 @@
 
 
 Name:           nimbra
-Version:        0.1.83
+Version:        0.1.89
 Release:        0
 Summary:        A calm, fast native email client
 # Legal-Review-Notice: Nimbra itself is GPL-3.0-or-later, but the binaries
@@ -45,9 +45,7 @@ Source1:        vendor.tar.zst
 # Source-Binary-Exception: vendor.tar.zst:vendor/wit-bindgen-*/src/rt/*.o -- other-platform: wasm32 relocatable objects unused on Linux
 # Source-Binary-Exception: vendor.tar.zst:vendor/wit-bindgen-*/wasi-cli@0.2.0.wasm -- other-platform: wasm32 doc-example module unused on Linux
 # Source-Binary-Exception: vendor.tar.zst:vendor/wry-*/examples/custom_protocol/wasm.wasm -- other-platform: wasm32 example asset unused on Linux
-# The eight crates Nimbra patches (six GPUI 0.3.0 plus accesskit_unix
-# 0.22.1 and accesskit_atspi_common 0.19.1), unpacked to third_party/gpui
-# in %%prep (the offline equivalent of scripts/gpui-patch.sh sync).
+# The ten patched crates (Source2-11), unpacked to third_party/gpui in %%prep.
 Source2:        https://static.crates.io/crates/gpui/gpui-0.3.0.crate
 Source3:        https://static.crates.io/crates/gpui_platform_apple/gpui_platform_apple-0.3.0.crate
 Source4:        https://static.crates.io/crates/gpui_platform_linux/gpui_platform_linux-0.3.0.crate
@@ -56,8 +54,12 @@ Source6:        https://static.crates.io/crates/gpui_platform_windows/gpui_platf
 Source7:        https://static.crates.io/crates/gpui_renderer_d3d11/gpui_renderer_d3d11-0.3.0.crate
 Source8:        https://static.crates.io/crates/accesskit_unix/accesskit_unix-0.22.1.crate
 Source9:        https://static.crates.io/crates/accesskit_atspi_common/accesskit_atspi_common-0.19.1.crate
+Source10:       https://static.crates.io/crates/gpui_renderer_wgpu/gpui_renderer_wgpu-0.3.0.crate
+Source11:       https://static.crates.io/crates/cosmic-text/cosmic-text-0.19.0.crate
 # PATCH-FIX-OPENSUSE gpui.patch pluskalm@suse.com -- apply Nimbra's GPUI patch to the vendored crates in %%prep
 Patch0:         gpui.patch
+# PATCH-FIX-UPSTREAM nimbra-tests-flush-deadline.patch https://github.com/nimbra-mail/desktop/pull/1519 -- 5s flush_store deadline in the new server_waits test exceeded on slow ARM workers; raise to 60s (test only)
+Patch1:         nimbra-tests-flush-deadline.patch
 BuildRequires:  cargo-packaging
 BuildRequires:  cargo1.100
 BuildRequires:  cmake
@@ -103,15 +105,16 @@ one key.
 
 %prep
 %setup -q -n desktop-%{version} -a 1
-# Assemble third_party/gpui from the eight pristine crates, as gpui-patch.sh sync does.
+# Assemble third_party/gpui from the ten pristine crates, as gpui-patch.sh sync does.
 mkdir -p third_party/gpui
-for entry in "gpui 0.3.0 %{SOURCE2}" "gpui_platform_apple 0.3.0 %{SOURCE3}" "gpui_platform_linux 0.3.0 %{SOURCE4}" "gpui_platform_macos 0.3.0 %{SOURCE5}" "gpui_platform_windows 0.3.0 %{SOURCE6}" "gpui_renderer_d3d11 0.3.0 %{SOURCE7}" "accesskit_unix 0.22.1 %{SOURCE8}" "accesskit_atspi_common 0.19.1 %{SOURCE9}"; do
+for entry in "gpui 0.3.0 %{SOURCE2}" "gpui_platform_apple 0.3.0 %{SOURCE3}" "gpui_platform_linux 0.3.0 %{SOURCE4}" "gpui_platform_macos 0.3.0 %{SOURCE5}" "gpui_platform_windows 0.3.0 %{SOURCE6}" "gpui_renderer_d3d11 0.3.0 %{SOURCE7}" "accesskit_unix 0.22.1 %{SOURCE8}" "accesskit_atspi_common 0.19.1 %{SOURCE9}" "gpui_renderer_wgpu 0.3.0 %{SOURCE10}" "cosmic-text 0.19.0 %{SOURCE11}"; do
   set -- $entry
   tar -xzf "$3" -C third_party/gpui
   mv "third_party/gpui/$1-$2" "third_party/gpui/$1"
   rm -f "third_party/gpui/$1/.cargo_vcs_info.json"
 done
 %patch -P 0 -p1
+%patch -P 1 -p1
 
 %build
 %limit_build -m 2000
