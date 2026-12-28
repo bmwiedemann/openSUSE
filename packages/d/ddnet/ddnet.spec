@@ -17,7 +17,7 @@
 
 
 Name:           ddnet
-Version:        20.2.1
+Version:        20.3
 Release:        0
 Summary:        DDraceNetwork, a cooperative racing mod of Teeworlds
 License:        Apache-2.0 AND CC-BY-SA-3.0 AND Zlib AND MIT AND SUSE-Public-Domain
@@ -26,6 +26,7 @@ URL:            https://ddnet.org/
 Source0:        https://github.com/ddnet/ddnet/archive/%{version}/%{name}-%{version}.tar.gz
 Source1:        vendor.tar.xz
 Source2:        cargo_config
+Patch0:         ddnet-install-rpath-libdir.patch
 BuildRequires:  Mesa-libGLESv3-devel
 BuildRequires:  appstream-glib
 BuildRequires:  cargo
@@ -84,7 +85,7 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 Standalone server for DDraceNetwork (DDNet).
 
 %prep
-%setup -qa1
+%autosetup -p1 -a1
 
 mkdir cargo-home
 cat >cargo-home/config <<EOF
@@ -101,21 +102,16 @@ EOF
 
 %build
 export CARGO_HOME=`pwd`/cargo-home/
-mkdir -p build && cd build
-# NOTE that %%cmake macro breaks linking.
-cmake .. \
-    -DCMAKE_BUILD_TYPE=Release  \
-    -DCMAKE_INSTALL_PREFIX=%{_prefix} \
+# upstream picks lld when present, which cannot link GCC LTO objects
+%cmake \
+    -DFUSE_LD=bfd \
     -DPREFER_BUNDLED_LIBS=OFF \
     -DAUTOUPDATE=OFF \
     -DANTIBOT=ON \
     -DUPNP=ON \
     -DSTEAM=OFF \
     -DVIDEORECORDER=OFF
-
-# Fix for "error: failed to run custom build command for `link-cplusplus v1.0.6` - error occurred: Failed to find tool. Is `c++` installed?"
-%make_build \
-     OPTFLAGS="%{optflags} -std=gnu++17"
+%cmake_build
 
 %install
 export CARGO_HOME=`pwd`/cargo-home/

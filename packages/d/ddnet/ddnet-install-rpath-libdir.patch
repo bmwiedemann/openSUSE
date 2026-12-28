@@ -1,0 +1,40 @@
+From: openSUSE games maintainers
+Subject: [PATCH] CMake: point INSTALL_RPATH at CMAKE_INSTALL_LIBDIR
+
+libantibot.so is installed to ${CMAKE_INSTALL_LIBDIR}/ddnet, but the
+RUNPATH of DDNet-Server was hard-coded to $ORIGIN/../lib/ddnet. On
+distributions where CMAKE_INSTALL_LIBDIR is lib64 (Fedora, openSUSE),
+an -DANTIBOT=ON build installs a server that does not start:
+
+  DDNet-Server: error while loading shared libraries: libantibot.so:
+  cannot open shared object file: No such file or directory
+
+Use CMAKE_INSTALL_LIBDIR for the RPATH too, and include GNUInstallDirs
+before set_own_rpath() so the variable is set at its first use.
+---
+ CMakeLists.txt | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -478,10 +478,11 @@
+ endfunction()
+ set(CHECKSUM_SRC)
+ 
++include(GNUInstallDirs)
+ function(set_own_rpath TARGET)
+   if(NOT TARGET_OS STREQUAL "windows" AND NOT TARGET_OS STREQUAL "mac")
+     set_property(TARGET ${TARGET} PROPERTY BUILD_RPATH "$ORIGIN")
+-    set_property(TARGET ${TARGET} PROPERTY INSTALL_RPATH "$ORIGIN/../lib/ddnet")
++    set_property(TARGET ${TARGET} PROPERTY INSTALL_RPATH "$ORIGIN/../${CMAKE_INSTALL_LIBDIR}/ddnet")
+   endif()
+ endfunction()
+ 
+@@ -3808,7 +3809,6 @@
+ endif()
+ 
+ if(NOT DEV)
+-  include(GNUInstallDirs)
+   install(DIRECTORY data DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/ddnet COMPONENT data)
+   if(TARGET game-client)
+     install(TARGETS game-client DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT client)

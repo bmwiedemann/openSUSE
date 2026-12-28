@@ -1,4 +1,153 @@
 -------------------------------------------------------------------
+Wed Dec 23 18:13:12 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
+
+- Update to version 20.3:
+  * [Client] Use predicted freezetime for freezebars
+  * [Client] Keep multi-viewing on death on solo-servers
+  * [Server] Add tele-weapon practice/rcon commands
+  * [Client] Continue multi-viewing players whose x or y axis
+    has value 0
+  * [Client] Add echo_config command to print config variable
+    values in the chat
+  * [Client] Allow 1024 max damage indicators
+  * [Client] Unload map renderer on disconnect to reduce peak
+    memory usage
+  * [Client] Drop a design layer's tiles once they are on the GPU
+  * [Client] Various optimization of server browser
+  * [Client] Optimize envelope rendering: avoid repeated search
+    for envelope items, avoid repeated envelope time evaluation
+  * [Client] Various cleanup and minor optimization of old tiles
+    layer rendering
+  * [Client] Avoid image data allocation and copy when loading PNG
+  * [Client] Avoid duplicate FavoriteCommunities calls rendering
+    menu bar
+  * [Client] Avoid unnecessary IntersectCharacter for predicted
+    projectiles
+  * [Client] Re-download community icons regardless of file
+    modified time
+  * [Client] Remove broken freeze flake particles from laser
+    appearance settings
+  * [Client] Add log message to log dropped layers in
+    the rendering
+  * [Client] Log correct target filename for marked auto demos
+  * [Client] Escape libnotify notification body text
+  * [Client] Fix auto-restarting race demo on kill
+  * [Client] Fix console auto-completion for config variables
+  * [Client] Fix console_page_top command only scrolling up
+    one page
+  * [Client] Fix various issues of emoticon selector and
+    spectator mode
+  * [Client] Fix various issues with ghost loading and recording
+  * [Client] Fix moderator alerts not shown when received on
+    dummy connection
+  * [Client] Fix client port settings not working anymore
+    on launch
+  * [Client] Fix client crash when adding duplicate favorite
+    address, fix possible truncation of favorite 0.7 server
+    addresses
+  * [Client] Fix client crash on maps with invalid physics
+    layer data
+  * [Client] Fix client prediction crash due to entity removal
+    during traversal
+  * [Client] Fix crash rendering tile layers on OpenGL 3.0
+  * [Client] Fix Emscripten client crash on parsing invalid
+    HTTP request date
+  * [Client] Fix use-after-free when using bind that unbinds
+    itself
+  * [Client] Fix OOB read when rendering jump indicator quad
+    containers, add assertions for quad container rendering
+  * [Client] Fix undefined behavior when quickly toggling
+    client console
+  * [Client] Fix predicted projectile owner heuristic depending
+    on entity order
+  * [Editor] Add undo and redo quick actions to the editor
+  * [Editor] Invert color of selected quad points
+  * [Editor] Change quad-render-selection and split up quad
+    interaction logic and drawing
+  * [Editor] Various minor optimization of editor
+  * [Editor] Avoid more std::map lookups recording tile history
+    state changes
+  * [Editor] Fix editor assertion crash when using disabled
+    quick action
+  * [Editor] Fix editor file browser refreshing every frame that
+    F5 is pressed
+  * [Editor] Fix bogus game tile map history entry recorded
+    in automapper
+  * [Client&Server] Fix inconsistency between server and
+    predicted explosions
+  * [Client&Server] Fix freeze bullets not being destroyed
+    when leaving game layer
+  * [Client&Server] Track ninja hits with a bitset on server
+    and prediction
+  * [Client&Server] Improve consistency of config commands and
+    their log messages
+  * [Client&Server] Execute reset immediately instead of
+    storing command
+  * [Client&Server] Ensure each map has exactly one version item
+  * [Client&Server] Ensure datafile item offsets are aligned
+    with int
+  * [Client&Server] Optimize listing directories and reading file
+    times on Windows
+  * [Client&Server] Disallow CONIN$ and CONOUT$ filenames
+  * [Client&Server] Fix str_valid_filename reserved name check
+    with trailing space
+  * [Client&Server] Fix undefined behavior calling tolower with
+    signed char
+  * [Client&Server] Handle realpath failure and fix leak in Haiku
+    storage handling
+  * [Server] Support TLS websockets & hot-reloading certificates
+  * [Server] Remove respawn timeout for unpractice
+  * [Server] Reset switches on /unpractice
+  * [Server] Reset /spec after dying out of practice
+  * [Server] Disable /team0mode while a team saves/loads
+  * [Server] Allow 1 extra client to join when an ip has a timed
+    out slot
+  * [Server] Force vote "no" if actively moderating player
+    votes "no"
+  * [Server] Tell antibot module which client ran the rcon command
+  * [Server] Show mod_alert rcon notice for versions missing
+    dummy handling
+  * [Server] Escape directories in votes added by add_map_votes
+    command
+  * [Server] Improve validation when loading savegames
+  * [Server] Avoid duplicate linear search for predicted client
+    input in server
+  * [Server] Fix crash when saving
+  * [Server] Fix crash when spectating tee dies in locked practice
+    team
+  * [Server] Fix undefined behavior in server
+  * [Server] Avoid undefined behavior due to unreasonable rank
+    query offsets
+  * [Server] Fix vote kick not muting players of other teams
+    by default
+  * [Server] Fix kick/spectate vote being overridden by
+    delayed /map query
+  * [Server] Fix spectator vote not aborted when target player
+    disconnects
+  * [Server] Fix hot_reload dropping another team's state on leave
+  * [Server] Fix team save notice when holding hook only sent
+    to first player
+  * [Server] Fix uninitialized checkpoint broadcast tick/time
+    in save games
+  * [Server] Fix stale switch end tick after loading save with
+    untimed switch
+  * [Server] Fix server capabilities and rcon type not sent to
+    rejoining clients
+  * [Server] Fix DNSBL state not updated when using timeout
+    protection
+  * [Server] Fix name_unban logging the wrong name
+  * [Server] Fix SO_REUSEADDR option not being set for
+    IPv6 TCP sockets
+
+-------------------------------------------------------------------
+Mon Dec 21 08:23:18 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Add ddnet-install-rpath-libdir.patch: DDNet-Server did not start,
+  its RUNPATH pointed to lib/ddnet instead of lib64/ddnet
+- Build with the cmake macros and distribution compiler flags
+  (no -g before, so debuginfo was empty); link with bfd
+
+-------------------------------------------------------------------
 Tue Oct 27 15:19:48 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
 
 - Update to version 20.2.1:
