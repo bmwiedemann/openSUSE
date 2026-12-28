@@ -31,4 +31,14 @@
     <comment>1</comment>
     <requestid>1378199</requestid>
   </revision>
+  <revision rev="5" vrev="2">
+    <srcmd5>366dfe0805217dc5ad0af40966fe17e5</srcmd5>
+    <version>11.2.3</version>
+    <time>1798468858</time>
+    <user>anag_factory</user>
+    <comment>Forwarded request #1407770 from NMorey
+
+Update MPI libraries used</comment>
+    <requestid>1408930</requestid>
+  </revision>
 </revisionlist>

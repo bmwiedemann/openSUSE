@@ -21,17 +21,17 @@
 %define pname elk
 
 # SECTION multibuild definitions
-%if "%{flavor}" == "openmpi4"
-%global mpi_flavor openmpi
-%define mpi_vers 4
-%endif
-
 %if "%{flavor}" == "openmpi5"
 %if 0%{?suse_version} < 1550
 ExclusiveArch:  do_not_build
 %endif
 %global mpi_flavor openmpi
 %define mpi_vers 5
+%endif
+
+%if "%{flavor}" == "openmpi6"
+%global mpi_flavor openmpi
+%define mpi_vers 6
 %endif
 
 %{?mpi_flavor:%{bcond_without mpi}}%{!?mpi_flavor:%{bcond_with mpi}}
