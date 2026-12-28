@@ -34,7 +34,7 @@ BuildRequires:  liberation-fonts
 BuildRequires:  optipng
 BuildRequires:  xz
 BuildArch:      noarch
-Recommends:     FlightGear-docs-%{version}
+Recommends:     FlightGear-docs = %{version}
 Requires:       liberation-fonts
 
 %description
@@ -58,7 +58,7 @@ rm -Rf ./Textures/Unused
 # Remove texture sources in GIMP format
 find . -type f \( -name \*\.xcf\.gz -o -name \*\.xcf \) -print -delete
 # Delete some build/maintenance scripts
-find . -type f -a \( -name \*\.pl -o -name \*\.py -o -name \*\.sh \) -print -delete
+find . -type f -a \( -name \*\.pl -o -name \*\.py -o -name \*\.sh -o -name \*\.bash \) -print -delete
 # Delete DOS/WINDOWS startup scripts
 find . -type f -name \*\.bat -print -delete
 # Remove some development files for the Cessna C172p
@@ -88,18 +88,18 @@ done
 cp version *.xml %{buildroot}%{_datadir}/flightgear/
 
 # Install docs to default docdir
-mkdir -p %{buildroot}%{_defaultdocdir}/%{name}
-cp -R Docs %{buildroot}%{_defaultdocdir}/%{name}/
+mkdir -p %{buildroot}%{_docdir}/%{name}
+cp -R Docs %{buildroot}%{_docdir}/%{name}/
 
 # Set permissions for files
 find %{buildroot}%{_datadir}/flightgear -type f -exec chmod 0644 "{}" "+"
-find %{buildroot}%{_defaultdocdir}/%{name} -type f -exec chmod 0644 "{}" "+"
+find %{buildroot}%{_docdir}/%{name} -type f -exec chmod 0644 "{}" "+"
 
 # Zero length files in docs can be deleted
-find %{buildroot}%{_defaultdocdir}/%{name} -type f -empty -print -delete
+find %{buildroot}%{_docdir}/%{name} -type f -empty -print -delete
 
 %fdupes -s %{buildroot}/%{_datadir}/flightgear
-%fdupes -s %{buildroot}%{_defaultdocdir}/%{name}
+%fdupes -s %{buildroot}%{_docdir}/%{name}
 
 # Recompress png files - do this after deduplication
 find %{buildroot} -type f -name '*.png' -print0 | xargs -0 -n 10 -P 0 optipng 2>&1 | grep -E 'Processing:|Output\ file'
@@ -112,6 +112,6 @@ find %{buildroot} -type f -name '*.png' -print0 | xargs -0 -n 10 -P 0 optipng 2>
 
 %files -n FlightGear-docs
 %doc AUTHORS NEWS README Thanks
-%doc %{_defaultdocdir}/%{name}
+%doc %{_docdir}/%{name}
 
 %changelog

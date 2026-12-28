@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 21 08:07:26 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Fix Recommends on FlightGear-docs, the name had the version appended
+- Delete the FG1000 verify.bash maintenance script
+- use %_docdir
+
+-------------------------------------------------------------------
 Fri Aug 21 14:53:15 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
 
 - Update to 2024.1.7
