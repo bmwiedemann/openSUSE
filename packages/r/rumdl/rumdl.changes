@@ -1,4 +1,58 @@
 -------------------------------------------------------------------
+Thu Dec 24 15:42:14 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.4.4:
+  * Security
+    - Repository configuration or symlinks could make rumdl delete
+      or overwrite files outside the repository
+      (GHSA-295v-wm9h-qg3w). A project's cache-dir must now be
+      inside the project. --cache-dir, RUMDL_CACHE_DIR and user
+      configuration can still name any location. Reported privately
+      by lawswit.
+  * Added
+    - schema: suggest rule names in the lists that take them
+      (7ad7a52)
+    - MD010: name the code block language in the message (2fef430)
+  * Fixed
+    - MD060: keep the indentation of a table in a list item
+      (45bdeb9)
+    - MD054: keep a link in a heading or table when its title spans
+      lines (e770955)
+    - MD054: keep a link whose title needs its indentation
+      (dd9730d)
+    - config: honour ALL in per-file-ignores (e283f6f)
+    - ci: match publish output without a pipe (8529b88)
+    - read a tab after a closing fence as CommonMark does (edba060)
+    - MD013: add no space between CJK characters when joining short
+      lines (c4aba16)
+    - MD013: keep short parentheticals inside their sentence
+      (22c701f)
+    - schema: correct ranges, defaults and keyword descriptions
+      (6fb9a14)
+    - config: reject an extends that is not a string (ced539d)
+    - MD063: keep the end of a word that starts in code or a link
+      (8dcb230)
+    - MD013: keep a {{% %}} shortcode whole when splitting
+      sentences (3c086e9)
+    - MD063: keep math and autolinks in a heading as written
+      (cfd3f32)
+    - treat the body of a Hugo highlight shortcode as code
+      (8e98f4a)
+    - MD063: keep the destination of a linked image in a heading
+      (6566e0a)
+    - MD020: keep a # that belongs to the heading text (44de005)
+    - config: apply inline severity overrides to lint diagnostics
+      (199ed3a)
+    - cli: preserve explicit settings and rule examples in command
+      output (43ac95a)
+    - python: run the installed wheel binary with python -m rumdl
+      (5c18e28)
+    - cli: show full rule documentation from any directory
+      (78f634d)
+  * Performance
+    - MD013: search a long line for a break only once (87b7303)
+
+-------------------------------------------------------------------
 Mon Dec 21 05:47:28 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.4.3:
