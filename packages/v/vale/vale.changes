@@ -1,4 +1,69 @@
 -------------------------------------------------------------------
+Sat Dec 26 14:12:11 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 3.33.2:
+  * fix: Warn when a package is fetched over plain HTTP
+  * ci: Pin third-party actions, and give the release only the access it needs
+  * fix: Read a View's values in the order the file has them
+  * chore: Update Go and x/net, and keep dasel's v2 selectors in the tree
+  * fix: Keep the capital when a fix changes the start of a sentence
+  * chore: Update Go to 1.27.5 and golang.org/x/net to v0.65.0
+  * fix: Keep a sync inside its StylesPath, and read only .ini package settings
+  * fix: Keep a sync out of a project's .git directory
+  * perf: Ask whether a text can match with a table of states
+
+-------------------------------------------------------------------
+Tue Dec 22 21:53:42 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 3.33.1:
+  * fix: Warn about a replace with no parameter, and keep going
+  * fix: Warn about a bad level or a missing rule, and keep going
+
+-------------------------------------------------------------------
+Tue Dec 22 21:32:45 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
+
+- Update to version 3.33.0:
+  * fix: Drop a matcher that missed words in a rule's list
+  * chore: Update prose to v3.4.2
+  * test: Give the timeout test the same slack at any clock speed
+  * ci: Run the Windows e2e suite on its own runner
+  * ci: Cache the built grammars and the Linux Go build
+  * test: Allow a late clock tick in the timeout test
+  * perf: Split a vocabulary that has a term with a leading flag
+  * test: Check that no markup pattern is passed over for text it matches
+  * perf: Run a markup pattern only on text that holds its markers
+  * fix: Check actions at load and keep a run going without a fix
+  * fix: Keep the space between words when a removal needs it
+  * feat: Fail on settings, packages, and grammars that aren't there with --no-skip
+  * test: Give the one-line data test room on a slow runner
+  * fix: Let a script's module be as large as a word table
+  * feat: Add --no-skip, to fail when a rule can't run (#1261)
+  * fix: Keep a View's scopes while a Markdown value is read (#1260)
+  * test: Cover what sync says about names, deprecated packages, and shared styles
+  * fix: Say so when sync replaces a style, installs a deprecated package, or can't find a name
+  * test: Expect E101 for a missing config in the npm suite
+  * fix: Report what was hidden, and give errors their own codes
+  * feat: Add shell completion, and tighten the command line
+  * fix: Let the last configuration file hold, for every key
+  * fix: Stage a sync, and keep the project's own files
+  * fix: Skip an inline element to its own end tag (#1258)
+  * test: Run the long-line and view tests only where their features are built
+  * refactor: Trim dependencies, and give templates Vale's own functions
+  * fix: Tag a command as a verb, and leave an unmatched group undefined
+  * perf: Read a one-line data file once for its escapes under a view
+  * feat: Hold a script's arrays to a length limit
+  * fix: Read long lines, and check a query's patterns when it is made
+  * feat: Hold patterns, scripts and configuration to limits
+  * perf: Read nested markup and one-line data files in linear time
+  * refactor: Remove the native messaging commands
+  * fix: Keep MCP tool arguments inside the project
+  * fix: Keep a synced package inside the StylesPath
+  * feat: Give every pattern and fix script a time limit
+  * fix: Join captures that only a wrapper or an operator separates
+  * ci: Lint with ValeCLI, the shared vale-cli config
+  * fix: Count the grammars a package implies in the sync progress bar
+
+-------------------------------------------------------------------
 Wed Dec 16 01:59:46 UTC 2026 - Jeff Kowalczyk <jkowalczyk@suse.com>
 
 - Update to version 3.32.0:

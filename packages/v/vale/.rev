@@ -1173,4 +1173,41 @@
   * Conditional go build -tags extended only on tumbleweed (forwarded request 1406385 from jfkw)</comment>
     <requestid>1406386</requestid>
   </revision>
+  <revision rev="65" vrev="1">
+    <srcmd5>66091e162e260f1abcf197ba28e0cade</srcmd5>
+    <version>3.33.2</version>
+    <time>1798468839</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 3.33.2:
+  * fix: Warn when a package is fetched over plain HTTP
+  * ci: Pin third-party actions, and give the release only the access it needs
+  * fix: Read a View's values in the order the file has them
+  * chore: Update Go and x/net, and keep dasel's v2 selectors in the tree
+  * fix: Keep the capital when a fix changes the start of a sentence
+  * chore: Update Go to 1.27.5 and golang.org/x/net to v0.65.0
+  * fix: Keep a sync inside its StylesPath, and read only .ini package settings
+  * fix: Keep a sync out of a project's .git directory
+  * perf: Ask whether a text can match with a table of states
+
+- Update to version 3.33.1:
+  * fix: Warn about a replace with no parameter, and keep going
+  * fix: Warn about a bad level or a missing rule, and keep going
+
+- Update to version 3.33.0:
+  * fix: Drop a matcher that missed words in a rule's list
+  * chore: Update prose to v3.4.2
+  * test: Give the timeout test the same slack at any clock speed
+  * ci: Run the Windows e2e suite on its own runner
+  * ci: Cache the built grammars and the Linux Go build
+  * test: Allow a late clock tick in the timeout test
+  * perf: Split a vocabulary that has a term with a leading flag
+  * test: Check that no markup pattern is passed over for text it matches
+  * perf: Run a markup pattern only on text that holds its markers
+  * fix: Check actions at load and keep a run going without a fix
+  * fix: Keep the space between words when a removal needs it
+  * feat: Fail on settings, packages, and grammars that aren't there with --no-skip
+  * test: Give the one-line data test room on a slow runner
+  * fix: Let a script's module be as large as a word table (forwarded request 1409004 from jfkw)</comment>
+    <requestid>1409005</requestid>
+  </revision>
 </revisionlist>
