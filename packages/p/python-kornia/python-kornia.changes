@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Mon Dec 28 05:40:56 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.10.0:
+  * New image matchers: CLIDD and EfficientLoFTR
+  * RandomGridDistortion added; RandomFisheye and RandomAffine3D
+    now warp segmentation masks together with the image
+  * Explicit bbox coordinate keys (bbox_xyxy_edge, bbox_xyxy_index
+    and friends); bare bbox keys emit BoxFrameWarning and Boxes
+    now store exclusive bounds
+  * Much faster batched geometry solvers, binary PLY loading
+    and plane fitting, and far lower GPU memory for instance-mask
+    augmentation
+  * Behaviour changes: 3D warps/remap honour align_corners=False,
+    normalize shape validation tightened, XFeat/DeDoDe no longer
+    disable gradients, hub cache moved under the torch hub dir
+  * Bug fixes: transform_points, otsu, seeded RANSAC, LightGlue
+  * Many more fixes and improvements; see upstream's release
+    notes for the full list
+- Drop python-numpy dependency: upstream no longer installs
+  NumPy by default; it is now only pulled in by the kornia[io]
+  extra for image I/O, NumPy conversion and binary PLY
+
+-------------------------------------------------------------------
 Thu Nov 19 07:28:22 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.9.2:
