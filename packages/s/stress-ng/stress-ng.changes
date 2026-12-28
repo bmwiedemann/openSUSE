@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Sun Dec 20 17:56:45 UTC 2026 - Fredrik Lönnegren <fredrik@frelon.se>
+
+- Update to version 0.22.02:
+  * New stressors: pinmem, sleepstorm, snd-pcm, snd-timer and
+    v4l2
+  * New options: --cyclic-budget, --filerace-files,
+    --mmapmany-mappings and --sleep-affinity
+  * Fix LTO build error with Gentoo builds (#685)
+  * core-filesystem: use stress_fs_clean_dir_files() to remove
+    temporary files (#683)
+  * stress-chattr: handle ENOSPC more gracefully (#676)
+
+-------------------------------------------------------------------
 Fri Oct 16 13:57:18 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.22.01:
