@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 19 21:54:05 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the sbsigntools-tests subpackage with the upstream test
+  suite. Run /usr/libexec/sbsigntools-tests/run to exercise the
+  installed signing tools.
+
+-------------------------------------------------------------------
 Tue Dec  8 16:40:28 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Add sbsigntools-objcopy-format.patch: Use -O instead of --target in tests/Makefile.am.

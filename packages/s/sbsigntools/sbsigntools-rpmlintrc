@@ -1,0 +1,4 @@
+# The tests subpackage ships the EFI test image built for the
+# architecture of this build, so it is arch-specific, but it contains
+# no ELF binary.
+addFilter("sbsigntools-tests.*: E: no-binary")
