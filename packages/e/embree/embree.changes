@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 17 06:19:59 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the embree-tests subpackage with the upstream embree_verify
+  suite. Run /usr/libexec/embree-tests/run to test the installed
+  library.
+
+-------------------------------------------------------------------
 Thu Apr 02 11:03:14 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to version 4.4.1:

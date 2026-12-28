@@ -1,0 +1,36 @@
+#!/bin/sh
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+tmp=$(mktemp -d "${TMPDIR:-/var/tmp}/embree-tests.XXXXXX") || exit 1
+trap 'rm -rf "$tmp"' EXIT INT TERM HUP
+
+log="$tmp/embree_verify.log"
+rc=0
+"$here/bin/embree_verify" --no-colors >"$log" 2>&1 || rc=$?
+
+passed=$(sed -n 's/.*Tests passed: *\([0-9][0-9]*\).*/\1/p' "$log" | tail -n 1)
+failed=$(sed -n 's/.*Tests failed: *\([0-9][0-9]*\).*/\1/p' "$log" | tail -n 1)
+ignored=$(sed -n 's/.*Tests failed and ignored: *\([0-9][0-9]*\).*/\1/p' "$log" | tail -n 1)
+[ -n "$passed" ] || passed=0
+[ -n "$failed" ] || failed=0
+[ -n "$ignored" ] || ignored=0
+
+if [ "$rc" -ne 0 ] && [ "$failed" -eq 0 ]; then
+	failed=1
+fi
+if [ "$passed" -eq 0 ]; then
+	echo "FAIL embree_verify (no tests ran, rc=$rc)"
+	failed=1
+fi
+
+if [ "$failed" -ne 0 ]; then
+	echo "FAIL embree_verify (rc=$rc)"
+	sed 's/^/    /' "$log"
+fi
+if [ "$ignored" -gt 0 ]; then
+	echo "skip embree_verify:watertight_subdiv ($ignored known failures ignored upstream)"
+fi
+
+echo "SUMMARY: pass=$passed fail=$failed skip=$ignored"
+[ "$failed" -eq 0 ] && [ "$passed" -gt 0 ]

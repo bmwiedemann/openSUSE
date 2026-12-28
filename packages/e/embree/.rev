@@ -136,4 +136,12 @@ openSUSE:Factory:Staging:adi:14 ).</comment>
     <comment></comment>
     <requestid>1344356</requestid>
   </revision>
+  <revision rev="18" vrev="2">
+    <srcmd5>5aeb29ec2a7219c366ff82647be1cc3e</srcmd5>
+    <version>4.4.1</version>
+    <time>1798468897</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1409029</requestid>
+  </revision>
 </revisionlist>

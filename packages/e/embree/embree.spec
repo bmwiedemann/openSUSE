@@ -27,6 +27,7 @@ License:        Apache-2.0
 Group:          Development/Libraries/C and C++
 URL:            https://github.com/embree/embree
 Source:         %{name}-%{version}.tar.xz
+Source1:        embree-tests-run
 BuildRequires:  cmake >= 3.1.0
 BuildRequires:  gcc-c++
 BuildRequires:  ispc
@@ -61,6 +62,19 @@ Embree is a collection of ray tracing kernels.
 
 This package contains the shared library.
 
+%package tests
+Summary:        Upstream functional tests for %{name}
+Group:          Development/Libraries/C and C++
+Requires:       %{libname} = %{version}-%{release}
+Requires:       coreutils
+Requires:       sed
+
+%description tests
+This package contains the upstream Embree verification suite
+(embree_verify), which exercises the installed ray tracing kernels
+through the public API. Run %{_libexecdir}/embree-tests/run to execute
+it.
+
 %prep
 %autosetup -p1
 
@@ -70,6 +84,31 @@ This package contains the shared library.
 # https://github.com/embree/embree/issues/410
 %global optflags %{optflags} -flax-vector-conversions
 %endif
+
+# Build the verify suite in a separate tree so the main build options and
+# payload stay untouched and the test binary carries no build RPATH.
+%{__cmake} -S . -B tests-build \
+    -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+    -DCMAKE_C_FLAGS="%{optflags}" \
+    -DCMAKE_CXX_FLAGS="%{optflags}" \
+    -DCMAKE_SKIP_RPATH=ON \
+    -DEMBREE_IGNORE_CMAKE_CXX_FLAGS=OFF \
+    -DEMBREE_STATIC_LIB=OFF \
+    -DEMBREE_ISPC_SUPPORT=OFF \
+    -DEMBREE_TASKING_SYSTEM=INTERNAL \
+    -DEMBREE_RAY_MASK=ON \
+    -DEMBREE_FILTER_FUNCTION=ON \
+    -DEMBREE_BACKFACE_CULLING=OFF \
+%ifarch x86_64
+    -DEMBREE_MAX_ISA=AVX2 \
+%endif
+%ifarch aarch64
+    -DEMBREE_ARM=ON \
+%endif
+    -DEMBREE_TUTORIALS=ON \
+    -DEMBREE_TUTORIALS_GLFW=OFF
+%{__make} -C tests-build embree_verify %{?_smp_mflags}
+
 %cmake \
     -DEMBREE_IGNORE_CMAKE_CXX_FLAGS=OFF \
     -DEMBREE_STATIC_LIB=OFF \
@@ -94,6 +133,8 @@ This package contains the shared library.
 rm -r %{buildroot}%{_mandir}
 rm -r %{buildroot}/usr/share/doc
 rm -v %{buildroot}%{_prefix}/embree-vars.*
+install -D -m 0755 tests-build/embree_verify %{buildroot}%{_libexecdir}/embree-tests/bin/embree_verify
+install -D -m 0755 %{SOURCE1} %{buildroot}%{_libexecdir}/embree-tests/run
 
 %post -n %{libname} -p /sbin/ldconfig
 %postun -n %{libname} -p /sbin/ldconfig
@@ -107,5 +148,8 @@ rm -v %{buildroot}%{_prefix}/embree-vars.*
 %{_includedir}/embree4
 %{_libdir}/cmake/%{name}-%{version}
 %{_libdir}/*.so
+
+%files tests
+%{_libexecdir}/embree-tests/
 
 %changelog
