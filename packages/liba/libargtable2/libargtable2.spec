@@ -31,6 +31,7 @@ URL:            http://argtable.sourceforge.net/
 Source0:        http://downloads.sourceforge.net/%{name1}/%{version}/%{name2}-%{oversion}.tar.gz
 Patch0:         %{name}-Makefile.in.patch
 Patch1:         implicit-declaration.patch
+Patch2:         argtable2-arg_cat-overflow.patch
 BuildRequires:  autoconf
 BuildRequires:  fdupes
 BuildRequires:  gcc
@@ -68,7 +69,7 @@ developing applications that use libargtable.
 %autosetup -p0 -n %{name2}-%{oversion}
 
 %build
-%configure --disable-static --docdir=%{_defaultdocdir}/%{name}
+%configure --disable-static --docdir=%{_docdir}/%{name}
 make %{?_smp_mflags}
 
 %install
@@ -82,6 +83,9 @@ find %{buildroot}%{_libdir} -type f -name '*.la' -delete
 
 %fdupes -s %{buildroot}%{_prefix}
 %fdupes -s %{buildroot}%{_mandir}
+
+%check
+make %{?_smp_mflags} check
 
 %post -n %{name}-%{soname} -p /sbin/ldconfig
 

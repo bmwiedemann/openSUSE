@@ -1,0 +1,49 @@
+From: openSUSE games maintainers
+Subject: Fix one-byte stack overflow when formatting option syntax
+
+arg_cat() stops copying at the end of the buffer and then writes the
+terminating NUL one past it, so arg_print_syntax() and friends overflow
+their char syntax[200] by one byte once an option's text reaches 200
+characters (gcc 16 warns: -Wstringop-overflow at argtable2.c:590; ASan
+reports a stack-buffer-overflow). Stop one byte early, as argtable3
+does since commit f319bb6 ("stack corruption for long cmdline args").
+
+The strncat() of a long option name has the same off-by-one: it may
+append ndest characters plus a NUL into ndest bytes; argtable3 still
+has that bug.
+
+---
+--- src/argtable2.c
++++ src/argtable2.c
+@@ -579,11 +579,11 @@
+     char *end  = dest + *pndest;
+ 
+     /*locate null terminator of dest string */
+-    while(dest<end && *dest!=0)
++    while(dest<end-1 && *dest!=0)
+         dest++;
+ 
+     /* concat src string to dest string */
+-    while(dest<end && *src!=0)
++    while(dest<end-1 && *src!=0)
+         *dest++ = *src++;
+ 
+     /* null terminate dest string */
+@@ -631,7 +631,7 @@
+ 
+         /* add comma separated option tag */
+         ncspn = strcspn(longopts,",");
+-        strncat(dest,longopts,(ncspn<ndest)?ncspn:ndest);
++        strncat(dest,longopts,(ncspn<ndest-1)?ncspn:ndest-1);
+ 
+         if (datatype)
+             {
+@@ -700,7 +700,7 @@
+ 
+             /* add comma separated option tag */
+             ncspn = strcspn(c,",");
+-            strncat(dest,c,(ncspn<ndest)?ncspn:ndest);
++            strncat(dest,c,(ncspn<ndest-1)?ncspn:ndest-1);
+             c+=ncspn;
+ 
+             /* add given separator in place of comma */

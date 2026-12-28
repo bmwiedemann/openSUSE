@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 21 08:05:09 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Add argtable2-arg_cat-overflow.patch: fix one-byte stack overflow
+  in arg_print_syntax() and friends (backport from argtable3)
+- Run the upstream test suite
+
+-------------------------------------------------------------------
 Mon Dec 23 14:27:33 UTC 2024 - Ana Guerrero <ana.guerrero@suse.com>
 
 -  Fix multiple implicit function declarations. Add patch
