@@ -901,4 +901,13 @@
   * Expand custom repository variables from zypp configuration</comment>
     <requestid>1408038</requestid>
   </revision>
+  <revision rev="85" vrev="1">
+    <srcmd5>2e96383de17385d208f2defeb8cd8f0f</srcmd5>
+    <version>5.19.0</version>
+    <time>1798468807</time>
+    <user>anag_factory</user>
+    <comment>- Version 5.19.0
+  * Query OBS and PMBS simultanously</comment>
+    <requestid>1408968</requestid>
+  </revision>
 </revisionlist>
