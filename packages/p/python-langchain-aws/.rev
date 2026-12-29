@@ -290,4 +290,12 @@ No dependency floor changes.
     <comment>Update to 1.10.2: AgentCore Payments checkout middleware (beta); runtime deps unchanged</comment>
     <requestid>1404114</requestid>
   </revision>
+  <revision rev="23" vrev="2">
+    <srcmd5>1967ee021caf7195edfdb9be502e0098</srcmd5>
+    <version>1.10.2</version>
+    <time>1798552425</time>
+    <user>anag_factory</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1409116</requestid>
+  </revision>
 </revisionlist>

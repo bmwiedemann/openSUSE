@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Mon Dec 21 18:34:48 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Ignore
+  tests/unit_tests/middleware/test_agentcore_payments_checkout.py:
+  requires python-langchain and bedrock-agentcore (not available in
+  openSUSE:Factory).
+
+-------------------------------------------------------------------
 Tue Dec  8 20:10:15 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.10.2:
