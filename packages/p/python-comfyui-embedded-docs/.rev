@@ -140,4 +140,12 @@ counts exactly 1018 node directories, and no file ships executable.</comment>
     <comment>Update python-comfyui-embedded-docs to 0.5.21: new node docs (Kling 4.5, PixVerse V7, ByteDance Seed3D, Hi3D, Seamless Tiling).</comment>
     <requestid>1408134</requestid>
   </revision>
+  <revision rev="13" vrev="1">
+    <srcmd5>7b97f70da8dc2f0aa6df48558125e856</srcmd5>
+    <version>0.5.22</version>
+    <time>1798552475</time>
+    <user>anag_factory</user>
+    <comment>Update python-comfyui-embedded-docs to 0.5.22: Direct3D V3, Viggle Remix, Meta Muse Video and Topaz V3 docs.</comment>
+    <requestid>1409161</requestid>
+  </revision>
 </revisionlist>

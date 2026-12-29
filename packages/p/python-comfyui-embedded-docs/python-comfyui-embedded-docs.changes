@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Tue Dec 29 05:41:48 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.5.22:
+  * New node docs: Direct3D V3 (Conditioning, Decode,
+    Upsample Stage), Viggle Video Remix (incl. Transparent),
+    Meta Muse Video (Api, Edit, Extend), Meshy Edit Model /
+    Video to Motion, Rodin 3D PolyGen and Rigging, and
+    Gemini Nano Banana 3 SVG nodes
+  * New node docs: Empty Conditioning, Kandinsky Image SR
+    Scheduler, MOSS Image, YuE2 audio-codes, Topaz Video
+    Enhance V3 / Hyperion (V2 deprecated) and Pruna
+    Lipsync / Replace pages
+  * Add Seedance 2.6 Flash (incl. 480p); sync Gemini
+    Helium, Flux Video Upscale V2 and Claude pages
+  * Align localized output names with the frontend
+    (ImageCropToMask masks, RegexExtract matches, Qwen
+    Image 2.1 targets); add ravu upscaling to the image
+    resize nodes and document TextGenerateV2 mtp auto
+  * Many more fixes and improvements; see upstream
+    release notes for the full list
+
+-------------------------------------------------------------------
 Tue Dec 22 23:44:25 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.5.21:
