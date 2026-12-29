@@ -17,7 +17,7 @@
 
 
 Name:           python-uncalled-for
-Version:        0.7.0
+Version:        0.8.0
 Release:        0
 Summary:        Async-friendly dependency injection for Python
 License:        MIT

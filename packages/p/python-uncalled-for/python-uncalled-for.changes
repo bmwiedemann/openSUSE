@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Tue Dec 29 05:49:05 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.8.0:
+  * Enter generator functions used as dependency factories:
+    sync and async generator functions now supply the value they
+    yield (with code after the yield as cleanup) in both Depends
+    and Shared, instead of injecting the generator object itself
+  * A factory yielding several values now raises RuntimeError
+    ("generator didn't stop"); a generator returned from an
+    ordinary function is still injected unchanged
+  * @contextmanager/@asynccontextmanager factories behave as
+    before; generator factories gain Generator[T]/
+    AsyncGenerator[T] typing overloads
+
+-------------------------------------------------------------------
 Sun Dec 13 18:33:48 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.7.0:

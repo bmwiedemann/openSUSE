@@ -79,4 +79,12 @@
     <comment>Update python-uncalled-for to 0.7.0: shared factories take keyword bindings, per-binding cache.</comment>
     <requestid>1406414</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>e13dad5a30344b1264b45a45ab269078</srcmd5>
+    <version>0.8.0</version>
+    <time>1798552469</time>
+    <user>anag_factory</user>
+    <comment>Update python-uncalled-for to 0.8.0: generator functions now work as dependency factories in Depends and Shared.</comment>
+    <requestid>1409165</requestid>
+  </revision>
 </revisionlist>
