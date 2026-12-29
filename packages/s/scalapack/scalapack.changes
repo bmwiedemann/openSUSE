@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Tue Dec 29 10:32:08 UTC 2026 - Ana Guerrero Lopez <ana.guerrero@suse.com>
+
+- Build blacs-devel-headers only in the openmpi6 flavor;
+  building it in several flavors produces duplicate binaries
+- Exclude the mvapich5 flavor on ix86 and arm, where mvapich5
+  is not built
+
+-------------------------------------------------------------------
+Thu Dec 17 09:18:16 UTC 2026 - Nicolas Morey <nicolas.morey@suse.com>
+
+- Update MPI implementation
+  - Remove obsolete:
+    - openmpi4
+    - mvapich2
+  - Add newer versions:
+    - openmpi6
+    - mvapich5
+
+-------------------------------------------------------------------
 Fri Apr 17 07:02:28 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
 
 - Update to version 2.2.2:

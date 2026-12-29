@@ -29,10 +29,13 @@ ExclusiveArch:  do_not_build
 %define mpi_flavor %{flavor}
 %endif
 
-%if "%flavor" == "openmpi5"
+%if "%flavor" == "openmpi5" || "%flavor" == "openmpi6" || "%flavor" == "mvapich5"
 ExcludeArch:    %{ix86} %{arm}
-# Only build header back on one multibuild for non-HPC.
-# Note: For HPC the headers need to be built always.
+%endif
+
+# Only build the header package in one multibuild; the other flavors pull it
+# in via BuildRequires: blacs-devel-headers.
+%if "%flavor" == "openmpi6"
 %{bcond_without blacs_devel_headers}
 %else
 %{bcond_with blacs_devel_headers}

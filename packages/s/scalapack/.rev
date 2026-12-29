@@ -267,4 +267,23 @@
     <comment></comment>
     <requestid>1348656</requestid>
   </revision>
+  <revision rev="29" vrev="2">
+    <srcmd5>5665546a770cab5fb0487de42ae81a53</srcmd5>
+    <version>2.2.2</version>
+    <time>1798552395</time>
+    <user>anag_factory</user>
+    <comment>- Build blacs-devel-headers only in the openmpi6 flavor;
+  building it in several flavors produces duplicate binaries
+- Exclude the mvapich5 flavor on ix86 and arm, where mvapich5
+  is not built
+- Update MPI implementation
+  - Remove obsolete:
+    - openmpi4
+    - mvapich2
+  - Add newer versions:
+    - openmpi6
+    - mvapich5
+</comment>
+    <requestid>1409200</requestid>
+  </revision>
 </revisionlist>
