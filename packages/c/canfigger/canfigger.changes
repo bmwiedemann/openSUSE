@@ -1,4 +1,38 @@
 -------------------------------------------------------------------
+Mon Dec 28 19:37:56 UTC 2026 - Andy Alt <arch_stanton5995@proton.me>
+
+- canfigger 0.3.3
+  + Add canfigger_state_dir(): $XDG_STATE_HOME/appname or
+    $HOME/.local/state/appname on POSIX; %LOCALAPPDATA%\appname\State on
+    Windows
+  + Add canfigger_runtime_dir(): $XDG_RUNTIME_DIR/appname, or NULL when unset
+    or failing the spec's ownership/0700 requirements; always NULL on Windows
+  + Add canfigger_config_dirs(), canfigger_data_dirs(), canfigger_free_dirs():
+    the $XDG_CONFIG_DIRS / $XDG_DATA_DIRS search paths as a NULL-terminated
+    array; on Windows a single-entry list holding %ProgramData%
+  + Add canfigger_find_config_file(): the first config file that exists along
+    the user config directory followed by $XDG_CONFIG_DIRS
+  + Add canfigger_user_dir(): the XDG user directories (Desktop, Downloads,
+    Documents, ...) read from user-dirs.dirs, falling back to $HOME
+  + Add CANFIGGER_CHECK_VERSION_PATCH(): version check including the patch
+    number
+  * bugfix: A relative path in an XDG environment variable is now ignored per
+    the spec, rather than resolved against the current directory
+  * bugfix: An empty key, value or attribute is now returned as an empty
+    string; it used to contain the rest of the line
+  * A leading tab on a value or attribute is now trimmed, as a space was
+  * bugfix: Use-after-free, NULL dereference and frees of uninitialised
+    pointers when memory ran out
+  * bugfix: A '\0' delimiter read past the line buffer; it now means
+    "no attributes"
+  * bugfix: Integer overflow when the path given to canfigger_parse_file() was
+    a directory
+  * Only ASCII whitespace is trimmed now, whatever the locale
+  * The minimum meson version is now 0.52.0
+- Build the HTML documentation with doxygen; the release tarball no
+  longer includes it
+
+-------------------------------------------------------------------
 Mon May 11 23:08:14 UTC 2026 - Andy Alt <arch_stanton5995@proton.me>
 
 - canfigger 0.3.2

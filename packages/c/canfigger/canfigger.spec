@@ -22,35 +22,36 @@
 %define devname lib%{name}%{soname}-devel
 
 Name:           canfigger
-Version:        0.3.2
+Version:        0.3.3
 Release:        0
 Summary:        Lightweight configuration file parser library with XDG path helpers
 License:        MIT
 Group:          Development/Libraries/C and C++
 URL:            https://github.com/andy5995/canfigger
 Source:         https://github.com/andy5995/canfigger/releases/download/v%{version}/%{name}-%{version}.tar.xz
+BuildRequires:  doxygen
 BuildRequires:  fdupes
-BuildRequires:  meson >= 0.48.0
+BuildRequires:  meson >= 0.52.0
 
 %description
-Canfigger is a lightweight C language library designed to parse configuration
-files. It provides functionality to read them and represent their contents as
-a linked list of key-value pairs, along with associated attributes for each
-pair. It also includes utility functions for locating standard per-user
-directories (config, data, cache) and joining paths, with support for XDG on
-Linux/macOS and the Windows CSIDL equivalents.
+Canfigger is a small, dependency-free C library that parses configuration
+files. It reads a file and represents its contents as a linked list of
+key-value pairs, each of which can carry attributes. It also finds the
+standard directories a program keeps files in (config, data, cache, state,
+and the user's Desktop, Documents and Downloads), following the XDG
+specifications.
 
 %package -n %{libname}
 Summary:        Lightweight configuration file parser library with XDG path helpers
 Group:          System/Libraries
 
 %description -n %{libname}
-Canfigger is a lightweight C language library designed to parse configuration
-files. It provides functionality to read them and represent their contents as
-a linked list of key-value pairs, along with associated attributes for each
-pair. It also includes utility functions for locating standard per-user
-directories (config, data, cache) and joining paths, with support for XDG on
-Linux/macOS and the Windows CSIDL equivalents.
+Canfigger is a small, dependency-free C library that parses configuration
+files. It reads a file and represents its contents as a linked list of
+key-value pairs, each of which can carry attributes. It also finds the
+standard directories a program keeps files in (config, data, cache, state,
+and the user's Desktop, Documents and Downloads), following the XDG
+specifications.
 
 This package contains the shared library for %{name}
 
@@ -76,12 +77,15 @@ This package contains the HTML documentation for %{name}
 %build
 %meson \
 	-Ddocdir=%{_docdir}/%{libname} \
+	-Dgen_docs=true
 %meson_build
+%meson_build docs
 
 %install
 %meson_install
 
 rm %{buildroot}%{_docdir}/%{libname}/LICENSE
+cp -r %{_vpath_builddir}/html %{buildroot}%{_docdir}/%{libname}/html
 %fdupes %{buildroot}%{_docdir}/%{libname}/html
 
 %check
