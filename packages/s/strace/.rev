@@ -1859,4 +1859,41 @@ http://lists.opensuse.org/opensuse-factory/2015-03/msg00391.html (forwarded requ
     PID namespace differs from the mounted /proc, affecting -e namespace=new (forwarded request 1387209 from AndreasSchwab)</comment>
     <requestid>1387210</requestid>
   </revision>
+  <revision rev="124" vrev="1">
+    <srcmd5>e55b347d244d92774b5dbe5acea8634d</srcmd5>
+    <version>7.4</version>
+    <time>1798552372</time>
+    <user>anag_factory</user>
+    <comment>- Update to strace 7.4
+  * Implemented --hyperlink[=WHEN] option to add hyperlinks from system call
+    names (including syscall summaries) to manual pages on man7.org.
+  * Enhanced poke_enter option for --inject to allow setting syscall argument
+    values in addition to poking memory.  Argument value changes are not
+    supported for decoded multiplexed system calls.
+  * Implemented printing of network interface name for /dev/net/tun in -yy mode.
+  * Implemented decoding of SO_ORIGINAL_DST and IP6T_SO_ORIGINAL_DST socket
+    options.
+  * Implemented decoding of SO_PASSPIDFD_THREAD and SO_PEERPIDFD_THREAD socket
+    options and SCM_PIDFD_THREAD control messages.
+  * Implemented decoding of the PACKET_FANOUT socket option.
+  * Undecoded socket control-message tails are now printed as hex bytes
+    instead of an address, subject to the string length limit.
+  * Implemented decoding of BPF_PROG_STREAM_OPEN and symbolic stream IDs
+    for BPF_PROG_STREAM_READ_BY_FD.
+  * Updated decoding of BPF struct_ops queries and links.
+  * Updated decoding of eBPF unwind instruction selectors.
+  * Implemented decoding of Landlock namespace and capability permissions
+    and rules.
+  * Implemented decoding of extended io_uring registered buffer updates.
+  * Updated decoding of struct perf_event_attr.
+  * Implemented decoding of the NL_POLICY_TYPE_ATTR_BYTE_ORDER Netlink
+    policy attribute.
+  * Netlink extended ACKs now decode NLMSGERR_ATTR_POLICY and
+    missing-attribute diagnostics.  NLMSG_DONE messages now show symbolic
+    status values and decode extended ACK attributes.
+  * Implemented decoding of the IFLA_PACING_OFFLOAD Netlink attribute.
+  * Implemented decoding of link-layer multicast addresses in AF_PACKET
+    RTM_GETMULTICAST messages. (forwarded request 1408478 from AndreasSchwab)</comment>
+    <requestid>1408479</requestid>
+  </revision>
 </revisionlist>
