@@ -80,6 +80,7 @@ BuildRequires:  graphite2-devel >= 1.3.14
 BuildRequires:  hyphen-devel >= 2.8.8
 #upstream use:  iconv >= 1.18
 BuildRequires:  liberation-fonts
+BuildRequires:  libjpeg8-devel
 BuildRequires:  libmtp-devel >= 1.1.22
 # upstream use: libopenssl-3-devel >= 3.5.7
 BuildRequires:  libopenssl-3-devel >= 3.5.3
@@ -128,14 +129,13 @@ BuildRequires:  pkgconfig(libavdevice)
 BuildRequires:  pkgconfig(libavfilter)
 BuildRequires:  pkgconfig(libavformat)
 BuildRequires:  pkgconfig(libavutil)
-BuildRequires:  pkgconfig(libpostproc)
+###BuildRequires:  pkgconfig(libpostproc)
 BuildRequires:  pkgconfig(libswscale)
 #
 BuildRequires:  pkgconfig(libffi) >= 3.5.2
 BuildRequires:  libjbig-devel >= 2.1
 BuildRequires:  pkgconfig(libgcrypt) >= 1.11.3
-# upstream use: pkgconfig(libjpeg) >= 3.1.2
-BuildRequires:  pkgconfig(libjpeg) >= 3.0.4
+###BuildRequires:  pkgconfig(libjpeg) >= 3.2.1
 BuildRequires:  pkgconfig(libmspack)
 # upstream use: pkgconfig(libopenjp2) >= 2.5.4
 BuildRequires:  pkgconfig(libopenjp2) >= 2.5.2
@@ -143,6 +143,8 @@ BuildRequires:  pkgconfig(libopenjp2) >= 2.5.2
 BuildRequires:  pkgconfig(libpng16) >= 1.6.44
 BuildRequires:  pkgconfig(libavif) >= 1.0.4
 BuildRequires:  pkgconfig(libonnxruntime) >= 1.30.0
+# upstream use: pkgconfig(libopenjp2) >= 2.5.4
+BuildRequires:  pkgconfig(libopenjp2) >= 2.5.2
 BuildRequires:  pkgconfig(libtiff-4) >= 4.7.1
 BuildRequires:  pkgconfig(libusb-1.0) >= 1.0.30
 BuildRequires:  pkgconfig(libwebp) >= 1.6.0
@@ -157,7 +159,8 @@ BuildRequires:  %{python_module Brotli >= 1.2.0}
 BuildRequires:  %{python_module Deprecated >= 1.3.1}
 BuildRequires:  %{python_module FontTools >= 4.61.0}
 BuildRequires:  jxrlib-devel >= 0.2.4
-BuildRequires:  libjpeg-turbo >= 3.0.0
+# upstrem use:  libjpeg-turbo >= 3.2.1
+BuildRequires:  libjpeg-turbo >= 3.0.4
 BuildRequires:  pkgconfig(lcms2) >= 2.17
 BuildRequires:  pkgconfig(libjxl) >= 0.12.0
 BuildRequires:  pkgconfig(libxml-2.0) >= 2.15.3
@@ -237,6 +240,7 @@ BuildRequires:  %{python_module wheel >= 0.46.2}
 BuildRequires:  %{python_module pyqt-builder >= 1.19.0}
 BuildRequires:  %{python_module pywebpush}
 # missing in suse: BuildRequires:  %%{python_module speechd >= 0.12.1}
+
 Requires(pretrans): findutils
 Requires:       %{python_flavor}-Brotli >= 1.2.0
 Requires:       %{python_flavor}-Deprecated >= 1.3.1
@@ -245,7 +249,7 @@ Requires:       bzip2 >= 1.0.8
 Requires:       chmlib >= 0.40
 Requires:       expat >= 2.7.3
 Requires:       liberation-fonts
-Requires:       libjpeg-turbo >= 3.0.0
+Requires:       libjpeg-turbo >= 3.0.4
 Requires:       libmtp9 >= 1.1.22
 Requires:       libpng16-16 >= 1.6.44
 Requires:       libsqlite3-0 >= 3.53.2
