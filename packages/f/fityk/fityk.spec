@@ -1,7 +1,7 @@
 #
 # spec file for package fityk
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -37,7 +37,8 @@ BuildRequires:  fdupes
 BuildRequires:  gcc-c++
 BuildRequires:  libboost_headers-devel
 BuildRequires:  libtool
-BuildRequires:  lua-devel >= 5.1
+# fityk 1.3.2 supports Lua 5.1 up to 5.4
+BuildRequires:  lua54-devel >= 5.4
 BuildRequires:  nlopt-devel
 BuildRequires:  readline-devel
 BuildRequires:  swig
@@ -102,6 +103,7 @@ This package contains python bindings to Fityk library.
 %autosetup -p1
 
 %build
+export LUA=%{_bindir}/lua5.4
 export PYTHON=%{_bindir}/python3
 %configure \
     --enable-nlopt \

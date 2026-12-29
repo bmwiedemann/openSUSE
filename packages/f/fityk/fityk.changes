@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sun Dec 20 23:01:09 UTC 2026 - Matej Cepl <mcepl@cepl.eu>
+
+- Build against Lua 5.4: fityk 1.3.2 only accepts Lua 5.1-5.4, while the default Lua in Tumbleweed is now 5.5.
+
+-------------------------------------------------------------------
 Sun Mar 23 14:34:14 UTC 2025 - Atri Bhattacharya <badshah400@gmail.com>
 
 - Disable python bindings when building for openSUSE >= 1600 as
