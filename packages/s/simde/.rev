@@ -60,4 +60,12 @@
   * gh-actions macos: xcode 14.3.1 is no longer available, switch to macos-15 to test xcode 16.0</comment>
     <requestid>1349032</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>1ba451c17fda86d870b7ae0c27f22ed7</srcmd5>
+    <version>0.8.4+git20261221.587e10c1</version>
+    <time>1798552431</time>
+    <user>anag_factory</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1409124</requestid>
+  </revision>
 </revisionlist>

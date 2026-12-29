@@ -17,7 +17,7 @@
 
 
 Name:           simde
-Version:        0.8.4+git20260414.2214c660
+Version:        0.8.4+git20261221.587e10c1
 Release:        0
 Summary:        Fallback implementation for SIMD intrinsics
 License:        MIT
