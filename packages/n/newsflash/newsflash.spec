@@ -18,7 +18,7 @@
 
 %define         appid io.gitlab.news_flash.NewsFlash
 Name:           newsflash
-Version:        5.2.5
+Version:        6.1.0
 Release:        0
 Summary:        The spiritual successor to FeedReader
 License:        GPL-3.0-only

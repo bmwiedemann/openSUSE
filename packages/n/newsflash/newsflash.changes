@@ -1,4 +1,82 @@
 -------------------------------------------------------------------
+Tue Dec 29 11:25:47 UTC 2026 - Richard Rahl <rrahl0@opensuse.org>
+
+- Update to version 6.1.0:
+  + sidebar: sections styled like AdwSidebar
+  + sidebar: "only show relevant" ignored in "All" mode
+  + full-window empty page for accounts without feeds or tags
+  + article list: pull to refresh (touch and mouse drag)
+  + article list: scroll to top on new list
+  + hide YouTube enclosures already embedded in the content
+  + play YouTube enclosures via watch URL
+  + fix OPML export
+  + reworked discover dialog
+  + usable on phones in landscape orientation
+- Update to version 6.0.2:
+  + use modern mastodon share service
+  + localized dates
+  + fix image enclosure crash
+  + better fallback for systems without accent color portal
+  + fix restore expanded categories
+  + better detection if enclosure image is duplicate
+  + improve large thumbnail sharpness
+- Update to version 6.0.1:
+  + use automatically granted APP_ID for mpris
+- Update to version 6.0.0:
+  + database migration. passwords are moved to system keyring
+  + Article View: Much Improved Display of HTML Content
+  + Support for details, summary, hr, svg, mark, q, del/ins and abbr tags
+  + Pick up lazy-loaded images
+  + Display non-video iframes as a link to the external content
+  + Improved styling of inline code
+  + Syntax highlighting of code blocks matches the article theme
+  + Improved math rendering
+  + Basic heuristic to render a backdrop behind transparent images if needed
+  + Basic right-to-left support
+  + em is styled italic instead of bold
+  + Quotes, dashes and ellipses are normalized
+  + Improved video thumbnail scraping
+  + Improved keyboard navigation
+  + Skip hidden content
+  + Large articles show up immediately and are built progressively
+  + Lots of smaller fixes
+  + Larger thumbnails by default
+  + Crops are centered on faces and other subjects
+  + Tracking pixels, banners and blank images are no longer used as thumbnails
+  + Reduced peak memory at the cost of more disk activity
+  + Scraping all articles of a feed is now based on the IDs
+  + Syncs are aware of system suspend
+  + Sync at set times of the day instead of fixed intervals
+  + Local RSS: external content of Atom feeds is fetched
+  + FreshRSS,Inoreader: starred, tagged and unread states set on
+    other clients are picked up for existing articles
+  + Nextcloud News,Miniflux: removing a category but keeping its
+    feeds no longer deletes the feeds
+  + NewsBlur now supports managing feeds and folders
+  + The database switched from Diesel to SQLx, which moves all database work off
+    the async runtime
+  + Separate database connections for reading and writing
+  + Additional indices to speed up various queries
+  + Thumbnail generation moved off the async runtime and uses more CPU resources
+  + The sidebar and article list do less work
+  + Long article lists are now trimmed again when scrolling back up
+  + Fixed slowdowns and growing memory usage during long sessions
+  + Avoid UI updates while the window is hidden and schedule an update for when
+    it is shown again
+  + Moved from libxml2 to the Rust-based dom_query
+  + Dropped own readability.js implementation in favor of dom_smoothie
+  + Update Full-Text RSS site-configs
+  + Better handling of malicious or extremely large content
+  + PDF export using Typst
+  + The article view highlights search terms and allows jumping to the
+    next/previous match
+  + Redesigned article view menu
+  + The justification preference was removed from the UI
+  + The image gallery allows moving to the next/previous expandable image
+  + The audio player now lives outside of the article content
+  + The preferred view of original or scraped content is remembered per article
+
+-------------------------------------------------------------------
 Wed Aug  5 08:41:16 UTC 2026 - Richard Rahl <rrahl0@opensuse.org>
 
 - Update to version 5.2.5:

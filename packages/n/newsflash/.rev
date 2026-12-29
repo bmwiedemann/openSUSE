@@ -304,4 +304,41 @@
   + fix setting 'keep articles duration' preference (forwarded request 1369703 from rrahl0)</comment>
     <requestid>1369704</requestid>
   </revision>
+  <revision rev="22" vrev="1">
+    <srcmd5>91157c25529a0d722fad3fabb9d5dc52</srcmd5>
+    <version>6.1.0</version>
+    <time>1798552517</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 6.1.0:
+  + sidebar: sections styled like AdwSidebar
+  + sidebar: &quot;only show relevant&quot; ignored in &quot;All&quot; mode
+  + full-window empty page for accounts without feeds or tags
+  + article list: pull to refresh (touch and mouse drag)
+  + article list: scroll to top on new list
+  + hide YouTube enclosures already embedded in the content
+  + play YouTube enclosures via watch URL
+  + fix OPML export
+  + reworked discover dialog
+  + usable on phones in landscape orientation
+- Update to version 6.0.2:
+  + use modern mastodon share service
+  + localized dates
+  + fix image enclosure crash
+  + better fallback for systems without accent color portal
+  + fix restore expanded categories
+  + better detection if enclosure image is duplicate
+  + improve large thumbnail sharpness
+- Update to version 6.0.1:
+  + use automatically granted APP_ID for mpris
+- Update to version 6.0.0:
+  + database migration. passwords are moved to system keyring
+  + Article View: Much Improved Display of HTML Content
+  + Support for details, summary, hr, svg, mark, q, del/ins and abbr tags
+  + Pick up lazy-loaded images
+  + Display non-video iframes as a link to the external content
+  + Improved styling of inline code
+  + Syntax highlighting of code blocks matches the article theme
+  + Improved math rendering (forwarded request 1409207 from rrahl0)</comment>
+    <requestid>1409208</requestid>
+  </revision>
 </revisionlist>
