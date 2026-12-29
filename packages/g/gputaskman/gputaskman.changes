@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Tue Dec 29 05:40:48 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.9.0:
+  * Make every column sortable by click or s, underline the
+    active sort column header and keep it in view; keep
+    sorting on visible columns with unknown values last
+  * Summary: report per-process measured VRAM growth, add
+    --run and --top filters, and break ties at the top
+    process cutoff by name and host
+  * Record: capture VRAM spikes with pre- and post-trigger
+    history
+  * Harden parsing against malformed, negative, non-finite
+    or overflowing values in buffer logs, VRAM growth and
+    diff/replay/summary loading, DRM fdinfo, NVML readings,
+    GGUF tensor offsets and headers, LLM flag parsing and
+    backend counters; keep sampling with deeply nested JSON
+  * Diff: show non-shared memory deltas and guard duplicate
+    or unknown PIDs and nested JSON
+  * Preserve readable cmdline and create_time on partial
+    access errors, and escape process names and model
+    metadata in the TUI inspector
+
+-------------------------------------------------------------------
 Mon Dec 21 06:15:11 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.8.0:
