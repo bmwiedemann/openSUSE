@@ -17,7 +17,7 @@
 
 
 Name:           tidemail
-Version:        1.14.0
+Version:        1.15.1
 Release:        0
 Summary:        Keyboard-driven terminal email client
 License:        MIT
@@ -29,6 +29,8 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  git-core
 BuildRequires:  golang(API) >= 1.26
 BuildRequires:  hicolor-icon-theme
+# ssh-keygen, used by the release signature tests
+BuildRequires:  openssh-common
 # ps, used by the password command tests
 BuildRequires:  procps
 # go1.27 PIE binaries crash on ppc64le at startup (SIGBUS/SIGSEGV in the
@@ -72,8 +74,10 @@ export CGO_ENABLED=0
 # Skip a timing dependent test that fails randomly on slow builders:
 # keystrokes can arrive before the child is ready.
 # -p 1 runs one package at a time to keep the builder less loaded.
+# internal/ui can take longer than go's default 10 minutes on slow armv7l
+# builders.
 skip='TestTerminalProgramGetsARealTerminalAndTideMailRestoresModes'
-go test -mod=vendor -buildvcs=false -p 1 -skip "^$skip\$" ./...
+go test -mod=vendor -buildvcs=false -p 1 -timeout 30m -skip "^$skip\$" ./...
 ./%{name} --version
 test "$(./%{name} --version)" = "%{name} %{version}"
 desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop

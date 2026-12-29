@@ -23,4 +23,12 @@
     <comment>Update to 1.14.0. Adds git-core for the new CI script tests and runs four previously skipped tests again, since upstream fixed the test helper.</comment>
     <requestid>1408321</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>c02ae1c3e9f1c8b76899a76d9e7f8a1d</srcmd5>
+    <version>1.15.1</version>
+    <time>1798552467</time>
+    <user>anag_factory</user>
+    <comment>Update to 1.15.1, includes security fixes.</comment>
+    <requestid>1409150</requestid>
+  </revision>
 </revisionlist>
