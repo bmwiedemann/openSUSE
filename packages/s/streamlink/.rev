@@ -363,4 +363,26 @@
 - remove link to keyserver (forwarded request 1397293 from rrahl0)</comment>
     <requestid>1397294</requestid>
   </revision>
+  <revision rev="38" vrev="1">
+    <srcmd5>fd9b607dd821697b7c6b4d42cf535fc7</srcmd5>
+    <version>8.7.0</version>
+    <time>1798552503</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 8.7.0:
+  + Added: --args-from-stdin for piping CLI arguments via stdin
+  + Fixed: named pipe streams on POSIX causing buffered write bursts
+    on Python 3.14+
+  + Fixed: version check not using Streamlink's HTTP session
+  + Fixed: KeyError in update_qsd()
+  + Updated plugins:
+    - kick: fixed VODs
+    - la7tv: new plugin
+    - lnk: rewritten and fixed plugin
+    - sport1: new plugin
+    - tiktok: fixed live streams and VODs
+    - twitch: added --twitch-auth-token=TOKEN
+    - vimeo: fixed API URL and switched to player_embed_url
+    - vkvideolive: fixed stream type values (forwarded request 1409197 from rrahl0)</comment>
+    <requestid>1409198</requestid>
+  </revision>
 </revisionlist>

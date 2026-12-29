@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Tue Dec 29 10:58:57 UTC 2026 - Richard Rahl <rrahl0@opensuse.org>
+
+- Update to version 8.7.0:
+  + Added: --args-from-stdin for piping CLI arguments via stdin
+  + Fixed: named pipe streams on POSIX causing buffered write bursts
+    on Python 3.14+
+  + Fixed: version check not using Streamlink's HTTP session
+  + Fixed: KeyError in update_qsd()
+  + Updated plugins:
+    - kick: fixed VODs
+    - la7tv: new plugin
+    - lnk: rewritten and fixed plugin
+    - sport1: new plugin
+    - tiktok: fixed live streams and VODs
+    - twitch: added --twitch-auth-token=TOKEN
+    - vimeo: fixed API URL and switched to player_embed_url
+    - vkvideolive: fixed stream type values
+
+-------------------------------------------------------------------
 Fri Nov 13 09:30:02 UTC 2026 - Richard Rahl <rrahl0@opensuse.org>
 
 - Update to version 8.6.3:
