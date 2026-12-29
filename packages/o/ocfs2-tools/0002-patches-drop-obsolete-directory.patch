@@ -1,0 +1,254 @@
+From fa92d3a41b265fcaff4730375df8e3524a9653d3 Mon Sep 17 00:00:00 2001
+From: Anthony Iliopoulos <ailiop@suse.com>
+Date: Sat, 20 May 2023 18:25:47 +0000
+Subject: [PATCH 02/11] patches: drop obsolete directory
+
+Drop the directory, blkid support for ocfs2 in util-linux was added in
+commit 7fd65bed4324 ("blkid: add ocfs and oracleasm").
+
+Signed-off-by: Anthony Iliopoulos <ailiop@suse.com>
+---
+ Makefile                           |   2 +-
+ patches/Makefile                   |   7 --
+ patches/README                     |   2 -
+ patches/libblkidocfs2support.patch |  72 -------------------
+ patches/mountocfs2support.patch    | 112 -----------------------------
+ 5 files changed, 1 insertion(+), 194 deletions(-)
+ delete mode 100644 patches/Makefile
+ delete mode 100644 patches/README
+ delete mode 100644 patches/libblkidocfs2support.patch
+ delete mode 100644 patches/mountocfs2support.patch
+
+diff --git a/Makefile b/Makefile
+index 5b0c258fb380..4294f9f15ddf 100644
+--- a/Makefile
++++ b/Makefile
+@@ -23,7 +23,7 @@ endif
+ SUBDIRS1 = include
+ SUBDIRS2 = libtools-internal libo2dlm libo2cb
+ SUBDIRS3 = libocfs2
+-SUBDIRS4 = fsck.ocfs2 mkfs.ocfs2 mounted.ocfs2 tunefs.ocfs2 debugfs.ocfs2 o2cb_ctl ocfs2_hb_ctl mount.ocfs2 ocfs2_controld o2image o2info o2monitor extras fswreck patches defragfs.ocfs2
++SUBDIRS4 = fsck.ocfs2 mkfs.ocfs2 mounted.ocfs2 tunefs.ocfs2 debugfs.ocfs2 o2cb_ctl ocfs2_hb_ctl mount.ocfs2 ocfs2_controld o2image o2info o2monitor extras fswreck defragfs.ocfs2
+ 
+ ifdef BUILD_OCFS2CONSOLE
+ SUBDIRS4 += ocfs2console
+diff --git a/patches/Makefile b/patches/Makefile
+deleted file mode 100644
+index bbba61fd1f33..000000000000
+--- a/patches/Makefile
++++ /dev/null
+@@ -1,7 +0,0 @@
+-TOPDIR = ..
+-
+-include $(TOPDIR)/Preamble.make
+-
+-DIST_FILES = README mountocfs2support.patch libblkidocfs2support.patch
+-
+-include $(TOPDIR)/Postamble.make
+diff --git a/patches/README b/patches/README
+deleted file mode 100644
+index 5b0421f1c4f0..000000000000
+--- a/patches/README
++++ /dev/null
+@@ -1,2 +0,0 @@
+-mountocfs2support.patch    patch for mount(8) to autodetect ocfs/ocfs2 and
+-                           to mount ocfs2 by label and uuid
+diff --git a/patches/libblkidocfs2support.patch b/patches/libblkidocfs2support.patch
+deleted file mode 100644
+index 6da52dc922d7..000000000000
+--- a/patches/libblkidocfs2support.patch
++++ /dev/null
+@@ -1,72 +0,0 @@
+---- probe.h.ocfs2	2004-09-15 17:11:55.000000000 -0700
+-+++ probe.h	2004-09-15 17:12:53.000000000 -0700
+-@@ -234,6 +234,21 @@
+- 
+- #define OCFS_MAGIC "OracleCFS"
+- 
+-+struct ocfs2_super_block {
+-+	u_char  signature[8];
+-+	u_char  s_dummy1[184];
+-+	u_char  s_dummy2[80];
+-+	u_char  s_label[64];
+-+	u_char  s_uuid[16];
+-+};
+-+
+-+#define OCFS2_MIN_BLOCKSIZE             512
+-+#define OCFS2_MAX_BLOCKSIZE             4096
+-+
+-+#define OCFS2_SUPER_BLOCK_BLKNO         2
+-+
+-+#define OCFS2_SUPER_BLOCK_SIGNATURE     "OCFSV2"
+-+
+- #define ISODCL(from, to) (to - from + 1)
+- struct iso_volume_descriptor {
+- 	char type[ISODCL(1,1)]; /* 711 */
+---- probe.c.ocfs2	2004-09-15 17:11:55.000000000 -0700
+-+++ probe.c	2004-09-15 17:12:53.000000000 -0700
+-@@ -327,9 +327,7 @@
+- 
+- 	major = ocfsmajor(ovh);
+- 	if (major == 1)
+--		blkid_set_tag(dev,"SEC_TYPE","ocfs1",sizeof("ocfs1"));
+--	else if (major == 2)
+--		blkid_set_tag(dev,"SEC_TYPE","ocfs2",sizeof("ocfs2"));
+-+		blkid_set_tag(dev,"SEC_TYPE","ocfs1",sizeof("ocfs"));
+- 	else if (major >= 9)
+- 		blkid_set_tag(dev,"SEC_TYPE","ntocfs",sizeof("ntocfs"));
+- 	
+-@@ -339,6 +337,21 @@
+- 	return 0;
+- }
+- 
+-+static int probe_ocfs2(int fd __BLKID_ATTR((unused)), 
+-+		      blkid_cache cache __BLKID_ATTR((unused)), 
+-+		      blkid_dev dev,
+-+		      struct blkid_magic *id __BLKID_ATTR((unused)), 
+-+		      unsigned char *buf)
+-+{
+-+	struct ocfs2_super_block *osb;
+-+
+-+	osb = (struct ocfs2_super_block *)buf;
+-+
+-+	blkid_set_tag(dev, "LABEL", osb->s_label, sizeof(osb->s_label));
+-+	set_uuid(dev, osb->s_uuid);
+-+	return 0;
+-+}
+-+
+- /*
+-  * BLKID_BLK_OFFS is at least as large as the highest bim_kboff defined
+-  * in the type_array table below + bim_kbalign.
+-@@ -398,7 +411,11 @@
+-   { "swap",	 0, 0x1ff6, 10, "SWAPSPACE2",		0 },
+-   { "swap",	 0, 0x3ff6, 10, "SWAP-SPACE",		0 },
+-   { "swap",	 0, 0x3ff6, 10, "SWAPSPACE2",		0 },
+--  { "ocfs",	 0,	 8,  9,	 "OracleCFS",  probe_ocfs },
+-+  { "ocfs",	 0,	 8,  9,	 "OracleCFS",		probe_ocfs },
+-+  { "ocfs2",	 1,	 0,  6,	 "OCFSV2",		probe_ocfs2 },
+-+  { "ocfs2",	 2,	 0,  6,	 "OCFSV2",		probe_ocfs2 },
+-+  { "ocfs2",	 4,	 0,  6,	 "OCFSV2",		probe_ocfs2 },
+-+  { "ocfs2",	 8,	 0,  6,	 "OCFSV2",		probe_ocfs2 },
+-   {   NULL,	 0,	 0,  0, NULL,			NULL }
+- };
+- 
+diff --git a/patches/mountocfs2support.patch b/patches/mountocfs2support.patch
+deleted file mode 100644
+index 3e16656a7209..000000000000
+--- a/patches/mountocfs2support.patch
++++ /dev/null
+@@ -1,112 +0,0 @@
+---- util-linux-2.11y/mount/linux_fs.h.ocfs2	2004-09-15 15:51:45.000000000 -0700
+-+++ util-linux-2.11y/mount/linux_fs.h	2004-09-15 15:53:25.000000000 -0700
+-@@ -231,6 +231,21 @@
+- #define ocfslabellen(o)	assemble2le(o.label_len)
+- #define OCFS_MAGIC	"OracleCFS"
+- 
+-+struct ocfs2_super_block {
+-+	u_char  signature[8];
+-+	u_char  s_dummy1[184];
+-+	u_char  s_dummy2[80];
+-+	u_char  s_label[64];
+-+	u_char  s_uuid[16];
+-+};
+-+
+-+#define OCFS2_MIN_BLOCKSIZE             512
+-+#define OCFS2_MAX_BLOCKSIZE             4096
+-+
+-+#define OCFS2_SUPER_BLOCK_BLKNO         2
+-+
+-+#define OCFS2_SUPER_BLOCK_SIGNATURE     "OCFSV2"
+-+
+- static inline int
+- assemble2le(unsigned char *p) {
+- 	return (p[0] | (p[1] << 8));
+---- util-linux-2.11y/mount/get_label_uuid.c.ocfs2	2004-09-15 15:51:45.000000000 -0700
+-+++ util-linux-2.11y/mount/get_label_uuid.c	2004-09-15 15:53:25.000000000 -0700
+-@@ -90,6 +90,8 @@
+- 	struct jfs_super_block jfssb;
+- 	struct ocfs_volume_header ovh;	/* Oracle */
+- 	struct ocfs_volume_label olbl;
+-+	struct ocfs2_super_block osb;
+-+	int blksize, blkoff;
+- 
+- 	fd = open(device, O_RDONLY);
+- 	if (fd < 0)
+-@@ -148,6 +150,27 @@
+- 		}
+- 		rv = 0;
+- 	}
+-+	else {
+-+		for (blksize = OCFS2_MIN_BLOCKSIZE;
+-+		     blksize <= OCFS2_MAX_BLOCKSIZE;
+-+		     blksize <<= 1) {
+-+			blkoff = blksize * OCFS2_SUPER_BLOCK_BLKNO;
+-+			if (lseek(fd, blkoff, SEEK_SET) == blkoff
+-+			    && read(fd, (char *) &osb,
+-+				    sizeof(osb)) == sizeof(osb)
+-+			    && (strncmp(osb.signature,
+-+					OCFS2_SUPER_BLOCK_SIGNATURE,
+-+					sizeof(OCFS2_SUPER_BLOCK_SIGNATURE))
+-+			    == 0)) {
+-+				memcpy(uuid, osb.s_uuid, sizeof(osb.s_uuid));
+-+				namesize = sizeof(osb.s_label);
+-+				if ((*label = calloc(namesize, 1)) != NULL)
+-+					memcpy(*label, osb.s_label, namesize);
+-+				rv = 0;
+-+				break;
+-+			}
+-+		}
+-+	}
+- 
+- 	close(fd);
+- 	return rv;
+---- util-linux-2.11y/mount/mount_guess_fstype.c.ocfs2	2002-11-25 03:42:21.000000000 -0800
+-+++ util-linux-2.11y/mount/mount_guess_fstype.c	2004-09-15 15:53:25.000000000 -0700
+-@@ -243,6 +243,7 @@
+- 	struct fat_super_block fatsb;
+- 	struct xfs_super_block xfsb;
+- 	struct cramfs_super_block cramfssb;
+-+	struct ocfs_volume_header ovh;
+-     } xsb;
+-     struct ufs_super_block ufssb;
+-     union {
+-@@ -255,6 +256,7 @@
+-     struct hpfs_super_block hpfssb;
+-     struct adfs_super_block adfssb;
+-     struct sysv_super_block svsb;
+-+    struct ocfs2_super_block osb;
+-     struct stat statbuf;
+- 
+-     /* opening and reading an arbitrary unknown path can have
+-@@ -284,6 +286,8 @@
+- 	      type = "romfs";
+- 	 else if(!strncmp(xsb.xfsb.s_magic, XFS_SUPER_MAGIC, 4))
+- 	      type = "xfs";
+-+	 else if(!strncmp(xsb.ovh.signature, OCFS_MAGIC, sizeof(OCFS_MAGIC)))
+-+	      type = "ocfs";
+- 	 else if(!strncmp(xsb.qnx4fs_magic+4, "QNX4FS", 6))
+- 	      type = "qnx4";
+- 	 else if(xsb.bfs_magic == 0x1badface)
+-@@ -457,6 +461,21 @@
+-     }
+- 
+-     if (!type) {
+-+	int blksize, blkoff;
+-+	for (blksize = OCFS2_MIN_BLOCKSIZE;
+-+	     blksize <= OCFS2_MAX_BLOCKSIZE;
+-+	     blksize <<= 1) {
+-+	    blkoff = blksize * OCFS2_SUPER_BLOCK_BLKNO;
+-+	    if (lseek(fd, blkoff, SEEK_SET) != blkoff
+-+		|| read(fd, (char *) &osb, sizeof(osb)) != sizeof(osb))
+-+		goto io_error;
+-+	    if (strncmp(osb.signature, OCFS2_SUPER_BLOCK_SIGNATURE,
+-+			sizeof(OCFS2_SUPER_BLOCK_SIGNATURE)) == 0)
+-+		type = "ocfs2";
+-+	}
+-+    }
+-+
+-+    if (!type) {
+- 	    /* perhaps the user tries to mount the swap space
+- 	       on a new disk; warn her before she does mke2fs on it */
+- 	    int pagesize = getpagesize();
+-- 
+2.55.0
+

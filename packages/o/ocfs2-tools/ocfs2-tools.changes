@@ -1,4 +1,40 @@
 -------------------------------------------------------------------
+Tue Dec 29 03:23:58 UTC 2026 - Heming Zhao <heming.zhao@suse.com>
+
+- Update from v1.8.8 to v1.8.9
+  * Remove suse specific patch:
+    - fix-configure-check-libs.patch
+
+  * Remove upstream patches that are already included:
+    - mkfs.ocfs2-verify-the-number-of-clusters.patch
+    - bsc1216834-fsck.ocfs2-add-the-ability-to-clear-jbd2-errno.patch
+    - bsc1219224-debugfs.ocfs2-support-recording-gd-bg_contig_free_bi.patch
+
+  * Rename from:
+    - 0004-mkfs.ocfs2-Abort-if-cluster-information-is-not-detec.patch
+    - 0007-Improve-error-message-if-DLM-service-is-unavailable.patch
+    - 0007-vendor-Add-vendor-files-for-sles12.patch
+    - 0008-ocfs2-tools-add-systemd-support-fix.patch
+    to:
+    + mkfs.ocfs2-Abort-if-cluster-information-is-not-detec.patch
+    + Improve-error-message-if-DLM-service-is-unavailable.patch
+    + vendor-Add-vendor-files-for-sles12.patch
+    + ocfs2-tools-add-systemd-support-fix.patch
+
+  * Add upstream patches (to aba544825125):
+    + 0001-Create-package.yml.patch
+    + 0002-patches-drop-obsolete-directory.patch
+    + 0003-o2info-use-kernel-provided-fiemap.h.patch
+    + 0004-build-remove-ncurses-dependency.patch
+    + 0005-fsck.ocfs2-clear-dirents-pointing-outside-every-inod.patch
+    + 0006-scandisk-only-descend-into-device-dirs-when-scanning.patch
+    + 0007-tunefs.ocfs2-build-with-Werror-format-security.patch
+    + 0008-tunefs.ocfs2-register-query-specifiers-before-valida.patch
+    + 0009-o2info-o2image-correct-printf-format-argument-mismat.patch
+    + 0010-o2image-o2info-o2monitor-build-with-Werror-format-se.patch
+    + 0011-o2info-report-the-right-device-type-for-special-file.patch
+
+-------------------------------------------------------------------
 Sat Nov 22 21:22:37 CET 2025 - Stanislav Brabec <sbrabec@suse.com>
 
 - Remove unused BuildRequires: update-desktop-files.

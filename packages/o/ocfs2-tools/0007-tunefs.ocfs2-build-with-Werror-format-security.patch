@@ -1,0 +1,44 @@
+From 74d78e4373d877598be0acfd907cda1309cd4632 Mon Sep 17 00:00:00 2001
+From: Hawkynt <github@synthelicz.de>
+Date: Wed, 2 Dec 2026 07:11:59 +0100
+Subject: [PATCH 07/11] tunefs.ocfs2: build with -Werror=format-security
+
+Distributions such as Arch and Fedora add -Werror=format-security to
+their CFLAGS, and the build then stops in op_query.c with
+
+  format not a string literal and no format arguments
+
+The fprintf() in query_run() is intentional: the --query argument is a
+format string by design, and its conversions are the custom specifiers
+registered with register_printf_function().  Silence -Wformat-security
+and -Wformat-nonliteral for that single call instead of changing the
+behaviour.
+
+Signed-off-by: Hawkynt <github@synthelicz.de>
+---
+ tunefs.ocfs2/op_query.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/tunefs.ocfs2/op_query.c b/tunefs.ocfs2/op_query.c
+index b937722df036..f433aeecea00 100644
+--- a/tunefs.ocfs2/op_query.c
++++ b/tunefs.ocfs2/op_query.c
+@@ -338,7 +338,15 @@ static int query_run(struct tunefs_operation *op, ocfs2_filesys *fs,
+ 	register_printf_function('O', handle_ro_compat, handle_arginfo);
+ 
+ 	query_fs = fs;
++	/*
++	 * fmt is the user's --query format, built from our custom
++	 * specifiers registered with register_printf_function().
++	 */
++#pragma GCC diagnostic push
++#pragma GCC diagnostic ignored "-Wformat-security"
++#pragma GCC diagnostic ignored "-Wformat-nonliteral"
+ 	fprintf(stdout, fmt);
++#pragma GCC diagnostic pop
+ 	query_fs = NULL;
+ 
+ 	ocfs2_free(&fmt);
+-- 
+2.55.0
+

@@ -1,0 +1,114 @@
+From 2b9170def4a2e8b6d2ad957f73788387b9021150 Mon Sep 17 00:00:00 2001
+From: Hawkynt <github@synthelicz.de>
+Date: Sun, 22 Nov 2026 09:51:14 +0100
+Subject: [PATCH 08/11] tunefs.ocfs2: register query specifiers before
+ validating the format
+
+By heming.zhao@suse.com
+
+This patch contains some code that was changed in commit 74d78e4373d8
+("tunefs.ocfs2: build with -Werror=format-security").
+Update query_run() to fix the build.
+---
+
+On glibc >= 2.35, "tunefs.ocfs2 --query %B <device>" fails with
+
+  Unknown type specifier in the query format: "%B"
+
+glibc 2.35 implements the C23 %B conversion (binary integers).
+query_parse_option() validates the user's format with
+parse_printf_format() and rejects any standard conversion, but the
+custom specifiers were only registered later, in query_run().  At
+validation time %B was therefore still glibc's own conversion, counted
+as a standard argument, and refused.
+
+Move the register_printf_function() calls into
+query_register_specifiers() and call it before parse_printf_format(),
+so %B is already ours when the format is checked.  The comment listing
+the reserved specifiers moves with them and now notes the C23 %B.
+
+Signed-off-by: Hawkynt <github@synthelicz.de>
+---
+ tunefs.ocfs2/op_query.c | 47 +++++++++++++++++++++++------------------
+ 1 file changed, 27 insertions(+), 20 deletions(-)
+
+diff --git a/tunefs.ocfs2/op_query.c b/tunefs.ocfs2/op_query.c
+index b937722df036..ab6efdc11e4a 100644
+--- a/tunefs.ocfs2/op_query.c
++++ b/tunefs.ocfs2/op_query.c
+@@ -279,6 +279,31 @@ static char * process_escapes(char *queryfmt)
+ 	return fmt;
+ }
+ 
++/*
++ * When creating printf fields for ourselves, we need to avoid the
++ * standard specifiers.  All lowercase specifiers are reserved by C99.
++ * Reserved uppercase specifiers are: E, F, G, A, C, S, X, L
++ * C23 adds %B (binary integers, glibc >= 2.35).  We keep %B for the
++ * block size; registering it overrides the glibc conversion, so this
++ * must run before the format is validated or printed.
++ */
++static void query_register_specifiers(void)
++{
++	register_printf_function('B', handle_blocksize, handle_arginfo);
++	register_printf_function('T', handle_clustersize, handle_arginfo);
++	register_printf_function('N', handle_numslots, handle_arginfo);
++	register_printf_function('R', handle_rootdir, handle_arginfo);
++	register_printf_function('Y', handle_sysdir, handle_arginfo);
++	register_printf_function('P', handle_clustergroup, handle_arginfo);
++
++	register_printf_function('V', handle_label, handle_arginfo);
++	register_printf_function('U', handle_uuid, handle_arginfo);
++
++	register_printf_function('M', handle_compat, handle_arginfo);
++	register_printf_function('H', handle_incompat, handle_arginfo);
++	register_printf_function('O', handle_ro_compat, handle_arginfo);
++}
++
+ static int query_parse_option(struct tunefs_operation *op, char *arg)
+ {
+ 	int argtype;
+@@ -290,8 +315,9 @@ static int query_parse_option(struct tunefs_operation *op, char *arg)
+ 
+ 	/*
+ 	 * We want to make sure that there are no "standard" specifiers in
+-	 * the format, only our own.
++	 * the format, only our own, so ours must be registered first.
+ 	 */
++	query_register_specifiers();
+ 	if (parse_printf_format(arg, 1, &argtype)) {
+ 		errorf("Unknown type specifier in the query format: "
+ 		       "\"%s\"\n",
+@@ -305,11 +331,6 @@ static int query_parse_option(struct tunefs_operation *op, char *arg)
+ }
+ 
+ 
+-/*
+- * When creating printf fields for ourselves, we need to avoid the
+- * standard specifiers.  All lowercase specifiers are reserved by C99.
+- * Reserved uppercase specifiers are: E, F, G, A, C, S, X, L
+- */
+ static int query_run(struct tunefs_operation *op, ocfs2_filesys *fs,
+ 		     int flags)
+ {
+@@ -323,20 +344,6 @@ static int query_run(struct tunefs_operation *op, ocfs2_filesys *fs,
+ 		return 1;
+ 	}
+ 
+-	register_printf_function('B', handle_blocksize, handle_arginfo);
+-	register_printf_function('T', handle_clustersize, handle_arginfo);
+-	register_printf_function('N', handle_numslots, handle_arginfo);
+-	register_printf_function('R', handle_rootdir, handle_arginfo);
+-	register_printf_function('Y', handle_sysdir, handle_arginfo);
+-	register_printf_function('P', handle_clustergroup, handle_arginfo);
+-
+-	register_printf_function('V', handle_label, handle_arginfo);
+-	register_printf_function('U', handle_uuid, handle_arginfo);
+-
+-	register_printf_function('M', handle_compat, handle_arginfo);
+-	register_printf_function('H', handle_incompat, handle_arginfo);
+-	register_printf_function('O', handle_ro_compat, handle_arginfo);
+-
+ 	query_fs = fs;
+ 	/*
+ 	 * fmt is the user's --query format, built from our custom

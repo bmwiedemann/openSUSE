@@ -1,0 +1,43 @@
+From aba544825125ba62fef5c73d805e47c25e7c748b Mon Sep 17 00:00:00 2001
+From: Hawkynt <github@synthelicz.de>
+Date: Wed, 2 Dec 2026 07:12:19 +0100
+Subject: [PATCH 11/11] o2info: report the right device type for special files
+
+For block and character special files, "o2info --filestat" printed
+"Device type" from st_dev, the device holding the file, instead of
+st_rdev, the device the node refers to.  It also split the number as
+16 bits major / 16 bits minor, which is not how Linux encodes dev_t, so
+even st_dev was decoded wrongly.
+
+Print major(st_rdev),minor(st_rdev), as stat(1) does.
+
+Signed-off-by: Hawkynt <github@synthelicz.de>
+---
+ o2info/operations.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/o2info/operations.c b/o2info/operations.c
+index eb25708da806..cd2adf68251d 100644
+--- a/o2info/operations.c
++++ b/o2info/operations.c
+@@ -23,6 +23,7 @@
+ 
+ #include <errno.h>
+ #include <sys/raw.h>
++#include <sys/sysmacros.h>
+ #include <inttypes.h>
+ 
+ #include "ocfs2/ocfs2.h"
+@@ -934,8 +935,7 @@ static int o2info_report_filestat(struct o2info_method *om,
+ 			(unsigned long long)st->st_dev,
+ 			(unsigned long long)st->st_ino,
+ 			(unsigned long)st->st_nlink,
+-			(unsigned int)(st->st_dev >> 16UL),
+-			(unsigned int)(st->st_dev & 0x0000FFFF));
++			major(st->st_rdev), minor(st->st_rdev));
+ 	else
+ 		fprintf(stdout, "Device: %llxh/%llud\tInode: %-10llu  "
+ 			"Links: %lu\n",
+-- 
+2.55.0
+

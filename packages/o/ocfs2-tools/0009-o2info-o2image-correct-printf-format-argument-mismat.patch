@@ -1,0 +1,148 @@
+From 0e81e08fae1a0dcd944e7e444b9b83369149db6d Mon Sep 17 00:00:00 2001
+From: Hawkynt <github@synthelicz.de>
+Date: Wed, 2 Dec 2026 07:12:12 +0100
+Subject: [PATCH 09/11] o2info, o2image: correct printf format/argument
+ mismatches
+
+o2info and o2image build with -Wno-format, which has been hiding
+mismatches between conversions and their arguments.  dev_t, ino_t,
+blkcnt_t, off_t and uint64_t were printed with int-sized or long-sized
+conversions, which is wrong on LP64 or on 32-bit builds respectively,
+and " Frag%: " contains the invalid conversion "%:" where "%%" was
+meant.
+
+Use conversions that match the argument types: PRIu64 for uint64_t
+values, and an explicit cast to a fixed C type where the width of the
+system type differs between ABIs.
+
+Signed-off-by: Hawkynt <github@synthelicz.de>
+---
+ o2image/o2image.c   |  6 +++---
+ o2info/libo2info.c  |  4 ++--
+ o2info/operations.c | 41 +++++++++++++++++++++++++----------------
+ 3 files changed, 30 insertions(+), 21 deletions(-)
+
+diff --git a/o2image/o2image.c b/o2image/o2image.c
+index 547acd90dcba..934f633b6116 100644
+--- a/o2image/o2image.c
++++ b/o2image/o2image.c
+@@ -541,7 +541,7 @@ static errcode_t write_image_file(ocfs2_filesys *ofs, int fd)
+ 
+ 	ret = ocfs2_malloc_block(ofs->fs_io, &buf);
+ 	if (ret) {
+-		com_err(program_name, ret, "allocating %lu bytes ",
++		com_err(program_name, ret, "allocating %u bytes ",
+ 			ofs->fs_blocksize);
+ 		return ret;
+ 	}
+@@ -668,8 +668,8 @@ static int prompt_image_creation(ocfs2_filesys *ofs, int rawflg, char *filename)
+ 		if (ocfs2_test_bit(i, ofs->ost->ost_bmparr[n].arr_map))
+ 			img_size += ofs->fs_blocksize;
+ 
+-	fprintf(stdout, "Image file expected to be %luK, "
+-		"Available free space %luK. Continue ? (y/N): ",
++	fprintf(stdout, "Image file expected to be %"PRIu64"K, "
++		"Available free space %"PRIu64"K. Continue ? (y/N): ",
+ 		img_size/1024, free_spc/1024);
+ 	if (toupper(getchar()) != 'Y') {
+ 		fprintf(stdout, "Aborting image creation.\n");
+diff --git a/o2info/libo2info.c b/o2info/libo2info.c
+index 69783e84cb38..f08706920d7c 100644
+--- a/o2info/libo2info.c
++++ b/o2info/libo2info.c
+@@ -484,8 +484,8 @@ static int do_fiemap(int fd, int flags, struct o2info_fiemap *ofp)
+ 	} while (!last);
+ 
+ 	if (extents_got != num_extents) {
+-		fprintf(stderr, "Got wrong extents number, expected:%lu, "
+-			"got:%lu\n", num_extents, extents_got);
++		fprintf(stderr, "Got wrong extents number, expected:%u, "
++			"got:%u\n", num_extents, extents_got);
+ 		return -1;
+ 	}
+ 
+diff --git a/o2info/operations.c b/o2info/operations.c
+index 5c393b423dd1..eb25708da806 100644
+--- a/o2info/operations.c
++++ b/o2info/operations.c
+@@ -452,7 +452,7 @@ static int o2info_gen_mkfs_string(struct o2info_mkfs oms, char **mkfs)
+ 	char buf[4096];
+ 
+ #define MKFS "-N %u "		\
+-	     "-J size=%llu "	\
++	     "-J size=%"PRIu64" "	\
+ 	     "-b %u "		\
+ 	     "-C %u "		\
+ 	     "%s "		\
+@@ -723,7 +723,7 @@ static void o2info_report_freefrag(struct o2info_freefrag *off)
+ 
+ 	fprintf(stdout, "Blocksize: %u bytes\n", 1 << off->blksize_bits);
+ 	fprintf(stdout, "Clustersize: %u bytes\n", 1 << off->clustersize_bits);
+-	fprintf(stdout, "Total clusters: %llu\nFree clusters: %u (%0.1f%%)\n",
++	fprintf(stdout, "Total clusters: %u\nFree clusters: %u (%0.1f%%)\n",
+ 		off->clusters, off->free_clusters,
+ 		(double)off->free_clusters * 100 / off->clusters);
+ 
+@@ -758,7 +758,7 @@ static void o2info_report_freefrag(struct o2info_freefrag *off)
+ 		end = start << 1;
+ 
+ 		if (off->histogram.fc_chunks[i] != 0) {
+-			snprintf(end_str, 32,  "%5lu%c-", end, *unitp);
++			snprintf(end_str, 32,  "%5u%c-", end, *unitp);
+ 			if (i == (OCFS2_INFO_MAX_HIST - 1))
+ 				strcpy(end_str, "max ");
+ 			fprintf(stdout, "%5u%c...%7s  :  "
+@@ -876,9 +876,9 @@ static int space_usage_run(struct o2info_operation *op,
+ 	if (ret)
+ 		goto out;
+ 
+-	fprintf(stdout, "Blocks: %-10u Shared: %-10u\tUnwritten: %-7u "
+-		"Holes: %-6u\n", st.st_blocks, ofp.shared, ofp.unwrittens,
+-		ofp.holes);
++	fprintf(stdout, "Blocks: %-10lld Shared: %-10u\tUnwritten: %-7u "
++		"Holes: %-6u\n", (long long)st.st_blocks, ofp.shared,
++		ofp.unwrittens, ofp.holes);
+ 
+ out:
+ 	return ret;
+@@ -924,18 +924,27 @@ static int o2info_report_filestat(struct o2info_method *om,
+ 		ofp->blocksize = st->st_blksize;
+ 
+ 	fprintf(stdout, "  File: %s\n", path);
+-	fprintf(stdout, "  Size: %-10lu\tBlocks: %-10u IO Block: %-6u %s\n",
+-		st->st_size, st->st_blocks, ofp->blocksize, filetype);
++	fprintf(stdout, "  Size: %-10lld\tBlocks: %-10lld IO Block: %-6u %s\n",
++		(long long)st->st_size, (long long)st->st_blocks,
++		ofp->blocksize, filetype);
+ 	 if (S_ISBLK(st->st_mode) || S_ISCHR(st->st_mode))
+-		fprintf(stdout, "Device: %xh/%dd\tInode: %-10i  Links: %-5u"
+-			" Device type: %u,%u\n", st->st_dev, st->st_dev,
+-			st->st_ino, st->st_nlink,
+-			st->st_dev >> 16UL, st->st_dev & 0x0000FFFF);
++		fprintf(stdout, "Device: %llxh/%llud\tInode: %-10llu  "
++			"Links: %-5lu Device type: %u,%u\n",
++			(unsigned long long)st->st_dev,
++			(unsigned long long)st->st_dev,
++			(unsigned long long)st->st_ino,
++			(unsigned long)st->st_nlink,
++			(unsigned int)(st->st_dev >> 16UL),
++			(unsigned int)(st->st_dev & 0x0000FFFF));
+ 	else
+-		fprintf(stdout, "Device: %xh/%dd\tInode: %-10i  Links: %u\n",
+-			st->st_dev, st->st_dev, st->st_ino, st->st_nlink);
+-	fprintf(stdout, " Frag%: %-10.2f\tClusters: %-8u Extents: "
+-		"%-6lu Score: %.0f\n", ofp->frag, ofp->clusters,
++		fprintf(stdout, "Device: %llxh/%llud\tInode: %-10llu  "
++			"Links: %lu\n",
++			(unsigned long long)st->st_dev,
++			(unsigned long long)st->st_dev,
++			(unsigned long long)st->st_ino,
++			(unsigned long)st->st_nlink);
++	fprintf(stdout, " Frag%%: %-10.2f\tClusters: %-8u Extents: "
++		"%-6u Score: %.0f\n", ofp->frag, ofp->clusters,
+ 		ofp->num_extents, ofp->score);
+ 	fprintf(stdout, "Shared: %-10u\tUnwritten: %-7u Holes: %-8u "
+ 		"Xattr: %u\n", ofp->shared, ofp->unwrittens,
+-- 
+2.55.0
+

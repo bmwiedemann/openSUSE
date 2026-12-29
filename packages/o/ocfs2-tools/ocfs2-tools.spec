@@ -43,7 +43,7 @@
 %endif
 
 Name:           ocfs2-tools
-Version:        1.8.8
+Version:        1.8.9
 Release:        0
 Summary:        Oracle Cluster File System 2 Core Tools
 License:        GPL-2.0-only
@@ -54,21 +54,29 @@ Source1:        reflink.tar.bz2
 
 # suse special patches
 Patch001:       auto-setup-pcmk-stack-as-default-if-no-stack-is-setup.patch
-Patch103:       debug-ocfs2_hb_ctl.patch
-Patch105:       bug-470741-debug_start_failures.patch
-Patch106:       ocfs2-devel.diff
-Patch107:       reflink-no-syscall.patch
-Patch202:       fix-configure-check-libs.patch
-Patch204:       dont-use-var-lock-subsys.patch
-Patch205:       ocfs2-tools-resource.patch
-Patch225:       0004-mkfs.ocfs2-Abort-if-cluster-information-is-not-detec.patch
-Patch228:       0007-Improve-error-message-if-DLM-service-is-unavailable.patch
-Patch405:       0007-vendor-Add-vendor-files-for-sles12.patch
-Patch406:       0008-ocfs2-tools-add-systemd-support-fix.patch
+Patch002:       debug-ocfs2_hb_ctl.patch
+Patch003:       bug-470741-debug_start_failures.patch
+Patch004:       ocfs2-devel.diff
+Patch005:       reflink-no-syscall.patch
+Patch006:       dont-use-var-lock-subsys.patch
+Patch007:       ocfs2-tools-resource.patch
+Patch008:       mkfs.ocfs2-Abort-if-cluster-information-is-not-detec.patch
+Patch009:       Improve-error-message-if-DLM-service-is-unavailable.patch
+Patch010:       vendor-Add-vendor-files-for-sles12.patch
+Patch011:       ocfs2-tools-add-systemd-support-fix.patch
+
 # upstream patches (start from Patch501)
-Patch501:       mkfs.ocfs2-verify-the-number-of-clusters.patch
-Patch502:       bsc1216834-fsck.ocfs2-add-the-ability-to-clear-jbd2-errno.patch
-Patch503:       bsc1219224-debugfs.ocfs2-support-recording-gd-bg_contig_free_bi.patch
+Patch501:       0001-Create-package.yml.patch
+Patch502:       0002-patches-drop-obsolete-directory.patch
+Patch503:       0003-o2info-use-kernel-provided-fiemap.h.patch
+Patch504:       0004-build-remove-ncurses-dependency.patch
+Patch505:       0005-fsck.ocfs2-clear-dirents-pointing-outside-every-inod.patch
+Patch506:       0006-scandisk-only-descend-into-device-dirs-when-scanning.patch
+Patch507:       0007-tunefs.ocfs2-build-with-Werror-format-security.patch
+Patch508:       0008-tunefs.ocfs2-register-query-specifiers-before-valida.patch
+Patch509:       0009-o2info-o2image-correct-printf-format-argument-mismat.patch
+Patch510:       0010-o2image-o2info-o2monitor-build-with-Werror-format-se.patch
+Patch511:       0011-o2info-report-the-right-device-type-for-special-file.patch
 
 BuildRequires:  autoconf
 BuildRequires:  e2fsprogs-devel

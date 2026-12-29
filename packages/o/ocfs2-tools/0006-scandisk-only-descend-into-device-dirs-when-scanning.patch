@@ -1,0 +1,68 @@
+From b2e18222a132777305426c6a0a67d0b0d97aec7f Mon Sep 17 00:00:00 2001
+From: Valentin Vidic <vvidic@debian.org>
+Date: Sun, 15 Nov 2026 22:36:01 +0100
+Subject: [PATCH 06/11] scandisk: only descend into device dirs when scanning
+ sysfs
+
+During device discovery scansysfs() recursed into every subdirectory of
+a block device, including holders/, slaves/, queue/ and device/. For
+stacked devices (e.g. DRBD on top of LVM) the holders directory contains
+a symlink to the upper device, so recursing into it created a duplicate
+devnode with the same major/minor but the holders attribute set. The
+/dev paths (e.g. /dev/drbd0) then got attached to this bogus node,
+which is later dropped by the device filter, so the real device was
+never considered and "Heartbeat region could not be found" was reported.
+Only dive into directories that are themselves devices (i.e. have a
+"dev" attribute).
+
+This fixes https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1054326
+where user reported that OCFS2 works with DRBD/MD, but not with DRBD/LVM.
+As /dev/drbd0 was scanned before /dev/md0 that combination worked, but
+/dev/dm-0 was scanned before /dev/drbd0 and that failed because of the
+holders link.
+
+Fixes: 22a6cdcae280 ("ocfs2-tools: support /sys/block symlinks")
+Signed-off-by: Valentin Vidic <vvidic@debian.org>
+---
+ libtools-internal/scandisk.c | 24 +++++++++++++++---------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/libtools-internal/scandisk.c b/libtools-internal/scandisk.c
+index 5209de272f5d..62a834c3cbc8 100644
+--- a/libtools-internal/scandisk.c
++++ b/libtools-internal/scandisk.c
+@@ -761,16 +761,22 @@ static int scansysfs(struct devlisthead *devlisthead, const char *path, int leve
+ 							      "slaves");
+ 				startnode->sysfsattrs.disk =
+ 				    sysfs_is_disk(newpath);
+-			}
+ 
+-			if (!stat(newpath, &sb) && !level) {
+-				if (S_ISDIR(sb.st_mode))
+-					if (scansysfs(devlisthead, newpath, 1, has_holder) < 0)
+-						return -1;
+-			} else if (!lstat(newpath, &sb)) {
+-				if (S_ISDIR(sb.st_mode))
+-					if (scansysfs(devlisthead, newpath, 1, has_holder) < 0)
+-						return -1;
++				/* only dive into directories that are
++				 * themselves devices: everything else (queue,
++				 * device, holders, slaves, ...) would create
++				 * bogus duplicate devnodes with the same
++				 * major/minor that steal the /dev paths of the
++				 * real device. */
++				if (!stat(newpath, &sb) && !level) {
++					if (S_ISDIR(sb.st_mode))
++						if (scansysfs(devlisthead, newpath, 1, has_holder) < 0)
++							return -1;
++				} else if (!lstat(newpath, &sb)) {
++					if (S_ISDIR(sb.st_mode))
++						if (scansysfs(devlisthead, newpath, 1, has_holder) < 0)
++							return -1;
++				}
+ 			}
+ 
+ 		}
+-- 
+2.55.0
+

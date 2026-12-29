@@ -1,0 +1,36 @@
+From 2ef1585dceb2239afc4933e529991f8f8e644cdd Mon Sep 17 00:00:00 2001
+From: vieyahn2017 <31752705+vieyahn2017@users.noreply.github.com>
+Date: Wed, 30 Jul 2025 15:39:11 +0800
+Subject: [PATCH 01/11] Create package.yml
+
+---
+ .github/workflows/package.yml | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+ create mode 100644 .github/workflows/package.yml
+
+diff --git a/.github/workflows/package.yml b/.github/workflows/package.yml
+new file mode 100644
+index 000000000000..059f892e48bb
+--- /dev/null
++++ b/.github/workflows/package.yml
+@@ -0,0 +1,17 @@
++name: package
++
++on:
++  push:
++    branches: [ "master" ]
++  pull_request:
++    branches: [ "master" ]
++
++jobs:
++  build:
++
++    runs-on: ubuntu-latest
++
++    steps:
++    - uses: actions/checkout@v4
++    - name: tar
++      run: tar -cvf ocfs2-tools.tar.gz *
+-- 
+2.55.0
+

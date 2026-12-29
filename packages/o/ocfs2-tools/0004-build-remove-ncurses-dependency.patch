@@ -1,0 +1,97 @@
+From fb9b34090b2f3480aeddd3e33c0abe078aff7dae Mon Sep 17 00:00:00 2001
+From: Anthony Iliopoulos <ailiop@suse.com>
+Date: Sat, 20 May 2023 18:14:57 +0000
+Subject: [PATCH 04/11] build: remove ncurses dependency
+
+The library was never used for anything, clean up.
+
+Signed-off-by: Anthony Iliopoulos <ailiop@suse.com>
+---
+ Config.make.in           |  1 -
+ configure.in             | 10 ----------
+ debian/control           |  2 +-
+ debugfs.ocfs2/Makefile   |  2 +-
+ vendor/rhel7/Vendor.make |  2 +-
+ 5 files changed, 3 insertions(+), 14 deletions(-)
+
+diff --git a/Config.make.in b/Config.make.in
+index 583a24377a9e..190487c5b228 100644
+--- a/Config.make.in
++++ b/Config.make.in
+@@ -58,7 +58,6 @@ COM_ERR_LIBS = @COM_ERR_LIBS@
+ UUID_LIBS = @UUID_LIBS@
+ AIO_LIBS = @AIO_LIBS@
+ READLINE_LIBS = @READLINE_LIBS@
+-NCURSES_LIBS = @NCURSES_LIBS@
+ 
+ GLIB_CFLAGS = @GLIB_CFLAGS@
+ GLIB_LIBS = @GLIB_LIBS@
+diff --git a/configure.in b/configure.in
+index 6021dbaeb35c..de18666417e9 100644
+--- a/configure.in
++++ b/configure.in
+@@ -123,15 +123,6 @@ AC_CHECK_HEADER(libaio.h, :,
+   AC_MSG_ERROR([Unable to find /usr/include/libaio.h]))
+ AC_SUBST(AIO_LIBS)
+ 
+-NCURSES_LIBS=
+-AC_CHECK_LIB(ncurses, tgetstr, NCURSES_LIBS=-lncurses)
+-if test "x$NCURSES_LIBS" = "x"; then
+-  AC_MSG_ERROR([Unable to find ncurses library])
+-fi
+-AC_SUBST(NCURSES_LIBS)
+-
+-saved_LDFLAGS="$LDFLAGS"
+-LDFLAGS="$LDFLAGS -lncurses"
+ READLINE_LIBS=
+ AC_CHECK_LIB(readline, readline, READLINE_LIBS=-lreadline)
+ if test "x$READLINE_LIBS" = "x"; then
+@@ -209,7 +200,6 @@ AC_SUBST(OCFS2_DYNAMIC_CTL)
+ BUILD_DEBUGOCFS2=
+ 
+ ocfs_tools_save_LIBS="$LIBS"
+-LIBS="$LIBS -lncurses"
+ AC_CHECK_LIB(readline, readline,
+   [AC_CHECK_HEADER(readline/readline.h,
+     BUILD_DEBUGOCFS2=yes,
+diff --git a/debian/control b/debian/control
+index 423bf1fb0e6d..4efa71d559e5 100644
+--- a/debian/control
++++ b/debian/control
+@@ -3,7 +3,7 @@ Section: admin
+ Priority: optional
+ Maintainer: David Martínez Moreno <ender@debian.org>
+ Standards-Version: 3.7.2.0
+-Build-Depends: debhelper (>= 5), po-debconf, python-support (>= 0.4), quilt, pkg-config, comerr-dev, uuid-dev, libncurses5-dev, libreadline5-dev, libglib2.0-dev (>= 2.2.3), libblkid-dev (>= 1.36), libdevmapper-dev, libselinux1-dev, libsepol1-dev, python-dev, python-gtk2
++Build-Depends: debhelper (>= 5), po-debconf, python-support (>= 0.4), quilt, pkg-config, comerr-dev, uuid-dev, libreadline5-dev, libglib2.0-dev (>= 2.2.3), libblkid-dev (>= 1.36), libdevmapper-dev, libselinux1-dev, libsepol1-dev, python-dev, python-gtk2
+ 
+ Package: ocfs2-tools
+ Architecture: any
+diff --git a/debugfs.ocfs2/Makefile b/debugfs.ocfs2/Makefile
+index 3db7b60c6a72..f2483eaa670b 100644
+--- a/debugfs.ocfs2/Makefile
++++ b/debugfs.ocfs2/Makefile
+@@ -50,6 +50,6 @@ dist-subdircreate:
+ 	$(TOPDIR)/mkinstalldirs $(DIST_DIR)/include
+ 
+ debugfs.ocfs2: $(OBJS)
+-	$(LINK) $(GLIB_LIBS) $(LIBOCFS2_LIBS) $(LIBO2CB_LIBS) $(COM_ERR_LIBS) $(READLINE_LIBS) $(NCURSES_LIBS) $(AIO_LIBS)
++	$(LINK) $(GLIB_LIBS) $(LIBOCFS2_LIBS) $(LIBO2CB_LIBS) $(COM_ERR_LIBS) $(READLINE_LIBS) $(AIO_LIBS)
+ 
+ include $(TOPDIR)/Postamble.make
+diff --git a/vendor/rhel7/Vendor.make b/vendor/rhel7/Vendor.make
+index 271f25293b76..d65ce7af12b3 100644
+--- a/vendor/rhel7/Vendor.make
++++ b/vendor/rhel7/Vendor.make
+@@ -6,7 +6,7 @@ TOOLSARCH = $(shell $(TOPDIR)/vendor/rhel7/rpmarch.guess tools $(TOPDIR))
+ VENDOR_EXTENSION = el7
+ SYSTEMD_ENABLED = 1
+ INSTALL_DEP_PKG = "kmod"
+-BUILD_DEP_PKG = "libuuid-devel\,\ ncurses-devel\,\ readline-devel"
++BUILD_DEP_PKG = "libuuid-devel\,\ readline-devel"
+ 
+ include $(TOPDIR)/vendor/common/Vendor.make
+ 
+-- 
+2.55.0
+

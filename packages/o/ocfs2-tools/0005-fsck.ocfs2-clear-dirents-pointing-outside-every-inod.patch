@@ -1,0 +1,263 @@
+From 14125087f5ee8f9dd2137c33b75f023d97f8e548 Mon Sep 17 00:00:00 2001
+From: Jay Vasa <jay_vasa@yahoo.com>
+Date: Wed, 28 Oct 2026 08:19:44 -0700
+Subject: [PATCH 05/11] fsck.ocfs2: clear dirents pointing outside every inode
+ allocator
+
+If an inode group is lost (for example it falls out of its chain and
+its clusters are later reused for file data), directory entries can
+point at block numbers that no inode allocator covers any more.
+
+ocfs2_test_inode_allocated() returns OCFS2_ET_INVALID_BIT for these and
+the old o2fsck_test_inode_allocated() conservatively reported them as
+allocated.
+Pass 2 therefore never offers to clear the entry, the dirent survives,
+and the same errors ("Bit does not exist in bitmap range", "Bad magic
+number in inode") come back on every run.  The kernel then fails
+lookups through these names with -EROFS / "Invalid dinode".
+
+Rename o2fsck_test_inode_allocated() to o2fsck_get_inode_state() and
+make it return a tri-state enum o2fsck_inode_state: ALLOCATED (which
+includes every error fallback), FREE and LOST.  It calls
+ocfs2_test_inode_allocated() once.  Only for OCFS2_ET_INVALID_BIT does
+it read the target with ocfs2_read_inode(); if that fails with
+OCFS2_ET_BAD_INODE_MAGIC the block holds no inode and the state is
+LOST.  Any other error (allocation, I/O, ECC) is logged with com_err()
+and keeps the existing conservative ALLOCATED answer.  So does a block
+that still holds an inode; its message now says that the block holds an
+inode which no allocator covers.
+
+fix_dirent_inode() switches on the state.  LOST gets the new
+DIRENT_INODE_LOST prompt, documented in fsck.ocfs2.checks.8.in with a
+single call site; FREE keeps DIRENT_INODE_FREE.  An out-of-range entry
+now returns right after the range prompt, so answering no (or running
+with -n) no longer falls through to the allocator test.  The other two
+callers, in pass2 and pass3, only act on FREE, so a LOST inode is still
+treated as allocated there.
+
+Seen on a 14TB volume where one inode group (72 inodes) had been
+overwritten by JPEG data; stock fsck could not converge, the patched
+fsck cleared the dangling entries and a following stock run was clean.
+
+Reproducer on a scratch image: mkfs.ocfs2 -b 4096 -C 4096 -N 2 -M local
+--fs-features=noinline-data, point the root's lost+found dirent at an
+unused data block (e.g. 200000 on a 1G image).  Stock fsck reports the
+INVALID_BIT warning and DIR_NOT_CONNECTED on every run; patched fsck
+reports DIRENT_INODE_LOST, clears the entry, recreates lost+found and
+a second run is clean.  A block that still holds an inode keeps its
+entry, and a dirent pointing at an in-range unallocated inode still gets
+DIRENT_INODE_FREE.
+
+Signed-off-by: Jay Vasa <jay_vasa@yahoo.com>
+---
+ fsck.ocfs2/fsck.ocfs2.checks.8.in |  11 +++
+ fsck.ocfs2/include/pass2.h        |   9 ++-
+ fsck.ocfs2/pass2.c                | 107 ++++++++++++++++++++++++------
+ fsck.ocfs2/pass3.c                |   3 +-
+ 4 files changed, 107 insertions(+), 23 deletions(-)
+
+diff --git a/fsck.ocfs2/fsck.ocfs2.checks.8.in b/fsck.ocfs2/fsck.ocfs2.checks.8.in
+index 363bb2a3990f..631f644b34bc 100644
+--- a/fsck.ocfs2/fsck.ocfs2.checks.8.in
++++ b/fsck.ocfs2/fsck.ocfs2.checks.8.in
+@@ -847,6 +847,17 @@ use.
+ 
+ Answering yes clears this directory entry.
+ 
++.SS "DIRENT_INODE_LOST"
++Each directory entry contains an inode field which the entry's name corresponds
++to.  An entry was found which referenced an inode number that is not covered
++by any inode allocator group, and the block at that number does not contain
++an inode.  This happens when an inode group has been lost, for example after
++its group descriptor fell out of the allocator chain and its clusters were
++reused for file data.  Entries whose block still holds an inode are left
++alone.
++
++Answering yes clears this directory entry.
++
+ .SS "DIRENT_TYPE"
+ Each directory entry contains a field which describes the type of file
+ that the entry refers to.  An entry was found whose type doesn't match the
+diff --git a/fsck.ocfs2/include/pass2.h b/fsck.ocfs2/include/pass2.h
+index 9fa60419ac0b..dc3e662a8a7a 100644
+--- a/fsck.ocfs2/include/pass2.h
++++ b/fsck.ocfs2/include/pass2.h
+@@ -27,7 +27,14 @@
+ #include "fsck.h"
+ 
+ errcode_t o2fsck_pass2(o2fsck_state *ost);
+-int o2fsck_test_inode_allocated(o2fsck_state *ost, uint64_t blkno);
++enum o2fsck_inode_state {
++	O2FSCK_INODE_ALLOCATED,	/* includes the error fallbacks */
++	O2FSCK_INODE_FREE,
++	O2FSCK_INODE_LOST,	/* outside every allocator, block has no inode */
++};
++
++enum o2fsck_inode_state o2fsck_get_inode_state(o2fsck_state *ost,
++					       uint64_t blkno);
+ 
+ #endif /* __O2FSCK_PASS2_H__ */
+ 
+diff --git a/fsck.ocfs2/pass2.c b/fsck.ocfs2/pass2.c
+index 4a079e36aa91..4d291a8b3425 100644
+--- a/fsck.ocfs2/pass2.c
++++ b/fsck.ocfs2/pass2.c
+@@ -48,19 +48,65 @@
+ 
+ static const char *whoami = "pass2";
+ 
+-int o2fsck_test_inode_allocated(o2fsck_state *ost, uint64_t blkno)
++/*
++ * A dirent's inode number can fall outside every inode allocator group,
++ * for instance when a whole inode group was lost and its clusters were
++ * later reused for file data.  ocfs2_test_inode_allocated() then returns
++ * OCFS2_ET_INVALID_BIT.  Only in that case, read the block: if it does
++ * not carry an inode signature there is no inode left to protect, so the
++ * inode is reported as O2FSCK_INODE_LOST.  Any other error, or a block
++ * that still holds an inode, is logged and keeps the conservative answer
++ * O2FSCK_INODE_ALLOCATED.
++ *
++ * Callers that only care whether an inode is in use treat anything other
++ * than O2FSCK_INODE_FREE as allocated.
++ */
++enum o2fsck_inode_state o2fsck_get_inode_state(o2fsck_state *ost,
++					       uint64_t blkno)
+ {
++	ocfs2_filesys *fs = ost->ost_fs;
+ 	errcode_t ret;
+ 	int was_set;
++	char *buf = NULL;
++
++	ret = ocfs2_test_inode_allocated(fs, blkno, &was_set);
++	if (!ret)
++		return was_set ? O2FSCK_INODE_ALLOCATED : O2FSCK_INODE_FREE;
+ 
+-	ret = ocfs2_test_inode_allocated(ost->ost_fs, blkno, &was_set);
+ 	/* XXX this should stop fsck from marking the fs clean */
+-	if (ret) {
++	if (ret != OCFS2_ET_INVALID_BIT) {
+ 		com_err(whoami, ret, "while testing if inode %"PRIu64" is "
+ 			"allocated.  Continuing as though it is.", blkno);
+-		was_set = 1;
++		return O2FSCK_INODE_ALLOCATED;
++	}
++
++	ret = ocfs2_malloc_block(fs->fs_io, &buf);
++	if (ret) {
++		com_err(whoami, ret, "while allocating a buffer to test "
++			"inode %"PRIu64".  Continuing as though it is "
++			"allocated.", blkno);
++		return O2FSCK_INODE_ALLOCATED;
++	}
++
++	ret = ocfs2_read_inode(fs, blkno, buf);
++	ocfs2_free(&buf);
++
++	if (ret == OCFS2_ET_BAD_INODE_MAGIC)
++		return O2FSCK_INODE_LOST;
++
++	if (ret) {
++		com_err(whoami, ret, "while reading block %"PRIu64" to test "
++			"for a lost inode.  Continuing as though it is "
++			"allocated.", blkno);
++	} else {
++		/* The block holds a valid inode that no allocator covers */
++		com_err(whoami, OCFS2_ET_INVALID_BIT, "while testing if "
++			"inode %"PRIu64" is allocated.  Its block holds an "
++			"inode but no inode allocator covers it.  Continuing "
++			"as though it is allocated.", blkno);
+ 	}
+-	return was_set;
++
++	return O2FSCK_INODE_ALLOCATED;
+ }
+ 
+ struct dirblock_data {
+@@ -392,27 +438,45 @@ static void fix_dirent_inode(o2fsck_state *ost, o2fsck_dirblock_entry *dbe,
+ 			     struct ocfs2_dir_entry *dirent, int offset,
+ 			     unsigned int *flags)
+ {
+-	if (ocfs2_block_out_of_range(ost->ost_fs, dirent->inode) &&
+-	    prompt(ost, PY, PR_DIRENT_INODE_RANGE,
+-		   "Directory entry '%.*s' refers to inode "
+-		   "number %"PRIu64" which is out of range, clear the entry?",
+-		   dirent->name_len, dirent->name, (uint64_t)dirent->inode)) {
++	int fix = 0;
++
++	if (ocfs2_block_out_of_range(ost->ost_fs, dirent->inode)) {
++		/* Nothing more to test for a block that isn't on the device */
++		if (prompt(ost, PY, PR_DIRENT_INODE_RANGE,
++			   "Directory entry '%.*s' refers to inode "
++			   "number %"PRIu64" which is out of range, clear "
++			   "the entry?", dirent->name_len, dirent->name,
++			   (uint64_t)dirent->inode)) {
++			dirent->inode = 0;
++			*flags |= OCFS2_DIRENT_CHANGED;
++		}
++		return;
++	}
+ 
+-		dirent->inode = 0;
+-		*flags |= OCFS2_DIRENT_CHANGED;
+-		goto out;
++	switch (o2fsck_get_inode_state(ost, dirent->inode)) {
++	case O2FSCK_INODE_ALLOCATED:
++		return;
++	case O2FSCK_INODE_LOST:
++		fix = prompt(ost, PY, PR_DIRENT_INODE_LOST,
++			     "Directory entry '%.*s' refers to inode number "
++			     "%"PRIu64" which is outside every inode allocator "
++			     "and whose block holds no inode, clear the "
++			     "entry?", dirent->name_len, dirent->name,
++			     (uint64_t)dirent->inode);
++		break;
++	case O2FSCK_INODE_FREE:
++		fix = prompt(ost, PY, PR_DIRENT_INODE_FREE,
++			     "Directory entry '%.*s' refers to inode number "
++			     "%"PRIu64" which isn't allocated, clear the "
++			     "entry?", dirent->name_len, dirent->name,
++			     (uint64_t)dirent->inode);
++		break;
+ 	}
+ 
+-	if (!o2fsck_test_inode_allocated(ost, dirent->inode) &&
+-	    prompt(ost, PY, PR_DIRENT_INODE_FREE,
+-		   "Directory entry '%.*s' refers to inode number "
+-		   "%"PRIu64" which isn't allocated, clear the entry?", 
+-		   dirent->name_len, dirent->name, (uint64_t)dirent->inode)) {
++	if (fix) {
+ 		dirent->inode = 0;
+ 		*flags |= OCFS2_DIRENT_CHANGED;
+ 	}
+-out:
+-	return;
+ }
+ 
+ #define type_entry(type) [type] = #type
+@@ -718,7 +782,8 @@ static unsigned pass2_dir_block_iterate(o2fsck_dirblock_entry *dbe,
+ 	struct ocfs2_dinode *di = (struct ocfs2_dinode *)dd->inoblock_buf; 
+ 	errcode_t ret = 0;
+ 
+-	if (!o2fsck_test_inode_allocated(dd->ost, dbe->e_ino)) {
++	if (o2fsck_get_inode_state(dd->ost, dbe->e_ino) ==
++	    O2FSCK_INODE_FREE) {
+ 		printf("Directory block %"PRIu64" belongs to directory inode "
+ 		       "%"PRIu64" which isn't allocated.  Ignoring this "
+ 		       "block.", dbe->e_blkno, dbe->e_ino);
+diff --git a/fsck.ocfs2/pass3.c b/fsck.ocfs2/pass3.c
+index 43b5650fb8b6..f8f6f7a4d839 100644
+--- a/fsck.ocfs2/pass3.c
++++ b/fsck.ocfs2/pass3.c
+@@ -51,7 +51,8 @@ static void check_root(o2fsck_state *ost)
+ 	uint64_t blkno, old_root;
+ 	int was_set;
+ 
+-	if (o2fsck_test_inode_allocated(ost, ost->ost_fs->fs_root_blkno)) {
++	if (o2fsck_get_inode_state(ost, ost->ost_fs->fs_root_blkno) !=
++	    O2FSCK_INODE_FREE) {
+ 		ocfs2_bitmap_test(ost->ost_dir_inodes, 
+ 				ost->ost_fs->fs_root_blkno, &was_set);
+ 		if (!was_set)
+-- 
+2.55.0
+

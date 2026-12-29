@@ -1,0 +1,65 @@
+From 998806abe95d06e44d3453a0910aa760486df2a9 Mon Sep 17 00:00:00 2001
+From: Hawkynt <github@synthelicz.de>
+Date: Wed, 2 Dec 2026 07:12:12 +0100
+Subject: [PATCH 10/11] o2image, o2info, o2monitor: build with
+ -Werror=format-security
+
+With -Werror=format-security in the distribution CFLAGS these
+directories fail with
+
+  cc1: error: '-Wformat-security' ignored without '-Wformat'
+
+because their WARNINGS contain -Wno-format, which cancels the -Wformat
+that -Wformat-security depends on.  Drop -Wno-format so they build with
+the same warning set as the rest of the tree; the previous patch fixed
+the mismatches it was hiding.
+
+Signed-off-by: Hawkynt <github@synthelicz.de>
+---
+ o2image/Makefile   | 2 +-
+ o2info/Makefile    | 2 +-
+ o2monitor/Makefile | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/o2image/Makefile b/o2image/Makefile
+index 3bc1b58203a9..b3809f6f4003 100644
+--- a/o2image/Makefile
++++ b/o2image/Makefile
+@@ -2,7 +2,7 @@ TOPDIR = ..
+ 
+ include $(TOPDIR)/Preamble.make
+ 
+-WARNINGS = -Wall -Wstrict-prototypes -Wno-format -Wmissing-prototypes \
++WARNINGS = -Wall -Wstrict-prototypes -Wmissing-prototypes \
+            -Wmissing-declarations
+ 
+ CFLAGS += $(WARNINGS)
+diff --git a/o2info/Makefile b/o2info/Makefile
+index 2ab37511b62e..a36cfe95c11a 100644
+--- a/o2info/Makefile
++++ b/o2info/Makefile
+@@ -2,7 +2,7 @@ TOPDIR = ..
+ 
+ include $(TOPDIR)/Preamble.make
+ 
+-WARNINGS = -Wall -Wstrict-prototypes -Wno-format -Wmissing-prototypes \
++WARNINGS = -Wall -Wstrict-prototypes -Wmissing-prototypes \
+            -Wmissing-declarations
+ 
+ CFLAGS += $(WARNINGS)
+diff --git a/o2monitor/Makefile b/o2monitor/Makefile
+index add6766d1e1d..5eec6e0b8786 100644
+--- a/o2monitor/Makefile
++++ b/o2monitor/Makefile
+@@ -4,7 +4,7 @@ include $(TOPDIR)/Preamble.make
+ 
+ SBIN_EXTRA = o2hbmonitor
+ 
+-WARNINGS = -Wall -Wstrict-prototypes -Wno-format -Wmissing-prototypes \
++WARNINGS = -Wall -Wstrict-prototypes -Wmissing-prototypes \
+            -Wmissing-declarations
+ 
+ CFLAGS += $(WARNINGS)
+-- 
+2.55.0
+
