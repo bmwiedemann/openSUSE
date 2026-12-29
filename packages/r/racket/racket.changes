@@ -1,4 +1,48 @@
 -------------------------------------------------------------------
+Mon Dec 28 21:12:07 UTC 2026 - Martin Schreiner <martin.schreiner@suse.com>
+
+- Update to 9.4.
+  * DrRacket has an option to run programs in a separate process,
+    isolating DrRacket from potential crashes and hangs in programs
+    that use unsafe features.
+  * DrRacket better supports dark-mode themes when the OS-level theme
+    is light-mode.
+  * The HtDP teaching languages provide `check-random-within` for
+    random testing using inexact numbers.
+  * Racket supports the `PLT_YES_MAKE` environment variable for
+    enabling automatic update of compiled files, as an alternative to
+    calling `racket` with the `-y`/`--make` option. The variable is
+    ignored if flags are provided to set the executable name or load
+    embedded code, so it does not affect launchers and executables
+    created by `raco exe`.
+  * The `raco setup` and `raco pkg` commands support quiet mode,
+    enabled by the `-q`/`--quiet` flag or the `PLT_SETUP_QUIET`
+    environment variable.
+  * The `racket/flonum` library has a `flhypot` operation, and it is
+    used to improve `magnitude` and `matrix-2norm`. The `lcm`
+    function consistently produces exact `0` when given an exact `0`
+    argument. The `log1p` functions are more consistently accurate.
+  * The `make-struct-metatype` procedure allows fields to be added to
+    struct types, similar to struct-type properties but more efficient
+    and restricted to a single-inheritance hierarchy.
+  * Scribble supports a Typst backend, and `raco setup` has a
+    `--doc-typst-pdf` option for building PDFs via Typst.
+  * Scribble's `cond-part` form and `traverse-part` structure allow
+    the computation of parts in the "traverse" pass.
+  * Scribble renders emphasis, subscripts, and superscripts using
+    semantic HTML.
+  * The `link-render-style` struct supports two new modes: `'short`
+    and `'number-and-title`.
+  * Scribble's bibliography rendering is improved, supports styling
+    via LaTeX and CSS better, and allows pagebreaks in long
+    bibliography entries. BibTeX parsing support is improved.
+  * Redex supports Rhombus's `pict` library, and its typesetting of
+    judgments can be adjusted with `premise-spacing` and
+    `judgment-form-no-bar-when-no-premises`.
+  * The `racket/draw/unsafe/pango-lib` library provides references to
+    the Pango and PangoCairo libraries for use with the FFI.
+
+-------------------------------------------------------------------
 Wed Nov 25 19:18:24 UTC 2026 - Martin Schreiner <martin.schreiner@suse.com>
 
 - Update to 9.3.
