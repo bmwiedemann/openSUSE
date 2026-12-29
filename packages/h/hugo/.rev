@@ -2425,4 +2425,24 @@
     ee4f6ed @jmooring (forwarded request 1408488 from darix)</comment>
     <requestid>1408700</requestid>
   </revision>
+  <revision rev="129" vrev="1">
+    <srcmd5>60ea34631cb399124846570c14d7c66d</srcmd5>
+    <version>0.173.2</version>
+    <time>1798552404</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 0.173.2:
+  * releaser: Bump versions for release of 0.173.2
+  * search: Don't match quoted phrases across fields
+  * search: Ignore soft hyphens and zero-width joiners
+  * search: Fix non-deterministic index output with multiple custom fields
+  * js, css: Confine ESBuild's input source map reads to the allowed read paths
+  * commands: Clarify printPathWarnings flag description
+  * search: Fix unaccented queries, phrase positions and variation selectors
+  * search: Fix single character CJK queries
+  * search: Index non-decimal numbers
+  * search: Keep native letters distinct and improve stemming of accented words
+  * Squashed 'docs/' changes from b732eba6c..a1dfa6c6b
+  * config: Block themes from setting enableInlineShortcodes and deprecate it (forwarded request 1408938 from darix)</comment>
+    <requestid>1409100</requestid>
+  </revision>
 </revisionlist>

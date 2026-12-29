@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Sun Dec 27 15:26:34 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.173.2:
+  * releaser: Bump versions for release of 0.173.2
+  * search: Don't match quoted phrases across fields
+  * search: Ignore soft hyphens and zero-width joiners
+  * search: Fix non-deterministic index output with multiple custom fields
+  * js, css: Confine ESBuild's input source map reads to the allowed read paths
+  * commands: Clarify printPathWarnings flag description
+  * search: Fix unaccented queries, phrase positions and variation selectors
+  * search: Fix single character CJK queries
+  * search: Index non-decimal numbers
+  * search: Keep native letters distinct and improve stemming of accented words
+  * Squashed 'docs/' changes from b732eba6c..a1dfa6c6b
+  * config: Block themes from setting enableInlineShortcodes and deprecate it
+
+-------------------------------------------------------------------
 Thu Dec 24 18:33:08 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
 
 - Update to version 0.173.1:
