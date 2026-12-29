@@ -217,6 +217,11 @@ keeps the weights each font covers (cleared by db_mut, as its matches are), so a
 once. The order is the same. Send it upstream (github.com/pop-os/cosmic-text) and drop it once
 a release has it.
 
+gpui (text_system/line_layout.rs, elements/text.rs): a line that goes past its width by less than
+a hundredth of a point fits. A text's measured width goes to whole device pixels and back, which
+can end a rounding error short of the text (30 points at a scale of 1.2 as 29.999998): its last
+letter wrapped ("TODA" over "Y"), or the text was cut short with "…".
+
 gpui (app.rs, elements/text.rs, scene.rs, window.rs, text_system) and gpui_platform_apple (metal_renderer.rs,
 text_system.rs), for tests only (test-support):
 - App::hold_test_draws and App::draw_test_windows: a test's windows are drawn when it asks,
@@ -2213,9 +2218,27 @@ index 7d67693d128285165dba673c886d3674cf29dcd1..78f8c5892731466f4a0ffd143d531bc2
 +    }
  }
 diff --git a/third_party/gpui/gpui/src/elements/text.rs b/third_party/gpui/gpui/src/elements/text.rs
-index 096e3040f22bd90ab5d5af3e1c762bbfa3e0984f..f9061a1ce501db42784f4290fe073530527796b5 100644
+index 096e3040f22bd90ab5d5af3e1c762bbfa3e0984f..0ae5f901ba6f5982ced5ed679ae849b9601dafaf 100644
 --- a/third_party/gpui/gpui/src/elements/text.rs
 +++ b/third_party/gpui/gpui/src/elements/text.rs
+@@ -2,7 +2,7 @@ use crate::{
+     ActiveTooltip, AnyView, App, Bounds, DispatchPhase, Element, ElementId, GlobalElementId,
+     HighlightStyle, Hitbox, HitboxBehavior, InspectorElementId, IntoElement, LayoutId,
+     MouseDownEvent, MouseMoveEvent, MouseUpEvent, Pixels, Point, SharedString, Size, TextOverflow,
+-    TextRun, TextStyle, TooltipId, TruncateFrom, WhiteSpace, Window, WrappedLine,
++    TextRun, TextStyle, TooltipId, TruncateFrom, WIDTH_SLACK, WhiteSpace, Window, WrappedLine,
+     WrappedLineLayout, register_tooltip_mouse_handlers, set_tooltip_on_window,
+ };
+ use anyhow::Context as _;
+@@ -728,7 +728,7 @@ impl TextMeasure {
+                 .log_err()
+                 && unclipped
+                     .iter()
+-                    .all(|line| line.size(line_height).width <= truncate_width)
++                    .all(|line| line.size(line_height).width <= truncate_width + WIDTH_SLACK)
+             {
+                 // The truncation decision below sums per-character advances,
+                 // which overestimates the shaped width (no kerning), truncating
 @@ -865,6 +865,8 @@ impl TextLayout {
      }
  
@@ -2661,18 +2684,32 @@ index b9f2d823e78be238364d7b3809af8992a0d5fedd..2b576f8e1e391a270eb96a3b246078bc
          self.tiles.tiles().len()
      }
 diff --git a/third_party/gpui/gpui/src/text_system/line_layout.rs b/third_party/gpui/gpui/src/text_system/line_layout.rs
-index 5f586d1a9dde7a48af504c511aed124368e96a0c..9bab60b08e80287c81f8a40652ce41a460bf863a 100644
+index 5f586d1a9dde7a48af504c511aed124368e96a0c..1635531fd168ec09fb8ab6a7baa9e98318558904 100644
 --- a/third_party/gpui/gpui/src/text_system/line_layout.rs
 +++ b/third_party/gpui/gpui/src/text_system/line_layout.rs
-@@ -17,7 +17,7 @@ use std::{
+@@ -16,8 +16,12 @@ use std::{
+ 
  use super::LineWrapper;
  
++/// How far a line may go past its width and still fit. A width measured for the line comes back
++/// from device pixels a rounding error short of it (30 points at 1.2 as 29.999998).
++pub(crate) const WIDTH_SLACK: Pixels = px(0.01);
++
  /// A laid out and styled line of text
 -#[derive(Default, Debug)]
 +#[derive(Clone, Default, Debug)]
  pub struct LineLayout {
      /// The font size for this line
      pub font_size: Pixels,
+@@ -448,7 +452,7 @@ impl LineLayout {
+             let next_x = glyphs.peek().map_or(self.width, |(_, _, x)| *x);
+             let width = next_x - last_boundary_x;
+ 
+-            if width > wrap_width && boundary > last_boundary {
++            if width > wrap_width + WIDTH_SLACK && boundary > last_boundary {
+                 // When used line_clamp, we should limit the number of lines.
+                 if let Some(max_lines) = max_lines
+                     && boundaries.len() >= max_lines.saturating_sub(1)
 diff --git a/third_party/gpui/gpui/src/view.rs b/third_party/gpui/gpui/src/view.rs
 index 8173b28fdd4f641830333013764d2547be1651f1..36e21f7c40dce20507455b8c16801923023720f4 100644
 --- a/third_party/gpui/gpui/src/view.rs

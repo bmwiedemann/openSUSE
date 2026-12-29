@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Tue Dec 29 05:54:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.90 (nimbra-core 0.1.138): undo and
+  redo in every text field, quick actions from a
+  conversation's menu, manage subscriptions,
+  scam warnings for new senders, ask about mail
+  in a panel beside it.
+  * Mail and drafts as cards in an assistant's
+    conversation, Ctrl+Insert/Shift+Insert editing,
+    edit a draft in its place, softer Rosé Pine.
+  * Fixes: Gmail conversations over 10 MB and
+    busy accounts catch up, Gmail thread grouping,
+    kept mail scam-checked in full, signature
+    pictures in replies, sending waits no draft save.
+  * Regenerate vendor.tar.zst for nimbra-core
+    0.1.138, keeping the freetype2 unbundle;
+    update gpui.patch (text width slack); drop
+    nimbra-tests-flush-deadline.patch (upstream
+    PR #1519).
+  * Many more fixes and improvements; see upstream's
+    release notes for the full list.
+
+-------------------------------------------------------------------
 Mon Dec 28 05:51:16 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.89 (0.1.84, 0.1.85, 0.1.86, 0.1.87, 0.1.88;

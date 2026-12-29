@@ -17,7 +17,7 @@
 
 
 Name:           nimbra
-Version:        0.1.89
+Version:        0.1.90
 Release:        0
 Summary:        A calm, fast native email client
 # Legal-Review-Notice: Nimbra itself is GPL-3.0-or-later, but the binaries
@@ -58,8 +58,6 @@ Source10:       https://static.crates.io/crates/gpui_renderer_wgpu/gpui_renderer
 Source11:       https://static.crates.io/crates/cosmic-text/cosmic-text-0.19.0.crate
 # PATCH-FIX-OPENSUSE gpui.patch pluskalm@suse.com -- apply Nimbra's GPUI patch to the vendored crates in %%prep
 Patch0:         gpui.patch
-# PATCH-FIX-UPSTREAM nimbra-tests-flush-deadline.patch https://github.com/nimbra-mail/desktop/pull/1519 -- 5s flush_store deadline in the new server_waits test exceeded on slow ARM workers; raise to 60s (test only)
-Patch1:         nimbra-tests-flush-deadline.patch
 BuildRequires:  cargo-packaging
 BuildRequires:  cargo1.100
 BuildRequires:  cmake
@@ -114,7 +112,6 @@ for entry in "gpui 0.3.0 %{SOURCE2}" "gpui_platform_apple 0.3.0 %{SOURCE3}" "gpu
   rm -f "third_party/gpui/$1/.cargo_vcs_info.json"
 done
 %patch -P 0 -p1
-%patch -P 1 -p1
 
 %build
 %limit_build -m 2000

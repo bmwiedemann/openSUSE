@@ -61,4 +61,12 @@
     <comment>Update nimbra to 0.1.89: scam warnings, Gatekeeper, filters and templates; re-vendored for nimbra-core 0.1.135.</comment>
     <requestid>1409031</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>980a5a77c5a608a1056aae8c59aa0edd</srcmd5>
+    <version>0.1.90</version>
+    <time>1798552478</time>
+    <user>anag_factory</user>
+    <comment>Update nimbra to 0.1.90: undo/redo, subscriptions, scam warnings, ask panel; re-vendored for nimbra-core 0.1.138, flush patch dropped (upstream #1519).</comment>
+    <requestid>1409173</requestid>
+  </revision>
 </revisionlist>
