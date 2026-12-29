@@ -19,7 +19,7 @@
 
 #!BuildIgnore: post-build-checks
 
-%define patchversion 7.3.10
+%define patchversion 7.4.0
 %define variant %{nil}
 
 %include %_sourcedir/kernel-spec-macros
@@ -38,23 +38,23 @@
 %endif
 %endif
 %endif
-%global kernel_package kernel%kernel_flavor-srchash-00c0351fcae781d86c1f71ceee6390bce9e05bfe
+%global kernel_package kernel%kernel_flavor-srchash-1afd16c140fd27f59af1ed78e81ddfbe67b17b63
 %endif
 %if 0%{?rhel_version}
 %global kernel_package kernel
 %endif
 
 Name:           kernel-obs-build
-Version:        7.3.10
+Version:        7.4.0
 %if 0%{?is_kotd}
-Release:        <RELEASE>.g00c0351
+Release:        <RELEASE>.g1afd16c
 %else
 Release:        0
 %endif
 Summary:        package kernel and initrd for OBS VM builds
 License:        GPL-2.0-only
 Group:          SLES
-Provides:       kernel-obs-build-srchash-00c0351fcae781d86c1f71ceee6390bce9e05bfe
+Provides:       kernel-obs-build-srchash-1afd16c140fd27f59af1ed78e81ddfbe67b17b63
 BuildRequires:  coreutils
 BuildRequires:  device-mapper
 BuildRequires:  dracut
@@ -63,7 +63,7 @@ BuildRequires:  util-linux
 %if 0%{?suse_version} > 1550 || 0%{?sle_version} > 150200
 BuildRequires:  zstd
 %endif
-ExclusiveArch:  aarch64 armv6hl armv6l armv7hl armv7l ppc64le riscv64 s390x x86_64
+ExclusiveArch:  aarch64 ppc64le riscv64 s390x x86_64
 
 %description
 This package is repackaging already compiled kernels to make them usable

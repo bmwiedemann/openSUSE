@@ -17,9 +17,9 @@
 # needssslcertforbuild
 
 
-%define srcversion 7.3
-%define patchversion 7.3.10
-%define git_commit 00c0351fcae781d86c1f71ceee6390bce9e05bfe
+%define srcversion 7.4
+%define patchversion 7.4.0
+%define git_commit 1afd16c140fd27f59af1ed78e81ddfbe67b17b63
 %define variant %{nil}
 %define compress_modules zstd
 %define compress_vmlinux xz
@@ -40,9 +40,9 @@
 %(chmod +x %_sourcedir/{guards,apply-patches,check-for-config-changes,group-source-files.pl,split-modules,modversions,kabi.pl,arch-symbols,check-module-license,splitflist,mergedep,moddep,modflist,kernel-subpackage-build})
 
 Name:           kernel-default
-Version:        7.3.10
+Version:        7.4.0
 %if 0%{?is_kotd}
-Release:        <RELEASE>.g00c0351
+Release:        <RELEASE>.g1afd16c
 %else
 Release:        0
 %endif
@@ -104,7 +104,7 @@ BuildRequires:  clang
 # Remove some packages that are installed automatically by the build system,
 # but are not needed to build the kernel
 #!BuildIgnore: autoconf automake gettext-runtime libtool cvs gettext-tools udev insserv
-ExclusiveArch:  aarch64 armv6hl armv6l armv7hl armv7l %ix86 ppc64le riscv64 s390x x86_64
+ExclusiveArch:  aarch64 %ix86 ppc64le riscv64 s390x x86_64
 
 %ifarch %ix86 x86_64
 %define image vmlinuz

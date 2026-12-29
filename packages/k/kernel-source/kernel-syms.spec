@@ -16,15 +16,15 @@
 #
 
 
-%define git_commit 00c0351fcae781d86c1f71ceee6390bce9e05bfe
+%define git_commit 1afd16c140fd27f59af1ed78e81ddfbe67b17b63
 %define variant %{nil}
 
 %include %_sourcedir/kernel-spec-macros
 
 Name:           kernel-syms
-Version:        7.3.10
+Version:        7.4.0
 %if 0%{?is_kotd}
-Release:        <RELEASE>.g00c0351
+Release:        <RELEASE>.g1afd16c
 %else
 Release:        0
 %endif
@@ -33,18 +33,15 @@ License:        GPL-2.0-only
 Group:          Development/Sources
 URL:            https://www.kernel.org/
 BuildRequires:  coreutils
-ExclusiveArch:  %ix86 aarch64 armv6hl armv6l armv7hl armv7l ppc64le riscv64 s390x x86_64
+ExclusiveArch:  %ix86 aarch64 ppc64le riscv64 s390x x86_64
 Prefix:         /usr/src
 AutoReqProv:    off
 Source:         README.KSYMS
 %ifarch aarch64
 Requires:       kernel-64kb-devel = %version-%source_rel
 %endif
-%ifarch aarch64 armv6hl armv6l armv7hl armv7l %ix86 ppc64le riscv64 s390x x86_64
+%ifarch aarch64 %ix86 ppc64le riscv64 s390x x86_64
 Requires:       kernel-default-devel = %version-%source_rel
-%endif
-%ifarch armv7hl armv7l
-Requires:       kernel-lpae-devel = %version-%source_rel
 %endif
 %ifarch %ix86
 Requires:       kernel-pae-devel = %version-%source_rel

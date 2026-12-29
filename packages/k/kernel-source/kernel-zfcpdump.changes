@@ -1,4 +1,86 @@
 -------------------------------------------------------------------
+Mon Dec 28 07:47:58 CET 2026 - jslaby@suse.cz
+
+- config: Update arm64 config files for 7.4
+- re-enable arm64 in config.conf (drop -!needs_updating)
+- new config options, set as on x86_64
+  - CONFIG_SCHED_PROXY_EXEC=y
+  - CONFIG_TCP_CONG_ROCCET=m
+  - CONFIG_BT_HCIBTUSB_QCOM=y
+  - CONFIG_NET_9P_VSOCK=y
+  - CONFIG_MHI_BUS_LOOPBACK=m
+  - CONFIG_MHI_BUS_EP_LOOPBACK=m
+  - CONFIG_COREBOOT_CFR=m
+  - CONFIG_MPNIC=m
+  - CONFIG_NBL=m
+  - CONFIG_PCS_XPCS_PLATFORM=m
+  - CONFIG_RTW88_8723BS=m
+  - CONFIG_RUST_SERIAL_DEV_BUS_ABSTRACTIONS=y
+  - CONFIG_I3C_HUB=m
+  - CONFIG_SENSORS_MAX20826=m
+  - CONFIG_SENSORS_MAX20826_REGULATOR=y
+  - CONFIG_SENSORS_TDA38740=m
+  - CONFIG_SENSORS_ASUS_WMI=m
+  - CONFIG_SENSORS_HP_WMI=m
+  - CONFIG_REGULATOR_NEX10000UB=m
+  - CONFIG_VIDEO_IMX576=m
+  - CONFIG_VIDEO_OS02G10=m
+  - CONFIG_VIDEO_OV05C10=m
+  - CONFIG_VIDEO_S5KJN5=m
+  - CONFIG_VIDEO_MAX96724=m
+  - CONFIG_VIDEO_MAX9296A=m
+  - CONFIG_SND_SOC_SN624X_SDCA_SDW=m
+  - CONFIG_SND_SOC_NAU8360=m
+  - CONFIG_NINTENDO_SWITCH2_USB=m
+  - CONFIG_HID_PULSAR=m
+  - CONFIG_LEDS_LTC3208=m
+  - CONFIG_EDAC_DUMMY=m
+  - CONFIG_ACPI_WMI_LEGACY_DEVICE_NAMES=y
+  - CONFIG_DEBUG_INFO_BTF_INLINE=m
+- new config options differing from x86_64
+  - CONFIG_SURFACE3_WMI=n (Surface 3 is x86 hardware)
+  - CONFIG_COMMON_CLK_MMP=y (ARCH_MMP is enabled on arm64)
+- new arm64-only config options
+  - CONFIG_ARM_RMM_RMI=y (Arm CCA host support)
+  - CONFIG_ARM_SCMI_TRANSPORT_PCC=m (SCMI over ACPI PCC, servers)
+  - CONFIG_MICROSOFT_MANA_CDX=m (Azure MANA on the CDX bus)
+  - CONFIG_BCM2712_IOMMU=y (RPi5, ARCH_BCM2835 is enabled)
+  - CONFIG_IRQCHIP_XILINX_SMMU_CSR=y (ARCH_ZYNQMP is enabled)
+  - drivers for enabled platforms/hardware, as modules:
+    CONFIG_XPOWERS_ACX00_PHY, CONFIG_SERIAL_8250_AIROHA,
+    CONFIG_I2C_NT72676, CONFIG_SPI_MA35D1, CONFIG_SPI_RTK_NOR,
+    CONFIG_PINCTRL_HAWI_LPASS_LPI, CONFIG_GPIO_AXIADO_SGPIO,
+    CONFIG_GPIO_BD73800, CONFIG_SENSORS_AXIADO_PWM_FAN,
+    CONFIG_SENSORS_AXIADO_TSADC, CONFIG_MFD_AC200,
+    CONFIG_REGULATOR_MPQ4210, CONFIG_VIDEO_IMX95_CSI_FORMATTER,
+    CONFIG_VIDEO_HM1246, CONFIG_VIDEO_IT6625,
+    CONFIG_DRM_PANEL_ILITEK_ILI7836A, CONFIG_DRM_PANEL_NOVATEK_NT36532,
+    CONFIG_DRM_PANEL_NOVATEK_NT51021, CONFIG_DRM_PANEL_RAYDIUM_RM69220,
+    CONFIG_SND_SOC_AN7581, CONFIG_SND_SOC_AN7581_WM8960,
+    CONFIG_SND_SOC_QCOM_QAIF, CONFIG_SND_SOC_TEGRA_WM8994,
+    CONFIG_AMLOGIC_DMA, CONFIG_EC_ASUS_GLYMUR,
+    CONFIG_EC_LENOVO_YOGA_SLIM7X_GEN11, CONFIG_AXIADO_SARADC,
+    CONFIG_PHY_ASPEED_USB3, CONFIG_PHY_MTK_PCIE_SPHY,
+    CONFIG_PHY_TEGRA_MPHY, CONFIG_NVMEM_MT6323_EFUSE
+  - CONFIG_ARCH_GOOGLE=n (Pixel 10+ phones only)
+  - CONFIG_PINCTRL_AIROHA_EN7528=n (EcoNet EN7528 is MIPS)
+- implicit changes
+  - CONFIG_DRM_EXEC=y, CONFIG_DRM_GPUVM=y (selected by
+    CONFIG_RUST_DRM_GPUVM; kvmsmall keeps =m as Rust is off there)
+  - CONFIG_QCOM_TZMEM_MODE_SHMBRIDGE=y (MODE_GENERIC was removed)
+  - CONFIG_DRM_COREBOOTDRM dropped: it depends on the transitional
+    GOOGLE_FRAMEBUFFER_COREBOOT upstream (same as on x86_64)
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- commit 1afd16c
+
+-------------------------------------------------------------------
+Mon Dec 21 00:52:41 CET 2026 - pfalcato@suse.de
+
+- update to 7.4 final
+- refresh configs
+- commit 8eabb2d
+
+-------------------------------------------------------------------
 Sat Dec 19 19:24:56 CET 2026 - jslaby@suse.cz
 
 - Update
@@ -3038,6 +3120,18 @@ Sat Dec 19 18:58:55 CET 2026 - jslaby@suse.cz
 - Rename to
   patches.kernel.org/7.3.10-0486-Bluetooth-btrtl-Propagate-errors-if-btrtl_ven.patch.
 - commit d0de397
+
+-------------------------------------------------------------------
+Thu Dec 17 08:49:52 CET 2026 - jslaby@suse.cz
+
+- Refresh
+  patches.suse/powerpc-Restore-all-registers-after-a-traced-syscall-again.patch.
+- Refresh
+  patches.suse/powerpc-syscall-Remove-TIF_SYSCALL_RET.patch.
+- Refresh
+  patches.suse/powerpc-syscall-Return-the-preset-value-of-skipped-syscalls.patch.
+  Update to upstream version and move to sorted section.
+- commit 29c8b5a
 
 -------------------------------------------------------------------
 Tue Dec 15 07:38:01 CET 2026 - jslaby@suse.cz
@@ -8771,6 +8865,13 @@ Mon Dec 14 06:44:56 CET 2026 - jslaby@suse.cz
 - commit 9955812
 
 -------------------------------------------------------------------
+Sun Dec 13 23:46:40 CET 2026 - pfalcato@suse.de
+
+- update to 7.4-rc7
+- refresh configs
+- commit e92d054
+
+-------------------------------------------------------------------
 Fri Dec 11 15:43:27 CET 2026 - tiwai@suse.de
 
 - Bluetooth: btrtl: Propagate errors if btrtl_vendor_read_reg16()
@@ -9720,6 +9821,18 @@ Fri Dec 11 08:18:08 CET 2026 - jslaby@suse.cz
 - Rename to
   patches.kernel.org/7.3.9-061-ocfs2-unregister-the-JBD2-shrinker-before-journ.patch.
 - commit 6e0d0d1
+
+-------------------------------------------------------------------
+Thu Dec 10 08:44:45 CET 2026 - msuchanek@suse.de
+
+- Refresh patches.suse/powerpc-syscall-Remove-TIF_SYSCALL_RET.patch.
+- commit fb8b4ac
+
+-------------------------------------------------------------------
+Thu Dec 10 08:36:26 CET 2026 - msuchanek@suse.de
+
+- Refresh patches.suse/powerpc-syscall-Return-the-preset-value-of-skipped-syscalls.patch.
+- commit 701fe82
 
 -------------------------------------------------------------------
 Mon Dec  7 21:12:08 CET 2026 - jslaby@suse.cz
@@ -13240,6 +13353,19 @@ Mon Dec  7 08:46:13 CET 2026 - jslaby@suse.cz
 - commit ade38c3
 
 -------------------------------------------------------------------
+Mon Dec  7 00:15:24 CET 2026 - pfalcato@suse.de
+
+- update to 7.4-rc6
+- refresh configs
+- commit 40d6505
+
+-------------------------------------------------------------------
+Wed Dec  2 09:25:39 CET 2026 - msuchanek@suse.de
+
+- Refresh patches.suse/powerpc-Restore-all-registers-after-a-traced-syscall-again.patch.
+- commit e919a31
+
+-------------------------------------------------------------------
 Mon Nov 30 21:02:53 CET 2026 - jslaby@suse.cz
 
 - Revert "wifi: ath10k: Stop unanswered temperature reads"
@@ -15502,6 +15628,15 @@ Mon Nov 30 13:13:32 CET 2026 - jslaby@suse.cz
 - commit 5b47aaf
 
 -------------------------------------------------------------------
+Sun Nov 29 23:56:10 CET 2026 - pfalcato@suse.de
+
+- update to 7.4-rc5
+- refresh configs
+- new config option for riscv
+   - CONFIG_ANDES_CUSTOM_PMU=y
+- commit f66fd91
+
+-------------------------------------------------------------------
 Thu Nov 26 12:34:10 CET 2026 - jslaby@suse.cz
 
 - Update
@@ -16220,6 +16355,18 @@ Thu Nov 26 12:34:10 CET 2026 - jslaby@suse.cz
   (bsc#1012628 CVE-2026-99590 bsc#1291240).
   suse-add-cves
 - commit 482f4f8
+
+-------------------------------------------------------------------
+Thu Nov 26 09:34:17 CET 2026 - jslaby@suse.cz
+
+- Delete
+  patches.suse/Input-elan_i2c-Add-deny-list-for-Lenovo-Yoga-Slim-7.patch.
+  This was refused upstream and another apporach suggested. See:
+  https://bugzilla.suse.com/show_bug.cgi?id=1193064#c88
+  Drop this one for now. There is likely noone to test the other approach
+  (comments 84+85) -- having the particular HW. See if someone appears
+  eventually.
+- commit 714a189
 
 -------------------------------------------------------------------
 Tue Nov 24 10:24:50 CET 2026 - jslaby@suse.cz
@@ -21376,6 +21523,14 @@ Mon Nov 23 09:30:15 CET 2026 - jslaby@suse.cz
 - commit 0f8fe37
 
 -------------------------------------------------------------------
+Mon Nov 23 01:25:34 CET 2026 - pfalcato@suse.de
+
+- update to 7.4-rc4
+- refresh configs
+- drop upstreamed patch patches.suse/ring-buffer-Do-not-check-si_mem_available-during-SYSTEM_BOOTING.patch
+- commit 712eb77
+
+-------------------------------------------------------------------
 Thu Nov 19 08:39:58 CET 2026 - jslaby@suse.cz
 
 - Update
@@ -22491,6 +22646,15 @@ Mon Nov 16 08:48:48 CET 2026 - jslaby@suse.cz
 - nvme-tcp: store and use the caller's network namespace
   (git-fixes).
 - commit b2eda32
+
+-------------------------------------------------------------------
+Mon Nov 16 00:23:41 CET 2026 - pfalcato@suse.de
+
+- update to 7.4-rc3
+- refresh configs
+- new config options:
+   - CONFIG_VDSO_UNALIGNED_PACKED=n
+- commit 40e6c01
 
 -------------------------------------------------------------------
 Wed Nov 11 08:46:46 CET 2026 - jslaby@suse.cz
@@ -24828,6 +24992,44 @@ Wed Nov 11 07:33:11 CET 2026 - jslaby@suse.cz
 - commit af01d09
 
 -------------------------------------------------------------------
+Tue Nov 10 15:14:44 CET 2026 - msuchanek@suse.de
+
+- powerpc/syscall: Remove TIF_SYSCALL_RET (jsc#PED-15113 git-fixes).
+- commit 8dd1da2
+
+-------------------------------------------------------------------
+Tue Nov 10 14:09:02 CET 2026 - pfalcato@suse.de
+
+- Revert "Enable rust on ppc64le"
+  This reverts commit b840fe87cca5a02832abe6de39a28ef5364081e0.
+  Rust on ppc64le has (internal) build failures in Factory.
+- commit 822b74e
+
+-------------------------------------------------------------------
+Tue Nov 10 13:23:20 CET 2026 - pfalcato@suse.de
+
+- Enable rust on ppc64le
+  Enable rust by manually replaying the choices made for x86/arm64.
+- commit b840fe8
+
+-------------------------------------------------------------------
+Mon Nov  9 17:05:20 CET 2026 - pfalcato@suse.de
+
+- README.BRANCH: refurbish master branch maintainership
+  Remove Jeff Mahoney and Michal Kubecek (thanks for everything!) and add
+  Vlastimil Babka.
+- commit 462bdcf
+
+-------------------------------------------------------------------
+Mon Nov  9 01:48:39 CET 2026 - pfalcato@suse.de
+
+- update to 7.4-rc2
+- refresh configs
+- new config options:
+   - CONFIG_NET_9P_VSOCK=y
+- commit 1466044
+
+-------------------------------------------------------------------
 Sat Nov  7 16:51:56 CET 2026 - jslaby@suse.cz
 
 - Update
@@ -25920,6 +26122,27 @@ Sat Nov  7 16:50:32 CET 2026 - jslaby@suse.cz
 - commit 68cfb20
 
 -------------------------------------------------------------------
+Tue Nov  3 19:14:43 CET 2026 - msuchanek@suse.de
+
+- Update patches.suse/powerpc-Restore-all-registers-after-a-traced-syscall-again.patch
+  (jsc#PED-15113 git-fixes bsc#1289244 ltc#224436).
+- commit e73841a
+
+-------------------------------------------------------------------
+Tue Nov  3 19:07:03 CET 2026 - msuchanek@suse.de
+
+- Update patches.suse/powerpc-syscall-Return-the-preset-value-of-skipped-syscalls.patch
+  (jsc#PED-15113 git-fixes bsc#1289244 ltc#224436).
+- commit 26d42bb
+
+-------------------------------------------------------------------
+Mon Nov  2 14:32:13 CET 2026 - msuchanek@suse.de
+
+- powerpc/syscall: Return the preset value of skipped syscalls
+  (jsc#PED-15113 git-fixes).
+- commit 307c3ef
+
+-------------------------------------------------------------------
 Mon Nov  2 07:17:56 CET 2026 - jslaby@suse.cz
 
 - Refresh
@@ -25927,6 +26150,189 @@ Mon Nov  2 07:17:56 CET 2026 - jslaby@suse.cz
   Update upstream status by:
   ./scripts/series_sort -u
 - commit 8e02181
+
+-------------------------------------------------------------------
+Mon Nov  2 06:33:17 CET 2026 - mkubecek@suse.cz
+
+- rpm/check-for-config-changes: add CC_OPT_
+  Multiple CC_OPT_* config options were added by mainline commit 454e00cf8ee5
+  ("kbuild: avoid re-running compiler and linker probes") in 7.4-rc1.
+- commit 3db0d8e
+
+-------------------------------------------------------------------
+Mon Nov  2 02:02:17 CET 2026 - mkubecek@suse.cz
+
+- update to 7.4-rc1
+- drop 3 patches (all mainline)
+  - patches.suse/ALSA-usb-audio-Avoid-applying-boot-quirk-for-Behring.patch
+  - patches.suse/powerpc-ftrace-Don-t-restore-r13-during-ftrace_regs_caller.patch
+  - patches.suse/x86-mm-pat-Use-pr_warn-for-early-W-X-warnings.patch
+- refresh
+  - patches.rpmify/BTF-Don-t-break-ABI-when-debuginfo-is-disabled.patch
+  - patches.rpmify/certs-Replace-openssl-invocation-with-OPENSSL.patch
+  - patches.suse/0002-efi-Add-an-EFI_SECURE_BOOT-flag-to-indicate-secure-boot-mode.patch
+  - patches.suse/vfs-add-super_operations-get_inode_dev
+- disable ARM architectures (need config update)
+- new config options
+  - General setup
+    - CONFIG_SCHED_PROXY_EXEC=y
+  - Virtualization
+    - CONFIG_KVM_PRIVATE_MEMATTR_VM=y
+  - Memory Management options
+    - CONFIG_CHECK_WX=y
+  - Networking support
+    - CONFIG_TCP_CONG_ROCCET=m
+    - CONFIG_BT_HCIBTUSB_QCOM=y
+  - File systems
+    - CONFIG_PNFS_BLOCK_LAYOUT=n
+    - CONFIG_PNFS_SCSI_LAYOUT=y
+    - CONFIG_CEPH_FS_INLINE_DATA=n
+  - Kernel hacking
+    - CONFIG_DEBUG_INFO_BTF_INLINE=m
+  - Bus devices
+    - CONFIG_MHI_BUS_LOOPBACK=m
+    - CONFIG_MHI_BUS_EP_LOOPBACK=m
+  - Multiple devices driver support (RAID and LVM)
+    - CONFIG_DM_VERITY_VERIFY_ROOTHASH_SIG_FORCE=n
+  - Network device support
+    - CONFIG_NET_DSA_YT921X_LEDS=y
+    - CONFIG_MPNIC=m
+    - CONFIG_NET_VENDOR_NEBULA_MATRIX=y
+    - CONFIG_NBL=m
+    - CONFIG_PCS_XPCS_PLATFORM=m
+    - CONFIG_RTW88_8723BS=m
+  - Hardware Monitoring support
+    - CONFIG_SENSORS_MINISFORUM_UM780XTX=m
+    - CONFIG_SENSORS_MAX20826=m
+    - CONFIG_SENSORS_MAX20826_REGULATOR=y
+    - CONFIG_SENSORS_TDA38740=m
+    - CONFIG_SENSORS_HONOR_FMI=m
+  - Multimedia support
+    - CONFIG_VIDEO_INTEL_IPU6_IPU7=y
+    - CONFIG_VIDEO_IMX576=m
+    - CONFIG_VIDEO_OS02G10=m
+    - CONFIG_VIDEO_OV05C10=m
+    - CONFIG_VIDEO_S5KJN5=m
+    - CONFIG_VIDEO_MAX96724=m
+    - CONFIG_VIDEO_MAX9296A=m
+  - Sound card support
+    - CONFIG_SND_SOC_INTEL_CHT_RT5677_MACH=m
+    - CONFIG_SND_SOC_ES9039Q2M=n
+    - CONFIG_SND_SOC_WCD9378_SDCA=n
+    - CONFIG_SND_SOC_NAU8360=m
+  - HID bus support
+    - CONFIG_NINTENDO_SWITCH2_USB=m
+    - CONFIG_HID_PULSAR=m
+  - LED Support
+    - CONFIG_LEDS_LTC3208=m
+    - CONFIG_LEDS_TRIGGERS_HW_CHANGED=y
+  - EDAC (Error Detection And Correction) reporting
+    - CONFIG_EDAC_INTEL_BFF_RESET=m
+    - CONFIG_EDAC_DUMMY=m
+  - Industrial I/O support
+    - CONFIG_AD7768=n
+    - CONFIG_MAX40080=n
+    - CONFIG_TI_ADS112C04=n
+    - CONFIG_AD5529R=n
+    - CONFIG_MCP47FEB02_I2C=n
+    - CONFIG_MCP47FEB02_SPI=n
+    - CONFIG_AD9910=n
+    - CONFIG_VEML6031X00=n
+  - Misc drivers
+    - CONFIG_COREBOOT_CFR=m
+    - CONFIG_MTD_INT0800=m
+    - CONFIG_I2C_DYNAMIC_TIMEOUT=n
+    - CONFIG_I3C_HUB=m
+    - CONFIG_GPIO_TC9563=m
+    - CONFIG_REGULATOR_NEX10000UB=m
+    - CONFIG_DRM_AMD_DC_DCE=y
+    - CONFIG_STEAL_GOVERNOR=m
+    - CONFIG_ACER_WMI_BATTERY=m
+    - CONFIG_HYPERV_PVIOMMU=y
+    - CONFIG_IOMMU_PT_BCM2712=m
+  - OF dependent (i386, ppc64le, riscv64)
+    - VIDEO_IT6625=m
+  - i386
+    - XPOWERS_ACX00_PHY=m
+    - I2C_NT72676=m
+    - MFD_AC200=n
+    - REGULATOR_MPQ4210=m
+    - VIDEO_HM1246=m
+    - DRM_PANEL_ILITEK_ILI7836A=n
+    - DRM_PANEL_NOVATEK_NT36532=n
+    - DRM_PANEL_NOVATEK_NT51021=n
+    - DRM_PANEL_RAYDIUM_RM69220=n
+    - SND_SOC_SN624X_SDCA_SDW=n
+    - RTC_HCTOSYS_TIME32_LIMIT=y
+    - PER_VMA_LOCK_STATS=n (same as x86_64)
+  - s390/zfcpdump
+    - COMPILE_TEST=n
+    - PARPORT=n
+    - NVME_HWMON=n
+    - SRAM=n
+    - XILINX_SDFEC=n
+    - ATA=n
+    - SERIAL_*=n
+    - IPMI_HANDLER=n
+    - HW_RANDOM_*=n
+    - TCG_TPM=y
+    - TCG_TPM2_HMAC=y
+    - TCG_VTPM_PROXY=n
+    - SPI=n
+    - GPIO_*=n
+    - W1=n
+    - HWMON=n
+    - SSB=n
+    - BCMA=n
+    - MFD_*=n
+    - MEDIA_SUPPORT=n
+    - DRM=n
+    - FB=n
+    - LCD_CLASS_DEVICE=n
+    - BACKLIGHT_CLASS_DEVICE=n
+    - SOUND=n
+    - USB_SUPPORT=n
+    - MMC=n
+    - VIRTIO_MMIO=n
+    - GOLDFISH=n
+    - XILINX_VCU=n
+    - IPACK_BUS=n
+    - BCM_KONA_USB2_PHY=n
+    - PHY_PXA_28NM_HSIC=n
+    - PHY_PXA_28NM_USB2=n
+    - MCB=n
+    - NVMEM_RMEM=n
+    - INTEL_TH=n
+  - riscv64
+    - CRASH_HOTPLUG=y
+    - CRASH_MAX_MEMORY_RANGES=8192
+    - ERRATA_MIPS_P8700_WFI=y
+    - RISCV_ISA_SV48=y
+    - RISCV_ISA_SV57=n
+    - DWMAC_ULTRARISC=m
+    - XPOWERS_ACX00_PHY=m
+    - I2C_NT72676=m
+    - PINCTRL_STARFIVE_JHB100_*=m
+    - PINCTRL_SUN60I_A733=y
+    - SENSORS_ASUS_WMI=m
+    - SENSORS_HP_WMI=m
+    - MFD_AC200=n
+    - REGULATOR_MPQ4210=m
+    - VIDEO_HM1246=m
+    - DRM_PANEL_ILITEK_ILI7836A=n
+    - DRM_PANEL_NOVATEK_NT36532=n
+    - DRM_PANEL_NOVATEK_NT51021=n
+    - DRM_PANEL_RAYDIUM_RM69220=n
+    - DRM_RZG3L_USE_LVDS=y
+    - ACPI_WMI=m
+    - ACPI_WMI_LEGACY_DEVICE_NAMES=y
+    - WMI_BMOF=m
+    - ANLOGIC_DR1_CRU=m
+    - ANLOGIC_DR1V90_CRU=m
+    - STARFIVE_JHB100_SOCINFO=y
+    - RISCV_RPMI_DEVICE_POWER=y
+    - RESET_DR1V90=m
+- commit e80cdbe
 
 -------------------------------------------------------------------
 Sat Oct 31 19:59:45 CET 2026 - jslaby@suse.cz
@@ -54784,6 +55190,7 @@ Wed Jun  3 14:55:00 CEST 2026 - tiwai@suse.de
 
 - kbuild: dummy-tools: Add rustc and bindgen (bsc#1258538).
   (cherry picked from commit 1be37f8777fb4a94b6300992b5e70d9b3195e58e)
+- kbuild: dummy-tools: Add rustc and bindgen (bsc#1258538).
 - commit 0c3fb5f
 
 -------------------------------------------------------------------
@@ -68059,6 +68466,29 @@ Thu Feb  5 16:58:13 CET 2026 - tiwai@suse.de
   experimental, and we may flip off again once when it may lead to
   breakage at any time later.
   (cherry picked from commit 17dc09c94a403f34b0a69ba43b1a5e21821ded88)
+- config: Enable Rust for x86_64 and arm64 (bsc#1258538)
+  Enabled only on x86_64 and arm64 default (and 64kb) while disable on
+  the rest archs / flavors.  Note that the Rust-disabled flavors also
+  have some Rust-related kconfigs as artifacts of dummy rust tools, but
+  it shouldn't matter for the actual build results.
+  Major differences (except for CONFIG_RUST*):
+  CONFIG_EXTENDED_MODVERSIONS=y
+  => needed for rust module support
+  CONFIG_DRM_PANIC_SCREEN_QR_CODE=y
+  => make QR panic screen, useful for graphical usages
+  CONFIG_BLK_DEV_RUST_NULL=m
+  => only for build tests
+  For arm64, the following are enabled in addition:
+  CONFIG_DRM_TYR=m
+  CONFIG_CPUFREQ_DT_RUST=m
+  CONFIG_AMCC_QT2025_PHY=m
+  CONFIG_AX88796B_RUST_PHY=y
+  CONFIG_NOVA is still disabled as of now, since it's yet in
+  experimental stage, and it can conflict with nouveau and/or Nvidia GPU
+  drivers.
+  Also, note that this Rust-enablement is supposed to be still
+  experimental, and we may flip off again once when it may lead to
+  breakage at any time later.
 - commit 2bda10b
 
 -------------------------------------------------------------------
@@ -68067,6 +68497,8 @@ Thu Feb  5 16:54:17 CET 2026 - tiwai@suse.de
 - Refresh patches.suse/livepatch-dump-ipa-clones.patch (bsc#1258538)
   Workaround for builds with Rust enabled
   (cherry picked from commit c3b3409f815e61279c556df7e6584a70da974dd0)
+- Refresh patches.suse/livepatch-dump-ipa-clones.patch (bsc#1258538)
+  Workaround for builds with Rust enabled
 - commit a9109b0
 
 -------------------------------------------------------------------
