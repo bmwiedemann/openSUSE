@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Mon Dec 28 17:53:25 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 2026.12
+  * Added CAN XL RRS bit generation
+  * canerrsim: new tool to simulate CAN error messages
+  * j1939-vehicle-position-srv: new J1939 and NMEA 2000 vehicle
+    position server (with libgps)
+  * candump: add option -N to log timestamps with nanosecond
+    resolution
+  * isotprecv: add handling for CAN interface errors
+  * isobusfs: read and seek directories by entries according to ISO
+    11783-13
+- Delete 0001-build-give-libisobusfs-a-version.patch (merged)
+
+-------------------------------------------------------------------
 Tue Feb 18 18:26:01 UTC 2025 - Jan Engelhardt <jengelh@inai.de>
 
 - Add 0001-build-give-libisobusfs-a-version.patch
