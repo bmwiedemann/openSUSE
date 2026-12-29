@@ -1,10 +1,10 @@
 <multibuild>
   <package>serial</package>
-  <package>openmpi4</package>
   <package>openmpi5</package>
-  <package>mvapich2</package>
+  <package>openmpi6</package>
+  <package>mvapich5</package>
   <package>scotch-serial</package>
-  <package>scotch-openmpi4</package>
   <package>scotch-openmpi5</package>
-<!-- <package>scotch-mvapich2</package> -->
+  <package>scotch-openmpi6</package>
+<!-- <package>scotch-mvapich5</package> -->
 </multibuild>

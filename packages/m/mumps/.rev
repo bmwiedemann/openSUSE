@@ -242,4 +242,24 @@
 - openmpi5 is not available on 32b systems</comment>
     <requestid>1266209</requestid>
   </revision>
+  <revision rev="21" vrev="8">
+    <srcmd5>e24f1e9f09c6923bd9a2ab5460095131</srcmd5>
+    <version>5.3.5</version>
+    <time>1798552393</time>
+    <user>anag_factory</user>
+    <comment>- Do not build the mvapich5 flavors on ix86 and arm, where mvapich5
+  itself is not built
+- Use the official mumps-solver.org download site: the former
+  mumps.enseeiht.fr host no longer responds. The source tarball is
+  unchanged.
+- Update MPI implementation
+  - Remove obsolete:
+    - openmpi4
+    - mvapich2
+  - Add newer versions:
+    - openmpi6
+    - mvapich5
+</comment>
+    <requestid>1409187</requestid>
+  </revision>
 </revisionlist>

@@ -1,7 +1,7 @@
 #
 # spec file for package mumps
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -41,26 +41,22 @@ ExclusiveArch:  do_not_build
 %bcond_without scotch
 %endif
 
-%if "%{flavor}" == "openmpi4"
-%define mpi_flavor  openmpi4
-%define mumps_f77_mpilibs -lmpi_mpifh -lmpi
-%endif
-
 %if "%{flavor}" == "openmpi5"
 %define mpi_flavor  openmpi5
 %define mumps_f77_mpilibs -lmpi_mpifh -lmpi
 ExcludeArch:    %{ix86} %{arm}
 %endif
 
-%if "%{flavor}" == "mvapich2"
-%define mpi_flavor  mvapich2
-%define mumps_f77_mpilibs -lfmpich -lmpich
+%if "%{flavor}" == "openmpi6"
+%define mpi_flavor  openmpi6
+%define mumps_f77_mpilibs -lmpi_mpifh -lmpi
+ExcludeArch:    %{ix86} %{arm}
 %endif
 
-%if "%{flavor}" == "scotch-openmpi4"
-%define mpi_flavor  openmpi4
-%define mumps_f77_mpilibs -lmpi_mpifh -lmpi
-%bcond_without scotch
+%if "%{flavor}" == "mvapich5"
+%define mpi_flavor  mvapich5
+%define mumps_f77_mpilibs -lfmpich -lmpich
+ExcludeArch:    %{ix86} %{arm}
 %endif
 
 %if "%{flavor}" == "scotch-openmpi5"
@@ -70,10 +66,18 @@ ExcludeArch:    %{ix86} %{arm}
 ExcludeArch:    %{ix86} %{arm}
 %endif
 
-%if "%{flavor}" == "scotch-mvapich2"
-%define mpi_flavor  mvapich2
+%if "%{flavor}" == "scotch-openmpi6"
+%define mpi_flavor  openmpi6
+%define mumps_f77_mpilibs -lmpi_mpifh -lmpi
+%bcond_without scotch
+ExcludeArch:    %{ix86} %{arm}
+%endif
+
+%if "%{flavor}" == "scotch-mvapich5"
+%define mpi_flavor  mvapich5
 %define mumps_f77_mpilibs -lfmpich -lmpich
 %bcond_without scotch
+ExcludeArch:    %{ix86} %{arm}
 %endif
 
 %ifarch i586 s390 ppc armv7l
@@ -113,8 +117,8 @@ Group:          Productivity/Scientific/Math
 Name:           %{package_name}
 Version:        5.3.5
 Release:        0
-URL:            http://mumps.enseeiht.fr/
-Source0:        http://mumps.enseeiht.fr/MUMPS_%{version}.tar.gz#/%{pname}-%{version}.tar.gz
+URL:            https://mumps-solver.org/
+Source0:        https://mumps-solver.org/MUMPS_%{version}.tar.gz#/%{pname}-%{version}.tar.gz
 Source1:        Makefile.inc
 BuildRequires:  gcc-fortran
 %{?with_scotch:BuildRequires:  %{scotch}%{?with_mpi:-%{mpi_flavor}}-devel}
