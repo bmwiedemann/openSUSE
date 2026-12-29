@@ -38,7 +38,7 @@ pushd "$kernel_dir"
 for arch in $archs; do
   mkdir "$header_dir/$arch"
   cp Makefile "$header_dir/$arch"
-  make O="$header_dir/$arch" headers_install ARCH=$arch
+  make O="$header_dir/$arch" headers_install ARCH=$arch HOSTCC=${CC:-gcc}
 done
 popd
 pushd "$header_dir"

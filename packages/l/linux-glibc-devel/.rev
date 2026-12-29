@@ -884,4 +884,12 @@
     <comment>- Update to kernel headers 7.3 (forwarded request 1386284 from Andreas_Schwab)</comment>
     <requestid>1386285</requestid>
   </revision>
+  <revision rev="110" vrev="1">
+    <srcmd5>eb62a634b6e9d4a78412bb6b19b2edc5</srcmd5>
+    <version>7.4</version>
+    <time>1798552375</time>
+    <user>anag_factory</user>
+    <comment>- Update to kernel headers 7.4 (forwarded request 1408664 from Andreas_Schwab)</comment>
+    <requestid>1408665</requestid>
+  </revision>
 </revisionlist>
