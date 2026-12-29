@@ -1,4 +1,36 @@
 -------------------------------------------------------------------
+Sat Nov 28 15:30:41 UTC 2026 - Ralf Habacker <ralf.habacker@freenet.de>
+
+- Update to version 1.1.18:
+  * Introduced vsg::DefineMap for handling ShadowMapSettings::defines
+    to complete support for #pragma(tic) shader composition
+- Soname bump 17 -> 18
+
+- Update to version 1.1.17:
+  * Added local ref_ptr<> reference to the DescriptorPool to prevent it'
+    deletion when detaching DescriptorSet::Implementation
+  * Add const to variadic write overload
+  * Fix acquire semaphore lifetime on swapchain rebuild
+  * remove_cv in writeObjects and readObjects 
+  * DatabasePager: release PagedLODs that were removed from the scene graph
+  * IntrusiveAllocator: use the whole MemoryBlock, not a fraction of it
+  * Changed vsg::Exception to subclass from std::exception
+  * Descriptor pool fix
+  * Fix bin order when adding nodes in the new bin at runtime
+  * Updated shaders
+  * Fix warning 'RegisterDragDrop failed' in vsgQt
+  * Add FreeBSD support
+  * Introduce CMake VSG_DEFAULT_ALLOCATOR_ALIGNMENT variable for
+    controlling default vsg::Allocator alignment with default set
+    to STDCPP_DEFAULT_NEW_ALIGNMENT
+  * Fixed transform order of light direction calculation
+  * Specialized the Exception export to avoid conflicts between Windows
+    and macOS requirements
+  * Remove legacy device layers assignment
+  * Implementation of shadow mapping normal offset and slope bias
+    with dedicated ShadowMapBias struct.
+
+-------------------------------------------------------------------
 Sun Oct 18 09:21:16 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 1.1.16:

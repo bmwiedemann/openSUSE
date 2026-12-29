@@ -17,10 +17,10 @@
 
 
 %define _check 0
-%define _vsg_so_nr 17
+%define _vsg_so_nr 18
 %define rname VulkanSceneGraph
 Name:           libvsg
-Version:        1.1.16
+Version:        1.1.18
 Release:        0
 Summary:        3D graphics toolkit
 License:        MIT
