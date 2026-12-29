@@ -33,6 +33,8 @@ BuildRequires:  cmake(Qt6Core) >= 6.11
 BuildRequires:  cmake(Qt6LinguistTools)
 BuildRequires:  cmake(Qt6QuickControls2)
 BuildRequires:  cmake(Qt6Xml)
+Requires:       libQt6Svg6 >= 6.11
+Requires:       qt6-declarative-imports >= 6.11
 
 %description
 Pentobi is a computer opponent for the board game Blokus with
