@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Mon Dec 28 13:59:09 UTC 2026 - Ana Guerrero Lopez <ana.guerrero@suse.com>
+
+- Own the MPI man directory
+
+-------------------------------------------------------------------
+Thu Dec 17 09:18:16 UTC 2026 - Nicolas Morey <nicolas.morey@suse.com>
+
+- Update MPI implementation
+  - Remove obsolete:
+    - openmpi4
+    - mvapich2
+  - Add newer versions:
+    - openmpi6
+    - mvapich5
+
+-------------------------------------------------------------------
 Thu Sep 10 07:22:42 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
 
 - Update to version 7.0.15:

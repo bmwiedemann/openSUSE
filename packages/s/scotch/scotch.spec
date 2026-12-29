@@ -1,7 +1,7 @@
 #
 # spec file for package scotch
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -32,15 +32,8 @@ ExclusiveArch:  do_not_build
  %endif
 %endif
 
-%if "%{flavor}" == "openmpi5"
+%if "%{flavor}" == "openmpi5" || "%{flavor}" == "openmpi6"
 ExcludeArch:    %{ix86} %{arm}
-%endif
-
-# mvapich2 seems to be broken in :Factory, causing tests to fail
-%if "%{flavor}" == "mvapich2" && 0%{?suse_version} > 1650
-%bcond_with tests
-%else
-%bcond_without tests
 %endif
 
 %bcond_without mumps
@@ -248,6 +241,7 @@ export LD_LIBRARY_PATH+=:%{buildroot}%{my_libdir}
 %license doc/CeCILL-*
 %{my_bindir}/%{!?with_mpi:*}
 %{my_mandir}/man1/%{!?with_mpi:*}
+%{?with_mpi:%dir %{my_mandir}}
 
 %files -n %{libname}
 %{my_libdir}/libscotch.so.*
