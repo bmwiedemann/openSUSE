@@ -31,4 +31,12 @@
     <comment>Update sculta to 0.5.1: Studio PBR renderer, map_surface/extrude2d plane, LintProfile::Visual, patterns topic.</comment>
     <requestid>1408728</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>a52652889332f548986013201bc7d257</srcmd5>
+    <version>0.6.0</version>
+    <time>1798552480</time>
+    <user>anag_factory</user>
+    <comment>Update sculta to 0.6.0: upstream relicensed to MIT, deterministic output, GLB thin-triangle fix.</comment>
+    <requestid>1409171</requestid>
+  </revision>
 </revisionlist>

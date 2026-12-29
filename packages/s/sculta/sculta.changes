@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Tue Dec 29 05:51:37 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.6.0:
+  * Upstream is now MIT-licensed; the spec License
+    tag drops the former copyleft licence.
+  * hull() and imprint() output is now identical on
+    every run of the same script; the same applies
+    to hole filling, one-sided surfaces, DAE, STEP
+    colours, workplane faces and the print check.
+  * GLB exports no longer drop very thin triangles,
+    which left open edges in exported meshes.
+  * Automatic UV layouts differ from 0.5.1, output
+    files for hull()/imprint() scripts differ, some
+    error messages are reworded and preview labels
+    use a new font.
+  * Many more fixes and improvements; see upstream's
+    release notes for the full list.
+
+-------------------------------------------------------------------
 Sat Dec 26 05:39:29 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.5.1:

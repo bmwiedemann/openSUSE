@@ -17,7 +17,7 @@
 
 
 Name:           sculta
-Version:        0.5.1
+Version:        0.6.0
 Release:        0
 Summary:        Headless pure-Rust 3D modeling engine for AI agents
 # Legal-Review-Notice: tag covers the whole linked set (the shipped binaries
@@ -26,9 +26,9 @@ Summary:        Headless pure-Rust 3D modeling engine for AI agents
 #   -p sculta-server: 14 linked of 17 vendored (jpeg-feature crates unbuilt).
 # - MIT OR Apache-2.0 duals elected as both ids; zmij MIT-only; memchr carries
 #   Unlicense too; Unicode-3.0 comes from unicode-ident.
-# - No copyleft beyond upstream's own GPL-3.0-or-later; fastlibjpeg (MIT)
-#   likewise only builds under the opt-in jpeg feature.
-License:        GPL-3.0-or-later AND Apache-2.0 AND MIT AND Unlicense AND Unicode-3.0
+# - Upstream itself is MIT since 0.6.0, so no copyleft in the linked
+#   set; fastlibjpeg (MIT) likewise only builds under the jpeg feature.
+License:        MIT AND Apache-2.0 AND Unlicense AND Unicode-3.0
 URL:            https://github.com/wrong-nebula/sculta
 Source0:        %{name}-%{version}.tar.gz
 Source1:        vendor.tar.zst
