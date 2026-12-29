@@ -451,8 +451,9 @@ unsorted:
   - adios2-devel 
   - adios2-minimal-devel 
   - adios2-mpich-devel 
-  - adios2-mvapich2-devel 
-  - adios2-openmpi4-devel 
+  - adios2-mvapich5-devel 
+  - adios2-openmpi5-devel 
+  - adios2-openmpi6-devel 
   - adios2-tests 
   - adjtimex 
   - adlmidi-tools 
@@ -2101,10 +2102,10 @@ unsorted:
   - cartridges-lang 
   - casacore 
   - casacore-devel 
-  - casacore-openmpi4 
-  - casacore-openmpi4-devel 
   - casacore-openmpi5 
   - casacore-openmpi5-devel 
+  - casacore-openmpi6 
+  - casacore-openmpi6-devel 
   - caslon-fonts 
   - casync 
   - catalan-pos-dict 
@@ -7272,7 +7273,7 @@ unsorted:
   - golang-github-prometheus-node_exporter 
   - golang-github-prometheus-prometheus 
   - golang-github-prometheus-promu 
-  - golang-github-teddysun-v2ray-plugin 
+  - golang-github-shadowsocks-v2ray-plugin 
   - golang-github-v2fly-v2ray-core 
   - golang-gopkgin-check 
   - golang-org-x-sys 
@@ -8217,12 +8218,12 @@ unsorted:
   - hdf5-devel-32bit 
   - hdf5-devel-data 
   - hdf5-examples 
-  - hdf5-mvapich2 
-  - hdf5-mvapich2-devel 
-  - hdf5-openmpi4 
-  - hdf5-openmpi4-devel 
+  - hdf5-mvapich5 
+  - hdf5-mvapich5-devel 
   - hdf5-openmpi5 
   - hdf5-openmpi5-devel 
+  - hdf5-openmpi6 
+  - hdf5-openmpi6-devel 
   - hdhomerun_config 
   - hdjmod-kmp-default 
   - hdspconf 
@@ -11843,8 +11844,9 @@ unsorted:
   - libadios2-2_12 
   - libadios2-minimal-2_12 
   - libadios2-mpich-2_12 
-  - libadios2-mvapich2-2_12 
-  - libadios2-openmpi4-2_12 
+  - libadios2-mvapich5-2_12 
+  - libadios2-openmpi5-2_12 
+  - libadios2-openmpi6-2_12 
   - libadlmidi-devel 
   - libadms0 
   - libadns-devel 
@@ -12164,15 +12166,15 @@ unsorted:
   - libbirb0 
   - libbitmask-devel 
   - libbitmask1 
-  - libblacs2-mvapich2 
-  - libblacs2-mvapich2-devel 
-  - libblacs2-mvapich2-devel-static 
-  - libblacs2-openmpi4 
-  - libblacs2-openmpi4-devel 
-  - libblacs2-openmpi4-devel-static 
+  - libblacs2-mvapich5 
+  - libblacs2-mvapich5-devel 
+  - libblacs2-mvapich5-devel-static 
   - libblacs2-openmpi5 
   - libblacs2-openmpi5-devel 
   - libblacs2-openmpi5-devel-static 
+  - libblacs2-openmpi6 
+  - libblacs2-openmpi6-devel 
+  - libblacs2-openmpi6-devel-static 
   - libbladeRF2 
   - libbladeRF2-doc 
   - libblake3-0 
@@ -12470,8 +12472,8 @@ unsorted:
   - libcares2-32bit 
   - libcaribou0 
   - libcasacore9 
-  - libcasacore9-openmpi4 
   - libcasacore9-openmpi5 
+  - libcasacore9-openmpi6 
   - libcblas3-32bit 
   - libcbor-devel 
   - libcbor-doc 
@@ -13902,39 +13904,39 @@ unsorted:
   - libhavege2 
   - libhdf5-310 
   - libhdf5-310-32bit 
-  - libhdf5-310-mvapich2 
-  - libhdf5-310-openmpi4 
+  - libhdf5-310-mvapich5 
   - libhdf5-310-openmpi5 
+  - libhdf5-310-openmpi6 
   - libhdf5_cpp310 
   - libhdf5_cpp310-32bit 
-  - libhdf5_cpp310-mvapich2 
-  - libhdf5_cpp310-openmpi4 
+  - libhdf5_cpp310-mvapich5 
   - libhdf5_cpp310-openmpi5 
+  - libhdf5_cpp310-openmpi6 
   - libhdf5_fortran310 
   - libhdf5_fortran310-32bit 
-  - libhdf5_fortran310-mvapich2 
-  - libhdf5_fortran310-openmpi4 
+  - libhdf5_fortran310-mvapich5 
   - libhdf5_fortran310-openmpi5 
+  - libhdf5_fortran310-openmpi6 
   - libhdf5_hl310 
   - libhdf5_hl310-32bit 
-  - libhdf5_hl310-mvapich2 
-  - libhdf5_hl310-openmpi4 
+  - libhdf5_hl310-mvapich5 
   - libhdf5_hl310-openmpi5 
+  - libhdf5_hl310-openmpi6 
   - libhdf5_hl_cpp310 
   - libhdf5_hl_cpp310-32bit 
-  - libhdf5_hl_cpp310-mvapich2 
-  - libhdf5_hl_cpp310-openmpi4 
+  - libhdf5_hl_cpp310-mvapich5 
   - libhdf5_hl_cpp310-openmpi5 
+  - libhdf5_hl_cpp310-openmpi6 
   - libhdf5_hl_fortran310 
   - libhdf5_hl_fortran310-32bit 
-  - libhdf5_hl_fortran310-mvapich2 
-  - libhdf5_hl_fortran310-openmpi4 
+  - libhdf5_hl_fortran310-mvapich5 
   - libhdf5_hl_fortran310-openmpi5 
+  - libhdf5_hl_fortran310-openmpi6 
   - libhdf5_tools310 
   - libhdf5_tools310-32bit 
-  - libhdf5_tools310-mvapich2 
-  - libhdf5_tools310-openmpi4 
+  - libhdf5_tools310-mvapich5 
   - libhdf5_tools310-openmpi5 
+  - libhdf5_tools310-openmpi6 
   - libhdhomerun-devel 
   - libhdhomerun2 
   - libhealpix_cxx4 
@@ -14822,18 +14824,18 @@ unsorted:
   - libmtp-devel 
   - libmtx0 
   - libmuffin0 
-  - libmumps-ptscotch5_3_5-openmpi4 
-  - libmumps-ptscotch5_3_5-openmpi4-compat 
   - libmumps-ptscotch5_3_5-openmpi5 
   - libmumps-ptscotch5_3_5-openmpi5-compat 
+  - libmumps-ptscotch5_3_5-openmpi6 
+  - libmumps-ptscotch5_3_5-openmpi6-compat 
   - libmumps-scotch5_3_5 
   - libmumps5_3_5 
-  - libmumps5_3_5-mvapich2 
-  - libmumps5_3_5-mvapich2-compat 
-  - libmumps5_3_5-openmpi4 
-  - libmumps5_3_5-openmpi4-compat 
+  - libmumps5_3_5-mvapich5 
+  - libmumps5_3_5-mvapich5-compat 
   - libmumps5_3_5-openmpi5 
   - libmumps5_3_5-openmpi5-compat 
+  - libmumps5_3_5-openmpi6 
+  - libmumps5_3_5-openmpi6-compat 
   - libmunge2 
   - libmuparser2_3_5 
   - libmuparserx4_0_12 
@@ -15516,9 +15518,9 @@ unsorted:
   - libptexenc1 
   - libptl2 
   - libptscotch7_0-mpich 
-  - libptscotch7_0-mvapich2 
-  - libptscotch7_0-openmpi4 
+  - libptscotch7_0-mvapich5 
   - libptscotch7_0-openmpi5 
+  - libptscotch7_0-openmpi6 
   - libptytty-devel 
   - libptytty0 
   - libpugixml1 
@@ -16113,15 +16115,15 @@ unsorted:
   - libsatyr4 
   - libsbc1-32bit 
   - libsbsms10 
-  - libscalapack2-mvapich2 
-  - libscalapack2-mvapich2-devel 
-  - libscalapack2-mvapich2-devel-static 
-  - libscalapack2-openmpi4 
-  - libscalapack2-openmpi4-devel 
-  - libscalapack2-openmpi4-devel-static 
+  - libscalapack2-mvapich5 
+  - libscalapack2-mvapich5-devel 
+  - libscalapack2-mvapich5-devel-static 
   - libscalapack2-openmpi5 
   - libscalapack2-openmpi5-devel 
   - libscalapack2-openmpi5-devel-static 
+  - libscalapack2-openmpi6 
+  - libscalapack2-openmpi6-devel 
+  - libscalapack2-openmpi6-devel-static 
   - libscamperctrl-devel 
   - libscamperctrl4 
   - libscamperfile-devel 
@@ -17027,7 +17029,7 @@ unsorted:
   - libvsapm-tools 
   - libvsapm1 
   - libvsg-devel 
-  - libvsg17 
+  - libvsg18 
   - libvsgImGui-devel 
   - libvsgImGui0 
   - libvsgXchange-devel 
@@ -17050,7 +17052,7 @@ unsorted:
   - libvterm-devel 
   - libvterm-tools 
   - libvtk-9_7-1 
-  - libvtk-9_7-1-openmpi4 
+  - libvtk-9_7-1-openmpi5 
   - libvtk-m-2_3 
   - libvtk-m-mpich-2_3 
   - libvtk-m-openmpi5-2_3 
@@ -17069,8 +17071,8 @@ unsorted:
   - libwacom9-32bit 
   - libwaffle-1-0 
   - libwannier90_4 
-  - libwannier90_4-openmpi4 
   - libwannier90_4-openmpi5 
+  - libwannier90_4-openmpi6 
   - libwapcaplet-devel 
   - libwapcaplet0 
   - libwasmedge0 
@@ -19508,26 +19510,26 @@ unsorted:
   - mumps-devel-static 
   - mumps-doc 
   - mumps-examples 
-  - mumps-mvapich2-devel 
-  - mumps-mvapich2-devel-static 
-  - mumps-mvapich2-devel-static-compat 
-  - mumps-mvapich2-examples 
-  - mumps-openmpi4-devel 
-  - mumps-openmpi4-devel-static 
-  - mumps-openmpi4-devel-static-compat 
-  - mumps-openmpi4-examples 
+  - mumps-mvapich5-devel 
+  - mumps-mvapich5-devel-static 
+  - mumps-mvapich5-devel-static-compat 
+  - mumps-mvapich5-examples 
   - mumps-openmpi5-devel 
   - mumps-openmpi5-devel-static 
   - mumps-openmpi5-devel-static-compat 
   - mumps-openmpi5-examples 
-  - mumps-ptscotch-openmpi4-devel 
-  - mumps-ptscotch-openmpi4-devel-static 
-  - mumps-ptscotch-openmpi4-devel-static-compat 
-  - mumps-ptscotch-openmpi4-examples 
+  - mumps-openmpi6-devel 
+  - mumps-openmpi6-devel-static 
+  - mumps-openmpi6-devel-static-compat 
+  - mumps-openmpi6-examples 
   - mumps-ptscotch-openmpi5-devel 
   - mumps-ptscotch-openmpi5-devel-static 
   - mumps-ptscotch-openmpi5-devel-static-compat 
   - mumps-ptscotch-openmpi5-examples 
+  - mumps-ptscotch-openmpi6-devel 
+  - mumps-ptscotch-openmpi6-devel-static 
+  - mumps-ptscotch-openmpi6-devel-static-compat 
+  - mumps-ptscotch-openmpi6-examples 
   - mumps-scotch-devel 
   - mumps-scotch-devel-static 
   - mumps-scotch-examples 
@@ -23919,12 +23921,12 @@ unsorted:
   - ptl-devel 
   - ptscotch-mpich 
   - ptscotch-mpich-devel 
-  - ptscotch-mvapich2 
-  - ptscotch-mvapich2-devel 
-  - ptscotch-openmpi4 
-  - ptscotch-openmpi4-devel 
+  - ptscotch-mvapich5 
+  - ptscotch-mvapich5-devel 
   - ptscotch-openmpi5 
   - ptscotch-openmpi5-devel 
+  - ptscotch-openmpi6 
+  - ptscotch-openmpi6-devel 
   - ptyxis 
   - ptyxis-lang 
   - pueue 
@@ -24138,8 +24140,9 @@ unsorted:
   - python3-YODA 
   - python3-adios2 
   - python3-adios2-mpich 
-  - python3-adios2-mvapich2 
-  - python3-adios2-openmpi4 
+  - python3-adios2-mvapich5 
+  - python3-adios2-openmpi5 
+  - python3-adios2-openmpi6 
   - python3-akonadi 
   - python3-akonadi-calendar 
   - python3-ansible-compat 
@@ -24370,7 +24373,7 @@ unsorted:
   - python3-vigranumpy 
   - python3-virt-tuner 
   - python3-vtk 
-  - python3-vtk-openmpi4 
+  - python3-vtk-openmpi5 
   - python3-xcb-proto-devel 
   - python3-xrt 
   - python3-yui 
@@ -34593,9 +34596,9 @@ unsorted:
   - scala-parser-combinators-javadoc 
   - scala-stm 
   - scala-stm-javadoc 
-  - scalapack-mvapich2-test 
-  - scalapack-openmpi4-test 
+  - scalapack-mvapich5-test 
   - scalapack-openmpi5-test 
+  - scalapack-openmpi6-test 
   - scalpel 
   - scamper 
   - scanmem 
@@ -47256,10 +47259,10 @@ unsorted:
   - vtk-m-devel 
   - vtk-m-mpich-devel 
   - vtk-m-openmpi5-devel 
-  - vtk-openmpi4-devel 
-  - vtk-openmpi4-java 
-  - vtk-openmpi4-java-devel 
-  - vtk-openmpi4-qt 
+  - vtk-openmpi5-devel 
+  - vtk-openmpi5-java 
+  - vtk-openmpi5-java-devel 
+  - vtk-openmpi5-qt 
   - vtk-qt 
   - vtkdata 
   - vulkan-devel 
@@ -47290,10 +47293,10 @@ unsorted:
   - wang-fonts 
   - wannier90 
   - wannier90-devel 
-  - wannier90-openmpi4 
-  - wannier90-openmpi4-devel 
   - wannier90-openmpi5 
   - wannier90-openmpi5-devel 
+  - wannier90-openmpi6 
+  - wannier90-openmpi6-devel 
   - wardstone 
   - wardstone-devel 
   - warewulf-cluster 
