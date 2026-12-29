@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec 22 11:45:02 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Install conf/ and docs/: without setup.conf the game ran as
+  Rocks'n'Diamonds (title, window size, default level set, menus)
+  and lacked the game controller mappings
+
+-------------------------------------------------------------------
 Fri Dec 12 06:37:13 UTC 2025 - Bernhard Wiedemann <bwiedemann@suse.com>
 
 - Build without parallelism for reliable builds

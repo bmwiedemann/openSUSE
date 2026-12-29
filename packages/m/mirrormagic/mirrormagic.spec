@@ -63,10 +63,11 @@ make \
 install -Dm 0755 %{name} %{buildroot}%{_bindir}/%{name}
 
 # install directories
-mkdir -p %{buildroot}%{_datadir}/%{name}/{graphics,levels,music,sounds}
-for d in graphics levels music sounds ; do
+mkdir -p %{buildroot}%{_datadir}/%{name}
+for d in conf docs graphics levels music sounds ; do
     cp -a $d %{buildroot}%{_datadir}/%{name}
 done
+rm %{buildroot}%{_datadir}/%{name}/conf/setup-android.conf
 
 # install icons
 for i in 32 48 64 72 96 ; do
