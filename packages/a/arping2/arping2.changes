@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Dec 28 17:42:48 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 2.30
+  * -P (reply mode) will set ARP Target MAC Address by -t (target
+    MAC) option
+
+-------------------------------------------------------------------
 Tue Jun 30 21:12:10 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 2.29

@@ -17,7 +17,7 @@
 
 
 Name:           arping2
-Version:        2.29
+Version:        2.30
 Release:        0
 Summary:        Layer-2 Ethernet pinger
 License:        GPL-2.0-or-later
@@ -48,8 +48,6 @@ b="%buildroot"
 # Avoid collision with iputils's inferior arping.
 mv "$b/%_sbindir/arping" "$b/%_sbindir/%name"
 mv "$b/%_mandir/man8/arping.8" "$b/%_mandir/man8/arping2.8"
-# Unused
-rm -Rv "$b/%_includedir"
 
 %files
 %_sbindir/arping2
