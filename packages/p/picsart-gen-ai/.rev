@@ -387,4 +387,12 @@ unchanged; re-vendoring moves ansi-regex 6.3.0 -&gt; 6.4.0.
     <comment>Update picsart-gen-ai to 2.105.0: inlined ai-sdk 7.81.0, two vendored floats, Node.js 22 floor stands.</comment>
     <requestid>1408709</requestid>
   </revision>
+  <revision rev="28" vrev="1">
+    <srcmd5>5f4e94ae12843e499a394d733d0aaccd</srcmd5>
+    <version>2.106.0</version>
+    <time>1798552472</time>
+    <user>anag_factory</user>
+    <comment>Update picsart-gen-ai to 2.106.0: inlined ai-sdk 7.83.0, two vendored floats, Node.js 22 floor stands.</comment>
+    <requestid>1409158</requestid>
+  </revision>
 </revisionlist>
