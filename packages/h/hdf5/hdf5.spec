@@ -36,17 +36,19 @@ ExclusiveArch:  do_not_build
 %if "%{flavor}" == "serial"
 %endif
 
-%if "%{flavor}" == "openmpi4"
-%global mpi_flavor %{flavor}
-%endif
-
 %if "%{flavor}" == "openmpi5"
 %global mpi_flavor %{flavor}
 ExcludeArch:    %{ix86} %{arm}
 %endif
 
-%if "%{flavor}" == "mvapich2"
+%if "%{flavor}" == "openmpi6"
 %global mpi_flavor %{flavor}
+ExcludeArch:    %{ix86} %{arm}
+%endif
+
+%if "%{flavor}" == "mvapich5"
+%global mpi_flavor %{flavor}
+ExcludeArch:    %{ix86} %{arm}
 %endif
 
 %{?mpi_flavor:%{bcond_without mpi}}%{!?mpi_flavor:%{bcond_with mpi}}
@@ -89,6 +91,7 @@ Patch2:         hdf5-1.8.11-abort_unknown_host_config.patch
 Patch4:         hdf5-1.8.10-tests-arm.patch
 %endif
 Patch5:         PPC64LE-Fix-long-double-handling.patch
+Patch6:         Fix-segfault-in-ph5_f90_filtered_writes_no_sel.patch
 
 BuildRequires:  cmake
 BuildRequires:  fdupes
@@ -279,6 +282,7 @@ This package provides examples of HDF5 library use.
 %patch -P 4 -p0 -b .tests-arm
 %endif
 %patch -P 5 -p1
+%patch -P 6 -p1
 
 # baselibs looks different for different flavors - generate it on the fly
 cat > %{_sourcedir}/baselibs.conf << EOF
@@ -448,7 +452,7 @@ sed -Ei "s@//@/@g" %{buildroot}%{my_libdir}/pkgconfig/*.pc
   export MV2_SMP_USE_CMA=0
  %endif
  export LD_LIBRARY_PATH+=":%{buildroot}%{my_libdir}"
- export TMPDIR=`mktemp -d -p ${PWD}`
+ export TMPDIR=`mktemp -d`
  %ctest
 %endif
 

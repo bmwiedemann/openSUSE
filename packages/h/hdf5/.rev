@@ -881,4 +881,24 @@ fixed baselibs.conf compared to previous version</comment>
     <comment>1</comment>
     <requestid>1378774</requestid>
   </revision>
+  <revision rev="91" vrev="4">
+    <srcmd5>c6929aab9e32cd80f6716e558acdc994</srcmd5>
+    <version>1.14.6</version>
+    <time>1798552381</time>
+    <user>anag_factory</user>
+    <comment>- Do not build the mvapich5 flavor on ix86 and arm, where mvapich5
+  itself is not built
+- Update MPI implementation
+  - Remove obsolete:
+    - openmpi4
+    - mvapich2
+  - Add newer versions:
+    - openmpi6
+    - mvapich5
+- Use a short TPMDIR to avoid openmpi6 failing due to too long socket names
+- Add Fix-segfault-in-ph5_f90_filtered_writes_no_sel.patch to fix a selftest
+  segfault in MPI_TEST_H5_f90_ph5_f90_filtered_writes_no_sel
+</comment>
+    <requestid>1409184</requestid>
+  </revision>
 </revisionlist>

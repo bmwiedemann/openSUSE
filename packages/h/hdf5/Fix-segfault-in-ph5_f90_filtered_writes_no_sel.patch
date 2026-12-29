@@ -1,0 +1,48 @@
+From d8ec63966c44394029226b320416f7d5beb7b3a1 Mon Sep 17 00:00:00 2001
+From: Scot Breitenfeld <brtnfld@hdfgroup.org>
+Date: Tue, 25 Aug 2026 12:07:04 -0500
+Subject: [PATCH] Fix segfault in ph5_f90_filtered_writes_no_sel example: swap
+ inverted mem_space_id (#6633)
+
+The Fortran example set sel_type = H5S_BLOCK_F on the branch where a rank
+calls H5Sselect_none (no data to contribute) and H5S_ALL_F on the branch
+where a rank sets a real hyperslab, which is backwards. The equivalent C
+example (ph5_filtered_writes_no_sel.c) does the opposite:
+
+    H5Dwrite(..., no_selection ? H5S_ALL : H5S_BLOCK, ...);
+
+i.e. H5S_ALL when there is no selection (mirrors the file dataspace's own
+empty selection) and H5S_BLOCK when a hyperslab was set (memory buffer
+matches the block shape of the file selection).
+
+With the inversion, H5Dwrite_f feeds a bogus selection into the collective
+filtered I/O path, corrupting the element/byte-length accounting in
+H5D__mpio_collective_filtered_chunk_update, which segfaults inside
+H5D_select_io_mem -> H5VM_memcpyvv on 12 MPI ranks. Reproduces on current
+develop; the bug has been present since the example was added in #3916.
+---
+ HDF5Examples/FORTRAN/H5PAR/ph5_f90_filtered_writes_no_sel.F90 | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/HDF5Examples/FORTRAN/H5PAR/ph5_f90_filtered_writes_no_sel.F90 b/HDF5Examples/FORTRAN/H5PAR/ph5_f90_filtered_writes_no_sel.F90
+index 4a34d1f2ed0f..6928ce1f57a2 100644
+--- a/HDF5Examples/FORTRAN/H5PAR/ph5_f90_filtered_writes_no_sel.F90
++++ b/HDF5Examples/FORTRAN/H5PAR/ph5_f90_filtered_writes_no_sel.F90
+@@ -186,7 +186,7 @@ SUBROUTINE write_dataset_some_no_sel(file_id, dxpl_id)
+        ! passed to H5Dwrite.
+          
+        CALL H5Sselect_none_f(file_dataspace, status)
+-       sel_type = H5S_BLOCK_F
++       sel_type = H5S_ALL_F
+     ELSE
+         !
+         ! Even MPI ranks contribute data to
+@@ -206,7 +206,7 @@ SUBROUTINE write_dataset_some_no_sel(file_id, dxpl_id)
+ 
+         CALL H5Sselect_hyperslab_f(file_dataspace, H5S_SELECT_SET_F, start, count, status, stride=stride)
+ 
+-        sel_type = H5S_ALL_F
++        sel_type = H5S_BLOCK_F
+         !
+         ! --------------------------------------
+         ! Fill data buffer with MPI rank's rank

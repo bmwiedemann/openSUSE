@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Tue Dec 29 09:21:38 UTC 2026 - Ana Guerrero Lopez <ana.guerrero@suse.com>
+
+- Do not build the mvapich5 flavor on ix86 and arm, where mvapich5
+  itself is not built
+
+-------------------------------------------------------------------
+Thu Dec 17 09:18:16 UTC 2026 - Nicolas Morey <nicolas.morey@suse.com>
+
+- Update MPI implementation
+  - Remove obsolete:
+    - openmpi4
+    - mvapich2
+  - Add newer versions:
+    - openmpi6
+    - mvapich5
+- Use a short TPMDIR to avoid openmpi6 failing due to too long socket names
+- Add Fix-segfault-in-ph5_f90_filtered_writes_no_sel.patch to fix a selftest
+  segfault in MPI_TEST_H5_f90_ph5_f90_filtered_writes_no_sel
+
+-------------------------------------------------------------------
 Fri Sep 18 08:47:37 UTC 2026 - Ana Guerrero <ana.guerrero@suse.com>
 
 - Fix typo from libhdf5hl_fortran to libhdf5_hl_fortran 
