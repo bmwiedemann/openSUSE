@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec 17 13:40:18 UTC 2026 - Nicolas Morey <nicolas.morey@suse.com>
+
+- Remove openmpi4 build
+- Add openmpi6 build
+
+-------------------------------------------------------------------
 Wed Nov 11 05:50:10 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
 
 - Update to version 3.8.2:

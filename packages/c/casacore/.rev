@@ -125,4 +125,14 @@
     <comment>1</comment>
     <requestid>1398933</requestid>
   </revision>
+  <revision rev="16" vrev="2">
+    <srcmd5>692b36bb42402f104046a240ceaf8781</srcmd5>
+    <version>3.8.2</version>
+    <time>1798552387</time>
+    <user>anag_factory</user>
+    <comment>Forwarded request #1407768 from NMorey
+
+Update MPI libraries used</comment>
+    <requestid>1408928</requestid>
+  </revision>
 </revisionlist>

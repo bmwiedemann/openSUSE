@@ -25,14 +25,14 @@
 %define srcname casacore
 
 # SECTION MPI DEFINITIONS
-%if "%{flavor}" == "openmpi4"
-%global mpi_flavor openmpi
-%define mpi_vers 4
-%endif
-
 %if "%{flavor}" == "openmpi5"
 %global mpi_flavor openmpi
 %define mpi_vers 5
+%endif
+
+%if "%{flavor}" == "openmpi6"
+%global mpi_flavor openmpi
+%define mpi_vers 6
 %endif
 
 %{?mpi_flavor:%{bcond_without mpi}}%{!?mpi_flavor:%{bcond_with mpi}}
