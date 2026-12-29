@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Mon Dec 28 13:36:43 UTC 2026 - Hillwood Yang <hillwood@opensuse.org>
+
+- Change upstream, update version to 5.56.0.1.5.0
+  * Support Hysteria2 transport
+  * Add access log toggle
+- Update vendor (boo#1265914, CVE-2026-33814, boo#1266788, CVE-2026-39821)
+
+-------------------------------------------------------------------
 Fri May 29 13:26:53 UTC 2026 - Hillwood Yang <hillwoodroc@gmail.com>
 
 - Update version to 5.49.0

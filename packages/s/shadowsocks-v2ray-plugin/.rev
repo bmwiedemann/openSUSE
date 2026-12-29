@@ -89,4 +89,12 @@
   * Update grpc to 1.81.1 (boo#1260328 and CVE-2026-33186) (forwarded request 1355902 from hillwood)</comment>
     <requestid>1355903</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>2a64f27211c91e934dfff23150ff2568</srcmd5>
+    <version>5.56.0.1.5.0</version>
+    <time>1798552397</time>
+    <user>anag_factory</user>
+    <comment> (forwarded request 1409067 from hillwood)</comment>
+    <requestid>1409068</requestid>
+  </revision>
 </revisionlist>

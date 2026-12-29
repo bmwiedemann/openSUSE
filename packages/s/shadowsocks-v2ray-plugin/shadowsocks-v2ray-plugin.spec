@@ -20,20 +20,22 @@
 #%define   shortcommit     ddd7ab4
 %define   provider        github
 %define   provider_tld    com
-%define   project         teddysun
+%define   project         shadowsocks
 %define   repo            v2ray-plugin
 # https://github.com/shadowsocks/v2ray-plugin
 %define   provider_prefix %{provider}.%{provider_tld}/%{project}/%{repo}
 %define   import_path     %{provider_prefix}
+%define   ver             5.56.0
+%define   repo_ver        1.5.0
 
 Name:           shadowsocks-v2ray-plugin
-Version:        5.49.0
+Version:        %{ver}.%{repo_ver}
 Release:        0
 Summary:        SIP003 plugin for shadowsocks
 License:        MIT
 Group:          Productivity/Networking/Security
-URL:            https://github.com/teddysun/v2ray-plugin
-Source0:        https://github.com/teddysun/v2ray-plugin/archive/v%{version}/%{repo}-%{version}.tar.gz
+URL:            https://github.com/shadowsocks/v2ray-plugin
+Source0:        https://github.com/shadowsocks/v2ray-plugin/archive/v%{repo_ver}/%{repo}-%{repo_ver}.tar.gz
 Source1:        vendor.tar.gz
 BuildRequires:  fdupes
 # BuildRequires:  golang-github-v2fly-v2ray-core >= 5.44.1
@@ -57,7 +59,7 @@ Yet another SIP003 plugin for shadowsocks, based on v2ray
 This package provide source code for shadowsocks-%{repo}
 
 %prep
-%autosetup -p1 -a1 -n %{repo}-%{version}
+%autosetup -p1 -a1 -n %{repo}-%{repo_ver}
 
 %build
 export GO111MODULE=off
