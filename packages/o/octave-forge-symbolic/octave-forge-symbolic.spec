@@ -1,7 +1,7 @@
 #
 # spec file for package octave-forge-symbolic
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -25,6 +25,8 @@ License:        GPL-3.0-or-later
 Group:          Productivity/Scientific/Math
 URL:            https://gnu-octave.github.io/packages/%{octpkg}/
 Source0:        https://downloads.sourceforge.net/octave/%{octpkg}-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM flush-stdout-and-use-unbuffered-python-calls.patch gh#gnu-octave/symbolic#1342 cbm@m.fsf.org -- Flush stdout and use unbuffered python calls
+Patch0:         flush-stdout-and-use-unbuffered-python-calls.patch
 BuildArch:      noarch
 BuildRequires:  octave-devel
 BuildRequires:  python3-numpy
@@ -43,6 +45,9 @@ This is part of Octave-Forge project.
 
 %prep
 %setup -q -c %{name}-%{version}
+pushd %{octpkg}-%{version}
+%autopatch -p1
+popd
 %octave_pkg_src
 
 %build

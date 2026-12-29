@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Mon Dec 21 18:12:20 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add flush-stdout-and-use-unbuffered-python-calls.patch:
+  Flush stdout and use unbuffered python calls in popen2 IPC to
+  prevent test suite deadlock when exceptions escape to the top
+  level under Python 3.13+ (gh#gnu-octave/symbolic#1340,
+  gh#gnu-octave/symbolic#1342).
+
+-------------------------------------------------------------------
 Sat Sep 13 12:57:23 UTC 2025 - Stefan Brüns <stefan.bruens@rwth-aachen.de>
 
 - Update to version 3.2.2:
