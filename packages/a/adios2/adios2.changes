@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Thu Dec 17 09:18:16 UTC 2026 - Nicolas Morey <nicolas.morey@suse.com>
+
+- Update MPI implementation
+  - Remove obsolete:
+    - openmpi4
+    - mvapich2
+  - Add newer versions:
+    - openmpi5
+    - openmpi6
+    - mvapich5
+
+-------------------------------------------------------------------
 Wed Dec 16 22:21:49 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Add the adios2-tests subpackage with the upstream Python tests.

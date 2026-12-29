@@ -29,21 +29,21 @@
 %global mpi_family mpich
 %bcond_with hdf5
 %endif
-%if "%{flavor}" == "mvapich2"
-%global mpi_flavor mvapich2
-%global mpi_family mvapich2
-%bcond_without hdf5
-%endif
-%if "%{flavor}" == "openmpi4"
-%global mpi_flavor openmpi4
-%global mpi_family openmpi
-%global mpi_ver 4
+%if "%{flavor}" == "mvapich5"
+%global mpi_flavor mvapich5
+%global mpi_family mvapich5
 %bcond_without hdf5
 %endif
 %if "%{flavor}" == "openmpi5"
 %global mpi_flavor openmpi5
 %global mpi_family openmpi
 %global mpi_ver 5
+%bcond_without hdf5
+%endif
+%if "%{flavor}" == "openmpi6"
+%global mpi_flavor openmpi6
+%global mpi_family openmpi
+%global mpi_ver 6
 %bcond_without hdf5
 %endif
 %if "%{flavor}" == "minimal"
