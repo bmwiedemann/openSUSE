@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Tue Dec 29 12:21:35 UTC 2026 - ecsos <ecsos@opensuse.org>
+
+- Fix boo#1252397
+  Download source again, because of wrong version in Version.h
+
+-------------------------------------------------------------------
+Tue Dec 29 12:20:25 UTC 2026 - ecsos@opensuse.org
+
+- Update to version 1.5.3:
+  * AMF v1.5.3 release
+
+-------------------------------------------------------------------
 Wed Sep 30 09:18:26 UTC 2026 - ecsos <ecsos@opensuse.org>
 
 - Update to version 1.5.3:
