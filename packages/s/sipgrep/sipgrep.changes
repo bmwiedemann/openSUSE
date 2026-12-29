@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Mon Dec 28 16:47:53 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
+
+- update to 2.2.6:
+  * Fix out-of-bounds reads on truncated and malformed packets.
+    One crafted TCP segment could crash sipgrep in live capture or
+    when reading a pcap file (GHSA-f2j9-vf5c-gx3w).
+  * Fix reads past the payload in the SIP parsers and in the
+    coloured output.
+  * Fix an endless loop with -m on a message without the end of its
+    headers.
+  * -O writes complete packets. It used to cut the last 14 bytes,
+    and could write unrelated memory for reassembled fragments.
+
+-------------------------------------------------------------------
 Sat Nov 14 09:33:51 UTC 2026 - Andreas Stieger <andreas.stieger@gmx.de>
 
 - update to 2.2.5:
