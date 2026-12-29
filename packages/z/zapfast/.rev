@@ -31,4 +31,12 @@
     <comment>Update zapfast to 0.22.2: media device selection, call audio/group ringing fixes, Wayland paste freeze fix.</comment>
     <requestid>1408389</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>887da0db7ab3eebec7b53a85b5e0c99b</srcmd5>
+    <version>0.23.0</version>
+    <time>1798552481</time>
+    <user>anag_factory</user>
+    <comment>Update zapfast to 0.23.0: picture drawing, caption edits, contact cards, RTL languages, phone video fix.</comment>
+    <requestid>1409177</requestid>
+  </revision>
 </revisionlist>

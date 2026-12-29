@@ -1,7 +1,9 @@
 <constraints>
+  <!-- 0.23.0's single zapfast rustc was OOM-killed past 15 GB RSS in a
+       16 GB worker; %limit_build cannot cap one crate. -->
   <hardware>
     <physicalmemory>
-      <size unit="G">16</size>
+      <size unit="G">32</size>
     </physicalmemory>
   </hardware>
 </constraints>

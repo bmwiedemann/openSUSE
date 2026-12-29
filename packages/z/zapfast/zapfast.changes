@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Tue Dec 29 06:00:30 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 0.23.0:
+  * Draw on a picture before sending it, with pen, highlighter,
+    arrows, rectangles and pixelation.
+  * Edit a sent photo, video or document caption within 15
+    minutes; send a video as view once; pause a voice recording
+    and listen back before sending.
+  * Send a contact card; join a private group from its invitation
+    with a preview; pin, order and fold communities.
+  * Arabic and Hebrew with the whole window mirrored right to
+    left, plus Czech and Ukrainian translations.
+  * Fix videos phones refused to open and fewer messages stuck
+    on "Waiting for this message".
+  * Calls ask before bypassing your proxy; a malformed sticker
+    pack link no longer closes the app.
+  * Carry whatsapp-rust to 0.9.0 and the winit fork to 6da77fa;
+    update other crates.
+  * Raise the build memory constraint to 32 GB; the larger
+    zapfast crate was OOM-killed in 16 GB.
+  * Many more fixes and improvements; see upstream's release
+    notes for the full list.
+
+-------------------------------------------------------------------
 Thu Dec 24 05:47:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 0.22.2:
