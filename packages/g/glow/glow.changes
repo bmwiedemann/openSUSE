@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Tue Dec 29 09:22:11 UTC 2026 - munix9@googlemail.com
+
+- Update to 3.1.1:
+  * fix(ui): show the filename of a dangling symlink in the document list (#1141)
+  * fix(utils): correct rio entry and add rex to hyperlink detection (#1137)
+  * fix: forward external pager stderr to the terminal (#1091)
+  * fix: show the load error instead of leaving the user on a spinner (#1140)
+  * chore(deps): bump glamour to v2.2.0 (#1153)
+  * chore(deps): bump go and x/net to fix vulnerabilities (#1149)
+  * chore(deps): bump ultraviolet to drop C1 control characters (#1155)
+
+-------------------------------------------------------------------
 Tue Dec  1 13:15:26 UTC 2026 - munix9@googlemail.com
 
 - Update to 3.1.0:
