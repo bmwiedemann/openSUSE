@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Tue Dec 29 03:46:46 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Update to version 1.21.0:
+  * Show albums someone sang, wrote or produced on their artist page
+  * Add a choice of folder for downloaded songs
+  * Add arrow keys to the search results page
+  * Stop moving covers while they are out of sight or the music is
+    paused
+  * Fix downloads stopping silently when the songs folder is missing
+  * Fix songs staying blank in the queue after a song change
+  * Fix the mouse wheel doing nothing over the volume icon
+  * Fix search suggestions staying on top of other windows
+  * Fix played songs showing more space than their limit
+  * Updated translations
+- Compile the GSettings schema for the tests, a new one reads it
+
+-------------------------------------------------------------------
 Thu Dec 24 02:18:28 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
 
 - Update to version 1.20.0:

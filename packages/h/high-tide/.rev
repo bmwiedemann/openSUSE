@@ -79,4 +79,12 @@
     <comment>Update to 1.20.0. Version bump only, no new dependencies.</comment>
     <requestid>1408322</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>80d0ad0eea2fc87c546cba8e7bb245a1</srcmd5>
+    <version>1.21.0</version>
+    <time>1798552464</time>
+    <user>anag_factory</user>
+    <comment>Update to 1.21.0.</comment>
+    <requestid>1409151</requestid>
+  </revision>
 </revisionlist>

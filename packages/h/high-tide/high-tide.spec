@@ -18,7 +18,7 @@
 
 %define appid io.github.nokse22.high-tide
 Name:           high-tide
-Version:        1.20.0
+Version:        1.21.0
 Release:        0
 Summary:        Libadwaita client for the TIDAL music streaming service
 License:        GPL-3.0-or-later
@@ -105,6 +105,12 @@ rm %{buildroot}%{_datadir}/%{name}/high_tide/meson.build \
 # keyring through a running Secret Service (org.freedesktop.secrets),
 # which the build root does not have
 export HIGH_TIDE_PACKAGE=%{buildroot}%{_datadir}/%{name}
+# test_music_folder needs the app's compiled GSettings schema; meson does
+# not compile it when installing with DESTDIR
+mkdir test-schemas
+glib-compile-schemas --strict --targetdir=test-schemas \
+    %{buildroot}%{_datadir}/glib-2.0/schemas
+export GSETTINGS_SCHEMA_DIR=$PWD/test-schemas GSETTINGS_BACKEND=memory
 pushd tests
 python3 -m unittest -v $(ls test_*.py | grep -v '^test_keyring.py$' | sed 's/\.py$//')
 popd
