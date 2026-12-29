@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Sat Dec 19 01:18:01 UTC 2026 - Stefan Brüns <stefan.bruens@rwth-aachen.de>
+
+- Update to 10.0.9:
+  See https://www.kicad.org/blog/2026/12/KiCad-10.0.9-Release/
+  for details
+- Update to 10.0.8:
+  See https://www.kicad.org/blog/2026/11/KiCad-10.0.8-Release/
+  for details
+  
+-------------------------------------------------------------------
 Mon Nov 16 12:39:00 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
 
 - Own %{_datadir}/zsh and %{_datadir}/zsh/site-functions to prevent
