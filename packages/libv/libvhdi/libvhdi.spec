@@ -20,7 +20,7 @@
 
 %define lname	libvhdi1
 Name:           libvhdi
-Version:        20260901
+Version:        20261228
 Release:        0
 Summary:        Library and tools to access the VHD image format
 License:        GFDL-1.3-or-later AND LGPL-3.0-or-later
@@ -37,17 +37,17 @@ BuildRequires:  pkg-config
 BuildRequires:  python-rpm-macros
 BuildRequires:  pkgconfig(libbfio) >= 20260623
 BuildRequires:  pkgconfig(libcdata) >= 20260703
-BuildRequires:  pkgconfig(libcerror) >= 20260703
+BuildRequires:  pkgconfig(libcerror) >= 20261202
 BuildRequires:  pkgconfig(libcfile) >= 20260704
 BuildRequires:  pkgconfig(libclocale) >= 20260703
 BuildRequires:  pkgconfig(libcnotify) >= 20260703
 BuildRequires:  pkgconfig(libcpath) >= 20260703
 BuildRequires:  pkgconfig(libcsplit) >= 20260703
 BuildRequires:  pkgconfig(libcthreads) >= 20260703
-BuildRequires:  pkgconfig(libfcache) >= 20260520
-BuildRequires:  pkgconfig(libfdata) >= 20260521
+BuildRequires:  pkgconfig(libfcache) >= 20261128
+BuildRequires:  pkgconfig(libfdata) >= 20261226
 BuildRequires:  pkgconfig(libfguid) >= 20260521
-BuildRequires:  pkgconfig(libuna) >= 20260602
+BuildRequires:  pkgconfig(libuna) >= 20261220
 %python_subpackages
 # Various notes: https://en.opensuse.org/libyal
 
