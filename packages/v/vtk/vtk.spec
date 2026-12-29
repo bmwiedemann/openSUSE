@@ -77,17 +77,15 @@
 %define my_python3_sitearch %{python3_sitearch}
 %endif
 
-%if "%{flavor}" == "openmpi4"
-%{?DisOMPI4}
-%define my_suffix  -openmpi4
-%define mpi_flavor  openmpi4
+%if "%{flavor}" == "openmpi5"
+%define my_suffix  -openmpi5
+%define mpi_flavor  openmpi5
 %define mpiprefix %{_libdir}/mpi/gcc/%{mpi_flavor}
 %endif
 
-%if "%{flavor}" == "openmpi5"
-%{?DisOMPI5}
-%define my_suffix  -openmpi5
-%define mpi_flavor  openmpi5
+%if "%{flavor}" == "openmpi6"
+%define my_suffix  -openmpi6
+%define mpi_flavor  openmpi6
 %define mpiprefix %{_libdir}/mpi/gcc/%{mpi_flavor}
 %endif
 

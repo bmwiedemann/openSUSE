@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec 17 13:49:25 UTC 2026 - Nicolas Morey <nicolas.morey@suse.com>
+
+- Replace openmpi4 by openmpi5
+- Prepare for openmpi6
+
+-------------------------------------------------------------------
 Sun Nov  1 02:04:03 UTC 2026 - Stefan Brüns <stefan.bruens@rwth-aachen.de>
 
 - Update to version 9.7.1, see:
