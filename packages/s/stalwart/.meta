@@ -5,5 +5,6 @@ All-in-one Mail &amp; Collaboration server.
 It supports a number of protocols, including
 IMAP, JMAP, SMTP, CalDAV, CardDAV, WebDAV.
   </description>
+  <devel project="server:mail" package="stalwart"/>
   <url>https://stalw.art/</url>
 </package>

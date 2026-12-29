@@ -1,4 +1,32 @@
 -------------------------------------------------------------------
+Mon Dec 21 13:56:41 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 1.3.2
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Sun Dec 20 21:09:58 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Add missing requires for the sysuser package in the main package
+
+-------------------------------------------------------------------
+Sat Dec 19 15:27:20 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- switch debuginfo to 1 again to hopefully fix aarch64 linking 
+
+-------------------------------------------------------------------
+Wed Dec 16 19:47:58 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 1.3.1
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
+Mon Dec 14 15:31:09 UTC 2026 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 1.3.0
+  * See packaged CHANGELOG.md for changes
+
+-------------------------------------------------------------------
 Wed Dec  9 11:04:15 UTC 2026 - Dominik Heidler <dheidler@suse.de>
 
 - Pre-ossify sources via prepare.sh

@@ -39,10 +39,10 @@
 %global build_rustflags_link_fuse_ld %{_bindir}/ld.lld
 %endif
 
-%global build_rustflags "-C" "linker=clang++" "-C" "debuginfo=2" "-C" "incremental=false" "-C" "strip=none" "-A" "warnings" "-C" "link-arg='-fuse-ld=%{build_rustflags_link_fuse_ld} -latomic -Wl,-z,relro,-z,now,-zstack-size=8388608 %{?build_rustflags_link_extra}'"
+%global build_rustflags "-C" "linker=clang++" "-C" "debuginfo=1" "-C" "incremental=false" "-C" "strip=none" "-A" "warnings" "-C" "link-arg='-fuse-ld=%{build_rustflags_link_fuse_ld} -latomic -Wl,-z,relro,-z,now,-zstack-size=8388608 %{?build_rustflags_link_extra}'"
 
 Name:           stalwart
-Version:        1.2.4
+Version:        1.3.2
 Release:        0
 Summary:        Secure, scalable mail & collaboration server
 License:        AGPL-3.0-only
@@ -79,6 +79,7 @@ BuildRequires:  rust
 %endif
 BuildRequires:  systemd-rpm-macros
 ExclusiveArch:  %{rust_tier1_arches}
+Requires:       system-user-%{name} = %{version}
 
 %description
 All-in-one Mail & Collaboration server.

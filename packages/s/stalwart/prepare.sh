@@ -3,7 +3,7 @@
 set -ex
 
 version=$(grep Version: stalwart.spec | awk '{print $NF}')
-osc rm -f "stalwart-*.tar.gz"
+osc rm -f stalwart-*.tar.gz
 wget "https://github.com/stalwartlabs/stalwart/archive/refs/tags/v${version}.tar.gz" -O "stalwart-${version}.tar.gz"
 tar xzf "stalwart-${version}.tar.gz"
 pushd "stalwart-${version}"
