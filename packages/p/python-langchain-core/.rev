@@ -374,4 +374,12 @@ Built and checked locally on aarch64: 2076 tests pass under python3.13 and
     <comment>Update python-langchain-core to 1.9.7: BaseTool.args empty-properties fix, @override typing cleanup.</comment>
     <requestid>1408835</requestid>
   </revision>
+  <revision rev="39" vrev="1">
+    <srcmd5>defaa82b07567d5fc5b0c29e2dc4c2b2</srcmd5>
+    <version>1.9.8</version>
+    <time>1798552468</time>
+    <user>anag_factory</user>
+    <comment>Update python-langchain-core to 1.9.8: keep declared message fields in convert_to_messages.</comment>
+    <requestid>1409159</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Tue Dec 29 05:41:46 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.9.8:
+  * convert_to_messages() and add_messages() now keep
+    every declared message field (e.g. usage_metadata,
+    invalid_tool_calls) when rebuilding messages from
+    dicts, instead of moving unknown top-level keys into
+    additional_kwargs; model_dump() now round-trips for
+    every message class. Keys inside a nested
+    additional_kwargs are left there, and invalid field
+    values now raise a ValidationError.
+  * No dependency changes.
+
+-------------------------------------------------------------------
 Sun Dec 27 05:36:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.9.7:
