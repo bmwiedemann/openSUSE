@@ -23,7 +23,7 @@
 %endif
 
 Name:           stellarium
-Version:        26.3
+Version:        26.4
 Release:        0
 Summary:        Astronomical Sky Simulator
 License:        GPL-2.0-or-later
