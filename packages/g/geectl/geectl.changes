@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Tue Dec 29 08:52:26 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Update to version 0.5.7 (through 0.5.3, 0.5.4, 0.5.5 and
+  0.5.6):
+  * Validators/spec-model: literal capability, baselibs,
+    prjconf and file-name grammars, preamble macro expansion
+    model, full-EVR downgrade judging, signature validity
+    judged at signing time.
+  * OBS: notifications and incoming queue, project health
+    aging, maintained Leap set, SLE/SLFO membership,
+    candidate-only merged-repo reads, typed _constraints.
+  * Auth/HTTP hardening, capped streamed downloads, and
+    osc-shim bare sr/lbl along devel linkage.
+
+
+-------------------------------------------------------------------
 Sat Dec 26 10:05:00 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
 
 - Update to version 0.5.2 (through 0.4.6, 0.4.7, 0.4.8, 0.5.0

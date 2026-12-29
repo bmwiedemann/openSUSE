@@ -91,4 +91,12 @@ Geectl is a machine-first CLI for openSUSE packaging workflows: one uniform comm
     <comment>1</comment>
     <requestid>1408751</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>40a932062ab9c351630b8a7922c7eaa7</srcmd5>
+    <version>0.5.7</version>
+    <time>1798552484</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1409194</requestid>
+  </revision>
 </revisionlist>
