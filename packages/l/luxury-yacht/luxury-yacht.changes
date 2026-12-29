@@ -1,4 +1,29 @@
 -------------------------------------------------------------------
+Tue Dec 29 03:46:44 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Update to version 2.15.1:
+  * Clusters are identified by kubeconfig path and context; saved
+    settings, favorites and workspaces are converted on first start
+  * Helm releases are managed with Helm v4, releases installed with
+    Helm v3 still work
+  * Webhook configurations list their webhooks in the Details tab
+  * CPU, memory, pod and job figures count sidecars and leave out
+    finished pods
+  * A slow or unreachable cluster no longer holds up the others
+  * Fix clusters missing or marked invalid that work with kubectl
+  * Fix saving in the YAML editor changing the wrong port or
+    rounding large numbers
+  * Closed windows no longer leave web processes running
+  * Log and error messages no longer repeat parts of a kubeconfig
+    file that can't be parsed, which could include secrets
+- Update to version 2.15.0:
+  * New Best Practices view under Insights
+  * Support for Flux objects, more details for Argo CD applications
+  * Service accounts show their permissions
+- Use the AppStream metainfo from upstream instead of our own file,
+  now installed as app.luxury_yacht.LuxuryYacht.metainfo.xml
+
+-------------------------------------------------------------------
 Mon Dec 14 04:25:31 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
 
 - Turn Sentry error reporting back on, as upstream asked. It uses the

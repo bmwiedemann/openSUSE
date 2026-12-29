@@ -23,8 +23,9 @@
 # every version update (strings luxury-yacht | grep ingest.*sentry.io).
 %define sentry_backend_dsn https://3755f60e29d6fa32fbf1884060d25d23@o4511785629253632.ingest.us.sentry.io/4511785635676160
 %define sentry_frontend_dsn https://4436a2759404485dca444a5e67df9d2f@o4511785629253632.ingest.us.sentry.io/4511833828098048
+%define appstream_id app.luxury_yacht.LuxuryYacht
 Name:           luxury-yacht
-Version:        2.14.0
+Version:        2.15.1
 Release:        0
 Summary:        Desktop application for managing Kubernetes clusters
 # Upstream ships the GPLv3 text in LICENSE without SPDX headers or an
@@ -42,8 +43,6 @@ Source10:       package-lock.json
 # OBS unpacks node_modules.obscpio into the Source10000+ tarballs listed here.
 Source11:       node_modules.spec.inc
 Source12:       package.json
-# AppStream metadata for software centers; upstream does not ship one yet
-Source13:       %{name}.metainfo.xml
 Source98:       prune-node-deps.sh
 BuildRequires:  AppStream
 BuildRequires:  ImageMagick
@@ -120,6 +119,11 @@ sed -e 's|__APP_NAME__|Luxury Yacht|' \
     -e 's|__APP_BINARY_NAME__|%{name}|g' \
     -e '/^#/d' -e '/^[[:space:]]*$/d' \
     build/linux/desktop > %{name}.desktop
+# The AppStream metadata, likewise.
+sed -e 's|__APP_NAME__|Luxury Yacht|' \
+    -e 's|__APP_COMPANY__|Luxury Yacht|' \
+    -e 's|__APP_BINARY_NAME__|%{name}|g' \
+    build/linux/metainfo.xml > %{appstream_id}.metainfo.xml
 
 %install
 install -Dm0755 %{name} %{buildroot}%{_bindir}/%{name}
@@ -134,11 +138,13 @@ done
 install -d %{buildroot}%{_datadir}/%{name}
 sed -e 's|__APP_IDENTIFIER__|app.luxury-yacht.desktop|' \
     build/linux/nfpm/install-rpm.json > %{buildroot}%{_datadir}/%{name}/install.json
-install -Dm0644 %{SOURCE13} %{buildroot}%{_datadir}/metainfo/%{name}.metainfo.xml
+install -Dm0644 %{appstream_id}.metainfo.xml \
+    %{buildroot}%{_datadir}/metainfo/%{appstream_id}.metainfo.xml
 
 %check
 desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
-appstreamcli validate --no-net %{buildroot}%{_datadir}/metainfo/%{name}.metainfo.xml
+# checks the file name and the desktop entry too
+appstreamcli validate-tree --no-net %{buildroot}
 # Run the tests the way upstream CI does: without -trimpath, because several
 # tests locate source files through runtime.Caller, and without the
 # production tag. Upstream never has buildinfo/generated.json in its test runs
@@ -180,6 +186,6 @@ popd
 %{_datadir}/%{name}/
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
-%{_datadir}/metainfo/%{name}.metainfo.xml
+%{_datadir}/metainfo/%{appstream_id}.metainfo.xml
 
 %changelog
