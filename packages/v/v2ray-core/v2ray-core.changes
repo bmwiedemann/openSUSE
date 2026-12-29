@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Mon Dec 28 13:04:10 UTC 2026 - Hillwood Yang <hillwood@opensuse.org>
+
+- Update version to 5.57.2
+  * Fix bugs
+* Update vendor (boo#1265913, CVE-2026-33814, boo#1283615, CVE-2026-63209,
+  boo#1287220, CVE-2026-97032, boo#1287285, CVE-2026-78663, boo#1285201,
+  CVE-2026-78669, boo#1287902, CVE-2026-114437, boo#1288431, CVE-2026-116591)
+
+-------------------------------------------------------------------
 Tue Sep 22 13:02:48 UTC 2026 - Hillwood Yang <hillwood@opensuse.org>
 
 - Update version to 5.54.2
