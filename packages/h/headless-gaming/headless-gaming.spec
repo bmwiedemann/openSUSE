@@ -14,7 +14,7 @@
 
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
-%{!?hg_version:%global hg_version 1.0.0}
+%{!?hg_version:%global hg_version 1.0.1}
 
 Name:           headless-gaming
 Version:        %{hg_version}

@@ -16,4 +16,13 @@ Why it belongs in openSUSE Factory:
 - (MIT licensed) with clean C/GTK4 packaging and zero bundled dependencies.</comment>
     <requestid>1402772</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>1f392383d35a0c9ae42c0d579435441b</srcmd5>
+    <version>1.0.1</version>
+    <time>1798645653</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 1.0.1:
+  * Release 1.0.1: fix crash on window close and application quit</comment>
+    <requestid>1409274</requestid>
+  </revision>
 </revisionlist>

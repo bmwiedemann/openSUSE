@@ -1,7 +1,7 @@
 <services>
   <service name="tar_scm" mode="manual">
     <param name="filename">Headless-Gaming</param>
-    <param name="revision">v1.0.0</param>
+    <param name="revision">v1.0.1</param>
     <param name="scm">git</param>
     <param name="submodules">disable</param>
     <param name="url">https://github.com/Jonatas-Goncalves/Headless-Gaming.git</param>
