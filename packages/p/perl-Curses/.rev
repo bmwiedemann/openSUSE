@@ -275,4 +275,18 @@
     Peder Stray &lt;peder.stray@gmail.com&gt;</comment>
     <requestid>1338068</requestid>
   </revision>
+  <revision rev="38" vrev="1">
+    <srcmd5>75a7811b1fc5f5de5fe81116e09dbdf5</srcmd5>
+    <version>1.470.0</version>
+    <time>1798645643</time>
+    <user>anag_factory</user>
+    <comment>- updated to 1.470.0 (1.47)
+   see /usr/share/doc/packages/perl-Curses/ChangeLog
+  New in 1.47 (Released December 29, 2026)
+    Fix mouse_trafo -- always returned information for (0,0) instead
+    of the location from the arguments.  Thanks Peder Stray
+    &lt;peder.stray@gmail.com&gt;
+    Add &quot;bugtracker&quot; resource to metadata with maintainer's email address.</comment>
+    <requestid>1409431</requestid>
+  </revision>
 </revisionlist>

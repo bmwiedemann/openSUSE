@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Wed Dec 30 12:53:53 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 1.470.0 (1.47)
+   see /usr/share/doc/packages/perl-Curses/ChangeLog
+
+  New in 1.47 (Released December 29, 2026)
+
+    Fix mouse_trafo -- always returned information for (0,0) instead
+    of the location from the arguments.  Thanks Peder Stray
+    <peder.stray@gmail.com>
+
+    Add "bugtracker" resource to metadata with maintainer's email address.
+
+-------------------------------------------------------------------
 Sat Feb 28 05:52:41 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 1.460.0 (1.46)

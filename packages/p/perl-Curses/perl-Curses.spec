@@ -18,10 +18,10 @@
 
 %define cpan_name Curses
 Name:           perl-Curses
-Version:        1.460.0
+Version:        1.470.0
 Release:        0
-# 1.46 -> normalize -> 1.460.0
-%define cpan_version 1.46
+# 1.47 -> normalize -> 1.470.0
+%define cpan_version 1.47
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Terminal screen handling and optimization
 URL:            https://metacpan.org/release/%{cpan_name}
