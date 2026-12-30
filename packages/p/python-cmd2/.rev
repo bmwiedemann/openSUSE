@@ -885,4 +885,33 @@
     and related documentation.</comment>
     <requestid>1399559</requestid>
   </revision>
+  <revision rev="64" vrev="1">
+    <srcmd5>8bd904c0828189fa504ae2a99cfe1bf1</srcmd5>
+    <version>4.4.5</version>
+    <time>1798645593</time>
+    <user>anag_factory</user>
+    <comment>- update to 4.4.5:
+  * A secret pasted into `read_secret()` with a newline after it
+    is now submitted by that newline,
+    and the newline is no longer returned as part of the secret.
+    The whole paste is taken as one
+    secret. Newlines before and after it are dropped and those
+    inside it are kept, so a secret of several lines can still be
+    pasted.
+  * `read_input()` and `read_secret()` now remove trailing
+    newlines from what they return when reading from a terminal,
+    as their documentation says. Before, a pasted newline could be
+    left on the end if the prompt had no key binding of cmd2's for a
+    paste.
+  * `run_script` now reports an error when it is given a
+    directory which reports a size of zero, as Windows does for
+    some directories. Before, it took such a
+    directory for an empty script, printed nothing and set
+    `last_result` to `True`.
+  * When `ppaged()` detects a legacy Windows console, it now
+    strips ANSI style codes before sending text to the external
+    pager. This keeps the default Windows pager from displaying the
+    codes as literal text.</comment>
+    <requestid>1408898</requestid>
+  </revision>
 </revisionlist>

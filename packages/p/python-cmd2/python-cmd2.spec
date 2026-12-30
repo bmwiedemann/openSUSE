@@ -17,7 +17,7 @@
 
 
 Name:           python-cmd2
-Version:        4.4.3
+Version:        4.4.5
 Release:        0
 Summary:        Extra features for standard library's cmd module
 License:        MIT
