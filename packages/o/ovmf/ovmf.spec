@@ -27,7 +27,7 @@
 %endif
 
 Name:           ovmf
-Version:        202608
+Version:        202611
 Release:        0
 Summary:        Open Virtual Machine Firmware
 License:        BSD-2-Clause-Patent
@@ -55,12 +55,12 @@ Source11:       brotli-e230f474b87134e8c6c85b630084c612057f253e.tar.gz
 Source12:       libspdm-50924a4c8145fc721e17208f55814d2b38766fe6.tar.gz
 # pylibfdt: https://github.com/devicetree-org/pylibfdt
 Source13:       pylibfdt-cfff805481bdea27f900c32698171286542b8d3c.tar.gz
+# transfer-list-library: https://github.com/TF-Shared/transfer-list-library
+Source14:       transfer-list-library-cc54d78fec7de17fac2ec892ca958d386e14b0d2.tar.gz
 Source100:      %{name}-rpmlintrc
 Source101:      gdb_uefi.py.in
 Patch1:         %{name}-gdb-symbols.patch
 Patch2:         %{name}-pie.patch
-# Bug 1279560 - ovmf: riscv64 ovmf build failure with GCC
-Patch3:         %{name}-OvmfPkg-RiscVVirt-PlatformPei-Initialize-TpmBase.patch
 # Bug 1259122 - [16.1][Build 5.19][aarch64] openQA test fails in qemu - truncation screen issue appears in qemu boot manager
 Patch5:         %{name}-MdeModulePkg-ConSplitterDxe-Set-default-ConOut-mode.patch
 Patch6:         %{name}-ignore-spurious-GCC-12-warning.patch
@@ -80,6 +80,8 @@ Patch14:        %{name}-OvmfPkg-ArmVirtPkg-Keep-JSON-stack-cookie-files.patch
 # Bug 1260358 - [SLES][16.1][Build33.1][x86_64][kvm] Fail to install uefi 15-SP7 vm
 # Bug 1259826 - latest version of ovmf package dont support -kernel -initrd options
 Patch20:        %{name}-Revert-OvmfPkg-X86QemuLoadImageLib-flip-default-for-.patch
+# Bug 1297731 - ovmf: edk2-stable202611 hangs early at boot with black screen
+Patch21:        %{name}-Revert-ArmVirtPkg-Refactor-virtual-memory-mapping-for-qemu.patch
 BuildRequires:  bc
 BuildRequires:  cross-arm-binutils
 BuildRequires:  cross-arm-gcc%{gcc_version}
@@ -235,6 +237,11 @@ popd
 # add libfdt
 pushd MdePkg/Library/BaseFdtLib/libfdt
 tar -xf %{SOURCE13} --strip 1
+popd
+
+# add libtl
+pushd MdePkg/Library/ArmTransferListLib/libtl
+tar -xf %{SOURCE14} --strip 1
 popd
 
 %build

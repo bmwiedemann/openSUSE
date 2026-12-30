@@ -1,4 +1,657 @@
 -------------------------------------------------------------------
+Thu Dec 24 01:52:52 UTC 2026 - Richard Lyu <richard.lyu@suse.com>
+
+- Update to edk2-stable202611 (jsc#PED-17856)
+  - Patches (git log --oneline --date-order edk2-stable202608..edk2-stable202611)
+    556dcfb466e9 Maintainers.txt: add Leif Lindholm as NetworkPkg reviewer
+    8628578dacd3 MdePkg/IndustryStandard: Add TcgAlgorithmRegistry.h
+    eb744a3ae7f4 .pytool: Add TCG algorithm names to cspell.base.yaml
+    d560b504564d MdeModulePkg/Brotli: Update Brotli to v1.2.1
+    a52dcb67cd52 BaseTools/Brotli: Update Brotli to v1.2.1
+    dfcf21667158 Revert "ArmPkg/FmpDevicePsaFwuLib: Prevent size underflow"
+    16dbb6a9011c .azurepipelines: Split CryptoPkg archs across jobs
+    6bee033c69e2 MdeModulePkg/DxeCore: Separate BSP exception stack only for stack guard
+    55d1e451882c UefiCpuPkg/CpuMpPei CpuDxe: Leave the BSP's TR alone without stack guard
+    f67f44afbf0d UefiCpuPkg/MpInitLib: Reload TR on APs after INIT-SIPI-SIPI
+    b9d8871d3432 MdeModulePkg: Use unsigned memory type bounds checks
+    e788c5a39dff OvmfPkg/PlatformCI: Verify serial console and PS/2 keyboard in boot test
+    e4771cff158b OvmfPkg/PlatformBootManagerLib: Enable PCI decoding on LPC bridge
+    561c006ac6bb ArmPkg/ArmPsciMpServicesDxe: Clean the image to the PoC after init
+    087a07536de8 Revert "MdeModulePkg/PciBusDxe: Preserve physical BAR numbering"
+    f4e2af190443 Revert "MdeModulePkg/PciBusDxe: Add Google Tests for BAR parsing"
+    965f4c22530d MdeModulePkg/CapsulePei: Print 64-bit capsule addresses in DEBUG logs
+    6e3d7df43d56 NetworkPkg/IScsiDxe: Check bounds before root path access
+    2bcdc4c1ab52 NetworkPkg/IScsiDxe: Align attempt count types
+    4e6323eb1f01 NetworkPkg/TcpDxe: Check ICMP error status
+    44b61d98518a NetworkPkg/HttpDxe: Fix packet buffer leaks
+    b99701bed992 NetworkPkg: Fix loop index type mismatches
+    bd9f82490195 StandaloneMmPkg: Remove invalid alignment return documentation
+    cc2e91a26ebe StandaloneMmPkg: Reject aligned page count overflow
+    756d4a324d8f IntelFsp2Pkg: Support Python 3.14 AST constants
+    d05ad866fc70 NetworkPkg/DnsDxe: Add NULL guards after ASSERT in ParseDnsResponse
+    011eca2e8f8b MdeModulePkg: Fix OptionOrder double free
+    859d22b8ef45 MdeModulePkg: Fix GOP device path pool double free
+    22418168e581 SecurityPkg/SpdmSecurityLib: Untrack device context on destroy
+    12ff0d7e1a69 NetworkPkg/Ip4Dxe: rework request string handling in Ip4FormExtractConfig
+    d2ab88926363 NetworkPkg/Ip4Dxe: use scope-local variables in Ip4FormExtractConfig
+    70e47971f136 NetworkPkg/Ip4Dxe: drop BufferSize variable in Ip4FormExtractConfig
+    f864752298e5 NetworkPkg/Ip4Dxe: skip redundant NULL-init in Ip4FormExtractConfig
+    7ac14c3c2cfb NetworkPkg/Ip4Dxe: drop live-coded numbers in Ip4FormExtractConfig
+    a89ea171d7c5 ArmVirtPkg: Enable ArmPsciMpServicesDxe
+    078d65d9cc58 ArmVirtPkg/PlatformPeiLib: Create gArmMpCoreInfoGuid HOB from QEMU FDT
+    4a8d76c6b7bb ArmPkg/ArmPsciMpServicesDxe: Use ArmMonitorLib for PSCI calls
+    bc69793351be ArmPkg/ArmPsciMpServicesDxe: Use ApCpuOff() when the MPIDR is not found
+    7d52439664ef ArmPkg/ArmPsciMpServicesDxe: Pass the AP stack via PSCI context_id
+    78b95c4e4ab7 ArmPkg/ArmPsciMpServicesDxe: Move CPU_OFF into a helper function
+    00b4e158c5c1 ArmPkg/ArmPsciMpServicesDxe: Zero-initialize PSCI call arguments
+    ec82c9615250 CryptoPkg/BaseCryptLibNull: Add missing null library instances
+    54e6a551912d ArmVirtPkg: CloudHv: Dynamically choose SMCCC conduit from VMM
+    496fd85f26d4 EmbeddedPkg/PrePiLib: drop DstBuffer adjustment in FfsProcessSection
+    33663d6d0971 MdePkg: Fix typo in UefiSpec.h
+    37b18eca7958 BaseTools: Preserve quoted paths in workspace macro expansion
+    10ef465ee2d6 BaseTools: Rename workspace os alias and clean up imports
+    e76e710ad875 PrmPkg/PrmConfigDxe: Mark runtime MMIO ranges execute-protected
+    7eee9931c807 Maintainers.txt: Add Antaeus Kleinert-Strand as NetworkPkg maintainer
+    9e48864f9668 ArmPlatformPkg/PlatformPei: Check event size and payload bounds
+    17fe0a6fbc8b ArmPlatformPkg/PlatformPei: Bound digest list parsing to event log
+    777a4fdfe96a OvmfPkg/BaseMemEncryptSevLib: remove static encryption mask
+    bf826fc19f5d OvmfPkg/IntelTdx: use GenericQemuLoadImageLib
+    36867eca076d ArmVirtPkg/ArmVirtQemu: Use BlobVerifierLibArmCca
+    d12baf708151 ArmVirtPkg: Add BlobVerifierLibArmCca library
+    b5203fefd29d OvmfPkg: Include IoMmuDxe in RiscVVirtQemu and LoongArchVirtQemu
+    dc11554340ea OvmfPkg: Publish IoMmuAbsentProtocol for non-CC VMs
+    3308eb7646d1 OvmfPkg/QemuFwCfgLibMmio: Use IOMMU for DMA buffers
+    3749668f7b83 ArmVirtPkg/ArmVirtQemu: Add RAMP and CcaIommu
+    23465a66a6e1 ArmVirtPkg: Fix KvmtoolPlatformPeiLib LIBRARY CLASS and BASE name
+    a3ff3baab01d ArmVirtPkg/QemuVirtMemInfoLib: Share the MMIO space with the VMM under CCA
+    597321354775 ArmVirtPkg/ArmVirtQemu: Init Arm CCA HOBs in PlatformPeim()
+    9fe9bb4cce4b ArmVirtPkg: Disable early PL011 serial output in CCA Realms
+    0c4442819df0 ArmVirtPkg: Disable early PL011 debug output in CCA Realms
+    15afeecc4d61 ArmVirtPkg: Add Arm CCA library mappings
+    3620d617c16f MdeModulePkg: Add an early ArmCcaLib instance
+    d28b48d44783 ArmPlatformPkg/Sec: Preserve TransferList address in TPIDRRO_EL0
+    4d5eddf35be4 OvmfPkg/VirtNorFlashDxe: Unload when no flash is found
+    6f97b7951ee7 ArmVirtPkg/ArmVirtQemu: Dispatch variable store emulation when necessary
+    4182484f5da2 ArmVirtPkg, OvmfPkg, UefiPayloadPkg: Configure emu variable mode PCD
+    58206682fe32 BaseTools/GenFv: handle NetBSD/OpenBSD libuuid include path
+    4bfe98b3af83 BaseTools/CommonLib: drop unused "strlwr" function
+    d8e0a196a648 OvmfPkg/CloudHv: Add AmdSysCallLib to fix build failure
+    03dac0f49546 OvmfPkg/CloudHv: Add MmSaveStateLib to fix build failure
+    6b7ef05adbde OvmfPkg/CloudHv: Add QemuFwCfgS3Lib to fix build failure
+    de8dc9853cc5 OvmfPkg/QemuKernelLoaderFsDxe: do not error out on GetTime failures
+    58ad5f876c99 EmbeddedPkg/MmcDxe: Fix MmcIoBlocks() when MultiBlock() is not supported
+    6e82232f15ac ShellPkg/UefiShellDebug1CommandsLib: Add MIPI I3C subclass entry
+    fb0f2f86fea4 DynamicTablesPkg/AcpiPcctLib: Fix AddressLength range check
+    e32965dfc13d DynamicTablesPkg/AcpiSsdtPcieLib: Fix 32-bit memory window checks
+    fde052fbd89c NetworkPkg/ArpDxe: Fix Coverity null-deref and integer overflow
+    3b54a2576591 MdeModulePkg: PiSmmCore: Decouple MM core mailbox data
+    850eac1d1932 MdeModulePkg: Use OpenProtocol for protocol lookup
+    e3c74a5cb68c MdeModulePkg: Fix SMM performance UI-name lookup
+    7af9d049380a IntelFsp2WrapperPkg: Measure the original FSP ImageBase
+    30acc60ed311 MdeModulePkg/Core/Pei: Test AllocatePages memory reuse
+    6351ea3d16f4 MdeModulePkg/Core/Pei: Gate early page reuse on free events
+    931973afa488 DynamicTablesPkg/AcpiSpcrLib: Use a fully qualified NameSpaceString
+    96b044d6b5bb ShellPkg: Add missing smbios type 38 field messages
+    541e5611d624 BaseTools/set_vsprefix_envs.bat: Fix VS2019/VS2022 falling into VS2026
+    07b0a2992837 OvmfPkg/LoongArchVirt: Enable stack check function for Loongarch64
+    490feed6d804 UefiPayloadPkg: Disable PcdFirstTimeWakeUpAPsBySipi
+    f884ecc80e7b BaseTools/GenFw: Remove unused mPhdrBase variable
+    447c415c2678 MdeModulePkg/PciBusDxe: Honour fixed bus numbers of EA bridges
+    c6ee31643516 MdeModulePkg/PciBusDxe: Support EA fixed bridge windows
+    f531283dee7d MdeModulePkg/PciBusDxe: Submit fixed ranges to the host bridge
+    c91bedce833e MdeModulePkg/PciHostBridgeDxe: Implement the Fixed Resource protocol
+    0ed21804f962 MdeModulePkg: Add EDKII PCI Host Bridge Fixed Resource protocol
+    fe00f5464caa MdeModulePkg/PciBusDxe: Honour fixed BARs in the resource allocator
+    d293b1e9d905 MdeModulePkg/PciBusDxe: Parse the Enhanced Allocation capability
+    e6e048381472 MdePkg/IndustryStandard: Add PCI Enhanced Allocation definitions
+    13cb2f1d9857 CryptoPkg/BaseCryptLib: Use SHA512_Final() in Sha512Final()
+    dd87bafc40ad OvmfPkg/PlatformBootManagerLib: Avoid full 64-byte PCI header reads in BDS
+    01bd046e7b4b OvmfPkg/PlatformBootManagerLib: Remove blanket PCI device enablement
+    520f76465515 MdeModulePkg/PciBusDxe: Avoid redundant PCI register and bridge accesses
+    f278f1a92805 OvmfPkg/VirtioSerialDxe: unmap the ring before freeing it
+    5c148d5a9082 BaseTools: Fix CLANGDWARF LoongArch64 ASLC build
+    a9a4df268aa6 OvmfPkg/PlatformInitLib: Move 'First' variable to PlatformInfoHob
+    0a503bc2f5bd MdePkg/BaseLib: Support IMPCTL1, IMPCTL2 and TLBRPRMD on LoongArch
+    02c1141a0e5b Maintainers.txt: Add Khalid Ali as PcAtChipsetPkg maintainer
+    929b5d83ddff Maintainers.txt: Promote Star Zeng to UefiCpuPkg maintainer
+    19069f43c467 Maintainers.txt: Update maintainers and reviewers
+    280d35400e68 CryptoPkg/BaseCryptLib: Remove redundant uint64_t typedef
+    508e0f237f1d SecurityPkg: Add MM random number protocol provider
+    cd3407a4c347 UefiCpuPkg/CpuExceptionHandlerLib: Follow AAPCS in exception handler
+    3c890c11dfdb MdePkg,MdeModulePkg: Introduce Enter4Byte/Exit4Byte In SpiNorFlashJedecSfdp
+    979499820620 MdePkg: AArch64: AsmMacroLib.h: Use PE Friendly Section Syntax
+    eb400628a17d DynamicTablesPkg: Add SMBIOS Type 45 generator
+    05fd3e9a35b0 DynamicTablesPkg: Add Firmware Inventory CM objects
+    d1c50b3609e8 MdeModulePkg/LogoDxe: Add support for loading logo from FV
+    1346f2f41a6d UefiPayloadPkg: PayloadLoaderPeim: Use DUMP_HEX Macro
+    27bc5257b836 UefiCpuPkg: RegisterCpuFeaturesLib: Use DUMP_HEX Macro
+    9caad956434a TcgTpmPkg: TpmLib: Use DUMP_HEX Macro
+    940bae3d5565 SecurityPkg: Use DUMP_HEX Macro
+    99ac204d5f46 RedfishPkg: Use DUMP_HEX Macro
+    41ce98cb3e77 OvmfPkg: Use DUMP_HEX Macro
+    bbbb761e3703 MdeModulePkg: Use DUMP_HEX Macro
+    2b2c8374f91a ManageabilityPkg: Use DUMP_HEX Macro
+    e487e56c3749 EmulatorPkg: Redfish: Use DUMP_HEX Macro
+    04c727060adb DynamicTablesPkg: Use DUMP_HEX Macro
+    cc3c64045e16 ArmPlatformPkg: PlatformPei: Use DUMP_HEX
+    0a00eb572c4e MdePkg: DebugLib: Add DUMP_HEX Macro
+    75b15c8badcb OvmfPkg/IntelTdx: Record Secure Boot default breaking change
+    ca211e68cc58 OvmfPkg/IntelTdx: Enable Secure Boot and drop the shell by default
+    dabb47269885 OvmfPkg/PeilessStartupLib: Fail closed on Secure Boot store init error
+    a36bdc97ab55 DynamicTablesPkg: Add Arm SCMI SSDT generator
+    cc8169c2a93b DynamicTablesPkg: Add Arm SCMI Configuration Manager objects
+    86c874f86494 DynamicTablesPkg/AmlLib: Add SCMI package generation APIs
+    2b92c6d499de MdeModulePkg/Core: Add resource and GCD verification
+    b1165aac2c1e UefiPayloadPkg: Add EFI_HOB_RESOURCE_DESCRIPTOR2 support
+    d5a9abcc75d8 UefiCpuPkg: Add EFI_HOB_RESOURCE_DESCRIPTOR2 support
+    2907f9d8744a StandaloneMmPkg: Add EFI_HOB_RESOURCE_DESCRIPTOR2 support
+    e856da88ede0 OvmfPkg: Add EFI_HOB_RESOURCE_DESCRIPTOR2 support
+    bd75f69286d9 IntelFsp2WrapperPkg: Add EFI_HOB_RESOURCE_DESCRIPTOR2 support
+    3bbd06384c89 IntelFsp2Pkg: Add EFI_HOB_RESOURCE_DESCRIPTOR2 support
+    04c24ea04190 EmulatorPkg: Add EFI_HOB_RESOURCE_DESCRIPTOR2 support
+    c79f61870edc ArmPlatformPkg: Add EFI_HOB_RESOURCE_DESCRIPTOR2 support
+    ae61e3365614 MdeModulePkg/Core: Add EFI_HOB_RESOURCE_DESCRIPTOR2 support
+    bc048b5125e5 MdeModulePkg/HobPrintLib: Enable EFI_HOB_TYPE_RESOURCE_DESCRIPTOR2
+    4166e78230a1 UefiPayloadPkg: Add BuildResourceDescriptor2Hob to HobLibs
+    cf746f9383d2 StandaloneMmPkg: Add BuildResourceDescriptor2Hob to HobLibs
+    43965090e5dc EmbeddedPkg: Add BuildResourceDescriptor2Hob to HobLibs
+    0da0c4663e51 ArmVirtPkg: Add BuildResourceDescriptor2Hob to HobLibs
+    019ce687d948 MdeModulePkg: Add BuildResourceDescriptor2Hob to HobLibs
+    bbca4acdfc9d MdePkg: Add BuildResourceDescriptor2Hob to HobLibs
+    68794be02db2 MdePkg: Add Resource Descriptor Hob 2 defined in PI 1.10
+    6a3fb7e0111b ArmPkg/ArmPsciMpServicesDxe: Validate processor index before access
+    c41279f7b01f OvmfPkg/RiscVVirt: Use FMP Capsule as cab payload for fwupd
+    b117e495e38b DynamicTablesPkg: Add Virtio MMIO Device SSDT generator
+    e9cd85d15812 DynamicTablesPkg: Add Virtio MMIO Configuration Manager object
+    96823569903b CryptoPkg: Remove duplicate file name in INF file
+    ffddaae78a0f RedfishPkg: Remove duplicate protocol in INF file
+    ef03ae623f25 BaseTools: FMMT: Add replacement regression tests
+    68360d273c97 BaseTools: FvHandler: Safely update FV free-space nodes
+    26d6e1f5f26a BaseTools: FMMTOperation: Use distinct FFS trees for repeated replacement
+    52fa6fe8996f MdeModulePkg/UsbBusDxe: Free BOS buffer on read failure
+    bf25b6e4017b MdeModulePkg/UsbBusDxe: Bound BOS capability parsing
+    7250fc9e3941 MdeModulePkg/UsbBusDxe: Guard descriptor on SS retry
+    19bca8561907 MdeModulePkg/UsbBusDxe: Add GoogleTest coverage
+    f2b519f83762 ArmVirtPkg: Include TimestampDxe
+    51c6b21ba3f1 OvmfPkg: Include TimestampDxe on all platforms
+    ce00a55779e8 MdeModulePkg/TimestampDxe: Mark all architectures as valid
+    48f7e470ebbc OvmfPkg/RiscVVirt/PlatformPei: Do not hide side effects in ASSERTs
+    062dd08efded MdePkg: Add AEST 2.0 EAC2 ACPI definitions
+    85c3a5393714 OvmfPkg/PlatformBootManagerLib: Skip 2nd console init without deferred ROMs
+    b51b8dfbb06f OvmfPkg/PlatformBootManagerLib: Guard Boot Manager Menu hotkey registration
+    705de24e39a0 MdeModulePkg/UsbMassStorageDxe: Report blank optical media as media absent
+    85854ac470a7 BaseTools/Plugin/HostBasedUnitTestRunner: Skip empty architectures
+    a34a0ef95496 MdeModulePkg: Fix typo in DriverHealthManagerStrings.uni
+    75b106917296 ArmPkg/FmpDevicePsaFwuLib: Prevent size underflow
+    4208d71daba2 NetworkPkg/DxeNetLib: Set *MediaState to EFI_NO_MEDIA if no SNP handle
+    8ac2c6c8170e CryptoPkg: Add X509 certificate stack unit tests
+    5f76970f1270 CryptoPkg: Fix X509 certificate stack construction
+    03fd4a5b397d DynamicTablesPkg/AcpiSpcrLib: Fix NameSpaceString buffer overflow
+    b7c4b30db2c0 DynamicTablesPkg: Add SMBIOS Type 14 generator
+    d5bd897ed810 DynamicTablesPkg: Add Group Association CM objects
+    867a09ae03ea MdeModulePkg:NvmExpressDxe fix memory leak
+    feaa2a70631b MdeModulePkg:NvmExpressDxe/UnitTest set LastBlock correctly
+    40f128dc4c06 MdeModulePkg:NvmExpressDxe/UnitTest remove useless code
+    d75883fb77bb MdeModulePkg:NvmExpressDxe/UnitTest Add additional host based unit tests
+    1e1fb123c84b MdeModulePkg/PciBusDxe: Consume PCI bridge register macros
+    edf84b744a52 MdePkg: Add PCI/PCIe register offset macros and bitfield definitions
+    6951a9edbb32 OvmfPkg/QemuFwCfgLib: Bound fw_cfg size before BuildGuidHob
+    0a402bd060cd OvmfPkg/TdxMeasurementLib: Bound event size before BuildGuidHob
+    0b14d8c58c83 EmbeddedPkg/PrePiHobLib: Reject oversized GUID HOB payloads
+    38c33ed0b98f MdePkg/PeiHobLib: Reject oversized GUID HOB payloads
+    c1415771ac59 NetworkPkg/Ip6Dxe: validate IP6 config NVRAM record bounds
+    a7d87a3a1b19 NetworkPkg/Ip4Dxe: validate IP4 config NVRAM record bounds
+    fed73e9fa169 TcgTpmPkg: Free EC point on coordinate initialization failure
+    af0a29c1e4a8 TcgTpmPkg: Check BigNumFromBin result before dereference
+    629aace365f3 MdePkg: BasePeCoffLib: Record security data directory
+    62268c509706 SecurityPkg: Add manage_locality to Tpm2ServiceFfa.h
+    c89e99d886eb .pytool: Add default toolchain for HostUnitTestCompilerPlugin
+    101195325ba0 NetworkPkg/HttpBootDxe: Accumulate PartialTransferredSize across retries
+    e48d7192fafc DynamicTablesPkg: Propagate SMC91X AML cleanup failures
+    54ac9af085a9 DynamicTablesPkg: Add SSDT generator for SMC91X devices
+    f50eeb42c0a0 DynamicTablesPkg: Add SMC91X Configuration Manager object
+    f14c2884c718 ShellPkg/Shell: Terminate and separate the ShellOpt command line
+    36bd3ba62c91 NetworkPkg/Ip6Dxe: Enforce RFC 4861 8-octet minimum in ND redirect parse
+    fa789071ff0b NetworkPkg/UefiPxeBcDxe: Clear ICMP error buffer before copying
+    560ed9b5b146 NetworkPkg/UefiPxeBcDxe: Fix ICMP buffer overflow in IPv4/IPv6 handlers (CVE-2026-97631)
+    14cdbb86a1a4 NetworkPkg: Add PXE ICMP fragment-copy tests
+    0d61209231b2 MdeModulePkg/PciBusDxe: Add Google Tests for BAR parsing
+    0e7dad44bae6 MdeModulePkg/PciBusDxe: Preserve physical BAR numbering
+    ee395b416b5b DynamicTablesPkg: Add SMBIOS Type 8 generator
+    7500567e5b19 DynamicTablesPkg: Add Port Connector CM object
+    e4d139f48806 OvmfPkg: Move DpDynamicCommand to shared shell includes
+    5a52bd17a7ee CryptoPkg: Add HKDF SHA512 test coverage
+    6f6ac8fc7124 CryptoPkg: Add HKDF SHA512 crypto service plumbing
+    5caa4e0f58f9 CryptoPkg: Add interfaces for HKDF SHA512
+    bb04cf743042 CryptoPkg: Add EcGetCurveNid test coverage
+    4639cc71edff CryptoPkg: Add EcGetCurveNid crypto service support
+    55fbc47307ab CryptoPkg: Add an interface to get the NID for an EC context
+    a54d660ee7a3 CryptoPkg: Add EC public key PEM test coverage
+    c7bc0aeda672 CryptoPkg: Add EC public key PEM crypto services
+    7e683337e0d5 CryptoPkg: Add EC public key PEM helpers
+    dfc82e114008 CryptoPkg: Make PEM password callback static
+    042a69762ae1 CryptoPkg: Add encoder support to OpensslLibFull
+    174803109088 CryptoPkg: Replace EC_KEY usage with EVP_PKEY
+    71e8a50308b8 UefiCpuPkg: CpuPageTableLib: Test for splitting large non-present table
+    0d6d87f99485 UefiCpuPkg: CpuPageTableLib: Fix page table handling for non-present pages
+    e95045e3905f MdeModulePkg/Core/Dxe/Event: limit signal queue to event groups
+    41bc8935f688 ArmPkg/ArmGicDxe: Document GICv2 helper functions
+    8b39e65850ea ArmPkg/ArmGicDxe: Reuse GICv2 source validation helper
+    60976d166db2 DynamicTablesPkg: Keep PCI segment state local to parser invocation
+    5efcfd8a2294 DynamicTablesPkg: Add SMBIOS OEM Strings generator
+    48a74888c836 DynamicTablesPkg: Add OEM Strings CM objects and parsers
+    a06ad1bb17e4 MdePkg: Update Arm processor error info revision
+    5be8144792f6 MdePkg: Correct Arm CPER error info type
+    05b96e3ccf3f MdeModulePkg/PciBusDxe: Keep discovery order of equally aligned BARs
+    1a44fc33295d MdeModulePkg: Use OpenProtocol() for protocol presence check
+    870158586f14 ArmPkg: Validate MM communication buffer range arithmetic
+    1253ed87b92a ArmVirtPkg: KvmTool: Enable ACPI topology generation
+    e6e4f1bb2f1c DynamicTablesPkg/HwInfoParser: Fixes for IORT parser
+    59e2ba77f18c DynamicTablesPkg/HwInfoParser: Rework SerialPortParser
+    5f59408df895 DynamicTablesPkg/HwInfoParser: Parse ETE information
+    95da8ccaf411 DynamicTablesPkg/HwInfoParser: Parse TRBE information
+    32be973baa8a DynamicTablesPkg/HwInfoParserLib: Assign unique IORT ITS group identifiers
+    ce674baf8ea0 DynamicTablesPkg/HwInfoParserLib: Reject PPI partitions
+    6b0e209b9dac DynamicTablesPkg: Add SMBIOS System Slots generator
+    d0e38b282ae6 MdePkg: Add SMBIOS system slot length values
+    a9cdca779785 DynamicTablesPkg: Add System Slot CM objects and parsers
+    691f04f86d5e DynamicTablesPkg: Add PL050 SSDT generator
+    313aa9f3df60 DynamicTablesPkg: Correct object and table ID comments
+    027e7a4372b2 MdeModulePkg/UefiBootManagerLib: Fix short-form hard drive boot regression
+    73e0357ce40a ArmPkg/ArmGicDxe: Validate GICv2 interrupt source
+    c5dfd62aeeb0 UefiPayloadPkg: Set bootmode from bootloader
+    cb84ec9eff66 OvmfPkg/XenPlatformPei: mQ35TsegMbytes is never used, remove it
+    a2030896f55d OvmfPkg/AcpiPlatformDxe: Validate VMM ACPI table length in TDX path
+    c51403090f63 BaseTools: Reject trailing content after !else and !endif
+    78fdd2db8932 CryptoPkg: Remove SLH-DSA signing API
+    0b11cdb2fb49 ManageabilityPkg: Add IPMI protocol Standalone MM support
+    8f73856355ac UefiCpuPkg/PiSmmCpuDxeSmm: Remove unused EXCEPTION_VECTOR_NUMBER
+    820b297fdc50 UefiCpuPkg/PiSmmCpuDxeSmm: Fix IdtEntryTable overflow in SmmRestoreCpu
+    42104f55d135 Maintainers.txt: Add myself as DynamicTablesPkg reviewer
+    21744e8b5c02 EmbeddedPkg: Resolve ReportStatusCodeLib library class
+    9d6a12cf7a9f DynamicTablesPkg: Fix GIC redistributor region validation
+    27cb976bba49 DynamicTablesPkg/RiscV: Initialize the external interrupt list once
+    275ff0725a6d DynamicTablesPkg: Enable RISCV64 package build coverage
+    41540f4f6298 DynamicTablesPkg/RiscV: Handle an empty APLIC list in the SSDT
+    11944c215916 DynamicTablesPkg: Check HMAT domain lookup errors before indexing
+    d97995e99cc5 DynamicTablesPkg/RiscV: Support IMSICs without guest interrupt files
+    3278ad66117e DynamicTablesPkg/RiscV: Correct FDT cell types in RINTC parsing
+    7ad39b9223b8 DynamicTablesPkg/RiscV: Validate interrupt tuples before reading IRQs
+    042772ce0d87 DynamicTablesPkg/RiscV: Initialize reserved interrupt-controller flags
+    c85e6acc9590 DynamicTablesPkg/RiscV: Account for IMSIC guest-file pages
+    9307efd46dbf DynamicTablesPkg/RiscV: Skip disabled interrupt controllers
+    081763916078 DynamicTablesPkg/RiscV: Declare status in IMSIC RINTC parsing
+    1f31d1c44884 IntelFsp2WrapperPkg: Fix markdownlint errors
+    3a8a0a5cfd57 SecurityPkg: Add support in DxeTpm2MeasureBootLib for gExcludedFvHobGuid
+    6064d9184b64 SecurityPkg: Add support in Tcg2Pei for ExcludedFV Hob production
+    263192b7376d SecurityPkg: Add ExcludedFvHob definition
+    a614312c3f69 BREAKING-CHANGES.md: Document ArmTransferListLib relocation
+    14e401e89b9a MdePkg: Ignore ArmTransferListLib C shim headers in CI checks
+    82cfe131e70e MdePkg: Add C library support files for ArmTransferListLib
+    6ce432c3f8c1 MdePkg: Add CI ignore rules for ArmTransferListLib third-party code
+    ded6e99b4f5e MdePkg/ArmTransferListLib: Add TL wrappers and helpers
+    4a3d7ecc88db ArmPkg: Remove ArmTransferListLib implementation
+    d9461d027920 StandaloneMmPkg: Consume ArmTransferListLib from MdePkg
+    cf210ee3dd33 ArmVirtPkg: Consume ArmTransferListLib from MdePkg
+    63be08607d5c ArmPkg: Consume ArmTransferListLib from MdePkg
+    320b5d259103 ArmPlatformPkg: Consume ArmTransferListLib from MdePkg
+    ab9f1bd45099 MdePkg: Add ArmTransferListLib backed by libtl
+    8bf4e1030721 .pytool: Support TL library
+    5829216144d6 MdePkg/ArmTransferListLib: Add libtl as a submodule to EDK2
+    9327d79b5e8b OvmfPkg/Bhyve: Resolve FrameBufferBltLib library class
+    999fd0f12a27 MdeModulePkg: Add a check and close Blocko2 protocol
+    578c70bce241 ArmVirtPkg/RampDxe: Unload image when not in a Realm
+    b19790b73c06 ArmPlatformPkg: Remove DXE Core FV placement assumption in PeilessSec
+    52c636f58d80 DynamicTablesPkg: Add SSDT BMU table generator
+    34b75dab0a34 BREAKING-CHANGES.md: Announce MSVC AARCH64 Removal
+    30d6a2713e63 ArmVirtPkg: Enable Virtio communication for Arm CCA
+    b7f7fc95fa33 ArmVirtPkg: Install Realm Aperture Mgmt Absent Protocol if not Realm
+    9f9247d0a201 ArmVirtPkg: ArmCcaIoMmuDxe: unmap all mappings on reset
+    15f9d3cf1d87 ArmVirtPkg: ArmCcaIoMmu: Provide an implementation for SetAttribute
+    ebd5e0faa94a ArmVirtPkg: IoMMU driver to DMA from Realms
+    99fbe6b57507 ArmVirtPkg: Introduce Realm Aperture Management Protocol
+    2df45784c3ff UefiCpuPkg: Remove mismatched braces
+    330e598140de MdePkg: Fix Acpi40 EINJ/ERST typo
+    66736cd45033 DynamicTablesPkg: Add SMBIOS System Power Supply generator
+    5bc441a95e8e DynamicTablesPkg: Add System Power Supply CM object and parser
+    c02c2ce4058d OvmfPkg/PlatformBootManagerLibLight: enable virtio-input device
+    9ffbe65e5212 ArmVirtPkg/ArmVirtQemu: enable VirtioInput driver
+    3bac45a10093 DynamicTablesPkg: Safely populate AML definition block IDs
+    f86427eb2dff DynamicTablesPkg: Fix DMC PMU interrupt flag handling
+    95ed0f03ca65 UefiCpuPkg/ArmMmuLib: Document UpdateRegionMapping
+    e14f09eab490 Maintainers.txt: Add tianocore stewards as ShellPkg reviewers
+    4b512d3707ca MdeModulePkg/ScsiDiskDxe: Don't fail media detection on FUA query error
+    2ba17c54c653 ManageabilityPkg: Fix uninitialized Status and BaseMemoryLib instance
+    04c02feabade ArmPkg/Drivers: change to proper retval for mm-communication via FF-A
+    b5aea432d486 ArmPkg/Library: remove FFA_ERROR() return for FFA_SEND_DIRECT_MSG_REQ(v2)
+    1e550744fdf0 ArmPkg/Drivers: allocate mGuidedEventContext once
+    352b420a868b DynamicTablesPkg/HwInfoParser: Add cache topology parser
+    60db3a34c062 DynamicTablesPkg/HwInfoParser: Populate additional topology info
+    24b27bd036c3 DynamicTablesPkg/HwInfoParser: Parse ProcessorId from SoC ID
+    2fe91056dac4 ArmVirtPkg/KvmTool: Add ArmSmcccSocIdLib library
+    e1b5957d9bd0 DynamicTablesPkg/HwInfoParser: Add topology parser
+    23e06437441e DynamicTablesPkg/HwInfoParser: Assign CPU tokens to GICC objects
+    03a4764291d8 DynamicTablesPkg/HwInfoParser: Add modulo check to AddMultipleCmObj()
+    a950329ce8db DynamicTablesPkg/HwInfoParser: Add AddMultipleCmObjWithToken()
+    84b35e974efb DynamicTablesPkg/HwInfoParser: Add IsCpuDeviceNode()
+    acd9411c387f DynamicTablesPkg/HwInfoParser: Add FdtNodeHasNameEx()
+    a5a3762350e3 DynamicTablesPkg/HwInfoParser: Export FdtCountCondNodeInBranch()
+    76cdde32ac65 DynamicTablesPkg/HwInfoParser: Export FdtNodeHasName()
+    563b386d3c66 DynamicTablesPkg: Extract token definitions to AbstractToken.h
+    f86b489b43e4 DynamicTablesPkg: Add SMBIOS TPM Device generator
+    4f76ad462641 DynamicTablesPkg: Add TPM Device CM object and parser
+    53d441a7402a BaseTools/FMMT: Return non-zero exit status on failure
+    f21a6e6fb6cd ArmVirtPkg/ArmVirtQemu: Use CCA ArmMmuLib instances
+    08b6999cb1ef ArmVirtPkg/ArmVirtKvmTool: Use CCA ArmMmuLib instance
+    36c78fd39bcc UefiCpuPkg/ArmMmuLib: Preserve CCA attribute when splitting blocks
+    13040db48903 UefiCpuPkg/ArmMmuLib: Validate CCA protection attribute bit
+    b238b4db5ff7 UefiCpuPkg/ArmMmuLib: Preserve CCA protection bit on attribute updates
+    13a7c9750cf2 UefiCpuPkg/ArmMmuLib: Drop IPA width in ArmCcaSetMemoryProtectionAttribute
+    c65520d102e2 UefiCpuPkg/ArmMmuLib: Add CCA protection attribute helper
+    36888ef4110c UefiCpuPkg/ArmMmuLib: Move ArmCcaSetMemoryProtectionAttribute
+    cc980357e089 UefiCpuPkg/ArmMmuLib: Share maximum VA bit definitions
+    299c5a0b671f MdePkg/AArch64: Add LPA2 upper address descriptor macros
+    d45393dc7747 ArmVirtPkg, MdeModulePkg: Move Arm CCA Library to MdeModulePkg
+    72fa3af90bee ArmVirtPkg, MdeModulePkg: Move Arm CCA RSI library to MdeModulePkg
+    10f2053c2d76 OvmfPkg: SmmRelocationLib: Optimize SMI init 16-bit bootstrapping
+    75400a462b52 SecurityPkg/FmpAuthenticationLibPkcs7: Use pages for scratch buffer
+    1d8f64df1083 MdeModulePkg/UfsPassThruDxe: Fix v2 protocol backward compatibility
+    6ad176741f41 DynamicTablesPkg/FdtHwInfoParserLib: Fix serial access size parsing
+    98079786013b DynamicTablesPkg/AcpiSpcrLib: Accept RISC-V interrupt type
+    4f8d80e93c9c MdePkg: Define the SPCR RISC-V interrupt type
+    ea0ca89f7bd9 MdeModulePkg/NvmExpressDxe: Use BaseLib for 64-bit multiplication
+    e9875b1e49fe MdeModulePkg/NvmExpressPei: Use BaseLib for 64-bit multiplication
+    d9934e9178e7 MdeModulePkg/SdMmcPciHcDxe: Use UINTN for ADMA descriptor table indexing
+    42e083c60dd3 MdeModulePkg/EmmcBlockIoPei: Use UINTN for ADMA descriptor table indexing
+    4f9b239a60d5 NetworkPkg/DnsDxe: Bound query name length in ParseDnsResponse
+    d07d3f5a5769 BaseTools: WindowsVsToolChain: Filter vs vars on specific vc
+    6b045f8b9a76 UefiPayloadPkg: Fix use of uninitialized memory
+    87bbe265f4e2 UefiPayloadPkg: Fix integration DebugAgent with SMM modules
+    cc59ae908f4d OvmfPkg/LocalApicTimerDxe: Ask the hypervisor for the APIC timer frequency
+    a9a0a7dee0cf OvmfPkg/LoongArchVirt: Clear per-CPU KS registers in SEC
+    80d1e5f84745 DynamicTablesPkg/AcpiFadtLib: Preserve platform flags on Arm and RISC-V
+    e3384fd3082f ShellPkg/AcpiView: Add parser for BERT ACPI table
+    0bdafe9fb28f MdeModulePkg/UefiHiiLib: Fix memory leaks in ValidateQuestionFromVfr
+    76c4633bb708 MdeModulePkg/SetupBrowserDxe: Fix memory leak in GetQuestionDefault()
+    358e0a5a878b RedfishPkg/HiiUtilityLib: Fix memory leak in HiiUtilityInternal
+    ecee358dea7b ShellPkg/UefiShellDebug1CommandsLib: Fix memory leaks in help display
+    12478683adf3 ArmPkg/SmbiosMiscDxe: Handle NULL strings in SetBiosVersion
+    857e02a51bd8 ArmPkg/SmbiosMiscDxe: Free buffers from HiiGetString()
+    7c3952ce51f1 ArmPkg/SmbiosMiscDxe: Avoid overwriting Version in SetBiosVersion
+    a7966ee33876 Maintainers.txt: Add myself as BDS module reviewer
+    2f1971dd4d77 OvmfPkg: Use ReadUnaligned64 for 64-bit FDT property cells
+    f002c2859834 SecurityPkg/TcgEventLogRecordLib: Define LIBRARY_CLASS
+    7929524a7b31 ArmPkg/ArmPsciMpServices: Initialize HCR_EL2 on secondary CPU
+    1fb42dd2f5aa Maintainers.txt: Add GptLib to MdeModulePkg Disk modules
+    654d2e72efb8 Maintainers.txt: Add myself as MdeModulePkg Disk modules reviewer
+    b6ce8ef12a54 ArmPkg/Library: retry when FwuCommit() returns FWU_RESUME
+    c0579cf50341 ArmPkg/Library: define proper LAST_ATTEMPT_STATUS for FmpPsaFwuDeviceLib
+    629129875f5a ArmPkg: fix spell-check error in ArmPkg
+    5846c662d04e DynamicTablesPkg/AmlLib: Fix root node cleanup leak
+    aaa871e1ab6e DynamicTablesPkg/AmlLib: Fix data node cleanup leak
+    89c4bd09bb18 DynamicTablesPkg/AmlLib: Fix fixed argument bounds check
+    4341569230f7 DynamicTablesPkg/AmlLib: Fix serialization buffer size handling
+    b59c1a498150 DynamicTablesPkg: Add SMBIOS IPMI Device generator
+    f9d631de0cdd DynamicTablesPkg: Add IPMI Device CM object and parser
+    73bff006efce .pytool: Add dlink to cspell
+    9f4e77c3127f PrmPkg: Take markdownlint out of audit mode
+    78e4d704541c ArmPkg/FmpDevicePsaFwuLib: Fix unused-but-set-global warnings
+    a01335df4158 SecurityPkg: Remove Globals from HashLibTpm2PeilessSec
+    c76be9ac2cef NetworkPkg/IScsiDxe: Validate DHCPv6 RootPath fields
+    0aff2c011ebd SecurityPkg/Tcg2Dxe: Use BaseLib for 64-bit multiplication
+    9ae62a9c4690 MdePkg/BaseFdtLib: Update libfdt submodule
+    5ccee5217c6d MdePkg/BasePrintLib: Limit UCS-2 to ASCII conversion to Latin-1
+    586194e3067e MdeModulePkg: Variable: Log Reclaim() completion status
+    2ba169b02f7e MdeModulePkg/UsbBusDxe: Raise TPL to CALLBACK for wanted UsbIo connect
+    82138022d2c2 MdeModulePkg/UsbBusDxe: Handle a quirk in Interface descriptor
+    6abc1c06585f UnitTestFrameworkPkg/TimerLibPosix: Enable 64-bit time_t for IA32 builds
+    774bcdbf94d0 DynamicTablesPkg: Add ACPI ERST table generator
+    e2e66ae1d346 MdeModulePkg: Add EFIAPI to GptLib functions
+    eecc2039aac3 ShellPkg/SmbiosView: Add MemoryTypeLpDdr6 to QueryTable
+    a3757ac0123c MdePkg: Add MemoryTypeLpDdr6 to MEMORY_DEVICE_TYPE enum
+    debbfa2ede69 BaseTools: Add ClangToolChain build plugin
+    96341752cef6 DynamicTablesPkg: Add ACPI BERT table generator
+    e5bac632624a DynamicTablesPkg: Fix ACPI ID documentation
+    499a6102553f DynamicTablesPkg: Add SMBIOS Onboard Devices generator
+    42796e82175a DynamicTablesPkg: Add Onboard Device CM object and parser
+    66b733dc02df DynamicTablesPkg: Library: fix wrong iteration ITS affinity in SRAT
+    96ab6d9cf305 DynamicTablesPkg: Library: fix IWB node device index in IORT generator
+    29a6f5dd06cb ShellPkg: Trim cmd parameters if -? is present
+    6ac4aa8c1004 ShellPkg: Remove redundant -? handling from shell commands
+    d06f2b7e5bfa DynamicTablesPkg: fix missing field relevant GiCv5 CM object for parsers
+    0eab3bd872a0 FmpDevicePkg: Improve library documentation
+    fe3b180ba23a StandaloneMmPkg/MmCommunicationDxe: Use MAX_UINTN in GoogleTest
+    5a9c0361e341 OvmfPkg/LoongArchVirt: Reduce FPDT boot record exhaustion
+    81d3038813d3 MdePkg/BaseFdtLib: Use BaseLib strrchr/strtoul, drop LibFdtWrapper.c
+    f443364513d9 MdePkg/BaseLib: Add AsciiStrToUintn and AsciiStrToUint64
+    19d198baace6 MdePkg/BaseLib: Add AsciiIsSpace
+    ff77d74ab525 MdePkg/BaseLib: Add AsciiStrRChr
+    d61662fbfd7e DynamicTablesPkg/HwInfoParser: Fix FdtResolveInterrupt() on absent property
+    b600fc69f179 DynamicTablesPkg: MadtGenerator: make GICD info as option
+    6ade29d3a38e DynamicTablesPkg: SsdtSerialPortFixupLib: Add GICv5 IRQ ranges to IRQ check
+    0dc3c2865cf5 ShellPkg: AcpiView: add support for GICv5 IORT table
+    36927430c39d ShellPkg: AcpiView: add support for GICv5 SRAT table
+    ce755c8f1bb4 ShellPkg: AcpiView: add support for GICv5 MADT table
+    4841acc4822e DynamicTablesPkg,MdePkg: generate IORT table for GICv5
+    f2b4fc60d652 DynamicTablesPkg,MdePkg: validate number of ItsGroupCount in IORT
+    85be33eadf33 DynamicTablesPkg: generate SRAT table for GICv5
+    da4cfa1fcbff DynamicTablesPkg: generate MADT table for GICv5
+    2983022d529d MdePkg/IndustryStandard: add and update GICv5 related structures
+    e6a150370a90 MdePkg/IndustryStandard: Add ACPI 6.7 header
+    b8cb14b197d1 DynamicTablesPkg: Smbios System Boot Information (Type 32)
+    70e833c27f9f DynamicTablesPkg: Add System Boot CM object and parser
+    3492be2fa506 MdeModulePkg: Update UI strings to indicate case-insensitive key options
+    1a0ebd4eaaaf DynamicTablesPkg: Smbios Firmware Language Information (Type 13)
+    47b2219b4789 DynamicTablesPkg: Add BIOS Language CM object and parser
+    203bf1ffa12e BaseTools/FirmwareStorageFormat: Fix FV ext entry struct factory functions
+    cd2a06cd310b EmulatorPkg: Add package library instances to the components DSC section
+    9cde80414eea EmulatorPkg: Remove DevicePathTextLib
+    cc77170dc408 EmulatorPkg: Fix unused variables in GuardUefiMemoryAllocationLib
+    15ae5d751274 EmulatorPkg: Fix markdownlint violations and enable the check
+    fc428a1dab35 MdePkg/CompilerIntrinsicsLib: Fix IA32 with VS202x
+    a311509574ed DynamicTablesPkg/HwInfoParser: Remove IRQ helper macros
+    3819cffa5ef1 DynamicTablesPkg/HwInfoParser: Add FdtGetTranslatedReg()
+    54ef58cb4811 DynamicTablesPkg/HwInfoParser: Add FdtGetReg() helper
+    b377584b344a DynamicTablesPkg/HwInfoParser: Add FdtResolveInterrupt()
+    c5cfa75ee54d DynamicTablesPkg/HwInfoParser: Add Size param to interrupt getters
+    3601415fb481 DynamicTablesPkg/HwInfoParser: Relax GetNodeInterruptCells()
+    c1b412e6b52d DynamicTablesPkg/HwInfoParser: Add FdtGetInterruptMap()
+    10ccceddbd73 DynamicTablesPkg/HwInfoParser: Handle int-ctrl in FdtGetIntcNode()
+    767340edee7a DynamicTablesPkg/HwInfoParser: Split FdtGetIntcParentNode()
+    66d3983c387d DynamicTablesPkg/HwInfoParser: Rework FdtGetIntcNode()
+    369a603902c3 DynamicTablesPkg/HwInfoParser: Rename FdtGetIntcParentNode
+    9df245f45c2a DynamicTablesPkg/HwInfoParser: Add ReadFdtCells64() helper
+    69f6970bd95c ArmVirtPkg/ArmVirtCloudHv: Add SMBIOS support
+    9c5e32857f64 OvmfPkg/SmbiosPlatformDxe: Make the CloudHv SMBIOS address a PCD
+    664068240f91 OvmfPkg/BaseMemEncryptSevLib: Fix read-only pagetable support
+    d76aa0a9f1c1 EmulatorPkg: DxeEmuPeCoffExtraActionLib needs UEFI_APPLICATION
+    746b77eb1d76 EmulatorPkg: DxeEmuLib LIBRARY_CLASS needs UEFI_APPLICATION
+    c477ae87a45f BREAKING-CHANGES.md: Document CMN generator breaking change
+    746944951442 DynamicTablesPkg: Generalize the CMN SSDT generator
+    725c0424a974 DynamicTablesPkg: Add CMN template to spell check list
+    e6bace980289 [edk2/master PATCH] Update .gitmodules URLs .git
+    f649845dc27f DynamicTablesPkg: Add AmlLib logical equality generator
+    6897bef74abe DynamicTablesPkg: Add AmlLib If code generator
+    d53193a9a12d DynamicTablesPkg: Validate fixed AML argument is detached
+    d9350b3219f3 DynamicTablesPkg: Correct AML package length calculation
+    c7909cba1353 DynamicTablesPkg: Add AmlLib Store generator
+    9f68e7eff2bd DynamicTablesPkg: Add AmlLib NamedField code generator
+    26eb80185f7f DynamicTablesPkg: Add AmlLib ReservedField code generator
+    007f431ff4d3 DynamicTablesPkg: Validate AML package length on node creation
+    5258c715f8b7 DynamicTablesPkg: Add AmlLib Field code generator
+    3bac5a54583d DynamicTablesPkg: Add AmlLib OperationRegion code generator
+    b87f01813b20 DynamicTablesPkg: Generalize AmlLib Notify node generation
+    7483abf198a3 DynamicTablesPkg: Expose AmlLib Notify generator
+    573ffa48dfb8 DynamicTablesPkg: Document AmlLib code generator APIs
+    a757b8cae316 DynamicTablesPkg: Fix AmlLib Notify operand ownership
+    0ae702f94e12 OvmfPkg: Disable MemDebugLogLib for StandaloneMm modules
+    b335a598bb0f Maintainers.txt: Add myself as ArmVirtPkg reviewer
+    dcca9def52f4 Maintainers.txt: Add myself as ShellPkg maintainer
+    d74970bddf94 BREAKING-CHANGES.md: Document DMC PMU generator breaking change
+    6033c4e89134 DynamicTablesPkg: Rename the DMC 620 PMU generator
+    5e481c8a3c54 OvmfPkg/QemuBootOrderLib: add standard QEMU NVMe PCI ID
+    58fe354de137 Add Michael Kubacki as a UEFI variable maintainer
+    58a00ddd4948 SecurityPkg: Propagate Cryptographic Operation Failures
+    50381846d4b9 SecurityPkg: Fix wider-type comparisons
+    dd18a85cb698 SecurityPkg: Guard nullable return values
+    75e1de00acca BaseTools: PatchCheck: Report File Line No, Not Patch
+    583876be29df OvmfPkg/RiscVVirt/PlatformPei: Initialize TpmBase
+    a4610f9cfef1 CryptoPkg: Fix memcpy alias prototype to match the aliasee
+    2485aee40c6b OvmfPkg/PlatformBootManagerLib: register pci display for ConOut and ErrOut
+    11acd945a411 MdeModulePkg: Report EFI_SW_DXE_BS_PC_BOOT_OPTION_COMPLETE
+    6272d394b761 MdePkg/Pi: Add EFI_SW_DXE_BS_PC_BOOT_OPTION_COMPLETE Status Code
+    4d55998e8b0a BaseTools: Optimize parsing of byte-array PCD values
+    263242774a10 MdePkg: ArmFfaMemMgmtLib: Fix ECC check failures
+    261a8d215e33 CryptoPkg: Test: Add AArch64 support for host based unit tests
+    727910611ebf CryptoPkg: MockBaseCryptLib: Use #pragma once
+    6cbedf25c1aa UefiCpuPkg: Test: Add AArch64 support for host based unit tests
+    fe79213ad7f6 UefiCpuPkg: CpuExceptionHandlerLib: LoongArch ArchExceptionHandler ECC fix
+    d9fa44ff53a9 SecurityPkg: Test: Use timer based RngLib
+    00987c101584 UnitTestFrameworkPkg: TimerLibPosix: Add TimerLib for host-based unit test
+    f3118dd3f7fa MdePkg: UnitTestHostBaseLib: Support reading CNTPCT_EL0, ID_AA64ISAR0_EL1
+    fc939c7b37d7 UefiCpuPkg: Find top SMBASE tile by physical address
+    1b4455f1b0c5 OvmfPkg/LoongArchVirt: Fix building error with llvm 23.1
+    55832cf7a8c6 ArmVirtPkg/ArmVirtQemu: Default the boot timeout to 0 like OVMF
+    3e6aa03ab405 RedfishPkg/RedfishHttpDxe: Fix CopyHttpHeaders memory leak
+    33ce6ba36d40 EmbeddedPkg: MmcIoBlocks: Fix logical error in timeout
+    955de2ab54bf IntelFsp2Pkg: Add FSP tools path environment descriptor
+    9ae1475dbbd9 SecurityPkg: add get_crb_info interface in Tpm2ServiceFfa.h
+    14efe49266d1 SecurityPkg: Break out the user prompt from Tcg2 PPI
+    8aad8cc081ea SecurityPkg: Add Tcg2PhysicalPresencePromptLib
+    acd7bb4c53ce Revert "SecurityPkg: Break out the user prompt from Tcg2 PPI"
+    8631190d6d22 NetworkPkg/IScsiDxe: Fix incorrect TargetUrl terminator index
+    9d46dc9fa036 ShellPkg/UefiShellBcfg: Exit early if ShellCommandLineParse() failed
+    150f01d3098b ArmVirtPkg: Refer to GIC v3+-only driver by its new name
+    a2d406fb14d8 ArmPkg: Retire the unified GIC driver
+    0f7bb55b20af MdeModulePkg/MonotonicCounterRuntimeDxe: Add VarPolicy to the MTC variable
+    65f06e62d5de EmbeddedPkg: MmcTransferBlock: Add Timeout Handle
+    76132a56892a OvmfPkg/LoongArchVirt: Use FFS_FILE_SIZE to read FFS file size
+    52f19aacd569 BaseTools/GenSec: Use SECTION_SIZE to read section size
+    d68e8b775ffd UefiPayloadPkg: PayloadEntryHobLib: Don't Duplicate Stack Hob Mem Alloc
+    e9b31236bdbc EmbeddedPkg: PrePiHobLib: Don't Duplicate Stack Hob Mem Alloc
+    ee655c4d8152 MdeModulePkg: DxeIpl: Don't Duplicate Mem Alloc Hob for Stack
+    143032958ea9 EmulatorPkg: Resolve multi library class implementation
+    f014b0475506 EmulatorPkg/Sec: Align stack before ZeroMem call to prevent seg fault
+    2e53034f67fb MdeModulePkg: Print unknown error code instead of asserting
+    84f131e38d62 DynamicTablesPkg: Preserve cache associativity when aggregating
+    a2caa5ec9252 ArmVirtPkg: Retire the ArmVirtGicArchLib library
+    377a890d8035 ArmVirtPkg: Switch all platforms to split v2/v3 GIC drivers
+    c7fbafd7ae50 ArmVirtPkg: Implement stub DEPEX libraries for GIC v2/v3 presence
+    aefdbf91f46e ArmVirtPkg: Create platform DXE driver to detect the GIC version
+    046b1471e168 StandaloneMmPkg: MmCommunicationDxe: Created GoogleTests
+    73075417b0bc StandaloneMmPkg: MmCommunicationDxe: Add integer overflow check
+    97f4cc402a80 StandaloneMmPkg: StandaloneMmCore: Use SafeIntLib for arithmetics
+    eae187d0355d StandaloneMmPkg: StandaloneMmIplPei: Use SafeIntLib for safe arithmetics
+    a75d2d7eb62b ArmPkg: ArmStandaloneMmCoreEntryPoint: Use SafeIntLib for arithmetics
+    b7181b56db84 ArmPkg: MmCommunicationDxe: Use SafeIntLib for safe arithmetic operations
+    d3dcf3dafa55 ArmPkg: MmCommunicationPei: Use SafeIntLib for safe arithmetic operations
+    0ea22ef04f3b SecurityPkg: Introduce TpmShellApp
+    87c251fdc374 ManageabilityPkg/Include: Add EFIAPI to C header file
+    c442b0ef9072 ManageabilityPkg/PrivateInclude: Add EFIAPI to C header file
+    825ba2ec0638 ManageabilityPkg/PrivateInclude: Relocate C header file
+    7b01c71a83e0 BaseTools: Make DSC arch macro expansion owner-aware
+    3d36a819ae67 DynamicTablesPkg: add SMBIOS Type 42 generator
+    983448799555 DynamicTablesPkg: add SMBIOS Type 42 CM object structures
+    922a919809ad DynamicTablesPkg: introduce SMBIOS_MAX_STRING_SIZE_REDUCED
+    888e3c463843 MdePkg: add MCHI MCTP header
+    720db2f7caab MdePkg: add MCHI newtork host interface header
+    19cb80c0f331 OvmfPkg: Add Goldfish Rtc Lib
+    0aa9e4eaed58 pip-requirements.txt: Bump all dependencies to latest
+    6a1ffb8bd205 .github/workflows: Bump all github actions to latest major version
+    ba43de142c8e CryptoPkg: Fix SIZE_MAX, UINTPTR_MAX and intptr_t definitions
+    c5745468c419 DynamicTablesPkg: Add ACPI MSCT table generator
+    48931bf1c7e6 DynamicTablesPkg: Add MSCT maximum physical address support
+    5e1db3b4a457 UefiCpuPkg/LoongArch64: Keep no-read mappings valid
+    8bf75267f931 MdeModulePkg: Improved error handling in RuntimeDxe Variable drivers
+    ce16b76336e6 MdePkg: Add GoogleTest mock for RngLib
+    5d5d58949bb8 MdePkg: Add GoogleTest mock for PeCoffLib
+    15a434a2bdac EmbeddedPkg: normalize mmc interaction latency to 1us
+    cc47dd456117 OvmfPkg/LoongArchVirt: Fix build warning due to library class mismatch
+    5c691152de59 OvmfPkg/RiscVVirt: Fix build warning due to library class mismatch
+    77f180469101 OvmfPkg/FdtNorFlashQemuLib: Fix build warning due to library class mismatch
+    0e7e76449d0d UefiCpuPkg: Enable hardware PTW for LoongArch64
+    adf71172ce18 OvmfPkg/LoongArchVirt: Keep the high 8 bits unchanged of PWCH
+    7b14083d0ac3 MdePkg: Update LoongArch64 page table bit map
+    6de0c5889ae3 MdePkg: Update LoongArch64 CpuCfg register definitions
+    5337420d7c59 CryptoPkg: Add Pkcs7Decrypt API
+    07a37d45eef9 CryptoPkg: Add Pkcs7Encrypt smoke tests
+    294f56bcb3b4 CryptoPkg: Add Pkcs7Encrypt for BaseCryptLibMbedTls
+    c13d86590220 CryptoPkg: Expose Pkcs7Encrypt via EDKII_CRYPTO_PROTOCOL
+    8b9b3808e172 CryptoPkg: Add Pkcs7Encrypt OpenSSL and null implementations
+    065be4d9222f CryptoPkg: Add Pkcs7Encrypt API declaration to BaseCryptLib
+    edcf8ffa6931 BaseTools/Python: Remove error message with email address
+    41e303f9d063 ArmVirtPkg/Kvmtool: Remove PcdCoreCount definition
+    b824cabdba79 ArmVirtPkg: Move runtime variable support to ArmVirt.dsc.inc
+    51371ee5cc44 ArmVirtPkg: Move emulated variable usage to ArmVirt.dsc.inc
+    fac0b89c73a5 ArmVirtPkg/ArmVirtCloudHv: Remove flash related configs
+    0751cee3c4b3 ArmVirtPkg: Move flash variable support to ArmVirt.dsc.inc
+    27bd6f3f973b ArmVirtPkg: Move TLS support to ArmVirt.dsc.inc
+    1742b7a143e2 ArmVirtPkg: Move secure boot support to ArmVirt.dsc.inc
+    2e5a63675ede ArmVirtPkg: Factorize common PCI PCD values in ArmVirt.dsc.inc
+    77bf9ce8fee8 ArmVirtPkg: Factorize common PCD values in ArmVirt.dsc.inc
+    aeed04020467 ArmVirtPkg: Map QEMU fw_cfg MMIO region in PEI
+    158c1b614bb0 ArmVirtPkg: Refactor virtual memory mapping for qemu guest firmware
+    f5e1b45e08e7 CryptoPkg: Merge CryptoPkgMbedTls into CryptoPkg DSC file
+    81118e5e355b MdeModulePkg/ImagePropertiesRecordLib: Fix incorrect use of sizeof
+    ca9df041b182 MdeModulePkg/BootMaintenanceManagerUiLib: Change numeric step to 1
+    a30377fff992 OvmfPkg/LoongArchVirt: Add NOOPT as valid build target
+    13081f7fff4c OvmfPkg/LoongArchVirt: Don't add Shell driver if secure boot is enabled
+    ba5439deb8cd Maintainers.txt: Add myself maintainer for EmulatorPkg
+    61733cb16c5d OvmfPkg/QemuFlashFvbServicesRuntimeDxe: reject insecure pflash config
+    125e8f8622b3 DynamicTablesPkg/AcpiEinjLib: Fix undefined shift for 64-bit masks
+    f24679c85540 MdeModulePkg: Skip deleted vars in PeiVariable index table searches
+    48c268e7f4ae DynamicTablesPkg/Acpi: Add LoongArch64 MADT generator
+    b382fa27b002 DynamicTablesPkg/TableHelperLib: Add LoongArch64 CM object parsers
+    79960a7e1f8c DynamicTablesPkg: Add LoongArch64 CM namespace header
+    a2465b43cc01 ArmVirtPkg: Add Arm CCA libraries for Kvmtool guest firmware
+    09d620492172 ArmVirtPkg: Arm CCA configure system memory in early Pei
+    43e8f7386d9d ArmVirtPkg: Kvmtool: Use Null version of DebugLib in PrePi
+    32c6128b1e62 DynamicTablesPkg: add APMT generator
+    3304d02e6967 DynamicTablesPkg: introduce Arm coresight PMU CM object
+    0d74fcf72b0a DynamicTablesPkg: add missing CmRiscVProcessorSpecificBlockInfo Parser
+    89d909971bc6 DynamicTablesPkg: add missing CmX64ProcessorSpecificBlockInfo Parser
+    6547ac26a788 DynamicTablesPkg: add missing CmArchCommonProcessorSpecificBlockInfo Parser
+    e71508ba183e DynamicTablesPkg: add missing CmArmProcessorSpecificBlockInfo parser
+    54a8662792da DynamicTablesPkg: add missing CmArmProcessorSpecificSubDataArchInfo parser
+    7d2f6b6e31fa DynamicTablesPkg: fix SmbiosType2Genertor build failure with clang
+    19d74a124417 ShellPkg/Ls: Initialize list pointer variable
+    196e496a4ec1 OvmfPkg/BaseMemEncryptSevLib: Fetch Sev data from the work area
+    6a99d10480ba OvmfPkg/BaseMemEncryptSevLib: Make GetSevEsWorkArea() Pei/Dxe shared
+    2c0d84e8a376 OvmfPkg: Reserve the AP Jump buffer in the SEV_ES_WORK_AREA
+    0d486397bacf .github/workflows/upl-build.yml: Drop FIT_BUILD=TRUE
+    fb2ac429deeb MdeModulePkg/UefiBootManagerLib: Add constructor to INF file
+    cc9a0425a21a ShellPkg/Shell: Preserve multi-instance device paths
+    2c2f74a58147 SecurityPkg: Break out the user prompt from Tcg2 PPI
+    ffaaf0f14cd4 SecurityPkg: Introduce Dynamic TCG Log Scaling
+    ef437b30ad57 MdeModulePkg/Core/Dxe: Add interrupt-enable nesting guard
+    1d2e73c4af62 MdeModulePkg/Core/Dxe: Refactor CoreSetInterruptState enable path
+    04679c85b43c PcAtChipsetPkg/PcatRealTimeClockRuntimeDxe: Avoid torn RTC time reads
+    6acc33e77908 pip-requirements.txt: Remove pylibfdt
+    48f4a7ab0b35 .github/workflows/upl-build.yml: Remove redundant pip requirements
+    7735ed4f8eb3 OvmfPkg/PlatformInitLib: Set dynamic MMIO window size to 1/4
+    d98a39d4ceeb OvmfPkg/VirtioInputDxe: handle Ctrl-Alt-Del
+    1bc9b85452b3 OvmfPkg/VirtioInputDxe: implement key notifications
+    c1ece6ba0a7e OvmfPkg/VirtioInputDxe: maintain keyboard toggle state
+    93be2ced1c60 OvmfPkg/VirtioInputDxe: fold Ctrl correctly
+    1c7682145873 OvmfPkg/VirtioInputDxe: fold Shift correctly
+    30d146175fb1 OvmfPkg/VirtioInputDxe: ReadKeyStrokeEx must always expose KeyState
+    434239eeab65 OvmfPkg/VirtioInputDxe: omit partial keystrokes
+    1c05d447151d OvmfPkg/VirtioInputDxe: add a EFI key queue for pending input
+    eaa78fc2f04a OvmfPkg/VirtioInputDxe: maintain key modifier state
+    89152c91affa OvmfPkg/VirtioInputDxe: do not set ScanCode together with UnicodeChar
+    aba8628e175d OvmfPkg/VirtioInputDxe: invert condition for matching KEY_PRESSED events
+    49583d582bef OvmfPkg/VirtioInputDxe: include missing headers in VirtioInput.h
+- Add transfer-list-library-cc54d78fec7de17fac2ec892ca958d386e14b0d2.tar.gz
+  - edk2-stable202611 adds libtl as a submodule of ArmTransferListLib
+    (5829216144d6 MdePkg/ArmTransferListLib: Add libtl as a submodule to EDK2)
+  - Fix the ArmVirtQemu build failure: transfer_list.c not found
+- Add ovmf-Revert-ArmVirtPkg-Refactor-virtual-memory-mapping-for-qemu.patch (bsc#1297731)
+  - 158c1b614bb0 ArmVirtPkg: Refactor virtual memory mapping for qemu guest firmware
+- Remove ovmf-OvmfPkg-RiscVVirt-PlatformPei-Initialize-TpmBase.patch
+  because the fix has been merged upstream (bsc#1279560)
+  - 583876be29df OvmfPkg/RiscVVirt/PlatformPei: Initialize TpmBase
+
+-------------------------------------------------------------------
 Tue Sep 15 13:44:23 UTC 2026 - Richard Lyu <richard.lyu@suse.com>
 
 - Remove DEBUG_TO_MEM build option for AArch64 (bsc#1272814)
