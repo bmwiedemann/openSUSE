@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Wed Dec 30 12:52:48 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 0.940.0 (0.94)
+   see /usr/share/doc/packages/perl-Archive-Extract/CHANGES
+
+  0.94    Tue 29 Dec 2026 20:52:50 GMT
+  * Defensively quote archive names with further shell metachars
+    ( pointed out by CPANSec )
+
+-------------------------------------------------------------------
+Tue Dec 29 13:32:55 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 0.920.0 (0.92)
+   see /usr/share/doc/packages/perl-Archive-Extract/CHANGES
+
+  0.92    Tue 29 Dec 2026 13:13:15 GMT
+  * Defensively quote archive names that contain shell metachars
+    ( reported by Jorge Cordova Pelayo )
+
+-------------------------------------------------------------------
 Thu Aug 20 05:47:57 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 0.900.0 (0.90)

@@ -91,4 +91,22 @@
   * Make unzip binary work under FreeBSD and support -Z1 switch</comment>
     <requestid>1374860</requestid>
   </revision>
+  <revision rev="12" vrev="1">
+    <srcmd5>9845e3887fb9db34fcc27c5381fa9bb4</srcmd5>
+    <version>0.940.0</version>
+    <time>1798645626</time>
+    <user>anag_factory</user>
+    <comment>- updated to 0.940.0 (0.94)
+   see /usr/share/doc/packages/perl-Archive-Extract/CHANGES
+  0.94    Tue 29 Dec 2026 20:52:50 GMT
+  * Defensively quote archive names with further shell metachars
+    ( pointed out by CPANSec )
+
+- updated to 0.920.0 (0.92)
+   see /usr/share/doc/packages/perl-Archive-Extract/CHANGES
+  0.92    Tue 29 Dec 2026 13:13:15 GMT
+  * Defensively quote archive names that contain shell metachars
+    ( reported by Jorge Cordova Pelayo )</comment>
+    <requestid>1409433</requestid>
+  </revision>
 </revisionlist>

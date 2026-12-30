@@ -18,10 +18,10 @@
 
 %define cpan_name Archive-Extract
 Name:           perl-Archive-Extract
-Version:        0.900.0
+Version:        0.940.0
 Release:        0
-# 0.90 -> normalize -> 0.900.0
-%define cpan_version 0.90
+# 0.94 -> normalize -> 0.940.0
+%define cpan_version 0.94
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Generic archive extracting mechanism
 URL:            https://metacpan.org/release/%{cpan_name}
