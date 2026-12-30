@@ -26,9 +26,10 @@
 %define pt_min_ver 7
 %define st_min_ver 61.2
 %define py_min_ver 3.9
-%define vo_min_ver 0.9.6
+%define vo_min_ver 0.9.8
+%define vo_max_ver 1.0.0
 Name:           Radicale
-Version:        3.9.2
+Version:        3.9.4
 Release:        0
 Summary:        A CalDAV calendar and CardDav contact server
 License:        GPL-3.0-or-later
@@ -54,6 +55,7 @@ BuildRequires:  python3-pytest-cov
 BuildRequires:  python3-python-pam
 BuildRequires:  python3-requests
 BuildRequires:  python3-setuptools >= %{st_min_ver}
+BuildRequires:  python3-vobject < %{vo_max_ver}
 BuildRequires:  python3-vobject >= %{vo_min_ver}
 BuildRequires:  python3-waitress
 BuildRequires:  systemd-rpm-macros
@@ -62,6 +64,7 @@ BuildRequires:  pkgconfig(python3) >= %{py_min_ver}
 Requires:       python3 >= %{py_min_ver}
 Requires:       python3-defusedxml
 Requires:       python3-passlib
+Requires:       python3-vobject < %{vo_max_ver}
 Requires:       python3-vobject >= %{vo_min_ver}
 Recommends:     apache2-utils
 Recommends:     python3-argon2-cffi
