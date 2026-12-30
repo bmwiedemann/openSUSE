@@ -90,4 +90,21 @@
             anything else is now rejected with a permanent failure.</comment>
     <requestid>1395148</requestid>
   </revision>
+  <revision rev="11" vrev="1">
+    <srcmd5>e19252e06a7d447e3644c397f6748044</srcmd5>
+    <version>2.604.0</version>
+    <time>1798645641</time>
+    <user>anag_factory</user>
+    <comment>- updated to 2.604.0 (2.604)
+   see /usr/share/doc/packages/perl-Email-Sender/Changes
+  2.604     2026-12-27 18:29:10-05:00 America/New_York
+          - the Mbox transport now replaces line breaks in the envelope sender
+            with a space; previously, they could add lines to the top of the
+            delivered message
+          - require Email::Simple 2.220, which includes the fix for
+            CVE-2026-120599; without it, a bare CR in a header value could add
+            recipients to a message passed to Email::Sender::Simple as a string,
+            or add headers to a message delivered by the Maildir transport</comment>
+    <requestid>1409254</requestid>
+  </revision>
 </revisionlist>

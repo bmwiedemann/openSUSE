@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Mon Dec 28 12:41:31 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 2.604.0 (2.604)
+   see /usr/share/doc/packages/perl-Email-Sender/Changes
+
+  2.604     2026-12-27 18:29:10-05:00 America/New_York
+          - the Mbox transport now replaces line breaks in the envelope sender
+            with a space; previously, they could add lines to the top of the
+            delivered message
+          - require Email::Simple 2.220, which includes the fix for
+            CVE-2026-120599; without it, a bare CR in a header value could add
+            recipients to a message passed to Email::Sender::Simple as a string,
+            or add headers to a message delivered by the Maildir transport
+
+-------------------------------------------------------------------
 Tue Sep 22 09:58:24 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 2.603.0 (2.603)

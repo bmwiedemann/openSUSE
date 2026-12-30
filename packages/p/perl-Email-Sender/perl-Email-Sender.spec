@@ -18,10 +18,10 @@
 
 %define cpan_name Email-Sender
 Name:           perl-Email-Sender
-Version:        2.603.0
+Version:        2.604.0
 Release:        0
-# 2.603 -> normalize -> 2.603.0
-%define cpan_version 2.603
+# 2.604 -> normalize -> 2.604.0
+%define cpan_version 2.604
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Library for sending email
 URL:            https://metacpan.org/release/%{cpan_name}
@@ -34,7 +34,7 @@ BuildRequires:  perl-macros
 BuildRequires:  perl(Capture::Tiny) >= 0.80
 BuildRequires:  perl(Email::Abstract) >= 3.6
 BuildRequires:  perl(Email::Address::XS)
-BuildRequires:  perl(Email::Simple) >= 1.998
+BuildRequires:  perl(Email::Simple) >= 2.220
 BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.78
 BuildRequires:  perl(File::Path) >= 2.06
 BuildRequires:  perl(List::Util) >= 1.45
@@ -51,7 +51,7 @@ BuildRequires:  perl(Throwable::Error) >= 0.200.3
 BuildRequires:  perl(Try::Tiny)
 Requires:       perl(Email::Abstract) >= 3.6
 Requires:       perl(Email::Address::XS)
-Requires:       perl(Email::Simple) >= 1.998
+Requires:       perl(Email::Simple) >= 2.220
 Requires:       perl(File::Path) >= 2.06
 Requires:       perl(List::Util) >= 1.45
 Requires:       perl(Module::Runtime)
