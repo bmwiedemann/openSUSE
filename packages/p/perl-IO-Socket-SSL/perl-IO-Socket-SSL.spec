@@ -18,18 +18,16 @@
 
 %define cpan_name IO-Socket-SSL
 Name:           perl-IO-Socket-SSL
-Version:        2.99.0
+Version:        2.100.0
 Release:        0
-# 2.099 -> normalize -> 2.99.0
-%define cpan_version 2.099
+# 2.100 -> normalize -> 2.100.0
+%define cpan_version 2.100
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Nearly transparent SSL encapsulation for IO::Socket::INET
 URL:            https://metacpan.org/release/%{cpan_name}
 Source0:        https://cpan.metacpan.org/authors/id/S/SU/SULLR/%{cpan_name}-%{cpan_version}.tar.gz
 Source1:        cpanspec.yml
 Source100:      README.md
-# CVE-2026-129891: it can let an on-path attacker choose the installed public suffix list because update_self_from_url fetches it over cleartext HTTP with no integrity check. [bsc#1290791]|CVE-2026-129892: allow code injection via a fetched list line [bsc#1290790]
-Patch0:       perl-IO-Socket-SSL-CVE-2026-129891,129892.patch
 BuildArch:      noarch
 BuildRequires:  perl
 BuildRequires:  perl-macros

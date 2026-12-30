@@ -1,4 +1,33 @@
 -------------------------------------------------------------------
+Tue Dec 29 13:42:37 UTC 2026 - Tina Müller <tina.mueller@suse.com>
+
+- Removed perl-IO-Socket-SSL-CVE-2026-129891,129892.patch (fixed upstream)
+
+-------------------------------------------------------------------
+Mon Dec 28 12:43:11 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 2.100.0 (2.100)
+   see /usr/share/doc/packages/perl-IO-Socket-SSL/Changes
+
+  2.100 2026/12/28
+  - Fix CVE-2026-129891 and CVE-2026-129892. Note that I severely disagree
+    with the critical/high rating currently assigned to these CVE since
+    they are related to functionality which is primarly used by the
+    maintainer (me) to update the Public Suffix list - i.e. no actual users
+    of the module should be affected. [bsc#1290791] [bsc#1290790]
+  - new function chain_certificates to get the verified trust chain of the peer
+    Only available if Net::SSLeay provides get0_verified_chain
+  - SECURITY: with SSL_OCSP_FULL_CHAIN ocsp_resolver used all certificates sent
+    by the peer, including certificates not part of the verified chain. This
+    way a server could make the client send OCSP requests to arbitrary URLs.
+    Now the verified chain from Net::SSLeay::get_verified_chain is used
+    instead. If this function is not available SSL_OCSP_FULL_CHAIN is no
+    longer supported. Fixes #186.
+  - new function can_ocsp_full_chain
+  - limit the size of OCSP responses in resolve_blocking to 1 MiB by default.
+    Can be changed with max_size argument. See #186.
+
+-------------------------------------------------------------------
 Thu Nov 19 10:18:27 UTC 2026 - Petr Gajdos <pgajdos@suse.com>
 
 - added patches
