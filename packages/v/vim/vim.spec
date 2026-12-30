@@ -17,7 +17,7 @@
 
 
 %define pkg_version 9.2
-%define patchlevel 1439
+%define patchlevel 1622
 %define patchlevel_compact %{patchlevel}
 %define VIM_SUBDIR vim92
 %define site_runtimepath %{_datadir}/vim/site
@@ -75,8 +75,6 @@ Patch13:        %{name}-8.0.1568-defaults.patch
 Patch15:        %{name}-9.1.1134-revert-putty-terminal-colors.patch
 Patch16:        %{name}-9.1.1732-fix-inc-detection.patch
 Patch17:        %{name}-9.2.0780-modelinestrict-allow-wrap.patch
-# PATCH-FIX-UPSTREAM vim-9.2.1439-ruby-4.1-dlopen-wrappers.patch gh#vim/vim#22094 -- dlsym wrappers for rb_unexpected_object_type() and rb_unexpected_typeddata() (Ruby 4.1)
-Patch18:        %{name}-9.2.1439-ruby-4.1-dlopen-wrappers.patch
 BuildRequires:  autoconf >= 2.71
 BuildRequires:  db-devel
 BuildRequires:  fdupes
@@ -230,7 +228,6 @@ cp %{SOURCE23} runtime/syntax/apparmor.vim
 %patch -P 15 -p1
 %patch -P 16 -p1
 %patch -P 17 -p1
-%patch -P 18 -p1
 cp %{SOURCE3} %{SOURCE4} %{SOURCE5} %{SOURCE8} %{SOURCE10} .
 
 %build

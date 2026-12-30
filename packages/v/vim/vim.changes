@@ -1,4 +1,45 @@
 -------------------------------------------------------------------
+Tue Dec 29 11:36:40 UTC 2026 - Ondřej Súkup <mimi.vx@gmail.com>
+
+- Update to 9.2.1622:
+  * Security fixes:
+    + bsc#1296808, CVE-2026-154491: arbitrary Ex command execution
+      via tag file names during C omni-completion
+    + bsc#1296990, CVE-2026-155333: command execution via directory
+      names in the Hare filetype detection
+    + bsc#1296860, CVE-2026-155334: out-of-bounds read in libvterm
+      on malformed terminal escape sequences
+    + bsc#1296965, CVE-2026-155335: crash on a crafted spell file
+    + bsc#1296966, CVE-2026-155336: out-of-bounds read on a crafted
+      spell file
+    + bsc#1296967, CVE-2026-155337: command injection via directory
+      names in netrw menus
+    + bsc#1297667, CVE-2026-160589: code injection in the cucumber
+      ftplugin
+    + bsc#1297666, CVE-2026-160590: code injection in the ruby
+      ftplugin
+    + bsc#1297665, CVE-2026-160591: command execution via key codes
+      set from a modeline
+    + bsc#1297664, CVE-2026-160592: backticks in directory names
+      passed to the shell
+    + bsc#1297663, CVE-2026-160593: command injection via file names
+      in netrw
+    + bsc#1297662, CVE-2026-160641: code execution on "gf" via import
+      paths (vimgoto)
+  * Fix many use-after-free and crash issues in Vim9 script, quickfix,
+    partials/Funcrefs, the Python, Ruby and MzScheme interfaces and on
+    out-of-memory conditions
+  * Fix heap-buffer-overflow when reading xchacha20 encrypted files
+  * Fix display of virtual text and multi-line completion
+  * Updated bundled libvterm and xdiff code
+  * New filetypes: SARIF, FreeCAD macro; new Swift indent and gowork
+    filetype plugins
+  * Runtime, documentation and translation updates
+  * Many more fixes and improvements; see upstream release notes
+- Drop vim-9.2.1439-ruby-4.1-dlopen-wrappers.patch, fixed upstream
+  in 9.2.1537
+
+-------------------------------------------------------------------
 Tue Dec 15 14:19:38 UTC 2026 - Ana Guerrero <ana.guerrero@suse.com>
 
 - Build the dynamic Ruby interface with Ruby 4.1
