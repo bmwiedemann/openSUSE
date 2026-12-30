@@ -1,4 +1,30 @@
 -------------------------------------------------------------------
+Tue Dec 29 02:52:58 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update warp-tls to version 3.4.21.
+  ## 3.4.21
+
+  * warp-tls: test the single timeout of a stalled handshake only with warp 3.5
+    [#1197](https://github.com/yesodweb/wai/pull/1197)
+
+-------------------------------------------------------------------
+Thu Dec 24 01:34:38 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update warp-tls to version 3.4.20.
+  ## 3.4.20
+
+  Requires tls 2.6.4 or later in the 2.6 series.
+  `ClientClosedConnectionPrematurely` is deprecated: warp's
+  `ConnectionClosedByPeer` is thrown instead.
+
+  * Builds with warp 3.5, giving warp a `ConnMaker`.
+  * warp-tls: receive buffers hold a full TLS record (16 KiB + 2053 bytes),
+    so `recvN` no longer copies a full record out of two buffers.
+    [#1187](https://github.com/yesodweb/wai/pull/1187)
+  * warp-tls: stop through tls's give-up functions
+    [#1194](https://github.com/yesodweb/wai/pull/1194)
+
+-------------------------------------------------------------------
 Mon Dec 14 01:28:47 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update warp-tls to version 3.4.19 revision 1.
