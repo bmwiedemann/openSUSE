@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Tue Dec 22 10:11:13 UTC 2026 - Noel Power <nopower@suse.com>
+
+- Update to 1.22.5
+  * CVE-2026-155441: krb5: an authenticated attacker can cause
+    kadmind to free an invalid pointer during a password-change
+    request; (bsc#1297071)
+  * Change ksu to follow the normal configuration rules for
+    principal authorization to accounts if no .k5login or
+    .k5users file exists in the account home directory
+
+-------------------------------------------------------------------
 Tue Dec 15 08:45:21 UTC 2026 - Samuel Cabrero <scabrero@suse.de>
 
 - Update to 1.22.4

@@ -17,7 +17,7 @@
 
 
 Name:           krb5
-Version:        1.22.4
+Version:        1.22.5
 Release:        0
 Summary:        MIT Kerberos5 implementation
 License:        MIT
