@@ -17,7 +17,7 @@
 
 
 Name:           cloudflared
-Version:        2026.9.1
+Version:        2026.12.2
 Release:        0
 Summary:        Cloudflare Tunnel client
 License:        Apache-2.0
@@ -32,7 +32,7 @@ Patch1:         002-use-pie.patch
 BuildRequires:  fdupes
 BuildRequires:  git-core
 BuildRequires:  golang-packaging
-BuildRequires:  golang(API) >= 1.26
+BuildRequires:  golang(API) >= 1.27
 AutoReqProv:    Off
 %{go_provides}
 

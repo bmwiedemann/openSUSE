@@ -218,4 +218,22 @@
 Could you also update the package when you have time? 2026.12.2 is out, and T3 Code needs at least 2026.10.3. Note that the new Makefile selects the exact Go version from go.mod, so an offline build probably needs GOTOOLCHAIN=local. (forwarded request 1408445 from eminguez)</comment>
     <requestid>1408925</requestid>
   </revision>
+  <revision rev="17" vrev="1">
+    <srcmd5>1a193b23eb08709bcd3e4ea1f9f29914</srcmd5>
+    <version>2026.12.2</version>
+    <time>1798645631</time>
+    <user>anag_factory</user>
+    <comment>- Update version to 2026.12.2
+  * Cancel QUIC reads when request bodies close
+  * Normalize request path when using access rules
+  * Bump go to 1.27
+  * Add precheck diag endpoint 
+  * Disable CGO for Linux CI builds and add ARM64 builds
+  * Fix bugs
+- Update vendor (boo#1279004, CVE-2026-84445, boo#1279218, CVE-2026-84304
+  boo#1279321, CVE-2026-84303, boo#1287589, CVE-2026-97032, boo#1287900
+  CVE-2026-114437, boo#1288209, CVE-2026-78663, boo#1288364, CVE-2026-116585,
+  CVE-2026-116586, CVE-2026-116587) (forwarded request 1409233 from hillwood)</comment>
+    <requestid>1409235</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Tue Dec 29 13:10:22 UTC 2026 - Hillwood Yang <hillwood@opensuse.org>
+
+- Update version to 2026.12.2
+  * Cancel QUIC reads when request bodies close
+  * Normalize request path when using access rules
+  * Bump go to 1.27
+  * Add precheck diag endpoint 
+  * Disable CGO for Linux CI builds and add ARM64 builds
+  * Fix bugs
+- Update vendor (boo#1279004, CVE-2026-84445, boo#1279218, CVE-2026-84304
+  boo#1279321, CVE-2026-84303, boo#1287589, CVE-2026-97032, boo#1287900
+  CVE-2026-114437, boo#1288209, CVE-2026-78663, boo#1288364, CVE-2026-116585,
+  CVE-2026-116586, CVE-2026-116587)
+
+-------------------------------------------------------------------
 Thu Dec 24 14:11:17 UTC 2026 - Eduardo Minguez <e.minguez@gmail.com>
 
 - Set the version at build time. "cloudflared --version" printed an
