@@ -68,20 +68,20 @@
 %global node_arch arm64
 %endif
 Name:           opencode
-Version:        2.6.7
+Version:        2.7.0
 Release:        0
 Summary:        AI coding agent for the terminal
 # opencode itself is MIT. The npm dependency tree is compiled into the
 # executable, so its licences are part of the binary; see README.SUSE-maint
 # for how the expression below is derived and rechecked on a bump.
-# Legal-Review-Notice: rederived for 2.6.7 from the declared license
-# field of all 307 vendor-tarball packages.
-# - 308 store entries (one is the symlink farm, not a package); several
+# Legal-Review-Notice: rederived for 2.7.0 from the declared license
+# field of all 301 vendor-tarball packages.
+# - 302 store entries (one is the symlink farm, not a package); several
 #   names resolve at two versions, same as before.
-# - Keep list names 312 entries; stripped post-prune: the two
+# - Keep list names 306 entries; stripped post-prune: the two
 #   @opencode/pty-linux-* and two @number0/iroh-linux-* (4x MIT).
-# - SPDX set: MIT 170, Apache-2.0 52, ISC 61, BlueOak-1.0.0 8, rest as
-#   before (BSD-2-Clause 8, BSD-3-Clause 2, 0BSD/CC0/CC-BY singles).
+# - SPDX set: MIT 168, Apache-2.0 52, ISC 61, BlueOak-1.0.0 8, rest as
+#   before (BSD-2-Clause 4, BSD-3-Clause 2, 0BSD/CC0/CC-BY singles).
 # - The two @opentui/core-linux-* 0.9.19 entries declare MIT AND
 #   LGPL-2.1-or-later (FFmpeg video support, built in its own package).
 # - Their prebuilt .so files are deleted from the tree; the runtime

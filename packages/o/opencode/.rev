@@ -613,4 +613,14 @@ aarch64, all 5 patches still apply.</comment>
 - Vendor retraced, keep list unchanged; process-daemon unchanged.</comment>
     <requestid>1407673</requestid>
   </revision>
+  <revision rev="42" vrev="1">
+    <srcmd5>79991f19028d4f5e37aac80d26b6277b</srcmd5>
+    <version>2.7.0</version>
+    <time>1798645667</time>
+    <user>anag_factory</user>
+    <comment>Update opencode to 2.7.0.
+- @opentui stays 0.9.19 (exact Requires); upstream pin rebased in vendor.
+- Vendor retraced (keep 306: psychoscript 0.22.0, htmlparser2 out); process-daemon re-extracted.</comment>
+    <requestid>1409318</requestid>
+  </revision>
 </revisionlist>

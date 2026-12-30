@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Wed Dec 30 05:39:31 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 2.7.0:
+  * Code Mode calls allowlisted OpenCode API routes
+    via fetch("opencode:///api/...") under the new
+    opencode_api permission (plan agent denied by
+    default); standalone webfetch tool removed.
+  * Named LiteLLM gateways; subagents wait for their
+    background work; compaction checkpoints keep
+    subagents and running jobs. Graduated flags
+    (subagent_join, compaction_jobs, opencode_api,
+    litellm_gateways) are now always on.
+  * TUI: Revert (keep files); /side aliases /btw.
+    Session/worktree tools enforce edit and
+    external_directory permissions.
+  * Many more fixes; see upstream's release notes.
+- @opentui/core stays 0.9.19 (exact Requires, rebased
+  in vendor); other native pins and bun 1.4.4 unchanged.
+- Vendor keep list re-traced (306: psychoscript 0.22.0,
+  htmlparser2 out); process-daemon re-extracted
+  (Cargo.lock identical).
+- Licence re-derived: same set over 301 packages; patches as-is.
+
+-------------------------------------------------------------------
 Mon Dec 21 06:48:06 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 2.6.7:
