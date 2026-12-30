@@ -1,4 +1,42 @@
 -------------------------------------------------------------------
+Tue Dec 29 19:05:43 UTC 2026 - Stefan Hundhammer <stefan.hundhammer@gmx.de>
+
+- Update to version 1.2.0:
+  * New help text for app explorer
+  * Version bump to 1.2.0
+  * Screenshots for new app explorer view
+  * Reduce excessive logging
+  * Detect some more known games by name
+  * Renamed menu action
+  * Move version number handling to Version.h
+  * Flattened clipping mask for Myrlyn icon so that nose lighting is visible in Qt
+  * Factored out chunks of code for readability
+  * Make ZyppHistoryBrowser non-modal
+  * Search View: Don't save search in RPM dependencies checkbox states
+  * Make myrlyn-sudo a little safer with quoting
+  * App category fine tuning
+  * App category fine tuning
+  * Added more env vars for firefox on KDE (#179)
+  * More known game exceptions
+  * Keep KDE_SESSION_VERSION in sudo environment
+  * Use new help center page about root auth
+  * Added Cairo + Vulkan graphics and lots of exception rules
+  * Initial selection in the app explorer tree
+  * Plural forms at least for some languages
+  * Added package list results count
+  * Added toolkits to game categories in app explorer
+  * Read game patterns content to categorize games without RPM group tag
+  * First working App Explorer
+  * Reasonable size policy for secondary filters
+  * Code reorg
+  * Reduced excessive debug logging
+  * Added missing files (oops)
+  * First crude app explorer
+  * More flexible secondary filters
+  * Give a hint in the config file how to use the RPM groups filter view
+  * Detect NCurses apps and some games (those with a 'games' RPM group)
+
+-------------------------------------------------------------------
 Mon Dec 14 16:52:09 UTC 2026 - Stefan Hundhammer <Stefan.Hundhammer@gmx.de>
 
 - Update to version 1.1.3:
