@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Tue Dec 29 20:27:14 UTC 2026 - Wolfheri <o.g.m.belleux@gmail.com>
+
+- Update to version 0.12.0:
+  * Added remote subcommand for controlling running rmpc instances via IPC
+  * Added support for MPD stickers in header, queue table, and CLI
+  * Added global layout configuration option and fixed size support for Tabs
+  * Added vertical_align and horizontal_align options for album art
+  * Added support for repeated lyrics in LRC files and example lrclib.net script
+  * Added globs, multiple files, and out-of-database song support to CLI add command
+  * Added PageUp/PageDown actions, max_fps config option, and MPD connection timeout
+  * Added $PID, $VERSION, $HAS_LRC, and $LRC_PATH environment variables for hooks
+  * Moved MPD client out of UI thread and consolidated to a single MPD connection
+  * Added StateV2 property replacing State with more configurable options
+  * Added confirmation prompt before deleting playlists
+  * Disabled album art for HTTP(S) streams by default
+  * Breaking: Changed default context menu keybind from <C-z> to <C-x>
+  * Breaking: Replaced width_percent with width in song_table_format
+  * Breaking: Volume pane now requires explicit None to disable start/end symbols
+  * Breaking: Disabled config hot-reload when using custom -c/--config path
+  * Raised MSRV to Rust 1.98 
+
+-------------------------------------------------------------------
 Sun Feb  1 21:30:55 UTC 2026 - Muhammad Akbar Yanuar Mantari <mantarimay@pm.me>
 
 - Update to version 0.11.0

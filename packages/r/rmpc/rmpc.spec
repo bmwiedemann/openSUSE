@@ -2,6 +2,7 @@
 # spec file for package rmpc
 #
 # Copyright (c) 2026 mantarimay
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,7 +19,7 @@
 
 %bcond_without test
 Name:           rmpc
-Version:        0.11.0
+Version:        0.12.0
 Release:        0
 Summary:        Rusty Music Player Client for MPD
 License:        BSD-3-Clause
@@ -28,7 +29,7 @@ Source1:        vendor.tar.zst
 BuildRequires:  cargo-packaging
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
-BuildRequires:  rust >= 1.74
+BuildRequires:  rust >= 1.98
 Recommends:     cava
 Recommends:     mpd
 Recommends:     yt-dlp
