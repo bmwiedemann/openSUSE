@@ -808,4 +808,17 @@
     changes for Canada's Northwest Territories.</comment>
     <requestid>1395146</requestid>
   </revision>
+  <revision rev="88" vrev="1">
+    <srcmd5>cde52e86844890eba2b8486f5a8c2d84</srcmd5>
+    <version>2.730.0</version>
+    <time>1798645623</time>
+    <user>anag_factory</user>
+    <comment>- updated to 2.730.0 (2.73)
+   see /usr/share/doc/packages/perl-DateTime-TimeZone/Changes
+  2.73    2026-12-26
+  - Fixed the handling of relative symlinks inside a zoneinfo directory. These links were interpreted
+    as relative to the current directory of the process, rather than relative to the zoneinfo
+    directory. Fixed by @curved-thought. GH #64.</comment>
+    <requestid>1409251</requestid>
+  </revision>
 </revisionlist>

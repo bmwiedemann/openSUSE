@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Mon Dec 28 12:38:59 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 2.730.0 (2.73)
+   see /usr/share/doc/packages/perl-DateTime-TimeZone/Changes
+
+  2.73    2026-12-26
+
+  - Fixed the handling of relative symlinks inside a zoneinfo directory. These links were interpreted
+    as relative to the current directory of the process, rather than relative to the zoneinfo
+    directory. Fixed by @curved-thought. GH #64.
+
+-------------------------------------------------------------------
 Thu Oct 29 11:32:00 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 2.720.0 (2.72)
