@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Tue Dec 29 12:54:15 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 0.16.33
+  * Speed up session restore by avoiding repeated view scans
+  * Support the fast extension, BEP 6
+
+-------------------------------------------------------------------
+Sat Dec 26 19:03:23 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 0.16.32
+  * Expose DHT query retries in statistics.
+  * Show outgoing DHT reply statistics.
+
+-------------------------------------------------------------------
 Mon Dec 21 16:59:12 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 0.16.31
