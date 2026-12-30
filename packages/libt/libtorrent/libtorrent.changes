@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Tue Dec 29 12:37:11 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 0.16.33
+  * Added HTTP range requests
+  * Support the fast extension, BEP 6.
+  * Add explicit peer choke/interested state predicates.
+
+-------------------------------------------------------------------
+Sat Dec 26 19:01:42 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
+
+- Update to release 0.16.32
+  * Allow disowning trackers after sending stopped events.
+  * Fix DHT reply retries and query accounting.
+  * Count outgoing DHT replies.
+  * Expose torrent activity totals and resume helpers.
+
+-------------------------------------------------------------------
 Tue Dec 22 11:12:51 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - include license in filelist
