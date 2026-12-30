@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Wed Dec 30 05:23:18 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.6.0:
+  * Move to simdutf (speed-up): the native extension is now
+    C++ and uses the vendored simdutf library, with libbase64
+    kept as the scalar fallback
+  * Add decodebytes helper
+  * License is now BSD-2-Clause AND (Apache-2.0 OR MIT) for
+    the vendored simdutf code
+  * Add gcc-c++ to BuildRequires (the extension now builds
+    as C++)
+  * Drop the shipped _pybase64.cpp extension source from the
+    wheel (upstream wheel.exclude covers *.c/*.h, not *.cpp)
+- Refresh pybase64-no-cmake-fallback.patch header for 1.6.0
+  (the patch still applies cleanly and the stanza stays dropped)
+
+-------------------------------------------------------------------
 Mon Dec 21 06:27:52 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 1.5.4:

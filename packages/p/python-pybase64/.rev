@@ -68,4 +68,12 @@ Built and verified on x86_64: rpmlint 0 errors / 0 warnings / 0 badness, %check 
     <comment>Update python-pybase64 to 1.5.4: canonical=True fix (libbase64 revert), iOS wheels bundle fix.</comment>
     <requestid>1407664</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>6cab86c9a495ab5c79881f25fcfba9fd</srcmd5>
+    <version>1.6.0</version>
+    <time>1798645657</time>
+    <user>anag_factory</user>
+    <comment>Update python-pybase64 to 1.6.0: move to simdutf, add decodebytes helper, license adds Apache-2.0 OR MIT for vendored simdutf.</comment>
+    <requestid>1409312</requestid>
+  </revision>
 </revisionlist>

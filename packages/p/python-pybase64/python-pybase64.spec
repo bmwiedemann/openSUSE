@@ -23,10 +23,10 @@
 %endif
 %{?sle15_python_module_pythons}
 Name:           python-pybase64
-Version:        1.5.4
+Version:        1.6.0
 Release:        0
 Summary:        Fast Base64 encoding/decoding
-License:        BSD-2-Clause
+License:        BSD-2-Clause AND (Apache-2.0 OR MIT)
 URL:            https://github.com/mayeut/pybase64
 Source:         https://files.pythonhosted.org/packages/source/p/pybase64/pybase64-%{version}.tar.gz
 # PATCH-FIX-OPENSUSE pybase64-no-cmake-fallback.patch: drop the
@@ -42,6 +42,7 @@ BuildRequires:  %{python_module scikit-build-core >= 1}
 BuildRequires:  cmake
 BuildRequires:  fdupes
 BuildRequires:  gcc
+BuildRequires:  gcc-c++
 BuildRequires:  ninja
 BuildRequires:  python-rpm-macros
 %if %{with libalternatives}
@@ -55,9 +56,10 @@ Requires(postun): update-alternatives
 
 %description
 pybase64 provides a fast Base64 implementation for Python using the SIMD
-(Single Instruction, Multiple Data) accelerated libbase64 C library. It
-exposes drop-in replacements for the standard library base64 encode and
-decode functions and ships a command line tool.
+(Single Instruction, Multiple Data) accelerated simdutf library, with a
+scalar libbase64 fallback. It exposes drop-in replacements for the
+standard library base64 encode and decode functions and ships a command
+line tool.
 
 %prep
 %autosetup -p1 -n pybase64-%{version}
@@ -67,14 +69,15 @@ decode functions and ships a command line tool.
 
 %install
 %pyproject_install
+# Drop extension sources the wheel ships (*.cpp since 1.6.0).
+%python_expand find %{buildroot}%{$python_sitearch} -name '*.cpp' -delete
 %python_clone -a %{buildroot}%{_bindir}/pybase64
 %python_expand %fdupes %{buildroot}%{$python_sitearch}
 
 %check
-# Only the self-contained test_main.py and test_packaging.py run
-# (test_sbom deselected: it asserts a CycloneDX SBOM only the official
-# PyPI wheels carry); the round trip below covers the C extension.
-%pytest_arch tests/test_main.py tests/test_packaging.py -m "not pypi_distribution"
+# Only self-contained tests run (test_sbom asserts a PyPI-wheel SBOM);
+# the round trip below covers the C extension.
+%pytest_arch tests/test_main.py tests/test_arg_types.py tests/test_packaging.py -m "not pypi_distribution"
 # Also exercise the
 # built C extension with a round trip.
 %python_expand PYTHONPATH=%{buildroot}%{$python_sitearch} $python -c "import pybase64; assert pybase64.b64decode(pybase64.b64encode(b'hello world')) == b'hello world'"
