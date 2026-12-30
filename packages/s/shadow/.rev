@@ -1519,4 +1519,32 @@
   * Fix parsing of '--prefix', '--root', and '--' options #1828 (bsc#1296011, CVE-2026-150246)</comment>
     <requestid>1406713</requestid>
   </revision>
+  <revision rev="97" vrev="1">
+    <srcmd5>862f25e3e4e45de973e70f15aa11ebd3</srcmd5>
+    <version>4.21.1</version>
+    <time>1798645589</time>
+    <user>anag_factory</user>
+    <comment>- Update to 4.21.1:
+  Security fixes:
+  * &quot;08&quot; was accepted as a valid user name.
+  * newuidmap(1), newgidmap(1):
+    Usernames composed of digits were interpreted as UID/GID, and allowed to
+    modify files owned by that UID/GID.
+
+- Update to 4.21.0:
+  Breaking changes:
+  * /etc/porttime is now disabled by default. See #1761.
+  Un-deprecations:
+  The following features were deprecated, but are now un-deprecated:
+  * passwd(1):
+    -k, --keep-tokens
+  * shadow(5):
+    .sp_lstchg
+  New deprecations:
+  * /etc/porttime (affects su(1) and login(1))
+- Bump libsubid6 to libsubid7
+- Refresh shadow-login_defs-unused-by-pam.patch:
+  The default value for the removed PORTTIME_CHECKS_ENAB changed</comment>
+    <requestid>1409185</requestid>
+  </revision>
 </revisionlist>

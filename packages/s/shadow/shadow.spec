@@ -22,7 +22,7 @@
   %define no_config 1
 %endif
 Name:           shadow
-Version:        4.20.5
+Version:        4.21.1
 Release:        0
 Summary:        Utilities to Manage User and Group Accounts
 License:        BSD-3-Clause AND GPL-2.0-or-later
@@ -97,18 +97,18 @@ BuildArch:      noarch
 This package contains the default login.defs configuration file
 as used by util-linux, pam and shadow.
 
-%package -n libsubid6
+%package -n libsubid7
 Summary:        A library to manage subordinate uid and gid ranges
 
-%description -n libsubid6
+%description -n libsubid7
 Utility library that provides a way to manage subid ranges.
 
 %package -n libsubid-devel
-Summary:        Development files for libsubid6
-Requires:       libsubid6 = %{version}
+Summary:        Development files for libsubid7
+Requires:       libsubid7 = %{version}
 
 %description -n libsubid-devel
-Development files for libsubid6.
+Development files for libsubid7.
 
 %package pw-mgmt
 Summary:        Tools to manage user account data
@@ -281,12 +281,12 @@ done
 # - Migration to /usr/etc (after SLE15 and Leap 15)
 test -f %{_sysconfdir}/login.defs.rpmsave && mv -v %{_sysconfdir}/login.defs.rpmsave %{_sysconfdir}/login.defs ||:
 
-%post -n libsubid6 -p /sbin/ldconfig
-%postun -n libsubid6 -p /sbin/ldconfig
+%post -n libsubid7 -p /sbin/ldconfig
+%postun -n libsubid7 -p /sbin/ldconfig
 
 %files -f shadow.lang
 %license COPYING
-%doc NEWS doc/HOWTO README
+%doc NEWS doc/HOWTO README.md
 %verify(not md5 size mtime) %config(noreplace) %{_sysconfdir}/subuid
 %verify(not md5 size mtime) %config(noreplace) %{_sysconfdir}/subgid
 %if %{defined no_config}
@@ -374,7 +374,7 @@ test -f %{_sysconfdir}/login.defs.rpmsave && mv -v %{_sysconfdir}/login.defs.rpm
 %endif
 %{_mandir}/man5/login.defs.5%{?ext_man}
 
-%files -n libsubid6
+%files -n libsubid7
 %{_libdir}/libsubid.so.*
 
 %files -n libsubid-devel

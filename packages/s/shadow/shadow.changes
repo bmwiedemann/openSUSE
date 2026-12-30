@@ -1,4 +1,32 @@
 -------------------------------------------------------------------
+Sat Dec 26 14:26:18 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Update to 4.21.1:
+  Security fixes:
+  * "08" was accepted as a valid user name.
+  * newuidmap(1), newgidmap(1):
+    Usernames composed of digits were interpreted as UID/GID, and allowed to
+    modify files owned by that UID/GID.
+
+-------------------------------------------------------------------
+Sat Dec 26 14:25:04 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Update to 4.21.0:
+  Breaking changes:
+  * /etc/porttime is now disabled by default. See #1761.
+  Un-deprecations:
+  The following features were deprecated, but are now un-deprecated:
+  * passwd(1):
+    -k, --keep-tokens
+  * shadow(5):
+    .sp_lstchg
+  New deprecations:
+  * /etc/porttime (affects su(1) and login(1))
+- Bump libsubid6 to libsubid7
+- Refresh shadow-login_defs-unused-by-pam.patch:
+  The default value for the removed PORTTIME_CHECKS_ENAB changed
+
+-------------------------------------------------------------------
 Tue Dec 15 15:34:18 UTC 2026 - Michael Vetter <mvetter@suse.com>
 
 - Update to 4.20.5:
