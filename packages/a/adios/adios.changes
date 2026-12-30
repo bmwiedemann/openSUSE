@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Wed Dec 30 11:14:13 UTC 2026 - Ana Guerrero <ana.guerrero@suse.com>
+
+- Drop the obsolete openmpi4 flavor.
+
+-------------------------------------------------------------------
 Sat Sep 27 13:41:36 UTC 2025 - Arjen de Korte <suse+build@de-korte.org>
 
 - Fix build on compilers defaulting to -std=c23
