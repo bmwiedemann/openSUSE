@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Sun Dec 27 23:32:37 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update hledger to version 2.0.3.
+  Upstream's change log file format is strange (too much unmodified
+  text at at the top). The automatic updater cannot extract the
+  relevant additions. You can find the file at:
+  http://hackage.haskell.org/package/hledger-2.0.3/src/CHANGES.md
+
+-------------------------------------------------------------------
+Thu Dec 24 17:02:41 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update hledger to version 2.0.2.
+  Upstream's change log file format is strange (too much unmodified
+  text at at the top). The automatic updater cannot extract the
+  relevant additions. You can find the file at:
+  http://hackage.haskell.org/package/hledger-2.0.2/src/CHANGES.md
+
+- Drop obsolete support-modern-uri-1.0.patch.
+
+-------------------------------------------------------------------
 Sat Dec 12 17:41:10 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update hledger to version 2.0 revision 2.
