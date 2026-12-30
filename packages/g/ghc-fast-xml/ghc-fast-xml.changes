@@ -1,4 +1,35 @@
 -------------------------------------------------------------------
+Sat Dec 26 18:06:19 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update fast-xml to version 0.2.0.4.
+  ## 0.2.0.4
+
+  * `Text.XML.Fast.Stream` is faster: in 64 KB chunks it now takes about 1.1
+    times as long as SAX when every string is read, down from 1.3 to 1.4. The
+    content loop goes straight from one piece of markup to the next, and a
+    new chunk is no longer copied to join it to what the last one left over.
+  * `foldHandle` takes about half the time: the function runs in the parser
+    as it reaches each event, instead of on a list of the events of a chunk.
+  * `Text.XML.Fast.SAX.IO.fold` is about three times as fast, as fast as the
+    pure fold: the parser was not specialised to the callbacks.
+  * A stream reports the events of an entity that come before an error later
+    in the same run of text, as `Text.XML.Fast.SAX.IO` does.
+  * The text of an entity in `optExtraEntities` must be valid UTF-8 where a
+    document uses it: otherwise parsing fails. Before, the compact DOM made
+    an invalid `Text` from it, and reading that could go out of bounds.
+
+-------------------------------------------------------------------
+Sat Dec 26 15:23:53 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update fast-xml to version 0.2.0.3.
+  ## 0.2.0.3
+
+  * The test suite passes when run from the Hackage package: one test wrote
+    to `dist-newstyle/`, which need not exist, and now uses a temporary file
+    ([#1](https://github.com/lorenzo/fast-xml/issues/1)). The library is
+    unchanged.
+
+-------------------------------------------------------------------
 Wed Dec 23 12:17:28 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - specify Cabal build flags explicitly
