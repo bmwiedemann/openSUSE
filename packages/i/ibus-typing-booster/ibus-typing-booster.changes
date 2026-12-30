@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Mon Dec 28 18:09:42 UTC 2026 - Mike FABIAN <mfabian@redhat.com>
+
+- Update to 2.31.8
+- Import nltk with the default regex version
+  (Resolves: https://github.com/mike-fabian/ibus-typing-booster/issues/954)
+
+-------------------------------------------------------------------
+Fri Dec 18 16:52:01 UTC 2026 - Mike FABIAN <mfabian@redhat.com>
+
+- Update to 2.31.7
+- Remove Zoltan’s ibus-typing-booster-tests-xcompose-path.patch
+  (included upstream)
+- Update emoji annotations from CLDR
+- Translation update from Weblate (kab 74.0%, lv 100%, zh_TW 100%)
+
+-------------------------------------------------------------------
 Thu Dec 17 19:58:37 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Add ibus-typing-booster-tests subpackage with the upstream tests

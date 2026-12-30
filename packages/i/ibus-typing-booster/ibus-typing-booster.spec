@@ -17,17 +17,13 @@
 
 
 Name:           ibus-typing-booster
-Version:        2.31.6
+Version:        2.31.8
 Release:        0
 Summary:        An input completion utility
 License:        GPL-3.0-or-later
 Group:          System/X11/Utilities
 URL:            https://mike-fabian.github.io/ibus-typing-booster/
 Source0:        https://github.com/mike-fabian/ibus-typing-booster/releases/download/%{version}/%{name}-%{version}.tar.gz#/%{name}_%{version}.orig.tar.gz
-# PATCH-FIX-UPSTREAM: locate the test XCompose file relative to the test file
-# so the installed tests work with gnome-desktop-testing-runner, which runs
-# each test in an empty temporary directory.
-Patch0:         ibus-typing-booster-tests-xcompose-path.patch
 BuildRequires:  AppStream
 BuildRequires:  appstream-glib
 BuildRequires:  desktop-file-utils
@@ -137,7 +133,6 @@ display or a live IBus session skip when they cannot run.
 
 %prep
 %setup -q
-%patch -P 0 -p1
 
 %build
 export PYTHON=%{_bindir}/python3
