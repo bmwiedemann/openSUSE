@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Tue Dec 29 11:26:53 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Do not build the -hdf5 subpackage on 32-bit x86/arm
+  (%{ix86} %{arm32}), drop its Suggests from the main
+  package and the python-tables Requires from -all
+  there: python-tables is not built on those
+  architectures (blosc2 dropped 32-bit support), which
+  left -all and -hdf5 uninstallable there
+- Require python-PyQt6 instead of python-PyQt5 in -all
+  and -clipboard: PyQt5 no longer ships in openSUSE, and
+  the clipboard backend imports QtPy first, which
+  selects PyQt6 when it is the only binding installed
+
+-------------------------------------------------------------------
 Wed Sep 23 11:32:47 UTC 2026 - Markéta Machová <mmachova@suse.com>
 
 - Update to 3.0.6

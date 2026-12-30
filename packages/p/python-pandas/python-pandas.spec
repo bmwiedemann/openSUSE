@@ -109,7 +109,6 @@ Suggests:       python-pandas-compression
 Suggests:       python-pandas-computation
 Suggests:       python-pandas-excel
 Suggests:       python-pandas-fss
-Suggests:       python-pandas-hdf5
 Suggests:       python-pandas-html
 Suggests:       python-pandas-mysql
 Suggests:       python-pandas-output_formatting
@@ -123,6 +122,10 @@ Suggests:       python-pandas-xml
 %{?with_gcp:Suggests:          python-pandas-gcp}
 %{?with_pyarrow:Suggests: python-pandas-parquet}
 %{?with_pyarrow:Suggests: python-pandas-feather}
+%ifnarch %{ix86} %{arm32}
+# python-tables is not built on 32-bit (blosc2 dropped it), so no -hdf5 there
+Suggests:       python-pandas-hdf5
+%endif
 # /SECTION
 %if %{with test}
 ExcludeArch:    %ix86 %{arm32} ppc s390
@@ -275,6 +278,8 @@ BuildArch:      noarch
 %description feather
 This package provides the [feather] extra for python-pandas
 
+%ifnarch %{ix86} %{arm32}
+# python-tables is not built on 32-bit (blosc2 dropped it), so no -hdf5 there
 %package hdf5
 Summary:        The python pandas[hdf5] extra
 Requires:       python-blosc
@@ -284,6 +289,7 @@ BuildArch:      noarch
 
 %description hdf5
 This package provides the [hdf5] extra for python-pandas
+%endif
 
 %package spss
 Summary:        The python pandas[spss] extra
@@ -365,9 +371,10 @@ BuildArch:      noarch
 %description output_formatting
 This package provides the [output_formatting] extra for python-pandas
 
+# clipboard code uses QtPy, which selects PyQt6; the Qt5 binding no longer ships in openSUSE
 %package clipboard
 Summary:        The python pandas[clipboard] extra
-Requires:       python-PyQt5 >= 5.15.9
+Requires:       python-PyQt6
 Requires:       python-QtPy >= 2.4.2
 Requires:       python-pandas = %{version}
 BuildArch:      noarch
@@ -389,7 +396,7 @@ Summary:        The python pandas[all] extra
 Requires:       python-Bottleneck >= 1.4.2
 Requires:       python-Jinja2 >= 3.1.5
 Requires:       python-PyMySQL >= 1.1.1
-Requires:       python-PyQt5 >= 5.15.9
+Requires:       python-PyQt6
 Requires:       python-QtPy >= 2.4.2
 Requires:       python-SQLAlchemy >= 2.0.36
 Requires:       python-XlsxWriter >= 3.2.0
@@ -416,7 +423,6 @@ Requires:       python-pyreadstat >= 1.2.8
 Requires:       python-pytest >= 8.3.4
 Requires:       python-pytest-xdist >= 3.6.1
 Requires:       python-scipy >= 1.14.1
-Requires:       python-tables >= 3.10.1
 Requires:       python-tabulate >= 0.9.0
 Requires:       python-xarray >= 2024.10.0
 Requires:       python-xlrd >= 2.0.1
@@ -424,6 +430,10 @@ Requires:       python-zstandard >= 0.23.0
 %{?with_aws:Requires:                  python-s3fs >= 2024.10.0}
 %{?with_gcp:Requires:                  python-pandas-gbq >= 0.19}
 %{?with_xslb:Requires:                 python-pyxlsb >= 1.0.10}
+%ifnarch %{ix86} %{arm32}
+# python-tables is not built on 32-bit (blosc2 dropped it), so no -hdf5 there
+Requires:       python-tables >= 3.10.1
+%endif
 BuildArch:      noarch
 
 %description all
@@ -632,9 +642,11 @@ xvfb-run pytest-%{$python_bin_suffix} %{?with_xdist:-n %{jobs}} -v -rsfE \
 %doc README.md
 %endif
 
+%ifnarch %{ix86} %{arm32}
 %files %{python_files hdf5}
 %license LICENSE
 %doc README.md
+%endif
 
 %files %{python_files spss}
 %license LICENSE
