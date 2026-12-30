@@ -1041,4 +1041,12 @@ See SR#946556</comment>
     <comment>- Update to version 1.100.1 - for details see the rust1.100 package</comment>
     <requestid>1401807</requestid>
   </revision>
+  <revision rev="123" vrev="1">
+    <srcmd5>5244550c40ffdbc44923f813e7d9a6ad</srcmd5>
+    <version>1.101.0</version>
+    <time>1798645597</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 1.101.0 - for details see the rust1.101 package</comment>
+    <requestid>1408999</requestid>
+  </revision>
 </revisionlist>
