@@ -16,7 +16,7 @@
 #
 
 Name:           clavix
-Version:        0.42.0
+Version:        0.42.1
 Release:        0
 Summary:        Desktop client for Vaultwarden and Bitwarden
 # GPL-3.0-or-later is Clavix itself. The rest is bundled in the binary: the statically linked

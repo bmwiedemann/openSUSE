@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Wed Dec 30 08:16:04 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to 0.42.1:
+  * Security: bump zbus to 5.19.1 and 6.9.0 (RUSTSEC-2026-0724): a
+    D-Bus message with an unknown header field made zbus stop reading
+    from the bus, so a program in the user's session could stall the
+    tray menu and the hand-off of a second launch to the running
+    window until a restart. The vault, its keys and the SSH agent do
+    not go through D-Bus and were not exposed.
+  * Routine dependency updates (tokio, uuid, thiserror, ssh-key,
+    Svelte and Vite).
+- Web UI: clavix-0.42.1-frontend.tar.gz, sha256
+  0c37bddf7775db1432d58141e6158908bdd280b1c3143ece407dfe563b9632da
+
+-------------------------------------------------------------------
 Sun Dec 27 10:43:22 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
 
 - Update to version 0.42.0:
