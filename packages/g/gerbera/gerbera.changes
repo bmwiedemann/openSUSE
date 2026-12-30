@@ -1,4 +1,32 @@
 -------------------------------------------------------------------
+Wed Dec 30 08:19:07 UTC 2026 - Paolo Stivanin <info@paolostivanin.com>
+
+- Update to 3.4.0:
+  * Writable (M3U8) playlists via UPnP ContentDirectory, static WPL
+    and XSPF playlist import
+  * Seeking in transcoded streams of constant bit rate, internal
+    transcoding is now stable
+  * Configurable audio and album titles and cover art priority,
+    selectable container icon themes
+  * Multiple clients on one IP, configurable search bracket nesting
+    limit, more preconfigured media types
+  * SHA-256 representation digests and ETags for audio and artwork
+  * Fix several vulnerabilities in the web UI and UPnP search,
+    buffer overflows and memory errors
+  * Better rescan and inotify handling, keeping existing IDs and
+    playlist entries
+  * Configuration defaults changed: merge the additions from
+    /etc/gerbera/config-new.xml into config.xml
+- Add container-icons subpackage for the new optional icon themes.
+- Add libcrypto buildrequires for the representation digests.
+- Skip the tests that need a network interface or decoders which
+  ffmpeg-mini does not have.
+- Keep man page in man1, upstream's CMAKE_INSTALL_MANDIR is now
+  overridden by %cmake.
+- Reduce gerbera-libpqxx-8.0.patch to the single fix still missing
+  upstream and refresh gerbera-cmake-pie.patch.
+
+-------------------------------------------------------------------
 Sat Oct 17 16:28:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Port to libpqxx 8.0 API:
