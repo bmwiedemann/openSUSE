@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Wed Dec 30 05:23:54 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.107.0 (published 2026-12-29;
+  no intermediate release):
+  * Bundle now inlines @picsart/ai-sdk
+    7.84.0 (was 7.83.0); cli.js is
+    otherwise byte-identical (1179990 bytes,
+    exactly 1 byte differs); no other
+    CLI, skill, bin or documentation
+    changes
+- Re-vendor: 71 tarballs, one float:
+  minimatch 11.0.30 -> 11.0.31
+- Node.js 22 floor stands
+
+-------------------------------------------------------------------
 Tue Dec 29 05:41:40 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.106.0 (published 2026-12-28;
