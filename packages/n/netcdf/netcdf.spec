@@ -36,10 +36,6 @@ ExclusiveArch:  do_not_build
 ExcludeArch:    s390 s390x i586 %arm
 %endif
 
-%if "%{flavor}" == "openmpi4"
-%define mpi_flavor openmpi4
-%endif
-
 %if "%{flavor}" == "openmpi5"
 %define mpi_flavor openmpi5
 ExcludeArch:    %{ix86} %{arm}

@@ -715,4 +715,12 @@ Use SPDX- proprietary prefix until this license is accepted upstream by spdx.org
 </comment>
     <requestid>1367357</requestid>
   </revision>
+  <revision rev="74" vrev="2">
+    <srcmd5>5987423983e08ebe91ca4a1e67e87e57</srcmd5>
+    <version>4.10.1</version>
+    <time>1798645707</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1409395</requestid>
+  </revision>
 </revisionlist>
