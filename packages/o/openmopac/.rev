@@ -32,4 +32,12 @@
     <comment>Update to version 23.2.6</comment>
     <requestid>1404221</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>76834acea27d80194aa6919778b2c266</srcmd5>
+    <version>23.3.0</version>
+    <time>1798645659</time>
+    <user>anag_factory</user>
+    <comment>Update openmopac to 23.3.0: MOZYME multithreaded and larger, Ewald for solids, corrected gradients, one thread by default.</comment>
+    <requestid>1409310</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Wed Dec 30 05:32:44 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 23.3.0:
+  * MOZYME is multi-threaded, uses pair lists and cutoffs, and
+    no longer has the 46,000-atom limit; large systems need far
+    less memory
+  * MOPAC now uses one thread by default; use THREADS=n or
+    OMP_NUM_THREADS for more (heats of formation change for
+    PM7, PM6 variants and MOZYME, see upstream release notes)
+  * Add Ewald summation for solids (default in PM7 and PM6-ORG;
+    NOEWALD restores the previous scheme)
+  * Correct gradients in the D3, H-bond, nitrogen, triple-bond
+    and H-N-C=O terms and in solid lattice gradients; improved
+    L-BFGS line search and bond-stretch preconditioner
+  * PRECISE now works with MOZYME; output is reduced for systems
+    of more than 100 atoms (LARGE prints everything)
+  * Fix POLAR convergence, periodic MOZYME crashes with d
+    orbitals and with many H-N-C=O groups, and conventional SCF
+    above about 19,760 orbitals
+
+-------------------------------------------------------------------
 Fri Dec  4 12:50:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 23.2.6:
