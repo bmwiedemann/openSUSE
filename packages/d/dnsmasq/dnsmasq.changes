@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Tue Dec 22 13:30:00 UTC 2026 - Reinhard Max <max@suse.com>
+
+- CVE-2026-149676, bsc#1296133: SIGALRM could interleave with
+  messages written to the parent pipe by DNSSEC TCP children,
+  corrupting cache insert data (dnsmasq-CVE-2026-149676.patch).
+
+-------------------------------------------------------------------
+Wed Dec  9 20:17:58 UTC 2026 - Reinhard Max <max@suse.com>
+
+- CVE-2026-93009, bsc#1288831: The upstream patch for the
+  out-of-bounds read in the DHCPv6 FQDN option parser did not fix
+  the issue (bsc#1294030). Replace it with a fix that checks the
+  label pointer is still within the option before dereferencing it,
+  so a crafted FQDN option whose label list is not zero-terminated
+  or whose label lengths overrun the declared option length can no
+  longer read out of bounds (dnsmasq-CVE-2026-93009.patch).
+
+-------------------------------------------------------------------
 Tue Nov 24 16:51:15 UTC 2026 - Reinhard Max <max@suse.com>
 
 - CVE-2026-133730, bsc#1291656: Use-after-free of the relay header

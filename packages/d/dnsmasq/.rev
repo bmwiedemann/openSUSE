@@ -1076,4 +1076,12 @@ Most of the source code files give a choice of either GPL-2.0 or GPL-3.0 (not GP
   output buffer to be reallocated (dnsmasq-CVE-2026-133730.patch).</comment>
     <requestid>1400549</requestid>
   </revision>
+  <revision rev="111" vrev="5">
+    <srcmd5>ef736cafc9888d944c9450e527f067cb</srcmd5>
+    <version>2.93</version>
+    <time>1798645624</time>
+    <user>anag_factory</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1409264</requestid>
+  </revision>
 </revisionlist>
