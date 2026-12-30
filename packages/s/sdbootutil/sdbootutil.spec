@@ -53,7 +53,7 @@ fi									\
 %{nil}
 
 Name:           sdbootutil
-Version:        1+git20261222.ba7c1eb
+Version:        1.0.1
 Release:        0
 Summary:        Bootctl wrapper for BLS boot loaders
 License:        MIT
@@ -89,6 +89,7 @@ Requires:       efibootmgr
 Requires:       jq
 Requires:       keyutils
 Requires:       libtss2-tcti-device0
+Requires:       openssl
 Requires:       qrencode
 Requires:       sed
 Requires:       tpm2.0-tools

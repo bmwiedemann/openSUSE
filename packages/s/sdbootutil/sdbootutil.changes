@@ -1,4 +1,50 @@
 -------------------------------------------------------------------
+Mon Dec 28 15:33:39 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Update to version 1.0.1:
+  * Use pcr15_measured in status
+  * Make the predictions also when the way back cannot be removed
+  * Skip the UKI entries without a version in is-bootable
+  * Replace every char that bootctl link refuses in the title
+  * Enroll the TPM2 again on every loss of the PCR 11 key
+  * Delete the enrollment credentials when the service starts
+  * Find the partition of the ESP without udev
+  * Remove the enrollment credentials after the enrollment
+  * Enroll the TPM2 again when update-mok makes a new PCR 11 key
+  * Retry the tests when a mirror misses a new dependency
+  * Remove the way back after the first boot of the new kind
+
+-------------------------------------------------------------------
+Mon Dec 28 07:50:48 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
+
+- Update to version 1.0.0:
+  * Sort the kernel and initrd entries below the UKIs
+  * Require openssl
+  * Do not install systemd-experimental in the tests
+  * Retry the zypper install of the tests job
+  * Release from tags, after all the tests
+  * Run the new scenarios in CI
+  * Test the UKIs
+  * Test a failed initrd in a transaction
+  * Test the other unlock methods
+  * Test more kernel and snapshot actions
+  * Check more after each boot in the integration tests
+  * Run the kernel scenario with XBOOTLDR
+  * Retry the kernel scenario when zypper hangs
+  * Do not use the geoip mirror in the tests
+  * Run the kernel scenario with Secure Boot
+  * Run the integration tests on grub2-bls and MicroOS
+  * Add the rollback, pin and recovery scenarios
+  * Boot the disk first in tests/swtpm-vm
+  * Add the kernel scenario, and run the integration tests in CI
+  * Add integration tests in a VM, with a first scenario
+  * Count the UKI entries in is-bootable
+  * Mark important snapshots with "(I)" in the title
+  * Escrow the secrets in the combustion FDE example
+  * Do not warn about an escrowed recovery key and a new PIN
+  * Say in the man page that an unencrypted disk leaves the key open
+
+-------------------------------------------------------------------
 Tue Dec 22 19:08:13 UTC 2026 - Alberto Planas Dominguez <aplanas@suse.com>
 
 - Update to version 1+git20261222.ba7c1eb:
