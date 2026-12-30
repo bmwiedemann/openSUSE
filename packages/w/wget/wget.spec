@@ -74,6 +74,30 @@ This can be done in script files or via the command line.
 
 %lang_package
 
+%package tests
+Summary:        Upstream testsuite for wget
+Requires:       %{name} = %{version}-%{release}
+Requires:       perl
+Requires:       perl-HTTP-Daemon
+Requires:       perl-IO-Socket-SSL
+BuildArch:      noarch
+
+%description tests
+The unmodified upstream functional testsuite (tests/*.px) for wget. It runs
+the installed wget against local HTTP, FTP and HTTPS test servers.
+
+The tests write into the current directory, so run them from a scratch one:
+
+  d=$(mktemp -d) && cd "$d"
+  export WGET_PATH=%{_bindir}/wget WGETRC= SYSTEM_WGETRC=
+  export srcdir=%{_libexecdir}/%{name}-tests
+  for t in "$srcdir"/Test-*.px; do
+    perl -I"$srcdir" "$t" >/dev/null 2>&1 && echo "ok   $t" || echo "FAIL $t"
+  done
+
+Skipped tests (exit status 77 in upstream "make check") are reported as FAIL
+here. Rerun a single test without the redirections to see its output.
+
 %prep
 %autosetup -p1
 
@@ -95,6 +119,11 @@ sed -i 's/\/usr\/bin\/env perl -w/\/usr\/bin\/perl -w/' util/rmold.pl
 %install
 %make_install
 %find_lang %{name} --all-name %{?no_lang_C}
+install -d %{buildroot}%{_libexecdir}/%{name}-tests
+install -m 0644 tests/*.pm tests/Test-*.px %{buildroot}%{_libexecdir}/%{name}-tests/
+cp -a tests/certs %{buildroot}%{_libexecdir}/%{name}-tests/
+# Only needed to regenerate the certificates, not to run the tests
+rm -f %{buildroot}%{_libexecdir}/%{name}-tests/certs/{README,create-certs.sh,*-template.txt,*.conf.in}
 
 %files
 %license COPYING
@@ -104,6 +133,10 @@ sed -i 's/\/usr\/bin\/env perl -w/\/usr\/bin\/perl -w/' util/rmold.pl
 %{_infodir}/wget*
 %config(noreplace) %{_sysconfdir}/wgetrc
 %{_bindir}/*
+
+%files tests
+%license COPYING
+%{_libexecdir}/%{name}-tests/
 
 %files lang -f %{name}.lang
 %license COPYING

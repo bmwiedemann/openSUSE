@@ -616,4 +616,17 @@
     <comment>1</comment>
     <requestid>1374200</requestid>
   </revision>
+  <revision rev="80" vrev="8">
+    <srcmd5>6b44c6e76cc7337fee5b2f312d6f2cab</srcmd5>
+    <version>1.25.0</version>
+    <time>1798645598</time>
+    <user>anag_factory</user>
+    <comment>- Use upstream changes for not propagate credentials. Drop user-provided
+  Authorization and Cookie headers on untrusted redirections.
+  * modified: wget-do-not-propagate-credentials.patch
+- Add the wget-tests subpackage shipping the unmodified upstream test
+  suite (tests/*.px) in /usr/libexec/wget-tests. See the package
+  description for how to run it against the installed wget.</comment>
+    <requestid>1409075</requestid>
+  </revision>
 </revisionlist>

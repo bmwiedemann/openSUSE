@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Mon Dec 28 13:48:03 UTC 2026 - Valentin Lefebvre <valentin.lefebvre@suse.com>
+
+- Use upstream changes for not propagate credentials. Drop user-provided
+  Authorization and Cookie headers on untrusted redirections.
+  * modified: wget-do-not-propagate-credentials.patch
+
+-------------------------------------------------------------------
+Mon Dec 21 04:46:57 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the wget-tests subpackage shipping the unmodified upstream test
+  suite (tests/*.px) in /usr/libexec/wget-tests. See the package
+  description for how to run it against the installed wget.
+
+-------------------------------------------------------------------
 Thu Aug 27 16:06:00 UTC 2026 - Valentin Lefebvre <valentin.lefebvre@suse.com>
 
 - Fix server-controlled unbounded MD5 loop in FTP OPIE
@@ -156,7 +170,7 @@ Mon May 10 13:13:14 UTC 2021 - Josef Möllers <josef.moellers@suse.com>
 - If wget for an http URL is redirected to a different site (hostname
   parts of URLs differ), then any "Authenticate" and "Cookie" header
   entries are discarded.
-  [bsc#1175551, wget-do-not-propagate-credentials.patch]
+  [bsc#1185551, wget-do-not-propagate-credentials.patch]
 
 -------------------------------------------------------------------
 Sun Jan 24 14:21:24 UTC 2021 - Dirk Müller <dmueller@suse.com>
