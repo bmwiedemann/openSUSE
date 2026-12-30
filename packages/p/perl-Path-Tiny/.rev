@@ -291,4 +291,18 @@
       - Released with newest Dist::Zilla to avoid xattrs in the tarball.</comment>
     <requestid>1312564</requestid>
   </revision>
+  <revision rev="36" vrev="1">
+    <srcmd5>84be9f5e566ba8a55fc5fa216dd59e0e</srcmd5>
+    <version>0.152.0</version>
+    <time>1798645623</time>
+    <user>anag_factory</user>
+    <comment>- updated to 0.152.0 (0.152)
+   see /usr/share/doc/packages/perl-Path-Tiny/Changes
+  0.152     2026-12-25 07:24:39-05:00 America/New_York
+      - No changes from 0.151-TRIAL
+  0.151     2026-12-20 13:14:51-05:00 America/New_York (TRIAL RELEASE)
+      [Bug fixes]
+      - Handle raw slurp/spew on files &gt; 2 GB</comment>
+    <requestid>1409249</requestid>
+  </revision>
 </revisionlist>

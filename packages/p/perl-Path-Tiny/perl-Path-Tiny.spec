@@ -1,7 +1,7 @@
 #
 # spec file for package perl-Path-Tiny
 #
-# Copyright (c) 2025 SUSE LLC and contributors
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,10 +18,10 @@
 
 %define cpan_name Path-Tiny
 Name:           perl-Path-Tiny
-Version:        0.150.0
+Version:        0.152.0
 Release:        0
-# 0.150 -> normalize -> 0.150.0
-%define cpan_version 0.150
+# 0.152 -> normalize -> 0.152.0
+%define cpan_version 0.152
 License:        Apache-2.0
 Summary:        File path utility
 URL:            https://metacpan.org/release/%{cpan_name}
