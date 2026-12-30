@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Wed Dec 30 10:41:16 UTC 2026 - Ana Guerrero <ana.guerrero@suse.com>
+
+- Restore the conditionalguard around the per-MPI -config BuildRequires
+  that was lost in the previous update. The -config subpackage only
+  exists for openmpi implementastions.
+  mvapich5 ships no mvapich5-config, so the flavor never resolved.
+- Disable CMA for the mvapich5 tests (MPIR_CVAR_CH4_CMA_ENABLE=0) to avoid
+  hangs in the build environment.
+- Drop remaining mvapich2/openmpi4 leftovers: the mpi_version BuildRequires
+  constraint and the MV2_* and legacy OMPI_MCA test settings.
+
+-------------------------------------------------------------------
+Thu Dec 17 09:18:16 UTC 2026 - Nicolas Morey <nicolas.morey@suse.com>
+
+- Update MPI implementation
+  - Remove obsolete:
+    - openmpi4
+    - mvapich2
+  - Add newer versions:
+    - openmpi6
+    - mvapich5
+
+-------------------------------------------------------------------
 Sat Sep  5 14:40:20 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
 
 - Update to version 7.9.0:

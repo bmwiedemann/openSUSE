@@ -194,4 +194,27 @@
     <comment>1</comment>
     <requestid>1377775</requestid>
   </revision>
+  <revision rev="25" vrev="2">
+    <srcmd5>a662e24571b12e5ed0858a956ca003f4</srcmd5>
+    <version>7.9.0</version>
+    <time>1798645632</time>
+    <user>anag_factory</user>
+    <comment>- Restore the conditionalguard around the per-MPI -config BuildRequires
+  that was lost in the previous update. The -config subpackage only
+  exists for openmpi implementastions.
+  mvapich5 ships no mvapich5-config, so the flavor never resolved.
+- Disable CMA for the mvapich5 tests (MPIR_CVAR_CH4_CMA_ENABLE=0) to avoid
+  hangs in the build environment.
+- Drop remaining mvapich2/openmpi4 leftovers: the mpi_version BuildRequires
+  constraint and the MV2_* and legacy OMPI_MCA test settings.
+- Update MPI implementation
+  - Remove obsolete:
+    - openmpi4
+    - mvapich2
+  - Add newer versions:
+    - openmpi6
+    - mvapich5
+</comment>
+    <requestid>1409385</requestid>
+  </revision>
 </revisionlist>

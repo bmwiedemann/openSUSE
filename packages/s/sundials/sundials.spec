@@ -21,17 +21,11 @@
 %define pname sundials
 
 %if 0%{?is_opensuse} || 0%{?is_backports}
-%undefine DisOMPI1
-%undefine DisOMPI2
-%undefine DisOMPI3
-%undefine DisOMPI4
 %undefine DisOMPI5
+%undefine DisOMPI6
 %else
-%define DisOMPI1 ExclusiveArch:  do_not_build
-%define DisOMPI3 ExclusiveArch:  do_not_build
-%define DisOMPI4 ExclusiveArch:  do_not_build
 %define DisOMPI5 ExclusiveArch:  do_not_build
-%undefine DisOMPI2
+%define DisOMPI6 ExclusiveArch:  do_not_build
 %endif
 
 %if "%{flavor}" == ""
@@ -39,21 +33,20 @@
 ExclusiveArch:  do_not_build
 %endif
 
-%if "%{flavor}" == "mvapich2"
-%global mpi_flavor mvapich2
-%global mpi_version >= 2.3.7
-%endif
-
-%if "%{flavor}" == "openmpi4"
-%global mpi_flavor openmpi
-%define mpi_vers 4
-%{?DisOMPI4}
+%if "%{flavor}" == "mvapich5"
+%global mpi_flavor mvapich5
 %endif
 
 %if "%{flavor}" == "openmpi5"
 %global mpi_flavor openmpi
 %define mpi_vers 5
 %{?DisOMPI5}
+%endif
+
+%if "%{flavor}" == "openmpi6"
+%global mpi_flavor openmpi
+%define mpi_vers 6
+%{?DisOMPI6}
 %endif
 
 %{?mpi_flavor:%{bcond_without mpi}}%{!?mpi_flavor:%{bcond_with mpi}}
@@ -112,11 +105,10 @@ BuildRequires:  gcc-fortran
 BuildRequires:  lapack-devel
 BuildRequires:  suitesparse-devel
 %if %{with mpi}
-BuildRequires:  %{mpi_flavor}%{?mpi_ext}-devel %{?mpi_version}
-%if 0%{?suse_version} >= 1550 && "%{flavor}" != "mvapich2"
-# hackish workaround for multiple openmpX-config all providing openmpX-runtime-config
+%if "%{mpi_flavor}" == "openmpi"
 BuildRequires:  %{mpi_flavor}%{?mpi_ext}-config
 %endif
+BuildRequires:  %{mpi_flavor}%{?mpi_ext}-devel
 %endif
 
 %description
@@ -341,18 +333,14 @@ rm %{buildroot}%{my_incdir}/sundials/{NOTICE,LICENSE}
 %if %{with mpi}
 . %{my_bindir}/mpivars.sh
 
-# mavpich2 seems to have issues with CMA depending on runs!?
-# As this is for testing only, always disable it so it just works.
-export MV2_SMP_USE_CMA=0
+# mvapich2 had issues with CMA depending on runs; mvapich5 is CH4/OFI based.
+# As this is for testing only, always disable CMA so it just works.
+export MPIR_CVAR_CH4_CMA_ENABLE=0
 
 # Enable the necessary flags so it works on less than 4 cores
 if [ "$(grep 'core id' /proc/cpuinfo  | wc -l)" -lt 4 ]; then
-    # For mvapich2
-    export MV2_ENABLE_AFFINITY=0
     # For openMPI >= 5.x
     export PRTE_MCA_rmaps_default_mapping_policy=:oversubscribe
-    # For openMPI < 5
-    export OMPI_MCA_rmaps_base_oversubscribe=1
 fi
 %endif
 %ctest
