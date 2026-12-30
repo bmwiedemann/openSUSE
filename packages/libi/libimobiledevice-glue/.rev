@@ -69,4 +69,12 @@
     <comment>Update libimobiledevice-glue to 1.3.3+git20261005.</comment>
     <requestid>1392805</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>b525f02fd5788f60c1fcf185fd987d6c</srcmd5>
+    <version>1.4.0</version>
+    <time>1798645603</time>
+    <user>anag_factory</user>
+    <comment>Update libimobiledevice-glue to 1.4.0: switch to upstream release tarball, collection helpers, CSPRNG uuid.</comment>
+    <requestid>1409163</requestid>
+  </revision>
 </revisionlist>

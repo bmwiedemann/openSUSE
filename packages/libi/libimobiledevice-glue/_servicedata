@@ -1,6 +1,0 @@
-<servicedata>
-<service name="tar_scm">
-                <param name="url">git@github.com:libimobiledevice/libimobiledevice.git</param>
-              <param name="changesrevision">b3d35fbcf7a1ac669c2e80fbd58920941a5d4c0c</param></service><service name="tar_scm">
-                <param name="url">git@github.com:libimobiledevice/libimobiledevice-glue.git</param>
-              <param name="changesrevision">ecc0f1ba4fca96f3d7ef060b6c53f2e0bcfe829f</param></service></servicedata>

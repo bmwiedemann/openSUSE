@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Tue Dec 29 05:43:03 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 1.4.0:
+  * collection: Add collection_new(), collection_free_all(), and
+    collection_ensure_capacity()
+  * utils: Use OS CSPRNG for generate_uuid() instead of
+    rand()/srand()
+  * configure: Use portable variable assignments instead of +=
+- Switch source from git snapshot to upstream release tarball
+  libimobiledevice-glue-1.4.0.tar.bz2
+- Rebase libimobiledevice-glue-gcc14.patch for 1.4.0 sources
+
+-------------------------------------------------------------------
 Tue Oct 20 13:37:00 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 1.3.3+git0.20261005:

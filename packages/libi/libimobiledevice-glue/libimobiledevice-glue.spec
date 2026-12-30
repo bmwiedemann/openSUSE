@@ -21,14 +21,14 @@
 %define clamp_mtime_to_source_date_epoch 1
 %define use_source_date_epoch_as_buildtime 1
 Name:           libimobiledevice-glue
-Version:        1.3.3+git0.20261005
+Version:        1.4.0
 Release:        0
 Summary:        Native protocols library for iOS devices
 License:        LGPL-2.1-or-later
 URL:            https://github.com/libimobiledevice/libimobiledevice-glue
-Source:         %{name}-%{version}.tar.gz
+Source:         https://github.com/libimobiledevice/libimobiledevice-glue/releases/download/%{version}/%{name}-%{version}.tar.bz2
 Source1:        baselibs.conf
-# PATCH-FIX-BUILD libimobiledevice-glue-gcc14.patch sbrabec@suse.com -- Fix build with gcc14 that does not understand __VA_OPT__(,).
+# PATCH-FIX-OPENSUSE libimobiledevice-glue-gcc14.patch sbrabec@suse.com -- Fix build with gcc14 on suse_version < 1600 that does not understand __VA_OPT__(,).
 Patch0:         libimobiledevice-glue-gcc14.patch
 BuildRequires:  fdupes
 BuildRequires:  gcc-c++
