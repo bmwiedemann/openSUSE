@@ -69,4 +69,12 @@
     <comment>Update nimbra to 0.1.90: undo/redo, subscriptions, scam warnings, ask panel; re-vendored for nimbra-core 0.1.138, flush patch dropped (upstream #1519).</comment>
     <requestid>1409173</requestid>
   </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>9d0fc48e477e1b27ed59ec1f26ab5498</srcmd5>
+    <version>0.1.91</version>
+    <time>1798645667</time>
+    <user>anag_factory</user>
+    <comment>Update nimbra to 0.1.91: Subscriptions sidebar, copy-to quick action, picture save/copy/open, broader search; re-vendored for nimbra-core 0.1.141.</comment>
+    <requestid>1409325</requestid>
+  </revision>
 </revisionlist>

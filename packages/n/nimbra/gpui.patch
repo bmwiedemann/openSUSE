@@ -3790,7 +3790,7 @@ index cbc962bcffe742c4a2f7ba84906eaf68aa3ff77d..e7ac5463213fe4796447a10b01a2e83c
  mod serial;
  mod window;
 diff --git a/third_party/gpui/gpui_platform_linux/src/linux/wayland/client.rs b/third_party/gpui/gpui_platform_linux/src/linux/wayland/client.rs
-index 8b509e8b720b6b2123fba80b026cec869d9d013a..e21a585e49d7a9a8c9afe4df401880cf07b593a4 100644
+index 8b509e8b720b6b2123fba80b026cec869d9d013a..9cfaf5663bf1b2f43b2470a83e060028ec266447 100644
 --- a/third_party/gpui/gpui_platform_linux/src/linux/wayland/client.rs
 +++ b/third_party/gpui/gpui_platform_linux/src/linux/wayland/client.rs
 @@ -19,6 +19,9 @@ use calloop::{
@@ -3866,17 +3866,27 @@ index 8b509e8b720b6b2123fba80b026cec869d9d013a..e21a585e49d7a9a8c9afe4df401880cf
              axis_source: AxisSource::Wheel,
              mouse_location: None,
              continuous_scroll_delta: None,
-@@ -1502,6 +1527,9 @@ impl WaylandConnection {
-             for mime_type in TEXT_MIME_TYPES {
-                 data_source.offer(mime_type.to_string());
-             }
+@@ -1499,8 +1524,17 @@ impl WaylandConnection {
+             };
+             let data_source = data_device_manager
+                 .create_data_source(&state.globals.qh, DataSourceKind::Clipboard);
+-            for mime_type in TEXT_MIME_TYPES {
+-                data_source.offer(mime_type.to_string());
++            // Nimbra: a picture is offered as one, and as text only if it has some.
++            if let Some(image) = state.clipboard.image() {
++                data_source.offer(image.format.mime_type().to_string());
++            }
++            if state.clipboard.has_text() {
++                for mime_type in TEXT_MIME_TYPES {
++                    data_source.offer(mime_type.to_string());
++                }
++            }
 +            if state.clipboard.has_html() {
 +                data_source.offer(HTML_MIME_TYPE.to_string());
-+            }
+             }
              data_source.offer(state.clipboard.self_mime());
              data_device.set_selection(Some(&data_source), serial.as_raw());
-         }
-@@ -1696,13 +1724,32 @@ delegate_noop!(WaylandClientStatePtr: ignore zxdg_decoration_manager_v1::ZxdgDec
+@@ -1696,13 +1730,32 @@ delegate_noop!(WaylandClientStatePtr: ignore zxdg_decoration_manager_v1::ZxdgDec
  delegate_noop!(WaylandClientStatePtr: ignore zwlr_layer_shell_v1::ZwlrLayerShellV1);
  delegate_noop!(WaylandClientStatePtr: ignore xdg_positioner::XdgPositioner);
  delegate_noop!(WaylandClientStatePtr: ignore org_kde_kwin_blur_manager::OrgKdeKwinBlurManager);
@@ -3910,7 +3920,7 @@ index 8b509e8b720b6b2123fba80b026cec869d9d013a..e21a585e49d7a9a8c9afe4df401880cf
  impl Dispatch<WlCallback, ObjectId> for WaylandClientStatePtr {
      fn event(
          state: &mut WaylandClientStatePtr,
-@@ -2471,6 +2518,8 @@ impl Dispatch<wl_pointer::WlPointer, ()> for WaylandClientStatePtr {
+@@ -2471,6 +2524,8 @@ impl Dispatch<wl_pointer::WlPointer, ()> for WaylandClientStatePtr {
                      state.mouse_location = None;
                      state.button_pressed = None;
                      state.cursor_hidden_window = None;
@@ -3919,7 +3929,7 @@ index 8b509e8b720b6b2123fba80b026cec869d9d013a..e21a585e49d7a9a8c9afe4df401880cf
  
                      drop(state);
                      focused_window.handle_input(input);
-@@ -2556,6 +2605,8 @@ impl Dispatch<wl_pointer::WlPointer, ()> for WaylandClientStatePtr {
+@@ -2556,6 +2611,8 @@ impl Dispatch<wl_pointer::WlPointer, ()> for WaylandClientStatePtr {
                  }
                  match button_state {
                      wl_pointer::ButtonState::Pressed => {
@@ -3928,7 +3938,7 @@ index 8b509e8b720b6b2123fba80b026cec869d9d013a..e21a585e49d7a9a8c9afe4df401880cf
                          if let Some(window) = state.keyboard_focused_window.clone() {
                              if state.composing && state.text_input.is_some() {
                                  drop(state);
-@@ -2640,6 +2691,8 @@ impl Dispatch<wl_pointer::WlPointer, ()> for WaylandClientStatePtr {
+@@ -2640,6 +2697,8 @@ impl Dispatch<wl_pointer::WlPointer, ()> for WaylandClientStatePtr {
                  if state.axis_source == AxisSource::Wheel {
                      return;
                  }
@@ -3937,7 +3947,7 @@ index 8b509e8b720b6b2123fba80b026cec869d9d013a..e21a585e49d7a9a8c9afe4df401880cf
                  let axis = if state.modifiers.shift {
                      wl_pointer::Axis::HorizontalScroll
                  } else {
-@@ -2665,6 +2718,11 @@ impl Dispatch<wl_pointer::WlPointer, ()> for WaylandClientStatePtr {
+@@ -2665,6 +2724,11 @@ impl Dispatch<wl_pointer::WlPointer, ()> for WaylandClientStatePtr {
                      _ => unreachable!(),
                  }
              }
@@ -3949,7 +3959,7 @@ index 8b509e8b720b6b2123fba80b026cec869d9d013a..e21a585e49d7a9a8c9afe4df401880cf
              wl_pointer::Event::AxisDiscrete {
                  axis: WEnum::Value(axis),
                  discrete,
-@@ -2721,35 +2779,85 @@ impl Dispatch<wl_pointer::WlPointer, ()> for WaylandClientStatePtr {
+@@ -2721,36 +2785,86 @@ impl Dispatch<wl_pointer::WlPointer, ()> for WaylandClientStatePtr {
                  }
              }
              wl_pointer::Event::Frame => {
@@ -4032,8 +4042,8 @@ index 8b509e8b720b6b2123fba80b026cec869d9d013a..e21a585e49d7a9a8c9afe4df401880cf
 +                    } else {
 +                        let before = state.glide.take();
 +                        state.glide = Some(Glide::wheel((discrete.x, discrete.y), now, before));
-+                    }
-+                }
+                     }
+                 }
 +                if stopped && state.finger_scroll {
 +                    state.finger_scroll = false;
 +                    inputs.push(ScrollEvent {
@@ -4046,7 +4056,7 @@ index 8b509e8b720b6b2123fba80b026cec869d9d013a..e21a585e49d7a9a8c9afe4df401880cf
 +                    // Only fingers fling: a trackpoint or a knob stops where it is.
 +                    if state.axis_source == AxisSource::Finger {
 +                        state.glide = Glide::fling(&state.finger_moved, now);
-                     }
++                    }
 +                    state.finger_moved.clear();
 +                }
 +                let glides = state.glide.is_some();
@@ -4056,10 +4066,11 @@ index 8b509e8b720b6b2123fba80b026cec869d9d013a..e21a585e49d7a9a8c9afe4df401880cf
 +                }
 +                if glides {
 +                    start_glide(this);
-                 }
++                }
              }
              _ => {}
-@@ -3540,3 +3648,60 @@ mod tests {
+         }
+@@ -3540,3 +3654,60 @@ mod tests {
          );
      }
  }
@@ -4121,7 +4132,7 @@ index 8b509e8b720b6b2123fba80b026cec869d9d013a..e21a585e49d7a9a8c9afe4df401880cf
 +    }
 +}
 diff --git a/third_party/gpui/gpui_platform_linux/src/linux/wayland/clipboard.rs b/third_party/gpui/gpui_platform_linux/src/linux/wayland/clipboard.rs
-index 86dc7da97b97834acc32206b4b31b143b77b4967..1e4e94c0a360658febdd707dc071763179ff25c4 100644
+index 86dc7da97b97834acc32206b4b31b143b77b4967..1aa06b494a6e30f4bfceb46b4be286e770fda495 100644
 --- a/third_party/gpui/gpui_platform_linux/src/linux/wayland/clipboard.rs
 +++ b/third_party/gpui/gpui_platform_linux/src/linux/wayland/clipboard.rs
 @@ -17,6 +17,8 @@ use gpui::{ClipboardEntry, ClipboardItem, Image, ImageFormat, hash};
@@ -4148,12 +4159,19 @@ index 86dc7da97b97834acc32206b4b31b143b77b4967..1e4e94c0a360658febdd707dc0717631
          Some(ClipboardItem::new_string(result))
      }
  
-@@ -174,12 +184,26 @@ impl Clipboard {
+@@ -174,12 +184,48 @@ impl Clipboard {
          self.self_mime.clone()
      }
  
 -    pub fn send(&self, _mime_type: String, fd: OwnedFd) {
 +    pub fn send(&self, mime_type: String, fd: OwnedFd) {
++        // Nimbra: a copied picture, in its own format.
++        if let Some(image) = self.image()
++            && mime_type == image.format.mime_type()
++        {
++            self.send_bytes(fd, image.bytes.clone());
++            return;
++        }
 +        // Nimbra: the HTML form, when that is what is asked for.
 +        if mime_type == HTML_MIME_TYPE
 +            && let Some(html) = self.contents.as_ref().and_then(|contents| contents.html())
@@ -4166,6 +4184,21 @@ index 86dc7da97b97834acc32206b4b31b143b77b4967..1e4e94c0a360658febdd707dc0717631
          }
      }
  
++    /// Nimbra: the picture being written, when that is what was copied.
++    pub fn image(&self) -> Option<&Image> {
++        let entries = &self.contents.as_ref()?.entries;
++        entries.iter().find_map(|entry| match entry {
++            ClipboardEntry::Image(image) => Some(image),
++            _ => None,
++        })
++    }
++
++    /// Nimbra: whether what is being written is text, or anything but a picture alone.
++    pub fn has_text(&self) -> bool {
++        self.image().is_none()
++            || self.contents.as_ref().is_some_and(|contents| contents.text().is_some())
++    }
++
 +    /// Nimbra: whether what is being written has an HTML form to offer.
 +    pub fn has_html(&self) -> bool {
 +        self.contents
@@ -4600,7 +4633,7 @@ index f9b97273309b4a344a1312cc22bc3c47bc227783..c4e6c4fc8ea3d1112a52467bd2122359
  mod event;
  mod window;
 diff --git a/third_party/gpui/gpui_platform_linux/src/linux/x11/client.rs b/third_party/gpui/gpui_platform_linux/src/linux/x11/client.rs
-index 044fee80d293a600ac0986acb1e26dbc24b7fe9b..e3cfbb4b86c8ecc3a672355b5aa34b12e442b84c 100644
+index 044fee80d293a600ac0986acb1e26dbc24b7fe9b..8ebef06edd076a76593eba4a8fe023f99a316ae3 100644
 --- a/third_party/gpui/gpui_platform_linux/src/linux/x11/client.rs
 +++ b/third_party/gpui/gpui_platform_linux/src/linux/x11/client.rs
 @@ -14,7 +14,7 @@ use http_client::Url;
@@ -4979,6 +5012,8 @@ index 044fee80d293a600ac0986acb1e26dbc24b7fe9b..e3cfbb4b86c8ecc3a672355b5aa34b12
              }
 +            Event::RandrScreenChangeNotify(_) => self.update_layout(None),
              Event::ConfigureNotify(event) => {
+-                let bounds = Bounds {
+-                    origin: Point {
 +                let window = self.get_window(event.window)?;
 +                // Under a window manager that frames its windows, a real ConfigureNotify gives
 +                // the window's place inside its frame (0,32 below the title bar), and only one
@@ -4989,18 +5024,17 @@ index 044fee80d293a600ac0986acb1e26dbc24b7fe9b..e3cfbb4b86c8ecc3a672355b5aa34b12
 +                let synthetic = event.response_type & 0x80 != 0;
 +                let origin = if synthetic {
 +                    Some(Point {
-+                        x: event.x.into(),
-+                        y: event.y.into(),
+                         x: event.x.into(),
+                         y: event.y.into(),
+-                    },
 +                    })
 +                } else {
 +                    window.root_origin()
 +                };
-                 let bounds = Bounds {
--                    origin: Point {
++                let bounds = Bounds {
 +                    origin: origin.unwrap_or(Point {
-                         x: event.x.into(),
-                         y: event.y.into(),
--                    },
++                        x: event.x.into(),
++                        y: event.y.into(),
 +                    }),
                      size: Size {
                          width: event.width.into(),
@@ -5214,7 +5248,7 @@ index 044fee80d293a600ac0986acb1e26dbc24b7fe9b..e3cfbb4b86c8ecc3a672355b5aa34b12
          };
  
          state.windows.insert(x_window, window_ref);
-@@ -1848,13 +2089,22 @@ impl X11Client {
+@@ -1848,13 +2089,32 @@ impl X11Client {
  
      pub(crate) fn write_to_clipboard(&self, item: gpui::ClipboardItem) {
          let mut state = self.0.borrow_mut();
@@ -5224,15 +5258,25 @@ index 044fee80d293a600ac0986acb1e26dbc24b7fe9b..e3cfbb4b86c8ecc3a672355b5aa34b12
 -                std::borrow::Cow::Owned(item.text().unwrap_or_default()),
 +        let text = item.text().unwrap_or_default();
 +        // Nimbra: an item with HTML offers it as text/html too.
-+        let written = match item.html() {
-+            Some(html) => state.clipboard.set_text_and_html(
-+                text,
-+                html.to_owned(),
++        // Nimbra: and a picture is offered as one.
++        let image = item.entries().iter().find_map(|entry| match entry {
++            gpui::ClipboardEntry::Image(image) => Some(image.clone()),
++            _ => None,
++        });
++        let written = match (item.html(), image) {
++            (None, Some(image)) if text.is_empty() => state.clipboard.set_image(
++                image,
                  clipboard::ClipboardKind::Clipboard,
                  clipboard::WaitConfig::None,
 -            )
 +            ),
-+            None => state.clipboard.set_text(
++            (Some(html), _) => state.clipboard.set_text_and_html(
++                text,
++                html.to_owned(),
++                clipboard::ClipboardKind::Clipboard,
++                clipboard::WaitConfig::None,
++            ),
++            (None, _) => state.clipboard.set_text(
 +                std::borrow::Cow::Owned(text),
 +                clipboard::ClipboardKind::Clipboard,
 +                clipboard::WaitConfig::None,
@@ -5242,7 +5286,7 @@ index 044fee80d293a600ac0986acb1e26dbc24b7fe9b..e3cfbb4b86c8ecc3a672355b5aa34b12
              .context("X11: Failed to write to clipboard (clipboard)")
              .log_with_level(log::Level::Debug);
          state.clipboard_item.replace(item);
-@@ -1985,25 +2235,13 @@ impl X11ClientState {
+@@ -1985,25 +2245,13 @@ impl X11ClientState {
              | (true, refresh_state @ Some(RefreshState::PeriodicRefresh { .. })) => {
                  window_ref.refresh_state = refresh_state;
              }
@@ -5272,7 +5316,7 @@ index 044fee80d293a600ac0986acb1e26dbc24b7fe9b..e3cfbb4b86c8ecc3a672355b5aa34b12
              }
              (true, None) => {
                  let Some(screen_resources) = get_reply(
-@@ -2042,59 +2280,12 @@ impl X11ClientState {
+@@ -2042,59 +2290,12 @@ impl X11ClientState {
                      }
                  };
  
@@ -5334,7 +5378,7 @@ index 044fee80d293a600ac0986acb1e26dbc24b7fe9b..e3cfbb4b86c8ecc3a672355b5aa34b12
      fn get_cursor_icon(&mut self, style: CursorStyle) -> Option<xproto::Cursor> {
          if let Some(cursor) = self.cursor_cache.get(&style) {
              return *cursor;
-@@ -2689,6 +2880,15 @@ fn get_scale_factor(
+@@ -2689,6 +2890,15 @@ fn get_scale_factor(
          return scale;
      }
  
@@ -5350,7 +5394,7 @@ index 044fee80d293a600ac0986acb1e26dbc24b7fe9b..e3cfbb4b86c8ecc3a672355b5aa34b12
      if let Some(scale) = get_randr_scale_factor(connection, screen_index) {
          log::info!("Using RandR scale factor: {}", scale);
          return scale;
-@@ -2698,6 +2898,89 @@ fn get_scale_factor(
+@@ -2698,6 +2908,89 @@ fn get_scale_factor(
      1.0
  }
  
@@ -5441,7 +5485,7 @@ index 044fee80d293a600ac0986acb1e26dbc24b7fe9b..e3cfbb4b86c8ecc3a672355b5aa34b12
      let root = connection.setup().roots.get(screen_index)?.root;
  
 diff --git a/third_party/gpui/gpui_platform_linux/src/linux/x11/clipboard.rs b/third_party/gpui/gpui_platform_linux/src/linux/x11/clipboard.rs
-index 5517a0c2a624c4c4e16170c8133361b9ee03dd4d..5ea6089235d3e92550e7ed502b01230e03158b38 100644
+index 5517a0c2a624c4c4e16170c8133361b9ee03dd4d..943bdad5795df79c4ec1ba69f72ac1e71015c476 100644
 --- a/third_party/gpui/gpui_platform_linux/src/linux/x11/clipboard.rs
 +++ b/third_party/gpui/gpui_platform_linux/src/linux/x11/clipboard.rs
 @@ -78,7 +78,8 @@ x11rb::atom_manager! {
@@ -5482,7 +5526,17 @@ index 5517a0c2a624c4c4e16170c8133361b9ee03dd4d..5ea6089235d3e92550e7ed502b01230e
      fn image_format_atom(&self, format: ImageFormat) -> Atom {
          match format {
              ImageFormat::Png => self.inner.atoms.PNG__MIME,
-@@ -1070,6 +1092,13 @@ impl Clipboard {
+@@ -1019,7 +1041,8 @@ impl Clipboard {
+         let format = self.image_format_atom(image.format);
+         let data = vec![ClipboardData {
+             bytes: image.bytes,
+-            format: self.inner.atoms.PNG__MIME,
++            // Nimbra: its own format, not always PNG's.
++            format,
+         }];
+         self.inner.write(data, selection, wait)
+     }
+@@ -1070,6 +1093,13 @@ impl Clipboard {
          } else {
              String::from_utf8(result.bytes).map_err(|_| Error::ConversionFailure)?
          };
@@ -6609,6 +6663,18 @@ index 82b7c96312b3b0bdc95b42fd8acbd7b93acbfb06..e5ffb36cadde76289d06b9a553b4eb12
              x11rb::protocol::xproto::KEY_PRESS_EVENT => {
                  self.last_callback_event = Some(XimCallbackEvent::XimXEvent(Event::KeyPress(xev)));
              }
+diff --git a/third_party/gpui/gpui_platform_macos/src/events.rs b/third_party/gpui/gpui_platform_macos/src/events.rs
+index 029862d13316fbf28097f2d6c0e58d9935a9b2c6..07ad3b6e66944ed694543d5f493fbc442335ecf9 100644
+--- a/third_party/gpui/gpui_platform_macos/src/events.rs
++++ b/third_party/gpui/gpui_platform_macos/src/events.rs
+@@ -270,6 +270,7 @@ pub(crate) unsafe fn platform_input_from_native(
+                 let phase = match native_event.phase() {
+                     NSEventPhase::MayBegin | NSEventPhase::Began => TouchPhase::Started,
+                     NSEventPhase::Ended => TouchPhase::Ended,
++                    NSEventPhase::Cancelled => TouchPhase::Cancelled,
+                     _ => TouchPhase::Moved,
+                 };
+ 
 diff --git a/third_party/gpui/gpui_platform_macos/src/gpui_platform_macos.rs b/third_party/gpui/gpui_platform_macos/src/gpui_platform_macos.rs
 index c117e0ce99a832abf374b2cdb415b42c06d7ec21..e3cbd995ea7b676684c8ee9c3e28d185a8b4040c 100644
 --- a/third_party/gpui/gpui_platform_macos/src/gpui_platform_macos.rs
@@ -8395,7 +8461,9 @@ index cbd64756664f1a283c73011b310d0a8082be33e1..662689a416e94e49f4d4fdc56188777a
              "en-US".to_string(),
              cosmic_text::fontdb::Database::new(),
          );
--
++        Self::with_font_system(system_font_fallback, move || font_system)
++    }
+ 
 -        Self(RwLock::new(CosmicTextSystemState {
 -            font_system,
 -            scratch: ShapeBuffer::default(),
@@ -8407,9 +8475,6 @@ index cbd64756664f1a283c73011b310d0a8082be33e1..662689a416e94e49f4d4fdc56188777a
 -            system_font_fallback: system_font_fallback.to_string(),
 -            missing_glyph_sink: None,
 -        }))
-+        Self::with_font_system(system_font_fallback, move || font_system)
-+    }
-+
 +    fn with_font_system(
 +        system_font_fallback: &str,
 +        font_system: impl FnOnce() -> FontSystem + Send + 'static,
@@ -8531,8 +8596,10 @@ index a8642f82ed98a3ec819f4797b99090c1c3f5552e..5eb6a0d2b30f9d33f5fafdf10f02f83a
 -    pub fn new(
 -        instance: wgpu::Instance,
 -        surface: &wgpu::Surface<'_>,
--        config: &WgpuSurfaceConfig,
--        compositor_gpu: Option<CompositorGpuHint>,
++    pub fn new<W>(
++        window: &W,
+         config: &WgpuSurfaceConfig,
+         compositor_gpu: Option<CompositorGpuHint>,
 -    ) -> anyhow::Result<Self> {
 -        Self::new_with_options(instance, surface, config, compositor_gpu, false)
 -    }
@@ -8541,10 +8608,8 @@ index a8642f82ed98a3ec819f4797b99090c1c3f5552e..5eb6a0d2b30f9d33f5fafdf10f02f83a
 -    pub fn new_rejecting_software(
 -        instance: wgpu::Instance,
 -        surface: &wgpu::Surface<'_>,
-+    pub fn new<W>(
-+        window: &W,
-         config: &WgpuSurfaceConfig,
-         compositor_gpu: Option<CompositorGpuHint>,
+-        config: &WgpuSurfaceConfig,
+-        compositor_gpu: Option<CompositorGpuHint>,
 -    ) -> anyhow::Result<Self> {
 -        Self::new_with_options(instance, surface, config, compositor_gpu, true)
 +        reject_software: bool,

@@ -17,7 +17,7 @@
 
 
 Name:           nimbra
-Version:        0.1.90
+Version:        0.1.91
 Release:        0
 Summary:        A calm, fast native email client
 # Legal-Review-Notice: Nimbra itself is GPL-3.0-or-later, but the binaries

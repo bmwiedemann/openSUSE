@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Wed Dec 30 05:36:51 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.1.91 (nimbra-core 0.1.141): Subscriptions
+  in the sidebar, a quick action can also copy to
+  a folder, save/copy/open a picture in mail,
+  right-click text-field menu, save all attachments,
+  drag an attachment onto a draft, broader search.
+  * Fix grammar in place, clearer Subscriptions,
+    Reply with AI writes at once (suggestions).
+  * Fixes: codes with letters get Copy code,
+    composer scrolling, Drafts only drafts,
+    Gmail Done/archive label, sending waits no
+    draft save, mislabelled pictures, Unread.
+  * Regenerate vendor.tar.zst for nimbra-core
+    0.1.141, keeping the freetype2 unbundle;
+    update gpui.patch (clipboard pictures).
+  * Many more fixes and improvements; see upstream's
+    release notes for the full list.
+
+-------------------------------------------------------------------
 Tue Dec 29 05:54:27 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.1.90 (nimbra-core 0.1.138): undo and
