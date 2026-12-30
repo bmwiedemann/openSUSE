@@ -47,4 +47,41 @@
     <comment></comment>
     <requestid>1174456</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>4e951cf27db2b16c8e1734d55b40b668</srcmd5>
+    <version>1.956.0</version>
+    <time>1798645637</time>
+    <user>anag_factory</user>
+    <comment>- updated to 1.956.0 (1.956)
+   see /usr/share/doc/packages/perl-Email-MIME/Changes
+  1.956     2026-12-27 20:24:20-05:00 America/New_York
+          - $MAX_PARTS is checked before a multipart body is split into parts,
+            so a message with too many parts is refused before it uses many
+            times its size in memory, and a run of empty parts at the end of
+            the body counts toward the limit; thanks, Hank Leininger!
+          - the timing test runs only when AUTHOR_TESTING is set
+  1.955     2026-12-26 12:13:19-05:00 America/New_York
+          - This release fixes a number of security problems reported by the
+            CPAN Security Group, with thanks to Robert Rothenberg.
+          - CVE-2026-120363: require Email::Address::XS 1.06, which quotes
+            display names containing &quot;=?&quot;, so that a decoded phrase can't add
+            addresses when reused in a new header
+          - CVE-2026-120603: Content-Type and Content-Disposition are parsed
+            from their folded text, so a folded parameter like a boundary or a
+            filename keeps the whitespace at the fold instead of having it
+            collapsed to one space
+          - CVE-2026-120604: a part with no headers is no longer parsed as
+            though its body were its header
+          - CVE-2026-120605: decoding an address's display name no longer makes
+            an invalid address valid
+          - CVE-2026-120606: header_str values with long runs of whitespace no
+            longer take quadratic time to encode
+          - CVE-2026-120607: filename(1) no longer returns a name invented for
+            another, freed, part
+          - CVE-2026-120608: Content-Type, Content-Transfer-Encoding, and other
+            structured headers are no longer RFC 2047 decoded before use,
+            including by body_str_set
+          - CVE-2026-120609: multipart delimiters may be padded only with space</comment>
+    <requestid>1409242</requestid>
+  </revision>
 </revisionlist>

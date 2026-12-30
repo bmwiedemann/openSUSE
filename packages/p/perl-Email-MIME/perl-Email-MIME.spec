@@ -1,7 +1,7 @@
 #
 # spec file for package perl-Email-MIME
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,38 +18,39 @@
 
 %define cpan_name Email-MIME
 Name:           perl-Email-MIME
-Version:        1.954.0
+Version:        1.956.0
 Release:        0
-# 1.954 -> normalize -> 1.954.0
-%define cpan_version 1.954
+# 1.956 -> normalize -> 1.956.0
+%define cpan_version 1.956
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Easy MIME message handling
 URL:            https://metacpan.org/release/%{cpan_name}
 Source0:        https://cpan.metacpan.org/authors/id/R/RJ/RJBS/%{cpan_name}-%{cpan_version}.tar.gz
 Source1:        cpanspec.yml
+Source100:      README.md
 BuildArch:      noarch
 BuildRequires:  perl
 BuildRequires:  perl-macros
-BuildRequires:  perl(Email::Address::XS)
-BuildRequires:  perl(Email::MIME::ContentType) >= 1.023
+BuildRequires:  perl(Email::Address::XS) >= 1.60
+BuildRequires:  perl(Email::MIME::ContentType) >= 1.29
 BuildRequires:  perl(Email::MIME::Encodings) >= 1.314
 BuildRequires:  perl(Email::MessageID)
-BuildRequires:  perl(Email::Simple) >= 2.212
+BuildRequires:  perl(Email::Simple) >= 2.220
 BuildRequires:  perl(Email::Simple::Creator)
 BuildRequires:  perl(Email::Simple::Header)
 BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.78
-BuildRequires:  perl(MIME::Types) >= 1.13
+BuildRequires:  perl(MIME::Types) >= 1.130
 BuildRequires:  perl(Module::Runtime)
 BuildRequires:  perl(Test::More) >= 0.96
 BuildRequires:  perl(parent)
-Requires:       perl(Email::Address::XS)
-Requires:       perl(Email::MIME::ContentType) >= 1.023
+Requires:       perl(Email::Address::XS) >= 1.60
+Requires:       perl(Email::MIME::ContentType) >= 1.29
 Requires:       perl(Email::MIME::Encodings) >= 1.314
 Requires:       perl(Email::MessageID)
-Requires:       perl(Email::Simple) >= 2.212
+Requires:       perl(Email::Simple) >= 2.220
 Requires:       perl(Email::Simple::Creator)
 Requires:       perl(Email::Simple::Header)
-Requires:       perl(MIME::Types) >= 1.13
+Requires:       perl(MIME::Types) >= 1.130
 Requires:       perl(Module::Runtime)
 Requires:       perl(parent)
 Provides:       perl(Email::MIME) = %{version}
@@ -68,7 +69,7 @@ parts, and allows you access to various parts of the message. Headers are
 decoded from MIME encoding.
 
 %prep
-%autosetup  -n %{cpan_name}-%{cpan_version}
+%autosetup -n %{cpan_name}-%{cpan_version} -p1
 
 %build
 perl Makefile.PL INSTALLDIRS=vendor
