@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Tue Dec 22 11:25:56 UTC 2026 - Dirk Müller <dmueller@suse.com>
+
+- update to 1.14.0:
+  * Fix a typo in the doxygen reference
+  * Docs: Fix incomplete documentation of available ioctls
+  * Add functions libevdev_upload_ff_effect and
+    libevdev_remove_ff_effect
+
+-------------------------------------------------------------------
 Sat Aug 22 14:32:52 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 1.13.7:
