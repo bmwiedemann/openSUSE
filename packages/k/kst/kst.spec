@@ -19,12 +19,12 @@
 
 %define qt6_version 6.4.0
 Name:           kst
-Version:        3.0.0
+Version:        3.3.0
 Release:        0
 Summary:        Real-Time Data Viewing and Plotting Tool with Basic Data Analysis Functionality
 License:        GPL-2.0-or-later
 URL:            https://kst-plot.kde.org/
-Source0:        https://sourceforge.net/projects/kst/files/Kst%%20%{version}/kst-plot-%{version}.tar.gz
+Source0:        https://invent.kde.org/graphics/kst-plot/-/archive/%{version}/kst-plot-%{version}.tar.bz2
 BuildRequires:  fdupes
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  pkgconfig
@@ -69,8 +69,6 @@ Kst is a data plotting and viewing program. Some of the features include:
 %build
 %global _lto_cflags %{_lto_cflags} -ffat-lto-objects
 
-rm -r cmake/3rdparty
-
 %cmake_qt6
 
 %qt6_build
@@ -88,7 +86,7 @@ rm -r %{buildroot}%{_libdir}/kst/libKst6App.a
 
 %files
 %license COPYING*
-%doc AUTHORS NEWS README
+%doc AUTHORS README.md
 %{_bindir}/kst
 %{_datadir}/applications/org.kde.kst.desktop
 %{_datadir}/icons/hicolor/*/*/*kst.*

@@ -1,4 +1,55 @@
 -------------------------------------------------------------------
+Wed Dec 30 07:35:21 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
+
+- Update to 3.3.0
+  New features
+  * Kst is now fully scriptable, from Python and from Rust.
+  * Line widths are in points, so they look the same on
+    high-resolution screens and in exports.
+  * Automatic plot layout has been rewritten.
+  * Edit dialogs no longer block the rest of kst.
+  * Equations are checked as you type, and kst says what is wrong.
+  * Warnings and errors stay in the status bar until you've
+    read them.
+  * Translations are back, and the handbook opens locally.  
+    (To build with translations, run ./get-translations first.)
+  Fixes
+  * Equations that use one sample of a vector, such as [V1[2]], 
+    keep the index when saved. Before, the sample turned into the
+    whole vector.
+  * ASCII files: signed nan and inf are read correctly, and
+    comment lines no longer add extra columns.
+  * "Read to end" now also applies to matrices and scalars.
+  * Several crashes are fixed.
+  * The constant e was wrong in equations (2.7128 instead of
+    2.7183). Results that use it will change.
+  Before you upgrade
+  * Sessions saved by an older kst may already have lost an index
+    like the one in [V1[2]]. Check any equations that use one.
+  * Scripts for the old Python 2 pykst must be rewritten.
+  * Datasource plugins built outside kst must be rebuilt
+    (the plugin interface is now /5). 
+- Changes in 3.1.0
+  New features
+  * ssdb datasource for StarSpec's telemetry database.  It is
+    built only when the cmd-tlm Rust workspace is available.
+  * Time indexing: data vectors can be indexed by time when the
+    datasource provides a Time field.
+  * FITS: the image reader can also export an image as a vector.
+  * its (Image Thumbnail Stream) datasource is back in the build.
+  Fixes
+  * Qt 6.4 compatibility for Ubuntu 24.04; qt_add_ui replaced
+    with autouic.
+  * "Read to end" mode in the Change Data Samples dialog is fixed.
+  * Data indexes are now 64-bit, for very large files.
+  * Free-memory estimation modernized.
+  * netcdf plugin isn't built without the C++ library.
+  Plugin ABI break
+  * DataSource gained a virtual matrixFrameCount(), and the
+    datasource IID is now com.kst.DataSourcePluginInterface/3. 
+    Old plugins won't load.
+
+-------------------------------------------------------------------
 Sat Aug  1 09:45:16 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 3.0.0. No changelog provided.
