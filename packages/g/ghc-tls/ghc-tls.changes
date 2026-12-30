@@ -1,4 +1,30 @@
 -------------------------------------------------------------------
+Sun Dec 27 06:47:53 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update tls to version 2.7.3.
+  ## Version 2.7.3
+
+  * Fix leaks and GREASE in the ECH client.
+    [#715](https://github.com/haskell-tls/hs-tls/pull/715)
+  * Allow sharedHelloExtensions with ECH.
+    [#716](https://github.com/haskell-tls/hs-tls/pull/716)
+  * Fix resumption and tickets where the configuration differs.
+    [#717](https://github.com/haskell-tls/hs-tls/pull/717)
+  * Read on after user_canceled and refuse duplicate extensions.
+    [#718](https://github.com/haskell-tls/hs-tls/pull/718)
+
+-------------------------------------------------------------------
+Sat Dec 26 03:29:08 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update tls to version 2.7.2.
+  ## Version 2.7.2
+
+  * tls-server: close gracefully and bound a request.
+    [#713](https://github.com/haskell-tls/hs-tls/pull/713)
+  * Require network 4.0 on Windows.
+    [#714](https://github.com/haskell-tls/hs-tls/pull/714)
+
+-------------------------------------------------------------------
 Thu Dec 17 04:06:40 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update tls to version 2.7.1.
