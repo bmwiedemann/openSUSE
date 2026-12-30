@@ -1,4 +1,31 @@
 -------------------------------------------------------------------
+Wed Dec 30 12:56:38 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 1.36
+   see /usr/share/doc/packages/perl-Time-Local/Changes
+
+  1.36     2026-12-29
+
+  - When the day is out of range for the month, the error message now includes
+    the full date, like "Day '30' out of range 1..28 in the date 2023-02-30".
+    This makes it easier to see when the wrong (0-based) month was passed. In
+    the same way, the errors for an hour, minute, or second that is out of range
+    now include the full time, like "Hour '25' out of range 0..23 in the time
+    25:01:01". Reported by @sjvudp. GH #20.
+
+  - Fixed a bug where timelocal() returned the wrong epoch for some local times
+    in time zones where a DST change moves the clock back by less than an hour,
+    such as Australia/Lord_Howe, where the change is 30 minutes. When looking
+    for the earlier of two matching epochs, the code always looked back a full
+    hour, on the assumption that every DST change is one hour. In a zone with a
+    smaller change, this returned an epoch for a different local time than the
+    one that was asked for. For example, in Australia/Lord_Howe on 2025-04-06,
+    asking for 01:45:00 returned the epoch for 01:15:00. This affected both the
+    ambiguous local times that happen twice and the unambiguous times in the
+    rest of the hour after the change. Reported by Christian Hansen. Fixed by
+    Vibhor Aggarwal. GH #22 and #23.
+
+-------------------------------------------------------------------
 Sun Apr 30 03:10:47 UTC 2023 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 1.35

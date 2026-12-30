@@ -1,7 +1,7 @@
 #
 # spec file for package perl-Time-Local
 #
-# Copyright (c) 2023 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,13 +18,14 @@
 
 %define cpan_name Time-Local
 Name:           perl-Time-Local
-Version:        1.35
+Version:        1.36
 Release:        0
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Efficiently compute time from local and GMT time
 URL:            https://metacpan.org/release/%{cpan_name}
 Source0:        https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/%{cpan_name}-%{version}.tar.gz
 Source1:        cpanspec.yml
+Source100:      README.md
 BuildArch:      noarch
 BuildRequires:  perl
 BuildRequires:  perl-macros
@@ -48,7 +49,7 @@ values provided. The value for the day of the month is the actual day (i.e.
 is consistent with the values returned from 'localtime()' and 'gmtime()'.
 
 %prep
-%autosetup  -n %{cpan_name}-%{version}
+%autosetup -n %{cpan_name}-%{version} -p1
 
 find . -type f ! -path "*/t/*" ! -name "*.pl" ! -path "*/bin/*" ! -path "*/script/*" ! -path "*/scripts/*" ! -name "configure" -print0 | xargs -0 chmod 644
 
