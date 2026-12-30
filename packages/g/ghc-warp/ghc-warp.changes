@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Tue Dec 29 04:12:49 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update warp to version 3.4.23.
+  ## 3.4.23
+
+  * Security: the connection is closed after warp refuses a request, so what
+    follows a malformed chunked body is not read as the next request.
+    [#1204](https://github.com/yesodweb/wai/pull/1204)
+
+-------------------------------------------------------------------
 Mon Nov 30 18:16:10 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update list of configured Cabal flags.
