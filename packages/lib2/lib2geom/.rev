@@ -85,4 +85,12 @@
     <comment>Avoid embedding build machine CPU core count (boo#1237231) (forwarded request 1280894 from bmwiedemann)</comment>
     <requestid>1280896</requestid>
   </revision>
+  <revision rev="11" vrev="4">
+    <srcmd5>222e6c87a44c53c8606e53ed91e19222</srcmd5>
+    <version>1.4.0</version>
+    <time>1798645597</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1409032</requestid>
+  </revision>
 </revisionlist>

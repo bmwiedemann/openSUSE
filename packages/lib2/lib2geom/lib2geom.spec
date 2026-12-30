@@ -1,7 +1,7 @@
 #
 # spec file for package lib2geom
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -32,6 +32,7 @@ Group:          System/Libraries
 Source0:        %{url}/-/archive/%{short_version}/%{name}-%{short_version}.tar.gz
 # PATCH-FIX-OPENSUSE
 Patch1:         fix-pkgconfig-libdir-path.patch
+Source1:        lib2geom-tests-run
 BuildRequires:  cmake >= 2.6
 %if 0%{suse_version} < 1550
 BuildRequires:  gcc13-c++
@@ -68,6 +69,17 @@ Group:          Development/Libraries/C and C++
 This package contains all necessary include files and libraries
 needed to develop applications that require %{name}.
 
+%package tests
+Summary:        Upstream integration tests for %{name}
+Requires:       coreutils
+Requires:       sed
+
+%description tests
+The upstream tests/dependent-project integration test. It ships a small
+consumer library and program built against the 2Geom CMake package and
+runs them against the installed library. Run it with
+%{_libexecdir}/%{name}-tests/run.
+
 %prep
 %autosetup -n %{name}-%{short_version} -p1
 
@@ -88,8 +100,34 @@ export CXXFLAGS="$CFLAGS"
 
 %cmake_build
 
+# Build the upstream downstream-consumer integration test against the
+# CMake package files exported by this build. They are installed to a
+# staging directory so 2Geom_DIR resolves to the same files the -devel
+# package ships.
+dep_src="%{_builddir}/%{name}-%{short_version}"
+dep_stage="%{_builddir}/lib2geom-dep-stage"
+DESTDIR="$dep_stage" cmake --install "$dep_src/build" --prefix %{_prefix}
+cmake -S "$dep_src/tests/dependent-project" -B "$dep_src/dependent-project-build" -G Ninja \
+      -D2GEOM_AS_SUBPROJECT:BOOL=OFF \
+      -D2Geom_DIR="$dep_stage%{_libdir}/cmake/2Geom" \
+      -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+      -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+      -DCMAKE_SKIP_RPATH:BOOL=ON \
+      -DCMAKE_SKIP_BUILD_RPATH:BOOL=ON
+cmake --build "$dep_src/dependent-project-build"
+
 %install
 %cmake_install
+
+# Install the prebuilt downstream-consumer integration test.
+dep_build="%{_builddir}/%{name}-%{short_version}/dependent-project-build"
+install -d %{buildroot}%{_libexecdir}/%{name}-tests/bin
+install -d %{buildroot}%{_libexecdir}/%{name}-tests/lib
+install -m 0755 "$dep_build/main" \
+    %{buildroot}%{_libexecdir}/%{name}-tests/bin/main
+install -m 0755 "$dep_build/libmy_lib.so" \
+    %{buildroot}%{_libexecdir}/%{name}-tests/lib/libmy_lib.so
+install -D -m 0755 %{SOURCE1} %{buildroot}%{_libexecdir}/%{name}-tests/run
 
 %post -n %{libname} -p /sbin/ldconfig
 %postun -n %{libname} -p /sbin/ldconfig
@@ -154,5 +192,8 @@ popd
 %{_libdir}/%{name}.so
 %{_libdir}/pkgconfig/%{develname}.pc
 %{_libdir}/cmake/2Geom/
+
+%files tests
+%{_libexecdir}/%{name}-tests
 
 %changelog

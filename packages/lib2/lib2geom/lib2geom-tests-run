@@ -1,0 +1,30 @@
+#!/bin/sh
+# Run the upstream tests/dependent-project integration test.
+#
+# The tarball ships a small consumer library and program that link the
+# public 2Geom C++ API.  It is built in %build against the CMake package
+# files exported by this build and installed here, so this runs the
+# consumer against the installed lib2geom shared library.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+tmp=$(mktemp -d "${TMPDIR:-/var/tmp}/lib2geom-tests.XXXXXX") || {
+    echo "SUMMARY: pass=0 fail=1 skip=0"
+    exit 1
+}
+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
+
+# main links the consumer library shipped beside it, not the build tree.
+LD_LIBRARY_PATH="$here/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LD_LIBRARY_PATH
+
+if "$here/bin/main" >"$tmp/dependent-project.log" 2>&1; then
+    echo "PASS dependent-project"
+    echo "SUMMARY: pass=1 fail=0 skip=0"
+else
+    rc=$?
+    echo "FAIL dependent-project (exit $rc)"
+    sed 's/^/    /' "$tmp/dependent-project.log"
+    echo "SUMMARY: pass=0 fail=1 skip=0"
+    exit 1
+fi

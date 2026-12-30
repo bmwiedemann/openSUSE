@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Thu Dec 17 22:53:49 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add lib2geom-tests with the upstream tests/dependent-project
+  integration test. Run /usr/libexec/lib2geom-tests/run on
+  Tumbleweed/16.x, and /usr/lib/lib2geom-tests/run on Leap 15, to
+  test the installed library through its public API.
+
+-------------------------------------------------------------------
 Wed May 28 13:17:22 UTC 2025 - Bernhard Wiedemann <bwiedemann@suse.com>
 
 - Avoid embedding build machine CPU core count (boo#1237231)
