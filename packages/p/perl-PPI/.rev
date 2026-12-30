@@ -464,4 +464,34 @@
   	  document&quot;</comment>
     <requestid>1407714</requestid>
   </revision>
+  <revision rev="36" vrev="1">
+    <srcmd5>941eeabd4ebca3e28cb161db654891f8</srcmd5>
+    <version>1.298.0</version>
+    <time>1798645622</time>
+    <user>anag_factory</user>
+    <comment>- updated to 1.298.0 (1.298)
+   see /usr/share/doc/packages/perl-PPI/Changes
+  1.298   2026-12-27 02:45:43Z
+  	- fix complete dying with &quot;CODE INCOMPLETE&quot; when the last statement is
+  	  a for, foreach, while, until or try statement or a bare block
+  	  (GH#477); a try statement without a catch is not complete
+  1.297   2026-12-24 11:29:44Z
+  	- fix misparse of v1 as a version string before =&gt; and as a hash
+  	  subscript, as in ( v1 =&gt; 1 ) and $h{v1} (GH#482)
+  	- fix misparse of a lone _ as the stat filehandle outside filetests,
+  	  stat and lstat ( _ =&gt; 1, $h{_}, sub _ and _(&quot;text&quot;) )
+  	- fix misparse of a comment between a quote operator and its
+  	  delimiter, or between the two parts of s and tr (GH#126, GH#487)
+  	- parse &lt;...&gt; as a readline or glob after a builtin that takes an
+  	  operand and after an operator, as in unlink &lt;tmp/*&gt; and $ok ? &lt;$f&gt;,
+  	  instead of as comparisons that can swallow the next statements
+  	- fix misparse of / after a statement block as a division, as in
+  	  { 1 } /x/ and grep { 1 } /x/ (GH#67)
+  	- fix misparse of * after a term as a glob, as in length($k)*length($k)
+  	- fix misparse of punctuation variables in braces, like ${$}, @{+}
+  	  and %{-}, as a cast and a block (GH#452)
+  	- canonical and symbol give such variables their plain name, like $$
+  	  for ${ $ }</comment>
+    <requestid>1409248</requestid>
+  </revision>
 </revisionlist>
