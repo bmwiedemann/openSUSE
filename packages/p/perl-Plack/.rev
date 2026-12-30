@@ -237,4 +237,18 @@
             warn against relying on front-server path-based access control (CVE-2026-110336)</comment>
     <requestid>1392700</requestid>
   </revision>
+  <revision rev="16" vrev="1">
+    <srcmd5>eb680ba6fbc903b46522c0f08683ab99</srcmd5>
+    <version>1.0058</version>
+    <time>1798645640</time>
+    <user>anag_factory</user>
+    <comment>- updated to 1.0058
+   see /usr/share/doc/packages/perl-Plack/Changes
+  1.0058  2026-12-28 19:10:15 PST
+      [BUG FIXES]
+          - ConditionalGET: ignore If-Modified-Since when the request has If-None-Match, as RFC 9110
+            requires. A request with If-None-Match to a response without an ETag now gets 200 even if
+            If-Modified-Since matches (Thanks to baimocn) #665 #728</comment>
+    <requestid>1409252</requestid>
+  </revision>
 </revisionlist>

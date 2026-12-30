@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Tue Dec 29 13:41:44 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 1.0058
+   see /usr/share/doc/packages/perl-Plack/Changes
+
+  1.0058  2026-12-28 19:10:15 PST
+      [BUG FIXES]
+          - ConditionalGET: ignore If-Modified-Since when the request has If-None-Match, as RFC 9110
+            requires. A request with If-None-Match to a response without an ETag now gets 200 even if
+            If-Modified-Since matches (Thanks to baimocn) #665 #728
+
+-------------------------------------------------------------------
 Sat Oct 24 09:36:45 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 1.0057
