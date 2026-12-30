@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Wed Dec 30 06:49:47 UTC 2026 - Carsten Ziepke <kieltux@gmail.com>
+
+- Update to 4.3.2
+  * Implemented natural sorting for list view, HTML export, and
+    printing (kde#529991).
+  * Retained filter selection when changing entry view
+    (kde#529773).
+  * Updated printing to use same sorting as list view
+    (kde#530607).
+  * Fixed entry view to use correct HTML semantics.
+  * Fixed crash when deleting all collection fields.
+  * Fixed crash when attempting to open inaccessible data file.
+  * Fixed behavior when opening a truncated data file.
+  
+-------------------------------------------------------------------
 Mon Nov 16 09:47:56 UTC 2026 - Christophe Marin <christophe@krop.fr>
 
 - Update to 4.3.1
