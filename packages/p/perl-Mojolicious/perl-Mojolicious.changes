@@ -251,6 +251,19 @@ Sat Dec 26 14:00:56 UTC 2026 - Tina Müller <timueller+perl@suse.de>
     - Fixed a bug where regular expressions containing "<" were cut off on the development mode not found page.
     - Fixed a bug in Mojo::DOM where the content of iframe, noembed, noframes and xmp elements was not parsed as text.
 
+- CVE-2026-110271 (bsc#1297767): emit WebSocket finish event when data arrives with the handshake
+- CVE-2026-110274 (bsc#1297768): fix Mojo::Static range response sending too much data
+- CVE-2026-110276 (bsc#1297769): escape style and script element content in Mojo::DOM
+- CVE-2026-110277 (bsc#1297770): end CDATA, processing instructions and DOCTYPE in Mojo::DOM
+- CVE-2026-146564 (bsc#1297780): limit Mojo::DOM CPU use on deeply nested list and table elements
+- CVE-2026-146563 (bsc#1297781): limit Mojo::DOM CSS selector CPU exhaustion
+- CVE-2026-146562 (bsc#1297782): limit multipart memory use for many small parts
+- CVE-2026-146560 (bsc#1297783): limit Mojo::DOM CPU use on deeply nested block elements
+- CVE-2026-146559 (bsc#1297784): limit Mojo::DOM CPU use on nested script, style, title and textarea elements
+- CVE-2026-136273 (bsc#1297785): reject truncated Mojo::UserAgent responses
+- CVE-2026-160284 (bsc#1297786): limit Mojo::DOM CPU use on unterminated comments and processing instructions
+- CVE-2026-160285 (bsc#1297787): escape title and textarea element content in Mojo::DOM
+
 -------------------------------------------------------------------
 Thu Dec 10 18:39:03 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 

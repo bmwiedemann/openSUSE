@@ -1941,4 +1941,12 @@ Tons of changes, just the peak of the ice berg:
       especially for large and deeply nested documents.</comment>
     <requestid>1408761</requestid>
   </revision>
+  <revision rev="193" vrev="2">
+    <srcmd5>012c2f04a8950d72c6a9329807b72da5</srcmd5>
+    <version>9.560.0</version>
+    <time>1798645635</time>
+    <user>anag_factory</user>
+    <comment>CVE-2026-146564 (bsc#1297780), CVE-2026-146563 (bsc#1297781), CVE-2026-146562 (bsc#1297782), CVE-2026-146560 (bsc#1297783), CVE-2026-146559 (bsc#1297784), CVE-2026-110271 (bsc#1297767), CVE-2026-110274 (bsc#1297768), CVE-2026-110276 (bsc#1297769), CVE-2026-110277 (bsc#1297770), CVE-2026-136273 (bsc#1297785), CVE-2026-160284 (bsc#1297786), CVE-2026-160285 (bsc#1297787): update perl-Mojolicious to 9.560.0</comment>
+    <requestid>1409224</requestid>
+  </revision>
 </revisionlist>
