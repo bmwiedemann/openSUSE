@@ -1,5 +1,8 @@
---- a/systemd-units/plymouth-start.service.in
-+++ b/systemd-units/plymouth-start.service.in
+
+Index: plymouth-26.134.222/systemd-units/plymouth-start.service.in
+===================================================================
+--- plymouth-26.134.222.orig/systemd-units/plymouth-start.service.in	2026-05-14 07:14:47.000000000 +0200
++++ plymouth-26.134.222_new/systemd-units/plymouth-start.service.in	2026-10-18 22:30:11.727237011 +0200
 @@ -6,12 +6,11 @@
  Before=systemd-ask-password-plymouth.service
  ConditionKernelCommandLine=!plymouth.enable=0

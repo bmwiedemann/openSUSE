@@ -1,7 +1,9 @@
-diff -Nura plymouth-0.9.5~git20220801.eb1b893/src/libply/ply-buffer.c plymouth-0.9.5~git20220801.eb1b893_new/src/libply/ply-buffer.c
---- plymouth-0.9.5~git20220801.eb1b893/src/libply/ply-buffer.c	2022-04-15 16:39:24.000000000 +0800
-+++ plymouth-0.9.5~git20220801.eb1b893_new/src/libply/ply-buffer.c	2022-08-04 16:27:35.810694440 +0800
-@@ -46,6 +46,10 @@
+# PATCH-FIX-OPENSUSE plymouth-log-on-default.patch bsc#1193736 qzhao@suse.com -- Enable plymouth log by default, help to resolve random appear problems.
+Index: plymouth-26.134.222/src/libply/ply-buffer.c
+===================================================================
+--- plymouth-26.134.222.orig/src/libply/ply-buffer.c	2026-05-14 07:14:47.000000000 +0200
++++ plymouth-26.134.222_new/src/libply/ply-buffer.c	2026-10-18 22:17:43.731362114 +0200
+@@ -45,6 +45,10 @@
  #define PLY_BUFFER_MAX_BUFFER_CAPACITY (255 * 4096)
  #endif
  
@@ -12,7 +14,7 @@ diff -Nura plymouth-0.9.5~git20220801.eb1b893/src/libply/ply-buffer.c plymouth-0
  struct _ply_buffer
  {
          char  *data;
-@@ -67,6 +71,20 @@
+@@ -66,6 +70,20 @@
          return true;
  }
  
@@ -33,7 +35,7 @@ diff -Nura plymouth-0.9.5~git20220801.eb1b893/src/libply/ply-buffer.c plymouth-0
  void
  ply_buffer_remove_bytes (ply_buffer_t *buffer,
                           size_t        bytes_to_remove)
-@@ -205,6 +223,38 @@
+@@ -206,6 +224,38 @@
  }
  
  void
@@ -72,9 +74,10 @@ diff -Nura plymouth-0.9.5~git20220801.eb1b893/src/libply/ply-buffer.c plymouth-0
  ply_buffer_append_from_fd (ply_buffer_t *buffer,
                             int           fd)
  {
-diff -Nura plymouth-0.9.5~git20220801.eb1b893/src/libply/ply-buffer.h plymouth-0.9.5~git20220801.eb1b893_new/src/libply/ply-buffer.h
---- plymouth-0.9.5~git20220801.eb1b893/src/libply/ply-buffer.h	2022-04-15 16:39:24.000000000 +0800
-+++ plymouth-0.9.5~git20220801.eb1b893_new/src/libply/ply-buffer.h	2022-08-04 16:27:35.810694440 +0800
+Index: plymouth-26.134.222/src/libply/ply-buffer.h
+===================================================================
+--- plymouth-26.134.222.orig/src/libply/ply-buffer.h	2026-05-14 07:14:47.000000000 +0200
++++ plymouth-26.134.222_new/src/libply/ply-buffer.h	2026-10-18 22:17:43.731362114 +0200
 @@ -35,6 +35,10 @@
                                const void   *bytes,
                                size_t        number_of_bytes);
@@ -86,10 +89,11 @@ diff -Nura plymouth-0.9.5~git20220801.eb1b893/src/libply/ply-buffer.h plymouth-0
  void ply_buffer_append_from_fd (ply_buffer_t *buffer,
                                  int           fd);
  #define ply_buffer_append(buffer, format, args ...)                             \
-diff -Nura plymouth-0.9.5~git20220801.eb1b893/src/main.c plymouth-0.9.5~git20220801.eb1b893_new/src/main.c
---- plymouth-0.9.5~git20220801.eb1b893/src/main.c	2022-08-02 21:28:28.000000000 +0800
-+++ plymouth-0.9.5~git20220801.eb1b893_new/src/main.c	2022-08-04 17:37:22.768631505 +0800
-@@ -1225,8 +1225,7 @@
+Index: plymouth-26.134.222/src/main.c
+===================================================================
+--- plymouth-26.134.222.orig/src/main.c	2026-05-14 07:14:47.000000000 +0200
++++ plymouth-26.134.222_new/src/main.c	2026-10-18 22:18:00.045191430 +0200
+@@ -1336,8 +1336,7 @@
          }
  
          /* do not let any tty opened where we could write after deactivate */
@@ -99,18 +103,21 @@ diff -Nura plymouth-0.9.5~git20220801.eb1b893/src/main.c plymouth-0.9.5~git20220
  }
  
  static void
-@@ -1853,77 +1852,42 @@
-         state->is_attached = false;
+@@ -1991,82 +1990,47 @@
  }
  
--static void
+ static void
 -check_verbosity (state_t *state)
-+static void initialize_debug (state_t *state)
++initialize_debug (state_t *state)
  {
 -        char *stream;
--
++    if (!ply_is_tracing ())
++        ply_toggle_tracing ();
+ 
 -        ply_trace ("checking if tracing should be enabled");
--
++    if (debug_buffer == NULL)
++        debug_buffer = ply_buffer_new ();
+ 
 -        if (!debug_buffer_path)
 -                debug_buffer_path = ply_kernel_command_line_get_key_value ("plymouth.debug=file:");
 -
@@ -130,10 +137,13 @@ diff -Nura plymouth-0.9.5~git20220801.eb1b893/src/main.c plymouth-0.9.5~git20220
 -                        ply_trace ("streaming debug output to %s instead of screen", stream);
 -                        fd = open (stream, O_RDWR | O_NOCTTY | O_CREAT, 0600);
 -
--                        if (fd < 0)
+-                        if (fd < 0) {
 -                                ply_trace ("could not stream output to %s: %m", stream);
--                        else
+-                        } else {
 -                                ply_logger_set_output_fd (ply_logger_get_error_default (), fd);
+-                                crash_fd = fd;
+-                        }
+-
 -                        free (stream);
 -                } else {
 -                        const char *device;
@@ -147,13 +157,9 @@ diff -Nura plymouth-0.9.5~git20220801.eb1b893/src/main.c plymouth-0.9.5~git20220
 -                                file = strdup (device);
 -                        else
 -                                asprintf (&file, "/dev/%s", device);
-+    if (!ply_is_tracing ())
-+        ply_toggle_tracing ();
- 
+-
 -                        fd = open (file, O_RDWR | O_APPEND);
-+    if (debug_buffer == NULL)
-+        debug_buffer = ply_buffer_new ();
- 
+-
 -                        if (fd < 0)
 -                                ply_trace ("could not redirected debug output to %s: %m", device);
 -                        else
@@ -179,8 +185,10 @@ diff -Nura plymouth-0.9.5~git20220801.eb1b893/src/main.c plymouth-0.9.5~git20220
 +        int fd = open (stream, O_RDWR | O_NOCTTY | O_CREAT, 0600);
 +        if (fd < 0)
 +            ply_trace ("could not stream output to %s: %m", stream);
-+        else
++        else {
 +            ply_logger_set_output_fd (ply_logger_get_error_default (), fd);
++            crash_fd = fd;
++        }
 +        free (stream);
 +    }
 +
@@ -202,14 +210,17 @@ diff -Nura plymouth-0.9.5~git20220801.eb1b893/src/main.c plymouth-0.9.5~git20220
 -        }
 +    if (debug_buffer != NULL)
 +    {
-+          ply_logger_add_filter (ply_logger_get_error_default (), 
-+                                 (ply_logger_filter_handler_t) on_error_message, 
++          ply_logger_add_filter (ply_logger_get_error_default (),
++                                 (ply_logger_filter_handler_t) on_error_message,
 +                                 debug_buffer);
 +    }
  }
  
  static void
-@@ -2007,7 +1971,7 @@
+ check_logging (state_t *state)
+ {
+         bool kernel_no_log;
+@@ -2152,7 +2117,7 @@
                  }
          }
  
@@ -218,7 +229,7 @@ diff -Nura plymouth-0.9.5~git20220801.eb1b893/src/main.c plymouth-0.9.5~git20220
          check_logging (state);
  
          ply_trace ("source built on %s", __DATE__);
-@@ -2033,7 +1997,7 @@
+@@ -2178,7 +2143,7 @@
                    const void   *bytes,
                    size_t        number_of_bytes)
  {
@@ -227,12 +238,12 @@ diff -Nura plymouth-0.9.5~git20220801.eb1b893/src/main.c plymouth-0.9.5~git20220
  }
  
  static void
-@@ -2156,7 +2120,7 @@
+@@ -2372,7 +2337,7 @@
          bool should_help = false;
          bool no_boot_log = false;
          bool no_daemon = false;
 -        bool debug = false;
 +        bool debug = true;
          bool ignore_serial_consoles = false;
+         bool graphical_boot = false;
          bool attach_to_session;
-         ply_daemon_handle_t *daemon_handle = NULL;

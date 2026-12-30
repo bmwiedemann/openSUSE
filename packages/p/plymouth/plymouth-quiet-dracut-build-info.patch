@@ -1,6 +1,8 @@
-diff -Nura plymouth-0.9.5~git20210406.e554475/scripts/plymouth-update-initrd plymouth-0.9.5~git20210406.e554475_new/scripts/plymouth-update-initrd
---- plymouth-0.9.5~git20210406.e554475/scripts/plymouth-update-initrd	2021-04-06 19:53:40.000000000 +0800
-+++ plymouth-0.9.5~git20210406.e554475_new/scripts/plymouth-update-initrd	2022-01-28 00:44:13.745537970 +0800
+
+Index: plymouth-26.134.222/scripts/plymouth-update-initrd
+===================================================================
+--- plymouth-26.134.222.orig/scripts/plymouth-update-initrd	2026-05-14 07:14:47.000000000 +0200
++++ plymouth-26.134.222_new/scripts/plymouth-update-initrd	2026-10-18 22:30:11.811246431 +0200
 @@ -1,2 +1,3 @@
  #!/bin/bash
 -dracut -f

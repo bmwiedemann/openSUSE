@@ -1,8 +1,9 @@
-Index: b/scripts/plymouth-populate-initrd.in
+# PATCH-FIX-OPENSUSE plymouth-dracut-path.patch tittiatcoke@gmail.com -- Prefix is /usr/sbin and /usr/bin
+Index: plymouth-26.134.222/scripts/plymouth-populate-initrd.in
 ===================================================================
---- a/scripts/plymouth-populate-initrd.in
-+++ b/scripts/plymouth-populate-initrd.in
-@@ -453,8 +453,8 @@ ddebug "Running with PLYMOUTH_LDD=$PLYMO
+--- plymouth-26.134.222.orig/scripts/plymouth-populate-initrd.in	2026-05-14 07:14:47.000000000 +0200
++++ plymouth-26.134.222_new/scripts/plymouth-populate-initrd.in	2026-10-18 22:29:28.534393675 +0200
+@@ -462,8 +462,8 @@
  ddebug "Running with PLYMOUTH_LDD_PATH=$PLYMOUTH_LDD_PATH"
  
  mkdir -p ${INITRDDIR}${PLYMOUTH_DATADIR}/plymouth/themes

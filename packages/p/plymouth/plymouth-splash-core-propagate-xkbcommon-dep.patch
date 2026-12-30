@@ -1,0 +1,20 @@
+# PATCH-FIX-OPENSUSE plymouth-splash-core-propagate-xkbcommon-dep.patch mpluskal@suse.com -- Propagate xkbcommon cflags to consumers of libply-splash-core; its public ply-input-device.h includes <xkbcommon/xkbcommon.h>.
+Index: plymouth-26.134.222/src/libply-splash-core/meson.build
+===================================================================
+--- plymouth-26.134.222.orig/src/libply-splash-core/meson.build	2026-05-14 07:14:47.000000000 +0200
++++ plymouth-26.134.222_new/src/libply-splash-core/meson.build	2026-10-18 22:39:44.903500285 +0200
+@@ -46,9 +46,13 @@
+   install: true,
+ )
+ 
++# ply-input-device.h (a public header) includes <xkbcommon/xkbcommon.h>,
++# so consumers of this library need xkbcommon's cflags too. This only
++# matters on distros installing xkbcommon headers outside of the
++# default include path.
+ libply_splash_core_dep = declare_dependency(
+   link_with: libply_splash_core,
+-  dependencies: libply_dep,
++  dependencies: [libply_dep, xkbcommon_dep],
+   include_directories: include_directories('.'),
+ )
+ 

@@ -1,0 +1,22 @@
+# plymouth rpmlintrc. Each filter names the finding it hides and why it
+# is deliberate for this package. All four filtered findings are
+# error-severity under Factory's rpmlint.
+
+# None of plymouth's units has an [Install] section: upstream's meson
+# links them into the .wants directories of the boot, shutdown and
+# switch-root targets. service_add_pre only marks units for the preset
+# step, and service_add_post applies "systemctl preset" on first
+# install; a preset acts solely through [Install], so both would do
+# nothing here. service_del_preun would disable (likewise nothing to
+# act on) and stop the units on package removal, which the package has
+# never done.
+addFilter("systemd-service-without-service_add_pre")
+addFilter("systemd-service-without-service_add_post")
+addFilter("systemd-service-without-service_del_preun")
+
+# plymouth-branding-openSUSE is versioned on its own train
+# (84.87.<date>) and provides plymouth-branding at that version, so a
+# "plymouth-branding = %{version}" requirement could never be
+# satisfied. Only the main package's unversioned requirement on
+# plymouth-branding is filtered.
+addFilter("branding-requires-unversioned plymouth-branding$")

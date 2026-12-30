@@ -1,4 +1,81 @@
 -------------------------------------------------------------------
+Fri Nov 27 15:04:41 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 26.134.222:
+  * Build system switched from autotools to meson; new build
+    requirements (meson, gettext-tools, libevdev, xkbcommon,
+    xkeyboard-config).
+  * New boot features: configurable Escape-key alternative,
+    Ctrl+Alt+Delete reboots, redesigned spinner, simpledrm
+    HiDPI support with new UseSimpledrmNoLuks and
+    ConsoleLogBackgroundColor config keys, two-step passphrase
+    prompt polish, console viewer in the script plugin fed by
+    the kmsg reader.
+  * Crash and correctness fixes: NULL-terminal and VT-less
+    kernel crashes, label-freetype use-after-free with HiDPI,
+    out-of-bounds write in main, input hangs, keymap/XKB
+    handling, multi-display centering, kmsg multipart handling,
+    terminal text-mode restore,
+    plymouth-switch-root-initramfs.service fix. No CVE ids were
+    assigned to any of these upstream.
+  * plymouth-set-default-theme rewritten using a bash ini-parser
+    instead of sed.
+  * Dropped patches, obsolete with 26.x:
+    + plymouth-disable-fedora-logo.patch (fallback logo is the
+      neutral bizcom.png, no Fedora branding left upstream)
+    + plymouth-install-label-library-and-font-file-to-initrd.patch
+      (upstream populate-initrd now installs label-freetype.so and
+      the theme fonts itself)
+    + plymouth-manpages.patch (meson installs section 1 and 8
+      man pages correctly)
+    + plymouth-screen-twice-scale-on-160DPI-higher.patch
+      (upstream reworked HiDPI scaling with new cut-offs)
+    + plymouth-support-multi-monitor-hotplugin.patch (upstream
+      redraws the script splash on display hotplug now)
+  * Rebased plymouth-log-on-default.patch,
+    plymouth-watermark-config.patch and
+    plymouth-select_fb_for_vmware.patch onto the reworked code.
+  * Declare /var/lib/plymouth/boot-duration as %%ghost, as the
+    tmpfiles config creates it.
+  * Added plymouth-splash-core-propagate-xkbcommon-dep.patch
+    (build fix): libply-splash-core's public
+    ply-input-device.h includes <xkbcommon/xkbcommon.h>, so
+    consumers need its cflags; invisible on distros with the
+    headers in the default include path.
+- Battle-test leg fixes, rebased onto the update (Tomas Chvatal):
+  * plymouth-branding-upstream: add
+    Supplements: (plymouth and branding-upstream), mirroring the
+    supplement plymouth-branding-openSUSE carries on the same
+    virtual; fixes the branding-supplements-missing error.
+  * Ship only the versioned sonames in the libply runtime packages;
+    the unversioned linker symlinks belong to the devel package,
+    which already lists them.
+  * Declare the remaining paths the shipped tmpfiles config creates
+    (/run/plymouth, /var/log/boot.log) as %%ghost, as was already
+    done for plymouthd.conf and boot-duration.
+  * Run %%fdupes over the plymouth themes (identical PNG
+    payloads in the spinfinity theme).
+  * Ship plymouth-rpmlintrc: documented filters for the warnings
+    that are moot for this package (upstream GPL licence text,
+    [Install]-less early-boot units, DT_NEEDED-resolved library
+    symbols, the own-version-train branding virtual, the initrd
+    macro expansion, one cosmetic description line).
+- Trim plymouth-rpmlintrc to the filters Factory's rpmlint
+  matches (the [Install]-less systemd units and the
+  plymouth-branding virtual); fix the plymouth-branding-upstream
+  description instead of filtering it: give the real
+  plymouthd.defaults path and wrap the over-long line.
+- Rebase onto Base:System (boo#1289972 initrd text rendering):
+  * Carry plymouth-dracut Requires plymouth-plugin-label-ft and
+    plymouth-theme-spinner Requires cantarell-fonts.
+  * Adopt %%autosetup/%%autopatch (patches 0-99 everywhere, 100 and
+    above SLE-only).
+  * plymouth-label-freetype-measure-hidden.patch not carried: the
+    26.x label-freetype refactor sizes hidden labels already.
+  * plymouth-populate-initrd-theme-font.patch not carried: 26.x
+    populate-initrd already installs the theme fonts.
+
+-------------------------------------------------------------------
 Tue Nov 10 14:19:06 UTC 2026 - Alberto Planas <aplanas@suse.com>
 
 - Fix the text rendering in the initrd (no messages or prompt text

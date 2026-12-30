@@ -16,86 +16,76 @@
 #
 
 
+%global soversion 5
 # plymouth's X11 renderer adds many GTK3 packages to the build cycle,
 # it is not used in the production environment.
 %bcond_with x11_renderer
-
-%global soversion 5
-
 Name:           plymouth
-Version:        22.02.122+94.4bd41a3
+Version:        26.134.222
 Release:        0
 Summary:        Graphical Boot Animation and Logger
 License:        GPL-2.0-or-later
-Group:          System/Base
 URL:            https://www.freedesktop.org/wiki/Software/Plymouth
-Source0:        %{name}-%{version}.tar.xz
+Source0:        https://gitlab.freedesktop.org/plymouth/plymouth/-/archive/%{version}/%{name}-%{version}.tar.bz2
 Source100:      plymouth.tmpfiles
+Source101:      plymouth-rpmlintrc
 # PATCH-FIX-OPENSUSE plymouth-dracut-path.patch tittiatcoke@gmail.com -- Prefix is /usr/sbin and /usr/bin
 Patch0:         plymouth-dracut-path.patch
 # PATCH-FIX-OPENSUSE plymouth-some-greenish-openSUSE-colors.patch bnc#886148 fcrozat@suse.com -- To use suse colors in tribar.
 Patch1:         plymouth-some-greenish-openSUSE-colors.patch
-# PATCH-FIX-UPSTREAM plymouth-manpages.patch bnc#871419 idoenmez@suse.de -- Fix man page installation
-Patch2:         plymouth-manpages.patch
-# PATCH-FIX-OPENSUSE plymouth-disable-fedora-logo.patch qzhao@suse.com -- Disable the fedora logo reference which is not in openSUSE.
-Patch3:         plymouth-disable-fedora-logo.patch
 # PATCH-FIX-OPENSUSE plymouth-keep-KillMode-none.patch bsc#1177082 bsc#1184087 boo#1182145 qzhao@suse.com -- Keep the plymouth-start.service KillMode=none.
-Patch4:         plymouth-keep-KillMode-none.patch
+Patch2:         plymouth-keep-KillMode-none.patch
 # PATCH-FIX-OPENSUSE plymouth-quiet-dracut-build-info.patch bsc#1189613 qzhao@suse.com -- Hide unuseful output when re-generate initrd.
-Patch6:         plymouth-quiet-dracut-build-info.patch
+Patch3:         plymouth-quiet-dracut-build-info.patch
 # PATCH-FIX-OPENSUSE plymouth-watermark-config.patch bsc#1189613 qzhao@suse.com -- Add two-step water mark config support.
-Patch7:         plymouth-watermark-config.patch
+Patch4:         plymouth-watermark-config.patch
 # PATCH-FIX-OPENSUSE plymouth-log-on-default.patch bsc#1193736 qzhao@suse.com -- Enable plymouth log by default, help to resolve random appear problems.
-Patch8:         plymouth-log-on-default.patch
-# PATCH-FIX-OPENSUSE plymouth-screen-twice-scale-on-160DPI-higher.patch boo#1183425 boo#1184309 qzhao@suse.com -- When DPI > 160, screen will scale output twice.
-Patch9:         plymouth-screen-twice-scale-on-160DPI-higher.patch
+Patch5:         plymouth-log-on-default.patch
 # PATCH-FIX-OPENSUSE plymouth-crash-avoid-on-keyboard-remove-input-handler.patch bsc#1193736 qzhao@suse.com -- Confirm keyboard handler list not NULL before release memory to avoid crash.
-Patch10:        plymouth-crash-avoid-on-keyboard-remove-input-handler.patch
-# PATCH-FIX-OPENSUSE plymouth-populate-initrd-theme-font.patch boo#1289972 aplanas@suse.com -- Copy the font of the theme for the label-freetype plugin in the initrd.
-Patch11:        plymouth-populate-initrd-theme-font.patch
-# PATCH-FIX-UPSTREAM plymouth-label-freetype-measure-hidden.patch boo#1289972 aplanas@suse.com -- Measure the hidden labels, so the first message is drawn (upstream commit 8af62d1).
-Patch12:        plymouth-label-freetype-measure-hidden.patch
-# PATCH-FIX-SLE plymouth-support-multi-monitor-hotplugin.patch bsc#1231214 qzhao@suse.com -- support the 2nd monitor hotplugin to the system to display the same content with the first monitor.
-Patch13:        plymouth-support-multi-monitor-hotplugin.patch
+Patch6:         plymouth-crash-avoid-on-keyboard-remove-input-handler.patch
+# PATCH-FIX-OPENSUSE plymouth-splash-core-propagate-xkbcommon-dep.patch mpluskal@suse.com -- Propagate xkbcommon cflags to consumers of libply-splash-core; its public ply-input-device.h includes <xkbcommon/xkbcommon.h>.
+Patch7:         plymouth-splash-core-propagate-xkbcommon-dep.patch
 # PATCH-FIX-SLE plymouth-select_fb_for_vmware.patch bsc#1234643 qzhao@suse.com -- use frame-buffer in vmware VM platform.
 Patch100:       plymouth-select_fb_for_vmware.patch
-BuildRequires:  automake
 BuildRequires:  docbook-xsl-stylesheets
+BuildRequires:  fdupes
 BuildRequires:  gcc
-BuildRequires:  libtool
+BuildRequires:  gettext-tools
 BuildRequires:  libxslt
+BuildRequires:  meson
 BuildRequires:  pkgconfig
-%if 0%{suse_version} >= 1550
-# regenerate_initrd_post moved to rpm-config-SUSE:initrd.macros
-BuildRequires:  rpm-config-SUSE >= 0.g11
-%else
-BuildRequires:  suse-module-tools
-%endif
-BuildRequires:  intltool
-BuildRequires:  xz
+BuildRequires:  systemd-rpm-macros
 BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(freetype2)
 BuildRequires:  pkgconfig(libdrm)
+BuildRequires:  pkgconfig(libevdev)
 BuildRequires:  pkgconfig(libsystemd) >= 186
 BuildRequires:  pkgconfig(libudev)
 BuildRequires:  pkgconfig(pango) >= 1.21.0
 # needed for systemd-tty-ask-password-agent
 BuildRequires:  pkgconfig(systemd) >= 186
-%if %{with x11_renderer}
-BuildRequires:  pkgconfig(gtk+-3.0) >= 3.14.0
-%endif
-BuildRequires:  systemd-rpm-macros
-Recommends:     %{name}-lang
+BuildRequires:  pkgconfig(xkbcommon)
+BuildRequires:  pkgconfig(xkeyboard-config)
 Requires:       %{name}-branding
-Requires:       systemd >= 186
+Requires:       pkgconfig(systemd) >= 186
 Requires(post): coreutils
 Requires(post): plymouth-scripts = %{version}
 Requires(postun): coreutils
+Recommends:     %{name}-lang
 Suggests:       plymouth-plugin-label
 Provides:       bootsplash = 3.5
 Obsoletes:      bootsplash < 3.5
 Provides:       systemd-plymouth = 44-10.2
 Obsoletes:      systemd-plymouth <= 44-10.1
+%if 0%{?suse_version} >= 1550
+# regenerate_initrd_post moved to rpm-config-SUSE:initrd.macros
+BuildRequires:  rpm-config-SUSE >= 0.g11
+%else
+BuildRequires:  suse-module-tools
+%endif
+%if %{with x11_renderer}
+BuildRequires:  pkgconfig(gtk+-3.0) >= 3.14.0
+%endif
 
 %description
 Plymouth provides an attractive graphical boot animation in
@@ -106,21 +96,18 @@ after boot.
 
 %package -n libply%{soversion}
 Summary:        Plymouth core library
-Group:          System/Libraries
 
 %description -n libply%{soversion}
 This package contains the libply library used by Plymouth.
 
 %package -n libply-boot-client%{soversion}
 Summary:        Plymouth core library
-Group:          System/Libraries
 
 %description -n libply-boot-client%{soversion}
 This package contains the libply-boot-client library used by Plymouth.
 
 %package -n libply-splash-core%{soversion}
 Summary:        Plymouth core library
-Group:          System/Libraries
 
 %description -n libply-splash-core%{soversion}
 This package contains the libply-splash-core library
@@ -128,7 +115,6 @@ used by graphical Plymouth splashes.
 
 %package -n libply-splash-graphics%{soversion}
 Summary:        Plymouth graphics libraries
-Group:          System/Libraries
 BuildRequires:  libpng-devel
 
 %description -n libply-splash-graphics%{soversion}
@@ -137,27 +123,26 @@ used by graphical Plymouth splashes.
 
 %package branding-upstream
 Summary:        Default configuration file and branding from the Plymouth upstream
-Group:          System/Base
-Provides:       %{name}-branding = %{version}
+Supplements:    (%{name} and branding-upstream)
 Conflicts:      %{name}-branding
+Provides:       %{name}-branding = %{version}
 BuildArch:      noarch
 
 %description branding-upstream
-This package contains the /usr/share/plymouthd.defaults which contains the basic
-settings and branding from the upstream.
+This package contains the %{_datadir}/plymouth/plymouthd.defaults which
+contains the basic settings and branding from the upstream.
 
 %package devel
 Summary:        Libraries and headers for writing Plymouth splash plugins
-Group:          Development/Libraries/C and C++
 Requires:       %{name} = %{version}
-%if %{with x11_renderer}
-Requires:       %{name}-x11-renderer = %{version}
-%endif
 Requires:       libply%{soversion} = %{version}
 Requires:       libply-boot-client%{soversion} = %{version}
 Requires:       libply-splash-core%{soversion} = %{version}
 Requires:       libply-splash-graphics%{soversion} = %{version}
 Requires:       pkgconfig
+%if %{with x11_renderer}
+Requires:       %{name}-x11-renderer = %{version}
+%endif
 
 %description devel
 This package contains the libply and libplybootsplash libraries
@@ -165,7 +150,6 @@ and headers needed to develop 3rd party splash plugins for Plymouth.
 
 %package dracut
 Summary:        Plymouth related utilities for dracut
-Group:          System/Base
 Requires:       %{name} = %{version}
 # The text in the initrd is drawn by the FreeType label plugin
 Requires:       %{name}-plugin-label-ft = %{version}
@@ -177,7 +161,6 @@ This package contains utilities that integrate dracut with Plymouth
 
 %package x11-renderer
 Summary:        Plymouth X11 renderer
-Group:          System/Base
 Requires:       %{name} = %{version}
 
 %description x11-renderer
@@ -186,11 +169,10 @@ behavior on environments with a valid DISPLAY.
 
 %package scripts
 Summary:        Plymouth related scripts
-Group:          System/Base
 Requires:       awk
-Requires:       dracut
 Requires:       grep
 Requires:       sed
+Requires:       pkgconfig(dracut)
 Requires(pre):  %{name} = %{version}
 BuildArch:      noarch
 
@@ -200,7 +182,6 @@ the system.
 
 %package plugin-label
 Summary:        Plymouth label plugin
-Group:          System/Base
 Requires:       libply-splash-graphics%{soversion} = %{version}
 
 %description plugin-label
@@ -210,7 +191,6 @@ graphical boot splashes using pango and cairo.
 
 %package plugin-label-ft
 Summary:        Plymouth FreeType label plugin
-Group:          System/Base
 Requires:       fontconfig
 Requires:       libply-splash-graphics%{soversion} = %{version}
 
@@ -221,7 +201,6 @@ graphical boot splashes using FreeType
 
 %package plugin-fade-throbber
 Summary:        Plymouth "Fade-Throbber" plugin
-Group:          System/Base
 Requires:       libply%{soversion} = %{version}
 Requires:       libply-splash-core%{soversion} = %{version}
 Requires:       libply-splash-graphics%{soversion} = %{version}
@@ -233,7 +212,6 @@ while other images pulsate around during system boot up.
 
 %package plugin-space-flares
 Summary:        Plymouth "space-flares" plugin
-Group:          System/Base
 Requires:       %{name}-plugin-label = %{version}
 Requires:       libply%{soversion} = %{version}
 Requires:       libply-splash-core%{soversion} = %{version}
@@ -245,7 +223,6 @@ Plymouth. It features a corner image with animated flares.
 
 %package plugin-two-step
 Summary:        Plymouth "two-step" plugin
-Group:          System/Base
 Requires:       libply%{soversion} = %{version}
 Requires:       libply-splash-core%{soversion} = %{version}
 Requires:       libply-splash-graphics%{soversion} = %{version}
@@ -259,7 +236,6 @@ short, fast one-shot animation.
 
 %package plugin-script
 Summary:        Plymouth "script" plugin
-Group:          System/Base
 Requires:       libply%{soversion} = %{version}
 Requires:       libply-splash-core%{soversion} = %{version}
 Requires:       libply-splash-graphics%{soversion} = %{version}
@@ -272,7 +248,6 @@ boot splash themes.
 
 %package plugin-tribar
 Summary:        Plymouth "script" plugin
-Group:          System/Base
 Requires:       libply%{soversion} = %{version}
 Requires:       libply-splash-core%{soversion} = %{version}
 Requires:       libply-splash-graphics%{soversion} = %{version}
@@ -285,7 +260,6 @@ boot splash themes.
 
 %package theme-fade-in
 Summary:        Plymouth "Fade-In" theme
-Group:          System/Base
 Requires:       %{name}-plugin-fade-throbber = %{version}
 Requires:       plymouth-plugin-label = %{version}
 Requires(post): %{name}-scripts
@@ -298,7 +272,6 @@ while stars twinkle around the logo during system boot up.
 
 %package theme-spinfinity
 Summary:        Plymouth "Spinfinity" theme
-Group:          System/Base
 Requires(post): %{name}-scripts
 Requires(pre):  %{name}
 BuildArch:      noarch
@@ -310,10 +283,9 @@ spins in the shape of an infinity sign.
 
 %package theme-spinner
 Summary:        Plymouth "Spinner" theme
-Group:          System/Base
+Requires:       %{name}-plugin-two-step = %{version}
 # Font of the theme
 Requires:       cantarell-fonts
-Requires:       %{name}-plugin-two-step = %{version}
 Requires(post): %{name}-scripts
 BuildArch:      noarch
 
@@ -323,7 +295,6 @@ Plymouth.
 
 %package theme-solar
 Summary:        Plymouth "Solar" theme
-Group:          System/Base
 Requires:       %{name}-plugin-space-flares = %{version}
 Requires(post): %{name}-scripts
 BuildArch:      noarch
@@ -334,7 +305,6 @@ Plymouth. It features a blue flamed sun with animated solar flares.
 
 %package theme-tribar
 Summary:        Plymouth "Tribar" theme
-Group:          System/Base
 Requires:       %{name}-plugin-tribar = %{version}
 Requires(post): %{name}-scripts
 BuildArch:      noarch
@@ -345,7 +315,6 @@ Plymouth
 
 %package theme-script
 Summary:        Plymouth "Script" theme
-Group:          System/Base
 Requires:       %{name}-plugin-script = %{version}
 Requires(post): %{name}-scripts
 BuildArch:      noarch
@@ -358,7 +327,6 @@ plugin.
 %package theme-bgrt
 Summary:        Plymouth "bgrt" theme
 # Uses images from spinner theme
-Group:          System/Base
 Requires:       %{name}-plugin-two-step = %{version}
 Requires:       %{name}-theme-spinner = %{version}
 Requires(post): %{name}-scripts
@@ -375,34 +343,24 @@ Plymouth.
 %if !0%{?is_opensuse}
 %autopatch -p1 -m 100
 %endif
-autoreconf -ivf
 
 %build
-%configure \
-           --enable-systemd-integration                          \
-           --enable-tracing                                      \
-           --disable-silent-rules                                \
-           --disable-static                                      \
-           --disable-upstart-monitoring                          \
-           --disable-tests                                       \
+%meson \
+            -Dtracing=true \
 %if %{without x11_renderer}
-           --disable-gtk                                         \
+            -Dgtk=disabled \
 %endif
-           --with-release-file=%{_sysconfdir}/os-release         \
-           --with-shutdown-tty=/dev/tty7                         \
-           --with-background-start-color-stop=0x1A3D1F           \
-           --with-background-end-color-stop=0x4EA65C             \
-           --with-background-color=0x3391cd                      \
-           --without-rhgb-compat-link                            \
-           --without-system-root-install
-
-make %{?_smp_mflags}
+            -Drelease-file=%{_sysconfdir}/os-release \
+            -Dshutdown-tty=/dev/tty7 \
+            -Dbackground-color=0x3391cd \
+            -Dbackground-start-color-stop=0x1A3D1F \
+            -Dbackground-end-color-stop=0x4EA65C \
+            %{nil}
+%meson_build
 
 %install
-%make_install
-
-# *.la are files generated during compilation, useless for final user.
-find %{buildroot} -type f -name "*.la" -delete
+%meson_install
+%fdupes %{buildroot}%{_datadir}/plymouth/themes
 
 # Glow isn't quite ready for primetime
 rm -rf %{buildroot}%{_datadir}/plymouth/themes/glow/
@@ -545,12 +503,15 @@ fi
 
 %files
 %dir %{_sysconfdir}/plymouth
-%ghost %{_sysconfdir}/plymouth/plymouthd.conf
+%ghost %attr(0644,root,root) %{_sysconfdir}/plymouth/plymouthd.conf
+%ghost %attr(0755,root,root) %dir %{_rundir}/plymouth
 %dir %{_datadir}/plymouth
 %dir %{_datadir}/plymouth/themes
 %dir %{_datadir}/plymouth/themes/details
 %dir %{_datadir}/plymouth/themes/text
 %dir %{_sharedstatedir}/plymouth
+%ghost %attr(0644,root,root) %{_sharedstatedir}/plymouth/boot-duration
+%ghost %attr(0644,root,root) %{_localstatedir}/log/boot.log
 %dir %{_libdir}/plymouth
 %dir %{_libdir}/plymouth/renderers
 %if 0%{?suse_version} > 1500
@@ -572,7 +533,7 @@ fi
 %{_unitdir}/*
 %{_libexecdir}/plymouth/plymouthd-fd-escrow
 %{_tmpfilesdir}/plymouth.conf
-%doc AUTHORS NEWS README.md ply_header.svg
+%doc AUTHORS README.md ply_header.svg
 %license COPYING
 
 %files lang -f %{name}.lang
@@ -595,16 +556,16 @@ fi
 %{_includedir}/plymouth-1
 
 %files -n libply%{soversion}
-%{_libdir}/libply.so*
+%{_libdir}/libply.so.%{soversion}*
 
 %files -n libply-boot-client%{soversion}
-%{_libdir}/libply-boot-client.so*
+%{_libdir}/libply-boot-client.so.%{soversion}*
 
 %files -n libply-splash-core%{soversion}
-%{_libdir}/libply-splash-core.so*
+%{_libdir}/libply-splash-core.so.%{soversion}*
 
 %files -n libply-splash-graphics%{soversion}
-%{_libdir}/libply-splash-graphics.so*
+%{_libdir}/libply-splash-graphics.so.%{soversion}*
 
 %files scripts
 %dir %{_libexecdir}/plymouth

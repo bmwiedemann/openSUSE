@@ -1,7 +1,9 @@
-diff -Nura plymouth-0.9.5~git20220719.9e72df3/src/libply-splash-core/ply-keyboard.c plymouth-0.9.5~git20220719.9e72df3_new/src/libply-splash-core/ply-keyboard.c
---- plymouth-0.9.5~git20220719.9e72df3/src/libply-splash-core/ply-keyboard.c	2022-04-15 16:39:24.000000000 +0800
-+++ plymouth-0.9.5~git20220719.9e72df3_new/src/libply-splash-core/ply-keyboard.c	2022-07-29 14:19:35.951346564 +0800
-@@ -522,6 +522,8 @@
+
+Index: plymouth-26.134.222/src/libply-splash-core/ply-keyboard.c
+===================================================================
+--- plymouth-26.134.222.orig/src/libply-splash-core/ply-keyboard.c	2026-05-14 07:14:47.000000000 +0200
++++ plymouth-26.134.222_new/src/libply-splash-core/ply-keyboard.c	2026-10-18 22:30:11.899256300 +0200
+@@ -559,6 +559,8 @@
  
          assert (keyboard != NULL);
  
@@ -10,7 +12,7 @@ diff -Nura plymouth-0.9.5~git20220719.9e72df3/src/libply-splash-core/ply-keyboar
          for (node = ply_list_get_first_node (keyboard->keyboard_input_handler_list);
               node; node = ply_list_get_next_node (keyboard->keyboard_input_handler_list, node)) {
                  ply_keyboard_closure_t *closure = ply_list_node_get_data (node);
-@@ -531,6 +533,7 @@
+@@ -568,6 +570,7 @@
                          return;
                  }
          }

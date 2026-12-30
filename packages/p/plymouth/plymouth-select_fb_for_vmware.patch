@@ -1,8 +1,14 @@
---- a/src/libply-splash-core/ply-device-manager.c
-+++ b/src/libply-splash-core/ply-device-manager.c
-@@ -43,6 +43,11 @@
+# PATCH-FIX-SLE plymouth-select_fb_for_vmware.patch bsc#1234643 qzhao@suse.com -- use frame-buffer in vmware VM platform.
+Index: plymouth-26.134.222/src/libply-splash-core/ply-device-manager.c
+===================================================================
+--- plymouth-26.134.222.orig/src/libply-splash-core/ply-device-manager.c	2026-05-14 07:14:47.000000000 +0200
++++ plymouth-26.134.222_new/src/libply-splash-core/ply-device-manager.c	2026-10-18 22:22:09.533167223 +0200
+@@ -46,8 +46,14 @@
+ 
  #define SUBSYSTEM_DRM "drm"
  #define SUBSYSTEM_FRAME_BUFFER "graphics"
++
+ #define SUBSYSTEM_INPUT "input"
  
 +#define BUFF_SIZE 256
 +#define DMI_PRODUCT_NAME_FILE "/sys/class/dmi/id/product_name"
@@ -12,8 +18,8 @@
  #ifdef HAVE_UDEV
  static void create_devices_from_udev (ply_device_manager_t *manager);
  #endif
-@@ -296,6 +301,32 @@
-         return false;
+@@ -357,6 +363,32 @@
+         return manager->flags & PLY_DEVICE_MANAGER_FLAGS_USE_SIMPLEDRM;
  }
  
 +typedef enum {
@@ -45,15 +51,15 @@
  static bool
  create_devices_for_udev_device (ply_device_manager_t *manager,
                                  struct udev_device   *device)
-@@ -353,6 +384,11 @@
+@@ -402,6 +434,11 @@
+                                 renderer_type = PLY_RENDERER_TYPE_FRAME_BUFFER;
+                         else
                                  ply_trace ("ignoring, since there's a DRM device associated with it");
-                 }
- 
++
 +                if (check_product_name(EXPECT_DMI_NAME_VMWARE)) {
 +                        ply_trace("When running on Vmware platform, use framebuffer as the customer want.");
 +                        renderer_type = PLY_RENDERER_TYPE_FRAME_BUFFER;
 +                }
-+
-                 if (renderer_type != PLY_RENDERER_TYPE_NONE) {
-                         ply_terminal_t *terminal = NULL;
- 
+                 } else if (strcmp (subsystem, SUBSYSTEM_INPUT) == 0) {
+                         if (ply_string_has_prefix (device_sysname, "event")) {
+                                 ply_trace ("found input device %s", device_path);
