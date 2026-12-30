@@ -155,4 +155,41 @@
       (fixing 1.19_01 Windows Perl 5.8-5.16 my_perl build failures); remove the</comment>
     <requestid>1408119</requestid>
   </revision>
+  <revision rev="15" vrev="1">
+    <srcmd5>abe47c0e5e22ffe9d23ba81fc7ac90dc</srcmd5>
+    <version>1.270.0</version>
+    <time>1798645642</time>
+    <user>anag_factory</user>
+    <comment>- updated to 1.270.0 (1.27)
+   see /usr/share/doc/packages/perl-Class-XSAccessor/Changes
+  1.27 - 2026-12-25
+    - Point distribution bugtracker and repository metadata in Makefile.PL to
+      GitHub.
+    - Fix t/21completeness.t hang on Windows by replacing IPC::Open3 with
+      File::Temp + list-form system().
+  1.26 - 2026-12-25
+    - Fix build failure on Windows / PERL_IMPLICIT_SYS builds (MinGW and MSVC)
+      by passing pTHX_ to CXSA_HashTable_clear() and CXSA_HashTable_free().
+  1.25 - 2026-12-25
+    - Promotes 1.24_01 to a stable release (see 1.24_01 for full details of
+      clearers, weak_ref, lazy default/builder, per-method hashref specs,
+      capabilities/has_capability, and UTF-8 subroutine/package names).
+    - Fix Perl 5.8 build failure (undefined symbol croak_xs_usage) by defining
+      NEED_croak_xs_usage before ppport.h.
+    - Fix Perl &lt; 5.26 DESTROY timing assertions in t/25weak_ref.t.
+  1.24_01 - 2026-12-24
+    - Deduplicate import() logic into Class::XSAccessor::Heavy.
+    - Add capabilities() and has_capability() discovery methods and
+      ADVANCED / FRAMEWORK USERS documentation.
+    - Support per-method hashref specs (e.g. { key =&gt; ..., chained =&gt; ... } /
+      { index =&gt; ..., chained =&gt; ... }) in import().
+    - Add clearers to Class::XSAccessor and Class::XSAccessor::Array.
+    - Add weak_ref support to setters and accessors (Hash and Array).
+    - Add lazy default / builder support to getters and accessors (Hash and
+      Array), including inlined entersub read and write fast paths.
+    - Support UTF-8 subroutine and package names on Perl &gt;= 5.16.
+  1.24 - 2026-12-24
+    - Fix false-positive &quot;Can't modify non-lvalue subroutine call&quot; errors on</comment>
+    <requestid>1409257</requestid>
+  </revision>
 </revisionlist>

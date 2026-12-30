@@ -1,4 +1,47 @@
 -------------------------------------------------------------------
+Sat Dec 26 13:41:37 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 1.270.0 (1.27)
+   see /usr/share/doc/packages/perl-Class-XSAccessor/Changes
+
+  1.27 - 2026-12-25
+    - Point distribution bugtracker and repository metadata in Makefile.PL to
+      GitHub.
+    - Fix t/21completeness.t hang on Windows by replacing IPC::Open3 with
+      File::Temp + list-form system().
+  1.26 - 2026-12-25
+    - Fix build failure on Windows / PERL_IMPLICIT_SYS builds (MinGW and MSVC)
+      by passing pTHX_ to CXSA_HashTable_clear() and CXSA_HashTable_free().
+  1.25 - 2026-12-25
+    - Promotes 1.24_01 to a stable release (see 1.24_01 for full details of
+      clearers, weak_ref, lazy default/builder, per-method hashref specs,
+      capabilities/has_capability, and UTF-8 subroutine/package names).
+    - Fix Perl 5.8 build failure (undefined symbol croak_xs_usage) by defining
+      NEED_croak_xs_usage before ppport.h.
+    - Fix Perl < 5.26 DESTROY timing assertions in t/25weak_ref.t.
+  1.24_01 - 2026-12-24
+    - Deduplicate import() logic into Class::XSAccessor::Heavy.
+    - Add capabilities() and has_capability() discovery methods and
+      ADVANCED / FRAMEWORK USERS documentation.
+    - Support per-method hashref specs (e.g. { key => ..., chained => ... } /
+      { index => ..., chained => ... }) in import().
+    - Add clearers to Class::XSAccessor and Class::XSAccessor::Array.
+    - Add weak_ref support to setters and accessors (Hash and Array).
+    - Add lazy default / builder support to getters and accessors (Hash and
+      Array), including inlined entersub read and write fast paths.
+    - Support UTF-8 subroutine and package names on Perl >= 5.16.
+  1.24 - 2026-12-24
+    - Fix false-positive "Can't modify non-lvalue subroutine call" errors on
+      Perl 5.16.0-5.18.0 when calling non-lvalue accessors in sub-argument,
+      for-loop, refgen, grep, or goto contexts (CXSA_CHECK_NOT_LVALUE).
+    - Skip entersub optimization for indeterminate-context :lvalue return ops
+      so non-lvalue accessors cannot be mutated through :lvalue wrappers on
+      Perl >= 5.16.
+  1.23 - 2026-12-23
+    - Fix MSWin32 test failure in t/21completeness.t: feed the perl -w load
+      check via STDIN instead of a quoted -e argument under IPC::Open3.
+
+-------------------------------------------------------------------
 Tue Dec 22 21:38:32 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 1.220.0 (1.22)
