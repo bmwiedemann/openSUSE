@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Wed Dec 30 05:35:26 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.10.0:
+  * Add clear_fields to update_bug_fields: naming url or
+    whiteboard there blanks the field; any other field,
+    or a field also set in the same call, is refused
+  * Code whole-call read failures transient or refused
+    (a second "code: transient/refused" line): clients
+    retry only transient failures (429, timeout, connect)
+  * Carry the seen HTTP status into every status warn, so
+    a body stalled after the response headers no longer
+    reads like a pre-header timeout
+  * Move to edition 2024 with MSRV Rust 1.100.1;
+    BuildRequires rust floor raised accordingly
+- Re-vendor with upstream's Cargo.lock (update=false):
+  rmcp 3.17.0, tokio 1.55.1, uuid 1.30.0, cc 1.16.0,
+  thiserror 2.0.27 and a refreshed lockfile; the prebuilt
+  Windows objects in ring and aws-lc-sys stay declared
+  other-platform.
+- Track upstream at its new geckonia/bugwarden home
+  (spec and service URLs).
+
+-------------------------------------------------------------------
 Sun Dec 20 05:49:13 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.9.0:
