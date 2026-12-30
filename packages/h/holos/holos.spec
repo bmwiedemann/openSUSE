@@ -17,7 +17,7 @@
 
 
 Name:           holos
-Version:        0.108.2
+Version:        0.109.1
 Release:        0
 Summary:        Kubernetes configuration management implementing the rendered manifests pattern
 License:        Apache-2.0
