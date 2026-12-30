@@ -208,4 +208,27 @@
             MIME::Types, which would compile it into a regex</comment>
     <requestid>1408758</requestid>
   </revision>
+  <revision rev="28" vrev="1">
+    <srcmd5>67d49034ee1a6f1736fdb9cdd2c3c526</srcmd5>
+    <version>3.40.0</version>
+    <time>1798645636</time>
+    <user>anag_factory</user>
+    <comment>- updated to 3.40.0 (3.040)
+   see /usr/share/doc/packages/perl-MIME-Lite/Changes
+  3.040     2026-12-27 20:29:16-05:00 America/New_York
+          - when Mail::Address is not used, a quoted display name may contain
+            an escaped quote; before, it ended the quoted string there, so an
+            address in the display name could still be used as a recipient,
+            getting around the CVE-2026-118509 fix (thanks, Hank Leininger!)
+          - the built-in address parser no longer takes quadratic time on
+            long runs of quoted words
+          - the built-in address parser now croaks (&quot;can't extract address&quot;)
+            on a quoted string with no closing quote, like
+            &quot;C:\&quot; &lt;alice@example.org&gt;, instead of reading the quoted string
+            across the quotes of other entries
+          - $MIME::Lite::PARANOID can be set in a BEGIN block before loading
+            MIME::Lite; until now, it was always reset to 0 as MIME::Lite was
+            loaded, so it had no effect</comment>
+    <requestid>1409238</requestid>
+  </revision>
 </revisionlist>
