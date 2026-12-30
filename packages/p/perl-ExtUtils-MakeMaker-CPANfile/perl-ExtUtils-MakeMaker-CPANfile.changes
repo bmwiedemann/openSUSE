@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sat Dec 26 13:42:25 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 0.120.0 (0.12)
+   see /usr/share/doc/packages/perl-ExtUtils-MakeMaker-CPANfile/Changes
+
+  0.12  2026/12/25
+      - Fix crash with EUMM < 6.66_03 (perl 5.18 and older) (GH#6, miyagawa++)
+
+-------------------------------------------------------------------
 Wed Jul 22 07:44:37 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 0.110.0 (0.11)

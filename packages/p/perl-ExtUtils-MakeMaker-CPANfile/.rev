@@ -63,4 +63,15 @@
       - include PID in temp dir name for testing (GH#4, mauke++)</comment>
     <requestid>1371817</requestid>
   </revision>
+  <revision rev="8" vrev="1">
+    <srcmd5>69d4717da1708330afd510e6ddab6865</srcmd5>
+    <version>0.120.0</version>
+    <time>1798645642</time>
+    <user>anag_factory</user>
+    <comment>- updated to 0.120.0 (0.12)
+   see /usr/share/doc/packages/perl-ExtUtils-MakeMaker-CPANfile/Changes
+  0.12  2026/12/25
+      - Fix crash with EUMM &lt; 6.66_03 (perl 5.18 and older) (GH#6, miyagawa++)</comment>
+    <requestid>1409430</requestid>
+  </revision>
 </revisionlist>
