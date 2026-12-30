@@ -1,0 +1,44 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: SUSE <suse@opensuse.org>
+Date: Fri, 25 Dec 2026 00:00:00 +0000
+Subject: [PATCH] bootstrap: Do not bypass rustc shim for ToolBootstrap with
+ sccache
+
+Setting RUSTC_WRAPPER to sccache for ToolBootstrap places sccache outside
+the bootstrap rustc shim. Flags added by the shim, such as
+-Zforce-unstable-if-unmarked, are then missing from sccache's cache key.
+This allows an unstable crate built for the stage1 compiler (for example
+cc) to be reused when building rust-installer's lzma-sys build script,
+which does not enable forced instability, causing rustc_private errors.
+
+Keep sccache inside the bootstrap rustc shim instead, which already
+forwards RUSTC_WRAPPER_REAL with all shim-added flags visible to the
+cache wrapper.
+---
+ src/bootstrap/src/core/build_steps/tool.rs | 11 -----------
+ 1 file changed, 11 deletions(-)
+
+diff --git a/src/bootstrap/src/core/build_steps/tool.rs b/src/bootstrap/src/core/build_steps/tool.rs
+--- a/src/bootstrap/src/core/build_steps/tool.rs
++++ b/src/bootstrap/src/core/build_steps/tool.rs
+@@ -110,17 +110,6 @@
+             &self.extra_features,
+         );
+ 
+-        // The stage0 compiler changes infrequently and does not directly depend on code
+-        // in the current working directory. Therefore, caching it with sccache should be
+-        // useful.
+-        // This is only performed for non-incremental builds, as ccache cannot deal with these.
+-        if let Some(ref ccache) = builder.config.ccache
+-            && matches!(self.mode, Mode::ToolBootstrap)
+-            && !builder.config.incremental
+-        {
+-            cargo.env("RUSTC_WRAPPER", ccache);
+-        }
+-
+         // RustcPrivate tools (miri, clippy, rustfmt, rust-analyzer) and cargo
+         // could use the additional optimizations.
+         if is_lto_stage(&self.build_compiler)
+-- 
+2.50.1
+
