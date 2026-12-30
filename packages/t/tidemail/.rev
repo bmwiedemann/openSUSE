@@ -31,4 +31,12 @@
     <comment>Update to 1.15.1, includes security fixes.</comment>
     <requestid>1409150</requestid>
   </revision>
+  <revision rev="5" vrev="1">
+    <srcmd5>50baab00d2b01a325fc86e6cafb41bb4</srcmd5>
+    <version>1.16.0</version>
+    <time>1798645652</time>
+    <user>anag_factory</user>
+    <comment>Update to 1.16.0. Adds dbus-1-daemon for a new test.</comment>
+    <requestid>1409269</requestid>
+  </revision>
 </revisionlist>

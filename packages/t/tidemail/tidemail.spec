@@ -17,7 +17,7 @@
 
 
 Name:           tidemail
-Version:        1.15.1
+Version:        1.16.0
 Release:        0
 Summary:        Keyboard-driven terminal email client
 License:        MIT
@@ -33,6 +33,10 @@ BuildRequires:  hicolor-icon-theme
 BuildRequires:  openssh-common
 # ps, used by the password command tests
 BuildRequires:  procps
+%if 0%{?suse_version} >= 1600
+# dbus-run-session, used by the theme watcher tests
+BuildRequires:  dbus-1-daemon
+%endif
 # go1.27 PIE binaries crash on ppc64le at startup (SIGBUS/SIGSEGV in the
 # runtime, any linkmode, with or without cgo); a normal executable works
 %ifarch ppc64le

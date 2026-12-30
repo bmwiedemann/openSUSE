@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Tue Dec 29 15:33:53 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
+
+- Update to version 1.16.0:
+  * Microsoft sign-in refuses a pasted address that belongs to
+    another sign-in attempt or site (GHSA-6mmr-8v97-mjjv)
+  * Google sign-in opens the browser with the same checks as other
+    links (GHSA-fwrc-rj35-xv8x)
+  * The match-system theme only follows changes sent by the desktop
+    itself (GHSA-m6r7-9987-x87x)
+  * The guides are split into smaller pages
+- BuildRequires dbus-1-daemon, a new test uses dbus-run-session
+
+-------------------------------------------------------------------
 Tue Dec 29 04:16:18 UTC 2026 - Ilham Setiawan <ilhamsetiawan2000@gmail.com>
 
 - Allow 30 minutes per package for the tests, slow armv7l builders need more than 10
