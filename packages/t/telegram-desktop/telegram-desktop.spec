@@ -21,8 +21,8 @@
 %define api_id    611335
 %define api_hash  d524b414d21f4d37f08684c1df41ac9c
 %define ada_ver   4.1.1
-%define owt_ver   git20261209
-%define td_ver    git20261209
+%define owt_ver   git20261225
+%define td_ver    git20261225
 %define tlottie_ver 1.0.6
 %define wallet_engine_ver 0.0.7
 %define tinyasr_ver git20261211
@@ -30,13 +30,13 @@
 %define tmarkdown_ver git20261217
 %define tmath_ver git20261217
 Name:           telegram-desktop
-Version:        7.5.4
+Version:        7.6.0
 Release:        0
 Summary:        Messaging application with a focus on speed and security
 License:        GPL-3.0-only
 URL:            https://github.com/telegramdesktop/tdesktop
 Source0:        https://github.com/telegramdesktop/tdesktop/releases/download/v%{version}/tdesktop-%{version}-full.tar.gz
-# n=twidget-vendor && v=7.5.4 && d=$n-$v && f=$d.tar.xz && dt=tdesktop-$v-full && cd /tmp && curl -fsSL https://github.com/telegramdesktop/tdesktop/releases/download/v$v/$dt.tar.gz | tar -xz && pushd $dt/Telegram/ThirdParty/twidget/rust && mkdir .cargo && cargo vendor vendor > .cargo/config.toml && mkdir "$d" && mv .cargo vendor "$d" && tar c --remove-files "$d" | xz -9e > "../../../../../$f" && popd && rm -r "$dt"
+# n=twidget-vendor && v=7.6.0 && d=$n-$v && f=$d.tar.xz && dt=tdesktop-$v-full && cd /tmp && curl -fsSL https://github.com/telegramdesktop/tdesktop/releases/download/v$v/$dt.tar.gz | tar -xz && pushd $dt/Telegram/ThirdParty/twidget/rust && mkdir .cargo && cargo vendor vendor > .cargo/config.toml && mkdir "$d" && mv .cargo vendor "$d" && tar c --remove-files "$d" | xz -9e > "../../../../../$f" && popd && rm -r "$dt"
 Source1:        twidget-vendor-%{version}.tar.xz
 Source2:        https://github.com/ada-url/ada/archive/refs/tags/v%{ada_ver}.tar.gz#/ada-%{ada_ver}.tar.gz
 # n=tg_owt && cd /tmp && git clone --depth=1 https://github.com/desktop-app/$n && pushd $n && v=git$(TZ=UTC date -d @`git log -1 --format=%at` +%Y%m%d) && d=$n-$v && f=$d.tar.xz && git -c gc.autoDetach=false -c maintenance.autoDetach=false submodule update --init --depth=1 && rm -rf .??* && popd && mv "$n" "$d" && tar c --remove-files "$d" | xz -9e > "$f"
@@ -46,15 +46,15 @@ Source4:        td-%{td_ver}.tar.xz
 Source5:        https://github.com/dkaraush/tlottie/archive/refs/tags/v%{tlottie_ver}.tar.gz#/tlottie-%{tlottie_ver}.tar.gz
 # n=wallet-engine && v=0.0.7 && d=$n-$v && f=$d-full.tar.xz && cd /tmp && curl -fsSL https://github.com/i582/wallet-engine/archive/refs/tags/v$v.tar.gz | tar -xz && pushd $d && curl -fsSL https://github.com/desktop-app/patches/raw/refs/heads/master/wallet-engine.patch | patch -p1 --no-backup-if-mismatch && cargo xtask bindings cpp && rm -r .??* target && mkdir .cargo && cargo vendor vendor > .cargo/config.toml && for vd in vendor/*/; do if [ -d "$vd" ] && [ ! -f "$vd/.cargo-checksum.json" ]; then echo '{"files":{}}' > "$vd/.cargo-checksum.json"; fi; done && popd && tar c --remove-files "$d" | xz -9e > "$f"
 Source6:        wallet-engine-%{wallet_engine_ver}-full.tar.xz
-# https://github.com/telegramdesktop/tdesktop/blob/dev/Telegram/build/docker/centos_env/Dockerfile#L1053
+# https://github.com/telegramdesktop/tdesktop/blob/v7.6.0/Telegram/build/docker/centos_env/Dockerfile#L1053
 # n=tinyasr && c=bd8e59900de75a18ce1dc0041d6afb703a53c117 && cd /tmp && git clone https://github.com/dkaraush/$n && pushd $n && git checkout "$c" && v=git$(TZ=UTC date -d @`git log -1 --format=%at` +%Y%m%d) && d=$n-$v && f=$d.tar.xz && rm -rf .??* models web && popd && mv "$n" "$d" && tar c --remove-files "$d" | xz -9e > "$f"
 Source7:        tinyasr-%{tinyasr_ver}.tar.xz
-# https://github.com/telegramdesktop/tdesktop/blob/dev/Telegram/build/docker/centos_env/Dockerfile#L1059
+# https://github.com/telegramdesktop/tdesktop/blob/v7.6.0/Telegram/build/docker/centos_env/Dockerfile#L1059
 # n=tinylid && c=dc720ee2289ff0cbf5959a888294be1b928ac072 && cd /tmp && git clone https://github.com/dkaraush/$n && pushd $n && git checkout "$c" && v=git$(TZ=UTC date -d @`git log -1 --format=%at` +%Y%m%d) && d=$n-$v && f=$d.tar.xz && rm -rf .??* && popd && mv "$n" "$d" && tar c --remove-files "$d" | xz -9e > "$f"
 Source8:        tinylid-%{tinylid_ver}.tar.xz
 # n=tmarkdown && cd /tmp && git clone --depth=1 https://github.com/desktop-app/$n && pushd $n && v=git$(TZ=UTC date -d @`git log -1 --format=%at` +%Y%m%d) && d=$n-$v && f=$d.tar.xz && rm -rf .??* && popd && mv "$n" "$d" && tar c --remove-files "$d" | xz -9e > "$f"
 Source9:        tmarkdown-%{tmarkdown_ver}.tar.xz
-# n=tmath && cd /tmp && git clone --depth=1 https://github.com && pushd $n && v=git$(TZ=UTC date -d @`git log -1 --format=%at` +%Y%m%d) && d=$n-$v && f=$d.tar.xz && rm -rf .??* && popd && mv "$n" "$d" && tar c --remove-files "$d" | xz -9e > "$f"
+# n=tmath && cd /tmp && git clone --depth=1 https://github.com/desktop-app/$n && pushd $n && v=git$(TZ=UTC date -d @`git log -1 --format=%at` +%Y%m%d) && d=$n-$v && f=$d.tar.xz && rm -rf .??* && popd && mv "$n" "$d" && tar c --remove-files "$d" | xz -9e > "$f"
 Source10:        tmath-%{tmath_ver}.tar.xz
 BuildRequires:  cargo
 BuildRequires:  cmake >= 4
@@ -163,47 +163,52 @@ sed -i -e 's/^no-std =.*/no-std = []/' -e '/^hashbrown =/d' -e '/^dlmalloc =/d' 
 %global _lto_cflags %{_lto_cflags} -ffat-lto-objects
 # mold: error: duplicate symbol (Telegram don't linked with many rust static libs)
 export CARGO_PROFILE_RELEASE_LTO=off
+export CARGO_PROFILE_RELEASE_OPT_LEVEL=2
 export CFLAGS="%{optflags} -fPIC -g1 -Wl,-v -fuse-ld=mold"
 export CXXFLAGS="$CFLAGS"
 mkdir %{_builddir}/local
 
 cd %{_builddir}/tdesktop-%{version}-full/Telegram/ThirdParty/ada
 %cmake -LA \
-      -DBUILD_SHARED_LIBS=OFF \
-      -DCMAKE_BUILD_TYPE="Release" \
-      -DCMAKE_INSTALL_PREFIX="%{_builddir}/local"
+    -DBUILD_SHARED_LIBS=OFF \
+    -DCMAKE_C_FLAGS_RELWITHDEBINFO="-DNDEBUG -g0" \
+    -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-DNDEBUG -g0" \
+    -DCMAKE_INSTALL_PREFIX="%{_builddir}/local"
 %cmake_build
 ninja install
 
 cd %{_builddir}/tdesktop-%{version}-full/Telegram/ThirdParty/expected
 %cmake -LA \
-      -DCMAKE_BUILD_TYPE="Release" \
-      -DCMAKE_INSTALL_PREFIX="%{_builddir}/local" \
-      -DEXPECTED_BUILD_PACKAGE=OFF \
-      -DEXPECTED_BUILD_TESTS=OFF
+    -DCMAKE_C_FLAGS_RELWITHDEBINFO="-DNDEBUG -g0" \
+    -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-DNDEBUG -g0" \
+    -DCMAKE_INSTALL_PREFIX="%{_builddir}/local" \
+    -DEXPECTED_BUILD_PACKAGE=OFF \
+    -DEXPECTED_BUILD_TESTS=OFF
 %cmake_build
 ninja install
 
 cd %{_builddir}/tdesktop-%{version}-full/Telegram/ThirdParty/tg_owt
 %cmake -LA \
-      -DBUILD_SHARED_LIBS=OFF \
-      -DCMAKE_BUILD_TYPE="Release" \
-      -DCMAKE_INSTALL_PREFIX="%{_builddir}/local" \
-      -DTG_OWT_PACKAGED_BUILD=ON
+    -DBUILD_SHARED_LIBS=OFF \
+    -DCMAKE_C_FLAGS_RELWITHDEBINFO="-DNDEBUG -g0" \
+    -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-DNDEBUG -g0" \
+    -DCMAKE_INSTALL_PREFIX="%{_builddir}/local" \
+    -DTG_OWT_PACKAGED_BUILD=ON
 %cmake_build
 ninja install
 
 cd %{_builddir}/tdesktop-%{version}-full/Telegram/ThirdParty/td
 %cmake -LA \
-      -DBUILD_SHARED_LIBS=OFF \
-      -DBUILD_TESTING=OFF \
-      -DCMAKE_BUILD_TYPE="Release" \
+    -DBUILD_SHARED_LIBS=OFF \
+    -DBUILD_TESTING=OFF \
+    -DCMAKE_C_FLAGS_RELWITHDEBINFO="-DNDEBUG -g0" \
+    -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-DNDEBUG -g0" \
 %ifarch aarch64
-      -DCMAKE_C_FLAGS="%{optflags} -fPIC -g1 -Wl,-v" \
-      -DCMAKE_CXX_FLAGS="%{optflags} -fPIC -g1 -Wl,-v" \
+    -DCMAKE_C_FLAGS="%{optflags} -fPIC -g1 -Wl,-v" \
+    -DCMAKE_CXX_FLAGS="%{optflags} -fPIC -g1 -Wl,-v" \
 %endif
-      -DCMAKE_INSTALL_PREFIX="%{_builddir}/local" \
-      -DTD_E2E_ONLY=ON
+    -DCMAKE_INSTALL_PREFIX="%{_builddir}/local" \
+    -DTD_E2E_ONLY=ON
 %cmake_build
 ninja install
 
@@ -241,12 +246,14 @@ cp -a replay/* %{_builddir}/local/include/tmath
 
 cd %{_builddir}/tdesktop-%{version}-full
 %cmake -LA \
-      -DCMAKE_PREFIX_PATH="%{_builddir}/local" \
-      -DDESKTOP_APP_DISABLE_QT_PLUGINS=ON \
-      -DDESKTOP_APP_USE_PACKAGED=ON \
-      -DDESKTOP_APP_USE_PACKAGED_FONTS=ON \
-      -DTDESKTOP_API_ID="%{api_id}" \
-      -DTDESKTOP_API_HASH="%{api_hash}"
+    -DCMAKE_C_FLAGS_RELWITHDEBINFO="-DNDEBUG -g1" \
+    -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-DNDEBUG -g1" \
+    -DCMAKE_PREFIX_PATH="%{_builddir}/local" \
+    -DDESKTOP_APP_DISABLE_QT_PLUGINS=ON \
+    -DDESKTOP_APP_USE_PACKAGED=ON \
+    -DDESKTOP_APP_USE_PACKAGED_FONTS=ON \
+    -DTDESKTOP_API_ID="%{api_id}" \
+    -DTDESKTOP_API_HASH="%{api_hash}"
 %cmake_build
 
 %install

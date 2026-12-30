@@ -1939,4 +1939,17 @@
   * https://github.com/telegramdesktop/tdesktop/releases/tag/v7.5.4</comment>
     <requestid>1408121</requestid>
   </revision>
+  <revision rev="182" vrev="1">
+    <srcmd5>59b45f089bab0a18fab982dc10fe6cc8</srcmd5>
+    <version>7.6.0</version>
+    <time>1798645662</time>
+    <user>anag_factory</user>
+    <comment>- Updated tg_owt to git20261225
+  * No changes provides.
+- Updated td to git20261225
+  * No changes provides.
+- Updated telegram-desktop to 7.6.0
+  * https://github.com/telegramdesktop/tdesktop/releases/tag/v7.6.0</comment>
+    <requestid>1409334</requestid>
+  </revision>
 </revisionlist>
