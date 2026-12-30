@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Wed Dec 30 11:39:56 UTC 2026 - Ana Guerrero Lopez <ana.guerrero@suse.com>
+
+- Replace the waLBerla source with the official GitHub mirror. The
+  i10git.cs.fau.de GitLab instance is being shut down and its
+  archive URL no longer works.
+- Rename the waLBerla tarball from waberla-3247aa73.tar.gz to
+  walberla-3247aa73.tar.gz (typo).
+
+-------------------------------------------------------------------
+Thu Dec 17 13:43:18 UTC 2026 - Nicolas Morey <nicolas.morey@suse.com>
+
+- Update to openmpi5
+
+-------------------------------------------------------------------
 Sun Jun 28 21:40:09 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - update to 5.0.1:

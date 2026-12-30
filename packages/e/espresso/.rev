@@ -68,4 +68,12 @@
     activate dipoles but not rotation, preventing ESPResSo from</comment>
     <requestid>1362273</requestid>
   </revision>
+  <revision rev="6" vrev="2">
+    <srcmd5>33acc83b33c3b28c13780e968496ee28</srcmd5>
+    <version>5.0.1</version>
+    <time>1798645715</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1409429</requestid>
+  </revision>
 </revisionlist>

@@ -17,7 +17,7 @@
 #
 
 
-%define mpiver  openmpi4
+%define mpiver  openmpi5
 %define pkgname espresso
 %define modname %{pkgname}md
 # Build with OpenMPI
@@ -31,7 +31,7 @@ Summary:        Parallel simulation software for soft matter research
 License:        GPL-3.0-or-later
 URL:            https://espressomd.org
 Source0:        https://github.com/espressomd/espresso/archive/%{version}.tar.gz#/espresso-%{version}.tar.gz
-Source1:        https://i10git.cs.fau.de/walberla/walberla/-/archive/3247aa73.tar.gz#/waberla-3247aa73.tar.gz
+Source1:        https://github.com/lssfau/walberla/archive/3247aa7395049ca5bfb69d34d55e45db19fa439c.tar.gz#/walberla-3247aa73.tar.gz
 Source2:        https://github.com/ECP-copa/Cabana/archive/0.7.0.tar.gz#/Cabana-0.7.0.tar.gz
 Source3:        https://github.com/highfive-devs/highfive/archive/v3.3.0.tar.gz#/highfive-v3.3.0.tar.gz
 Source4:        https://github.com/icl-utk-edu/heffte/archive/v2.4.1.tar.gz#/heffte-v2.4.1.tar.gz
