@@ -683,4 +683,17 @@
   * Fix Pydantic validation of Annotated CLI parameters.</comment>
     <requestid>1408952</requestid>
   </revision>
+  <revision rev="45" vrev="1">
+    <srcmd5>cb3e5886cd9767793bd0861415081be1</srcmd5>
+    <version>0.31.0</version>
+    <time>1798645625</time>
+    <user>anag_factory</user>
+    <comment>- Update to 0.31.0
+  * Support set, frozenset, and variable-length tuples.
+
+- Update to 0.30.3
+  * Fix ignored parsers and Pydantic validators for file parameters.
+  * Fix ignored Pydantic constraints on Decimal parameters.</comment>
+    <requestid>1409291</requestid>
+  </revision>
 </revisionlist>

@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Tue Dec 29 17:11:10 UTC 2026 - Matthias Bach <marix@marix.org>
+
+- Update to 0.31.0
+  * Support set, frozenset, and variable-length tuples.
+
+-------------------------------------------------------------------
+Tue Dec 29 10:45:57 UTC 2026 - Matthias Bach <marix@marix.org>
+
+- Update to 0.30.3
+  * Fix ignored parsers and Pydantic validators for file parameters.
+  * Fix ignored Pydantic constraints on Decimal parameters.
+
+-------------------------------------------------------------------
 Sat Dec 26 21:50:39 UTC 2026 - Matthias Bach <marix@marix.org>
 
 - Update to 0.30.1
