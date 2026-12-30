@@ -62,7 +62,7 @@ ExclusiveArch:  do-not-build
 %endif
 
 Name:           webkit%{_gtknamesuffix}
-Version:        2.54.5
+Version:        2.54.6
 Release:        0
 Summary:        Library for rendering web content, GTK+ Port
 License:        BSD-3-Clause AND LGPL-2.0-or-later
@@ -78,6 +78,8 @@ Patch0:         reproducibility.patch
 Patch2:         webkitgtk-skia-s390x.patch
 # PATCH-FIX-UPSTREAM riscv-platformenable.patch gh#Webkit/Webkit#64268
 Patch3:         riscv-platformenable.patch
+# PATCH-FIX-OPENSUSE webkitgtk-automation-crash.patch bsc#1297510 mgorse@suse.com -- fix a crash when an automation session is deleted.
+Patch4:         webkitgtk-automation-crash.patch
 
 BuildRequires:  Mesa-libEGL-devel
 BuildRequires:  Mesa-libGL-devel

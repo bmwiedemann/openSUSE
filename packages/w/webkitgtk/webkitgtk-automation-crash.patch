@@ -1,0 +1,40 @@
+From 94ab6c8fd8855da8c30a5aeef8643d52f7d083ab Mon Sep 17 00:00:00 2001
+From: Martin Pluskal <mpluskal@suse.com>
+Date: Wed, 23 Dec 2026 11:24:19 +0100
+Subject: [PATCH] [GLib] Crash in FrontendRouter::sendResponse() when closing
+ the last automation window after 327421@main Need the bug URL (OOPS!).
+
+Reviewed by NOBODY (OOPS!).
+
+closeBrowsingContext() closes the page and queues its reply on the run
+loop. When that was the last window, the application may quit and
+dispose its WebKitWebContext, which since 327421@main also drops the
+automation session. The queued reply keeps the BackendDispatcher and
+its FrontendRouter alive, but the RemoteConnectionToTarget the router
+points to is released together with the session's debuggable, so
+sending the reply calls into a freed object.
+
+Disconnect the remote channel from the router when the session is
+destroyed, as terminate() already does.
+
+* Source/WebKit/UIProcess/Automation/WebAutomationSession.cpp:
+(WebKit::WebAutomationSession::~WebAutomationSession):
+---
+ Source/WebKit/UIProcess/Automation/WebAutomationSession.cpp | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/Source/WebKit/UIProcess/Automation/WebAutomationSession.cpp b/Source/WebKit/UIProcess/Automation/WebAutomationSession.cpp
+index 6b74e3145cf3..a074eceb2084 100644
+--- a/Source/WebKit/UIProcess/Automation/WebAutomationSession.cpp
++++ b/Source/WebKit/UIProcess/Automation/WebAutomationSession.cpp
+@@ -224,6 +224,10 @@ WebAutomationSession::WebAutomationSession(bool siteIsolationEnabled)
+ WebAutomationSession::~WebAutomationSession()
+ {
+ #if ENABLE(REMOTE_INSPECTOR)
++    // Pending replies can outlive this object; the channel they would be sent through does not.
++    if (auto* channel = std::exchange(m_remoteChannel, nullptr))
++        m_frontendRouter->disconnectFrontend(*channel);
++
+     disconnectAllInspectorPassthroughChannels();
+ #endif
+     ASSERT(!m_client);
