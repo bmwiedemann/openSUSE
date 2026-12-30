@@ -1,4 +1,33 @@
 -------------------------------------------------------------------
+Tue Dec 29 08:12:16 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1798531922.d73882d4:
+  * fix(tests): Adapt reponse check to new Mojolicious version
+  * fix: Explicitly set host_port when creating Mojo::URL objects
+  * refactor(cli): Avoid duplicate code and passing variables
+  * chore(deps): Require Exception::Class
+  * refactor(cli): Move to exception based error handling
+  * chore(deps): bump anser from 2.3.5 to 2.4.0 (#8308)
+  * docs(agents): name the PR section headers in the PR layout
+  * fix(api): clarify error for short search queries
+  * feat(cli): add --timeout to schedule and monitor
+  * fix: give a clear reason when X-API-Microtime is missing
+  * chore(deps): bump d3-selection from 3.0.0 to 3.0.1 (#8293)
+  * chore(deps): bump postcss-selector-parser from 7.1.6 to 7.2.1
+  * feat(cli): add --require-jobs to schedule and monitor
+  * feat(webapi): add configurable admin immediate priority actions
+  * fix(jobs): preserve explicit zero and higher job priorities on restart
+
+-------------------------------------------------------------------
+Wed Dec 23 07:21:40 UTC 2026 - okurz@suse.com
+
+- Update to version 5.1798010487.785a8732:
+  * fix(deps): Update minimatch override to 11.0.21
+  * perf(webui): prefetch settings on test details
+  * fix(webui): show worst lifecycle match per setting
+  * fix(settings): lifecycle-check main job settings
+
+-------------------------------------------------------------------
 Wed Dec 23 05:40:28 UTC 2026 - okurz@suse.com
 
 - Update to version 5.1798004417.52f7b90f:
