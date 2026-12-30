@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Wed Dec 30 10:05:25 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.11.0:
+  * Update CHANGELOG
+  * Add docs for the minimum release age
+  * Add --min-release-age flag and TFUPDATE_MIN_RELEASE_AGE
+  * Add a minimum release age filter to release.List and
+    release.Latest
+  * Add ReleaseDateResolver for tfregistry releases
+  * Change Release interface to return versions with release dates
+  * Add ListModuleVersionsV2 to tfregistry client
+  * Add ListProviderVersionsV2 to tfregistry client
+  * Add Discovered fields to tfregistry version responses
+  * Add ParseMinReleaseAge to parse a minimum release age
+  * Revise the min-release-age implementation plan
+  * Add initial implementation plan for the min-release-age feature
+
+-------------------------------------------------------------------
 Thu Oct 29 05:49:39 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.10.3:
