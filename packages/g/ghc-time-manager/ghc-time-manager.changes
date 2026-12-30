@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Thu Dec 24 01:34:34 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update time-manager to version 0.5.4.
+  ## 0.5.4
+
+  * time-manager: give back the place of a thread not recorded after its cleanup
+    [#1196](https://github.com/yesodweb/wai/pull/1196)
+
+-------------------------------------------------------------------
 Sat Dec 12 23:23:31 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update time-manager to version 0.5.3.
