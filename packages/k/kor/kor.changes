@@ -1,4 +1,30 @@
 -------------------------------------------------------------------
+Wed Dec 30 09:57:18 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.8.2:
+  * fix: stop exporter and delete prompt on SIGINT/SIGTERM in #700
+  * fix: ask one delete confirmation at a time in kor all in #702
+  * fix(filters): reject --older-than and --newer-than used
+    together in Validate in #703
+  * fix(pdb): handle matchExpressions-only and missing selectors in
+    #694
+  * fix(services): look at all EndpointSlices of a Service in #707
+  * fix(jobs): don't report resumed jobs as suspended in #706
+  * feat: support user impersonation with --as in #638
+  * feat: find unused nodes in #705
+  * refactor: share scan logic and build commands with New
+    functions in #712
+- Update to version 0.8.1:
+  * chore(deps): bump k8s.io/apiextensions-apiserver from 0.37.4 to
+    0.38.0 in #692
+  * docs(agents): stop hardcoding the Go version from go.mod in
+    #698
+  * fix(services): match exceptions by Service name, not
+    EndpointSlice name in #695
+  * fix: make the API timeout configurable with --timeout in #697
+  * fix(docker): bump builder image to Go 1.27.5 in #701
+
+-------------------------------------------------------------------
 Sun Dec 20 07:34:32 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.8.0:

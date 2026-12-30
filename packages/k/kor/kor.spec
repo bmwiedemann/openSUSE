@@ -17,7 +17,7 @@
 
 
 Name:           kor
-Version:        0.8.0
+Version:        0.8.2
 Release:        0
 Summary:        Tool to discover unused Kubernetes Resources
 License:        MIT
@@ -26,7 +26,7 @@ Source:         kor-%{version}.tar.gz
 Source1:        vendor.tar.gz
 BuildRequires:  bash-completion
 BuildRequires:  fish
-BuildRequires:  go1.26 >= 1.26.8
+BuildRequires:  go1.27 >= 1.27.0
 BuildRequires:  zsh
 
 %description
