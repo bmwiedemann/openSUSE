@@ -441,4 +441,41 @@
     opacity components in some cases. (#392)</comment>
     <requestid>1336791</requestid>
   </revision>
+  <revision rev="38" vrev="1">
+    <srcmd5>18437e31614de6b01e1c3ed81a32e56e</srcmd5>
+    <version>4.3.1</version>
+    <time>1798645608</time>
+    <user>anag_factory</user>
+    <comment>- Update to 4.3.1:
+  * Fixed a bug in the CMake build that prevented the JAS_HAVE_INT128_T
+    macro (and the other JAS_HAVE_* macros for types) from ever being
+    defined in jas_config.h (#454). As a result, 128-bit intermediate
+    results were never used for fixed-point multiplication in the JPC
+    codec, which could cause integer overflow (e.g., when decoding a
+    lossy code stream with a high-precision component). On platforms
+    that have a 128-bit integer type (e.g., 64-bit platforms with GCC or
+    Clang), these intermediate results are now used, and the jas_fix_big_t
+    type is now __int128_t.
+
+- Update to 4.3.0:
+  API and behavior changes:
+  * Added a placeholder element to the jas_matrix_t type, so that the row
+    pointers of a matrix with zero columns always refer to valid storage
+    (#434). This fixes undefined behavior (e.g., when decoding a
+    tile-component with no columns).
+  * Added the jas_image_getcmptsample and jas_image_setcmptsample
+    functions, which read and write a single component sample of any
+    supported precision (#415).
+  * Added the jas_strtointmax and jas_strtouintmax functions for strict
+    string-to-integer conversion.
+  * Added the jas_strformat and jas_vstrformat functions for
+    printf-style formatting into a newly allocated string (#443).
+  * Added the JAS_ASSERT_ALWAYS and JAS_ATTRIBUTE_PRINTF macros.
+  * Added functions for testing the validity of safe integers and
+    obtaining their values (e.g., jas_safeui32_is_valid and
+    jas_safeui32_get_value), and fixed several bugs in the safe integer
+    arithmetic functions.
+  * Added the max_tile_comps option to the JPC and JP2 decoders, which</comment>
+    <requestid>1409283</requestid>
+  </revision>
 </revisionlist>

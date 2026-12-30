@@ -20,7 +20,7 @@
 %global __builddir obs_build
 
 Name:           jasper
-Version:        4.2.9
+Version:        4.3.1
 Release:        0
 Summary:        An Implementation of the JPEG-2000 Standard, Part 1
 License:        JasPer-2.0
@@ -46,18 +46,18 @@ This package contains an implementation of the image compression
 standard, JPEG-2000, Part 1. It consists of tools for conversion to and
 from the JP2 and JPC formats.
 
-%package -n libjasper7
+%package -n libjasper8
 Summary:        JPEG-2000 library
 Group:          Productivity/Graphics/Convertors
 
-%description -n libjasper7
+%description -n libjasper8
 This package contains libjasper, a library implementing the JPEG-2000
 image compression standard Part 1.
 
 %package -n libjasper-devel
 Summary:        Development files for libjasper, a JPEG-2000 library
 Group:          Productivity/Graphics/Convertors
-Requires:       libjasper7 = %{version}
+Requires:       libjasper8 = %{version}
 Requires:       libjpeg-devel
 
 %description -n libjasper-devel
@@ -77,8 +77,8 @@ export CFLAGS="%{optflags} -Wall -std=c99 -D_BSD_SOURCE"
 
 %fdupes -s %{buildroot}/%{_docdir}/%{name}
 
-%post -n libjasper7 -p /sbin/ldconfig
-%postun -n libjasper7 -p /sbin/ldconfig
+%post -n libjasper8 -p /sbin/ldconfig
+%postun -n libjasper8 -p /sbin/ldconfig
 
 %files
 %license LICENSE.txt
@@ -92,7 +92,7 @@ export CFLAGS="%{optflags} -Wall -std=c99 -D_BSD_SOURCE"
 %{_bindir}/jiv
 %{_mandir}/man*/*
 
-%files -n libjasper7
+%files -n libjasper8
 %{_libdir}/libjasper*.so.*
 
 %files -n libjasper-devel
