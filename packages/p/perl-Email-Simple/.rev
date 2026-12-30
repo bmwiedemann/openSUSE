@@ -180,4 +180,24 @@
             ending the header early and adding a blank line to the body</comment>
     <requestid>1407717</requestid>
   </revision>
+  <revision rev="22" vrev="1">
+    <srcmd5>f4714f42c3d018c3deaa8980d37bac15</srcmd5>
+    <version>2.221.0</version>
+    <time>1798645635</time>
+    <user>anag_factory</user>
+    <comment>- updated to 2.221.0 (2.221)
+   see /usr/share/doc/packages/perl-Email-Simple/Changes
+  2.221     2026-12-27 20:23:47-05:00 America/New_York
+          - This release fixes more problems in header handling, found by Hank
+            Leininger, with patches; thanks!
+          - a header field folded over many lines no longer takes quadratic
+            time to parse
+          - header_set and folding no longer emit header lines made only of
+            whitespace, which some readers take as the end of the header
+  2.220     2026-12-22 07:42:32-05:00 America/New_York
+          - when folding a long header value, break lines only at spaces;
+            breaking at a tab turned it into a space, and breaking at the
+            0xA0 byte of a UTF-8 character corrupted the character</comment>
+    <requestid>1409237</requestid>
+  </revision>
 </revisionlist>

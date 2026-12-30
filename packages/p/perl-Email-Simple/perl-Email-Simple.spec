@@ -18,10 +18,10 @@
 
 %define cpan_name Email-Simple
 Name:           perl-Email-Simple
-Version:        2.219.0
+Version:        2.221.0
 Release:        0
-# 2.219 -> normalize -> 2.219.0
-%define cpan_version 2.219
+# 2.221 -> normalize -> 2.221.0
+%define cpan_version 2.221
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Simple parsing of RFC2822 message format and headers
 URL:            https://metacpan.org/release/%{cpan_name}

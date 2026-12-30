@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Mon Dec 28 12:42:15 UTC 2026 - Tina Müller <timueller+perl@suse.de>
+
+- updated to 2.221.0 (2.221)
+   see /usr/share/doc/packages/perl-Email-Simple/Changes
+
+  2.221     2026-12-27 20:23:47-05:00 America/New_York
+          - This release fixes more problems in header handling, found by Hank
+            Leininger, with patches; thanks!
+          - a header field folded over many lines no longer takes quadratic
+            time to parse
+          - header_set and folding no longer emit header lines made only of
+            whitespace, which some readers take as the end of the header
+
+  2.220     2026-12-22 07:42:32-05:00 America/New_York
+          - when folding a long header value, break lines only at spaces;
+            breaking at a tab turned it into a space, and breaking at the
+            0xA0 byte of a UTF-8 character corrupted the character
+
+-------------------------------------------------------------------
 Mon Dec 21 01:04:18 UTC 2026 - Tina Müller <timueller+perl@suse.de>
 
 - updated to 2.219.0 (2.219)
