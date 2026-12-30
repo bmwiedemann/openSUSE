@@ -1,4 +1,223 @@
 -------------------------------------------------------------------
+Wed Dec 30 10:05:40 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 0.4.5:
+  * Added
+    - cli: add --extend-exclude to check and fmt (17f59d7)
+    - MD009: support consistent hard breaks in Standard Markdown
+      (#1102) (b990ef0)
+    - speed up Markdown checks and improve playground editing
+      (753ffd0)
+    - wasm: accept the dollar-math setting (7fed318)
+  * Fixed
+    - MD048: preserve literal code and info strings in list fences
+      (083d791)
+    - MD048: recognize an opening fence after a list marker (#1157)
+      (5ad6009)
+    - cli: validate quoted inline directives after a byte order
+      mark (ae27e69)
+    - MD077: preserve fence-like text inside code blocks (#1169)
+      (3eb3b47)
+    - MD032: leave numbered text alone when it is indented like
+      code (#1163) (7ab2488)
+    - MD040: report unusable preferred alias keys and conflicting
+      spellings (#1162) (fa92623)
+    - MD027: accept text below a fence that starts a list item
+      (8d79296)
+    - lsp: read the options of a rule as a config file has them
+      (e9fae3b)
+    - lsp: apply server options and rule settings that arrive
+      together (dfdc296)
+    - lsp: select rules by the editor's lists as a config file does
+      (878e8c1)
+    - config: read inline comments in the document's flavor
+      (02825d4)
+    - parser: read indented code in a footnote as code (8a6cc8c)
+    - parser: tell code from text in MyST directives and nested
+      blocks (349e741)
+    - mkdocs: tell code from text in nested admonitions and tabs
+      (157686f)
+    - lsp: report unknown rule names in the editor settings
+      (3e7eb08)
+    - config: apply severity and enabled from inline comments
+      (9504493)
+    - import: write the format that rumdl reads the output file as
+      (9dfc6fe)
+    - MD064: preserve spaces in HTML blocks after container markers
+      (#1160) (bb5d9aa)
+    - MD064: preserve list marker spacing after a nested quote
+      (#1159) (fbca3c2)
+    - lsp: resolve link labels and destinations from parsed
+      Markdown (a5ffbf8)
+    - html: detect raw block boundaries and preserve literal text
+      during reflow (407ba18)
+    - config: reject malformed JSON around comments and trailing
+      commas (e648248)
+    - MD072: preserve YAML values and comments when sorting
+      frontmatter (e18a8e0)
+    - MD057: check local paths containing @ without treating them
+      as remotes (931eb20)
+    - MD010: distinguish quote prefixes from text in footnote
+      labels (f33d0c9)
+    - MD051: resolve fragment links across Quarto includes (#1151)
+      (3d48b4b)
+    - lsp: exit the stdio server while the client keeps stdin open
+      (#1155) (246bb5a)
+    - MD072: preserve TOML tables and multiline values when sorting
+      frontmatter (#1152) (2cb8627)
+    - MD072: keep column-zero YAML list items with their key
+      (#1154) (e92e2b0)
+    - MD057: check file paths containing @ for missing targets
+      (#1153) (f71bc2f)
+    - MD010: count characters when locating indented code after a
+      footnote (#1156) (03ce027)
+    - MD051: make MkDocs heading anchors from the rendered text
+      (#1147) (662679d)
+    - rules: leave inline code after a prose dollar as written
+      (#1148) (8f7897c)
+    - config: accept trailing commas in markdownlint JSON configs
+      (#1146) (d9a8574)
+    - MD046: honor closing fences across carriage returns and
+      nested lists (30ec658)
+    - config: apply CLI fixable flags to subdirectory config groups
+      (#1140) (e634c52)
+    - lsp: find the target of an inline link from its text (#1149)
+      (f308352)
+    - lint_context: end Type-1 HTML blocks at case-insensitive end
+      tags (#1145) (2e704c4)
+    - config: check an .editorconfig indent with a file's resolved
+      path (38d8498)
+    - MD013: wrap emphasis spans containing literal '_', '~' or '*'
+      (#1132) (0998a71)
+    - config: read the JSON config that rumdl writes (3819fb0)
+    - import: keep rules off and escape text when converting a
+      config (f8d961f)
+    - config: apply tags in a markdownlint config and report
+      unknown names (1b5606e)
+    - config: report a pattern in a rule option that cannot be used
+      (76c2cff)
+    - clean: report config values that cannot be used (6c8269a)
+    - config: read rule values in a markdownlint config as
+      markdownlint does (a2552d2)
+    - config: count and silence problems inside a rule's section
+      (b423bdb)
+    - MD013: apply the length limits and stern of a markdownlint
+      config (0ebcade)
+    - MD013: keep attribute lists intact when dollar-math is strict
+      (06c394c)
+    - MD021: format piped closed headings whose custom id contains
+      {# (2afbfcc)
+    - MD064: leave the spaces after a nested list marker to MD030
+      (f0c22e8)
+    - read the body of an HTML block opened on a list item's line
+      as HTML (569b4fc)
+    - MD018: leave a paragraph line that starts with a hash as
+      written (4798d64)
+    - azure_devops: read only the fences outside a colon fence
+      (4b383a3)
+    - MD023: flag indented level-1 headings that start with a
+      lowercase letter or digit (#1123) (7f8fd0e)
+    - MD021: check closed ATX headings with a custom id (#1122)
+      (eb31c73)
+    - MD005: apply the same fixes on every run (3fab2ee)
+    - lists: keep MDX list fixes that are only safe together
+      (cbc850b)
+    - MD007: keep parent items around inline JSX and components in
+      lists (ef919a7)
+    - code-block-tools: keep tools started together from waiting on
+      each other (219c10e)
+    - config: show a warning when an unusable config value is
+      ignored (53fe68d)
+    - MD035: check the configured style before using it (87d2e56)
+    - config: accept the same flavor names in every flavor setting
+      (7e3911d)
+    - MD057: find a file created right after its directory was read
+      (0ed788c)
+    - MD013: keep content tabs in MkDocs list items as written
+      (2a9a02e)
+    - MD013: keep PyMdown markers next to prose when reflowing
+      (f33ecf4)
+    - MD013: keep lines holding only > when reflowing a list item
+      (7026602)
+    - MD013: keep PyMdown blocks in list items and footnotes as
+      written (8364c7a)
+    - MD013: keep later blocks of a MkDocs list item at four
+      columns (411f41e)
+    - mkdocs: find admonitions next to raw HTML and below front
+      matter (6c6493f)
+    - mkdocs: read PyMdown block markers by slash count and outside
+      code (dcc431c)
+    - config: warn about rule lists that cancel each other out
+      (3e6e4e7)
+    - schema: describe the values every rule option accepts
+      (3741bb5)
+    - config: warn about an unknown MD004, MD049 or MD076 style
+      (723cc46)
+    - output: give every GitLab issue its own fingerprint (ee849b4)
+    - MD013: add [global] dollar-math so currency is not treated as
+      math (b654069)
+  * Performance
+    - MD034: skip the masked parse for formatted template links
+      (a6e06fa)
+    - skip footnote parsing when the shared parser finds no
+      definitions (8d6c4b9)
+    - reuse the inline directive parse during file checks (8281bd6)
+    - skip ordinary prose bytes and unnecessary MD034 template
+      checks (1c3eed9)
+    - reuse Hugo tag pairs and reduce repeated Markdown scans
+      (3714711)
+    - tests: run CPU-timed complexity cases in pairs on Linux
+      (97360c3)
+    - tests: batch list heading and MDX indentation checks
+      (b8686cd)
+    - tests: batch MD013 footnote examples by flavor and mode
+      (71525a2)
+    - tests: reuse bare-marker files across MD013 fix passes
+      (6f70a03)
+    - tests: batch MD013 link formatting after individual
+      diagnostic checks (63291e3)
+    - tests: batch MD013 abbreviation examples by reflow mode
+      (d19cd5c)
+    - tests: batch table fixes by rule and container matrix
+      (bb020db)
+    - tests: batch MD013 alert and Pandoc reflow cases (bb71d7e)
+    - MD013: skip sentence and width scans for plain ASCII
+      (9a8e8f8)
+    - parser: scan setext attribute boundaries by byte (ee82a48)
+    - tests: batch tab and whitespace fixes by configuration
+      (3c3be24)
+    - MD013: skip container and indentation scans without
+      candidates (1579d20)
+    - links: avoid reparsing comments without link candidates
+      (dce8851)
+    - tests: prepare MD013 settings once per reflow matrix
+      (523cbac)
+    - tests: reuse cleanup contexts until the next edit (f38243b)
+    - tests: share table inputs and render only rewrites (ccc1069)
+    - config: defer rule schemas and suggestions until validation
+      needs them (2c23276)
+    - anchors: scan bounded code spans and restore them in one pass
+      (10a289c)
+    - lint: skip pattern matching when delimiters are absent
+      (0070f61)
+    - rules: construct selected rules and reuse them across files
+      (c67becd)
+    - fix: index selected rule dependencies before sorting
+      (b565501)
+    - tests: group MD013 examples by configuration within each test
+      (f39b50d)
+    - config: reuse validation metadata for rule queries and reflow
+      hints (fb6240b)
+    - config: derive built-in JSON schemas only for nested table
+      validation (cd5e697)
+    - make: resolve lychee once only when link checks need it
+      (370b654)
+    - MD038: stop rereading a long line for each code span on it
+      (33ee1d1)
+    - mkdocs: read nested blocks without searching the lines below
+      again (9145886)
+
+-------------------------------------------------------------------
 Thu Dec 24 15:42:14 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 0.4.4:
