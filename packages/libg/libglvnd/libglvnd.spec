@@ -30,7 +30,10 @@ URL:            https://github.com/NVIDIA/libglvnd
 Source:         %{url}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        baselibs.conf
 Source2:        libglvnd.rpmlintrc
+Source3:        libglvnd-tests-run
 Patch1:         disable-glx-tests.patch
+# Do not advertise the dummy EGL/GLX vendor libraries as real provides.
+%global __provides_exclude_from ^%{_libexecdir}/%{name}-tests/tests/dummy/.*$
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  libtool
@@ -67,6 +70,19 @@ multiple vendors on a per-screen basis, as described by Andy Ritger's
 OpenGL ABI proposal. This package contains the required files for
 development.
 
+%package tests
+Summary:        Upstream testsuite for %{name}
+Group:          Development/Libraries/C and C++
+Requires:       %{name} = %{version}-%{release}
+Requires:       coreutils
+
+%description tests
+Functional and integration tests from the %{name} sources. They run
+against the installed libraries and the dummy EGL and GLX vendor
+libraries from the same source. Run %{_libexecdir}/%{name}-tests/run
+to test the installed package. The GLX tests are skipped when no
+display is available.
+
 %prep
 %autosetup -p1
 # fix env shebang to call py3 directly
@@ -85,6 +101,8 @@ sed -i -e "1s|#!.*|#!%{_bindir}/python3|" src/generate/*.py
 %endif
     --disable-silent-rules
 %make_build
+# Build the test programs; they are installed by the tests package
+%make_build check TESTS=
 
 %install
 %make_install
@@ -110,6 +128,37 @@ mkdir -p %{buildroot}%{_docdir}/%{name}/include
 mv %{buildroot}/%{_includedir}/{EGL,GL,GLES,GLES2,GLES3,KHR} \
    %{buildroot}%{_docdir}/%{name}/include
 %endif
+
+# Install the upstream test programs and their dummy vendor libraries.
+testsdir=%{buildroot}%{_libexecdir}/%{name}-tests/tests
+mkdir -p "$testsdir/json" "$testsdir/dummy"
+install -m 0755 %{SOURCE3} %{buildroot}%{_libexecdir}/%{name}-tests/run
+for t in testgldispatch testgldispatchthread \
+         testglxcreatecontext testglxmakecurrent testglxmakecurrent_mt \
+         testglxmakecurrent_oldlink testglxgetprocaddress \
+         testglxgetprocaddress_genentry testglxgetclientstr testglxqueryversion \
+         testegldisplay testegldevice testegldeviceadd testeglgetprocaddress \
+         testeglmakecurrent testeglerror testegldebug testeglcurrentcleanup ; do
+    install -m 0755 tests/.libs/$t "$testsdir/"
+done
+for t in tests/test*.sh tests/eglenv.sh tests/glxenv.sh ; do
+    install -m 0755 "$t" "$testsdir/"
+done
+for f in "$testsdir/eglenv.sh" "$testsdir/glxenv.sh" ; do
+    grep -q 'tests/dummy/\.libs' "$f" || { echo "dummy path not in $f" >&2; exit 1; }
+    sed -i 's|tests/dummy/\.libs|tests/dummy|' "$f"
+    grep -q '^[[:space:]]*LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:\$TOP_BUILDDIR/tests/dummy$' "$f" \
+        || { echo "LD_LIBRARY_PATH line not in $f" >&2; exit 1; }
+    sed -i 's|^\([[:space:]]*\)LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:\$TOP_BUILDDIR/tests/dummy$|\1LD_LIBRARY_PATH=${LD_LIBRARY_PATH:+$LD_LIBRARY_PATH:}$TOP_BUILDDIR/tests/dummy|' "$f"
+    if grep -q '^[[:space:]]*LIBRARY_PATH=\$LIBRARY_PATH:\$TOP_BUILDDIR/tests/dummy$' "$f" ; then
+        sed -i 's|^\([[:space:]]*\)LIBRARY_PATH=\$LIBRARY_PATH:\$TOP_BUILDDIR/tests/dummy$|\1LIBRARY_PATH=${LIBRARY_PATH:+$LIBRARY_PATH:}$TOP_BUILDDIR/tests/dummy|' "$f"
+    fi
+done
+install -m 0644 tests/json/*.json "$testsdir/json/"
+for l in libGLX_dummy libEGL_dummy0 libEGL_dummy1 ; do
+    so=$(echo tests/dummy/.libs/$l.so.0.*)
+    install -m 0755 "$so" "$testsdir/dummy/$l.so.0"
+done
 
 %check
 %make_build check
@@ -141,5 +190,8 @@ mv %{buildroot}/%{_includedir}/{EGL,GL,GLES,GLES2,GLES3,KHR} \
 %endif
 %{_libdir}/pkgconfig/*.pc
 %{_includedir}/glvnd/
+
+%files tests
+%{_libexecdir}/%{name}-tests/
 
 %changelog

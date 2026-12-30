@@ -1,0 +1,55 @@
+#!/bin/sh
+#
+# Run the libglvnd tests against the installed libraries.
+# The last line is "SUMMARY: pass=N fail=N skip=N".
+
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/libglvnd-tests.XXXXXX") || exit 1
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+export TOP_SRCDIR="$here"
+export TOP_BUILDDIR="$here"
+export LC_ALL=C
+
+cd "$here/tests" || exit 1
+
+pass=0
+fail=0
+skip=0
+
+for t in test*.sh ; do
+    case "$t" in
+        testglx*)
+            if [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ] ; then
+                echo "skip $t (no display available)"
+                skip=$((skip + 1))
+                continue
+            fi
+            ;;
+    esac
+    log="$work/$t.log"
+    if timeout 300 sh "$t" >"$log" 2>&1 ; then
+        echo "ok $t"
+        pass=$((pass + 1))
+    else
+        rc=$?
+        if [ "$rc" -eq 77 ] ; then
+            reason=""
+            IFS= read -r reason <"$log" || reason="upstream skip"
+            echo "skip $t (exit 77: $reason)"
+            skip=$((skip + 1))
+        else
+            echo "FAIL $t (exit $rc)"
+            while IFS= read -r line ; do
+                echo "    $line"
+            done <"$log"
+            fail=$((fail + 1))
+        fi
+    fi
+done
+
+echo "SUMMARY: pass=$pass fail=$fail skip=$skip"
+
+[ "$fail" -eq 0 ] && [ "$pass" -gt 0 ]

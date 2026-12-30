@@ -1,1 +1,4 @@
 addFilter(".*shlib-policy-name-error SONAME.*")
+# libglvnd-tests starts with "lib" but ships test programs, not the libraries:
+# the check reads their GL/EGL soname requirements as excessive dependencies.
+addFilter(".*libglvnd-tests.*shlib-policy-excessive-dependency.*")

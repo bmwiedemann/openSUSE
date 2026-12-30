@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec 22 04:43:09 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add libglvnd-tests with the upstream EGL, GLX and GLDispatch
+  tests. Run /usr/libexec/libglvnd-tests/run to test the
+  installed libraries. The GLX tests skip without a display.
+
+-------------------------------------------------------------------
 Wed Apr 15 15:41:40 UTC 2026 - Stefan Dirsch <sndirsch@suse.com>
 
 - enable installation of GL headers files and move them to
