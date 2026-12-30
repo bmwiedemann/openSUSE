@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Wed Dec 30 10:02:43 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.13.14:
+  * SECURITY ADVISORIES:
+    Resolved GHSA-9jm2-7fph-28cr
+    https://github.com/opentofu/opentofu/security/advisories/GHSA-9jm2-7fph-28cr
+    Bypass of GHSA-3mc8-9hxh-qf8w: Third-party modules can obtain
+    and transmit content from arbitrary files on disk during module
+    installation
+
+-------------------------------------------------------------------
 Tue Dec 22 17:17:58 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.13.13:
