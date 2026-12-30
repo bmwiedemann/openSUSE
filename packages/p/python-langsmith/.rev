@@ -644,4 +644,12 @@ consumer passes the removed arguments.
     <comment>Update python-langsmith to 0.18.3: CLI custom views, Fleet agents API, sensitive-settings exclusion in traces.</comment>
     <requestid>1408373</requestid>
   </revision>
+  <revision rev="55" vrev="1">
+    <srcmd5>641c4011eb0292ed88a45569476017a8</srcmd5>
+    <version>0.18.4</version>
+    <time>1798645660</time>
+    <user>anag_factory</user>
+    <comment>Update python-langsmith to 0.18.4: gateway blocks workspace secrets off-host, agent-auth tokens, no-sleep patch dropped upstream.</comment>
+    <requestid>1409306</requestid>
+  </revision>
 </revisionlist>

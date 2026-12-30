@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Wed Dec 30 05:23:31 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.18.4:
+  * agent-auth: issue agent access tokens for
+    federated agents; Studio GitHub setup uses
+    Agent Auth behind a feature flag
+  * azure: PROD/DEV tiers on data planes;
+    sandboxes opt-in on Azure BYOC data planes
+  * redaction: persist project redaction
+    settings and ignore rule paths
+  * sdks: share runs through v2 with session/trace
+    ids; session_id on presigned feedback tokens
+  * gateway: block workspace secrets sent
+    outside their allowed hosts by default
+  * prompt cache: prevent refresh races and
+    stale write-backs; Google ADK parallel
+    tool-result pairing preserved; OpenAI Agents
+    priced at their service tier
+  * Drop langsmith-no-sleep-thread-filter.patch:
+    upstream now records only test-thread sleeps
+    in no_sleep (test_multipart_retry_matrix)
+
+-------------------------------------------------------------------
 Thu Dec 24 06:18:39 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.18.3:
