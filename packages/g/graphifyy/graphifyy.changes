@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Wed Dec 30 05:23:46 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 0.9.138:
+  * Security: terse def/chain source-line reads are
+    confined by _resolve_inside; a crafted graph.json
+    source_file outside the root prints nothing
+  * Bare calls in PHP, Swift, Java, C#, Scala and C++
+    no longer bind to an unrelated same-file method;
+    C# new Type() binds by caller namespace, C++
+    inline header methods included
+  * Ruby Klass.new(...) chains bind to the instance
+    method, not def self.m; Blood qualified calls
+    respect the leading namespace; Kotlin chained
+    factories resolve via return type or fail closed
+  * Python capitalized module aliases/packages resolve
+    case-sensitively; values returned/assigned via a
+    renamed import alias trace as indirect calls
+  * History compares UTC-normalized instants (sub-microsecond
+    precision, SQLite agrees with JSON); AST cache schema
+    72 to 73, cached C#/PHP/Swift/Ruby/Kotlin/Java/Scala/
+    C++/Python extractions re-run; no dependency changes;
+    %prep syncs plugin manifests left at 0.9.137
+
+-------------------------------------------------------------------
 Mon Dec 28 05:41:29 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 0.9.137 (folds the 0.9.135 and 0.9.136 trains):

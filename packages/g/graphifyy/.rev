@@ -274,4 +274,12 @@
     <comment>Update graphifyy to 0.9.137: bitemporal history layer, Blood extractor with optional AST pass, constructor call edges.</comment>
     <requestid>1408998</requestid>
   </revision>
+  <revision rev="35" vrev="1">
+    <srcmd5>07791c4d6f30fa4e09d1f323144b7897</srcmd5>
+    <version>0.9.138</version>
+    <time>1798645668</time>
+    <user>anag_factory</user>
+    <comment>Update graphifyy to 0.9.138: terse path-traversal fix, call-binding fixes, bitemporal UTC instants, AST schema 73.</comment>
+    <requestid>1409323</requestid>
+  </revision>
 </revisionlist>

@@ -20,7 +20,7 @@
 # (successor of the python-graphifyy multibuild package).
 %define pythons %{primary_python}
 Name:           graphifyy
-Version:        0.9.137
+Version:        0.9.138
 Release:        0
 Summary:        Code knowledge graph builder and query CLI for AI assistants
 License:        Apache-2.0 AND MIT
@@ -203,6 +203,9 @@ to AI assistants over the Model Context Protocol.
 %autosetup -n graphify-%{version} -p1
 # a library module, never installed as a script: drop its stray shebang
 sed -i '1{/^#!/d}' graphify/callflow_html.py
+# 0.9.138 tag ships plugin manifests still pinned at 0.9.137 (upstream
+# sync_plugin_manifests not run for the bump); sync them for the tests
+python%{python_version} scripts/sync_plugin_manifests.py
 
 %build
 %pyproject_wheel
