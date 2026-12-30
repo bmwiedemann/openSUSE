@@ -18,10 +18,10 @@
 
 %define cpan_name Email-MIME-ContentType
 Name:           perl-Email-MIME-ContentType
-Version:        1.29.0
+Version:        1.30.0
 Release:        0
-# 1.029 -> normalize -> 1.29.0
-%define cpan_version 1.029
+# 1.030 -> normalize -> 1.30.0
+%define cpan_version 1.030
 License:        Artistic-1.0 OR GPL-1.0-or-later
 Summary:        Parse and build a MIME Content-Type or Content-Disposition Header
 URL:            https://metacpan.org/release/%{cpan_name}

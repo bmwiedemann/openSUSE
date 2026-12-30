@@ -83,4 +83,32 @@
             (setting $STRICT has done nothing since 1.027)</comment>
     <requestid>1407543</requestid>
   </revision>
+  <revision rev="9" vrev="1">
+    <srcmd5>1279e63901af4bdc58cecf46c74eeb2b</srcmd5>
+    <version>1.30.0</version>
+    <time>1798645640</time>
+    <user>anag_factory</user>
+    <comment>- updated to 1.30.0 (1.030)
+   see /usr/share/doc/packages/perl-Email-MIME-ContentType/Changes
+  1.030     2026-12-27 20:22:53-05:00 America/New_York
+          - This release fixes more problems in parsing, found by Hank
+            Leininger, with patches; thanks!
+          - removing comments from a header no longer takes time quadratic in
+            the number of comments
+          - with $STRICT_PARAMS off, a value with many escaped quotes no longer
+            takes quadratic time to parse
+          - two spellings of one RFC 2231 section, like boundary*0 and
+            boundary*00, are treated as duplicates: the last is used, and for
+            boundary, a warning is given
+          - an empty RFC 2231 section is taken as the empty string, without an
+            &quot;uninitialized value&quot; warning
+          - an RFC 2231 extended value with no charset, like boundary*0*=b, is
+            taken as it is, as Python's email package does, instead of being
+            left under its extended name; for boundary, a warning is given
+          - a parameter name with &quot;**&quot;, like boundary**0, is left alone instead
+            of being taken for the name it looks like, which could make the
+            boundary depend on hash order; for boundary, a warning is given
+          - the timing tests run only when AUTHOR_TESTING is set</comment>
+    <requestid>1409250</requestid>
+  </revision>
 </revisionlist>
