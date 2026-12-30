@@ -18,10 +18,10 @@
 
 %define cpan_name SQL-Abstract-Pg
 Name:           perl-SQL-Abstract-Pg
-Version:        1.10.0
+Version:        1.20.0
 Release:        0
-# 1.01 -> normalize -> 1.10.0
-%define cpan_version 1.01
+# 1.02 -> normalize -> 1.20.0
+%define cpan_version 1.02
 License:        Artistic-2.0
 Summary:        PostgreSQL features for SQL::Abstract
 URL:            https://metacpan.org/release/%{cpan_name}

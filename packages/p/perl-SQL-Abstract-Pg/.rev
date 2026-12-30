@@ -26,4 +26,15 @@
     - Added support for bulk inserts. (array of hashes)</comment>
     <requestid>1395142</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>cc13afcca77abb87fa9a23e36aaa26e3</srcmd5>
+    <version>1.20.0</version>
+    <time>1798645638</time>
+    <user>anag_factory</user>
+    <comment>- updated to 1.20.0 (1.02)
+   see /usr/share/doc/packages/perl-SQL-Abstract-Pg/Changes
+  1.02  2026-12-28
+    - Fixed compatibility with SQL::Abstract 2.000004, which broke the -json op in insert and update values.</comment>
+    <requestid>1409243</requestid>
+  </revision>
 </revisionlist>
