@@ -15,4 +15,12 @@
     <comment>Update opencode-desktop to 2.6.7: Home/sidebar return, screen-reader mode, Markdown/JSON export, GUI plugin SDK, Linux IME/Wayland fixes.</comment>
     <requestid>1408270</requestid>
   </revision>
+  <revision rev="3" vrev="1">
+    <srcmd5>80fd13357dab61108fbadceb9c3d6094</srcmd5>
+    <version>2.7.0</version>
+    <time>1798645681</time>
+    <user>anag_factory</user>
+    <comment>Update opencode-desktop to 2.7.0: cleaner Markdown tables, prompt folding, GPU-crash CPU fallback, aws-lc-rs TLS.</comment>
+    <requestid>1409359</requestid>
+  </revision>
 </revisionlist>

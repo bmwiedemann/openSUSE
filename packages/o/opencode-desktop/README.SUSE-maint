@@ -4,14 +4,14 @@ opencode-desktop -- maintainer notes
 What this package is
 --------------------
 The native desktop client of opencode, from the `packages/desktop`
-subtree of anomalyco/opencode at tag v2.6.7 (commit
-e78283a2217c8c7501c5b45a4687ab1781f8e8c2). It is a Rust workspace
+subtree of anomalyco/opencode at tag v2.7.0 (commit
+0bca64a044e2313bc4120aabb9b7eef995dcee1c). It is a Rust workspace
 (the "Rune" toolkit, in-tree crates plus anomalyco/rune at
-591bc516d500b169855c176a50eab40f38c11dec and
+68bbb641ccfa3d4f0539004b57fbacc8cc7c52cd and
 anomalyco/psychoscript at 8e22e3f360341c831c7483b6fa3589da310fd180
-as git dependencies). Version 2.6.7 is the version of the
+as git dependencies). Version 2.7.0 is the version of the
 opencode release it ships beside; the binary's own crate version
-is 0.0.1 and the spec passes OPENCODE_RUNE_VERSION=2.6.7 so its
+is 0.0.1 and the spec passes OPENCODE_RUNE_VERSION=2.7.0 so its
 --version and update reporting carry the release version.
 
 It is a client only: it adopts a running opencode server
@@ -21,8 +21,8 @@ opencode package either way (Recommends, unversioned).
 
 Sources
 -------
-* Source0 opencode-desktop-2.6.7.tar.zst -- repack of
-  packages/desktop at v2.6.7, workspace at the top level, no
+* Source0 opencode-desktop-2.7.0.tar.zst -- repack of
+  packages/desktop at v2.7.0, workspace at the top level, no
   target/ or .git. All path dependencies stay inside the
   subtree. Regenerate: copy packages/desktop (without target/)
   into a fresh opencode-desktop-<version>/ dir, tar+zstd.
@@ -34,23 +34,30 @@ Sources
   compression=zst; srctar is Source0). Regenerate by running
   the service manually on Source0, verifying the crate set
   against Cargo.lock (filter mode does not verify the
-  lockfile; on 2026-12-23 the locked closure's 337 external
-  crates -- 255 registry, 81 rune, 1 psychoscript -- were all
+  lockfile; on 2026-12-30 the locked closure's 342 external
+  crates -- 259 registry, 82 rune, 1 psychoscript -- were all
   present in the vendor tree, same versions, none extra),
   stripping the wasm (below), and committing the tarball. The
   service tarball carries .cargo/config.toml and Cargo.lock at
   its top; %prep discards both and appends its own source
   replacements to upstream's .cargo/config.toml.
   Filtering stubs the files only other platforms compile
-  (windows-*, wit-bindgen). Two prebuilt groups need handling
-  on every regeneration, both verified over the shipped
-  tarball (337 crates, 21624 members after the strip):
+  (windows-*, wit-bindgen). The prebuilt groups need handling
+  on every regeneration, verified over the shipped tarball
+  (342 crates, 24675 members after the strip):
   * ring-*/pregenerated/*.o (17 Windows COFF objects for
     builds without nasm) stay in the tarball and are declared
     in the spec with a Source-Binary-Exception other-platform
     line; the Linux build assembles ring's .S sources and
     never links them. The .S/.asm sources beside them are
     source, not binaries.
+  * aws-lc-sys-*/builder/prebuilt-nasm/*.obj (26 Windows
+    x86_64 COFF objects, for Windows builds without nasm)
+    stay in the tarball and are declared in the spec with a
+    Source-Binary-Exception other-platform line;
+    use_prebuilt_nasm() is Windows-only, and the Linux build
+    uses CcBuilder (pregenerated bindings ship in the crate),
+    so no cmake BuildRequires is needed.
   * rune-highlights-*/vendor/highlights.wasm (a runnable wasm
     module, only read by that crate's tests; build=false and
     generated_highlights.rs.inc is checked in, so the Linux
@@ -66,6 +73,7 @@ Sources
     placeholder (include_bytes! still compiles) and its
     .cargo-checksum.json entry plus WASM_DEFLATE_SHA256 in
     src/math/wasm_hash.rs are updated to the empty file's
+    hash, and wasm_hash.rs's own checksum entry to its new
     hash. Sandbox::new() then cannot inflate/parse a
     module, jobs finish as Failed, and math renders as the
     code-text fallback. Redo after every re-vendor. The vcpkg
@@ -158,11 +166,12 @@ Feature cut (run-time downloads)
   time with OPENCODE_ENABLE_AUTOUPDATE=1. The harness OptedIn
   decision still bypasses it, as it does for Nix.
   Sent upstream as anomalyco/opencode#75566 (issue #72202;
-  PATCH-FIX-UPSTREAM in the spec; #72188 was the same patch,
-  auto-closed by the upstream bot for a missing issue link
-  and refiled as #75566 with Closes #72202); if upstream
-  declines, retag PATCH-FIX-OPENSUSE with the reason and keep
-  the link.
+  #72188 was the same patch, auto-closed by the upstream bot
+  for a missing issue link and refiled as #75566 with
+  Closes #72202). Upstream closed #75566 as not planned on
+  2026-12-26 (issue #72202 NOT_PLANNED), so the spec now
+  carries PATCH-FIX-OPENSUSE with that reason and keeps the
+  link; drop the patch if a future release gates this itself.
 * The bundled CLI sidecar (opencode-cli, fetched by upstream's
   package-linux.sh at packaging time) is not shipped; the app
   uses the system opencode from PATH. Fonts are bundled
@@ -189,7 +198,11 @@ MIT/Apache-2.0 (not LGPL). Bundled SQLite is public domain.
 The 2026-12-23 re-derivation for 2.6.7 dropped 0BSD from the
 tag: adler2 (0BSD OR MIT OR Apache-2.0) left the closure with
 flate2/png, and no remaining crate carries 0BSD; every other
-atom is unchanged.
+atom is unchanged. The 2026-12-30 re-derivation for 2.7.0
+left the tag unchanged: MIT-0 enters only in aws-lc-sys's
+and dunce's OR clauses, where the Apache-2.0 alternative is
+the one taken (as with self_cell and r-efi above), so no
+crate imposes MIT-0 on its own.
 
 Build notes
 -----------
@@ -199,6 +212,13 @@ Build notes
   release-thin profile (thin LTO; 4 codegen units at 2.6.0,
   16 since upstream raised it in 2.6.7) instead -- it changes
   codegen, not behaviour -- and _constraints asks for 24 GB.
+* aws-lc-sys (new in 2.7.0 via aws-lc-rs) builds AWS-LC with
+  its CcBuilder on Linux: pregenerated bindings ship in the
+  crate, so bindgen/clang are not needed, and CmakeBuilder is
+  only selected for FIPS, no-asm, a sanitizer, or an explicit
+  CMAKE_BUILDER opt-in (builder/main.rs get_builder) -- hence
+  no cmake BuildRequires. Its builder/prebuilt-nasm Windows
+  objects are declared other-platform (Source1 bullet above).
 * rust-toolchain.toml (1.99.1) is removed in %prep; Factory's
   rust satisfies it. Re-check if upstream pins a newer rust
   than Factory's.
@@ -248,4 +268,14 @@ re-derived dropping 0BSD). The spec now also passes the
 `embed-plugins` feature build.rs requires for release builds.
 %check runs the --version (2.6.7) and --unwind-check probes
 on both architectures in OBS; the GUI/Xvfb smoke test above
+remains outstanding and non-blocking.
+
+Update to 2.7.0 (2026-12-30): the packaging-critical facts
+above were re-verified against v2.7.0 (Ghostty pin and zig
+0.17.0 unchanged, rust-toolchain 1.99.1 unchanged, browser
+fail-closed with unset channel, Patch0 still applies with an
+offset, vendor crate set verified against the new Cargo.lock,
+licence tag re-derived, unchanged). Upstream closed the
+Patch0 PR as not planned, so the spec retagged it
+PATCH-FIX-OPENSUSE (link kept). The GUI/Xvfb smoke test above
 remains outstanding and non-blocking.

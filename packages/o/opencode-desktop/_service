@@ -9,11 +9,11 @@
        both trees. filter=true stubs the files no Linux target
        uses; it does not verify the lockfile, so verify the
        crate set against Cargo.lock on every regeneration
-       (2026-12-23: 337 external crates in the locked closure,
+       (2026-12-30: 342 external crates in the locked closure,
        same versions, none missing or extra). -->
   <service name="cargo_vendor" mode="manual">
     <param name="update">false</param>
-    <param name="srctar">opencode-desktop-2.6.7.tar.zst</param>
+    <param name="srctar">opencode-desktop-2.7.0.tar.zst</param>
     <param name="compression">zst</param>
     <param name="tag">cratesio</param>
     <param name="filter">true</param>
