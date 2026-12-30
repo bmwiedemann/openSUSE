@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Wed Dec 30 10:35:46 UTC 2026 - Adam Mizerski <adam@mizerski.pl>
+
+- update to 2.0.7
+  - Gopher: Type 0 links use a "document" icon.
+  - Release Notes popup has a toggle for disabling further popups.
+  - Adjusted gamepad polling for lower CPU usage when a gamepad connected.
+  - FreeType: Open system font files as needed for lower RAM usage.
+  - Fixed: Misaligned glyphs in mixed Latin/CJK text.
+  - Fixed: Parsing media type when opening links in the default system browser.
+  - Fixed: More robust sanitization of file names based on URLs (e.g., when
+    saving to Downloads).
+  - Fixed: Graceful handling of too many links or preformatted blocks on a page.
+  - Fixed: Disallow CRLF to be decoded on a link line, producing a spurious line
+    break in the Gemtext output.
+  - Fixed: Stricter limits for response header length.
+  - Fixed issues with handling malformed or corrupt data in ZIP archives, string
+    escapes, percent coding, and TLS certificates.
+
+-------------------------------------------------------------------
 Sat Dec 19 20:53:59 UTC 2026 - Adam Mizerski <adam@mizerski.pl>
 
 - update to 2.0.6
