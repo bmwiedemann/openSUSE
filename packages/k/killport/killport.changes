@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Wed Dec 30 10:25:43 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
+
+- Update to 2.1.0 (includes 2.0.4):
+  * Add --list to show port users without killing them, --json
+    output, and --graceful with --timeout for SIGTERM then SIGKILL
+  * Accept ports as :3000, ranges like 3000-3010, and service names
+    like https; signals accept names or numbers
+  * Wait for killed processes to stop and verify the port is free;
+    report failure if it is still in use after 5 seconds
+  * Fix Podman container detection, container UDP ports, processes
+    with ended main thread, and container/host port conflicts
+  * Avoid killing container runtimes, port forwarders, system
+    services and processes tricked into using another user's port
+  * Wrong-option errors now exit 1, nothing-found stays 2; messages
+    no longer include full command lines
+  * Building requires Rust 1.88 or newer
+- Refresh the man page (new options, exit status, examples)
+- Spec cleanup:
+  * Drop obsolete Source-Binary-Exception for removed winapi
+    libraries
+  * Correct License to include the licenses of the statically
+    linked vendored crates
+
+-------------------------------------------------------------------
 Thu Dec 24 15:33:35 UTC 2026 - Andrea Manzini <andrea.manzini@suse.com>
 
 - Update to 2.0.3:

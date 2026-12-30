@@ -47,4 +47,12 @@
     <comment>Update killport to 2.0.3: listener-only kills, reject port 0, RUSTSEC dependency fixes.</comment>
     <requestid>1408465</requestid>
   </revision>
+  <revision rev="7" vrev="1">
+    <srcmd5>01687df1bc3179a38b2378e0e79d4d3b</srcmd5>
+    <version>2.1.0</version>
+    <time>1798645707</time>
+    <user>anag_factory</user>
+    <comment>Update killport to 2.1.0: new --list/--json/--graceful flags, port ranges/service names, Rust 1.88 floor, license corrected.</comment>
+    <requestid>1409391</requestid>
+  </revision>
 </revisionlist>

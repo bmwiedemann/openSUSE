@@ -1,35 +1,55 @@
 .ie \n(.g .ds Aq \(aq
 .el .ds Aq '
-.TH killport 1  "killport 2.0.0" 
+.TH killport 1  "killport 2.1.0" 
 .SH NAME
-killport \- A command\-line tool to easily kill processes and containers running on a specified port.
+killport \- Kills the processes and containers that listen on a port
 .SH SYNOPSIS
-\fBkillport\fR [\fB\-m\fR|\fB\-\-mode\fR] [\fB\-s\fR|\fB\-\-signal\fR] [\fB\-\-dry\-run\fR] [\fB\-\-no\-fail\fR] [\fB\-v\fR|\fB\-\-verbose\fR]... [\fB\-q\fR|\fB\-\-quiet\fR]... [\fB\-h\fR|\fB\-\-help\fR] [\fB\-V\fR|\fB\-\-version\fR] <\fIports\fR> 
+\fBkillport\fR [\fB\-l\fR|\fB\-\-list\fR] [\fB\-m\fR|\fB\-\-mode\fR] [\fB\-s\fR|\fB\-\-signal\fR] [\fB\-\-graceful\fR] [\fB\-\-timeout\fR] [\fB\-\-dry\-run\fR] [\fB\-\-no\-fail\fR] [\fB\-\-json\fR] [\fB\-v\fR|\fB\-\-verbose\fR]... [\fB\-q\fR|\fB\-\-quiet\fR]... [\fB\-h\fR|\fB\-\-help\fR] [\fB\-V\fR|\fB\-\-version\fR] [\fIPORT\fR] 
 .SH DESCRIPTION
-A command\-line tool to easily kill processes and containers running on a specified port.
+Kills the processes and containers that listen on a port
 .SH OPTIONS
 .TP
-\fB\-m\fR, \fB\-\-mode\fR [default: auto]
-Mode of operation: auto (default, kill both), process (only processes), container (only containers)
+\fB\-l\fR, \fB\-\-list\fR
+List what uses these ports, or any port, without killing it
+.TP
+\fB\-m\fR, \fB\-\-mode\fR \fI<MODE>\fR [default: auto]
+Look for processes, containers, or both (auto)
 .br
 
 .br
-[\fIpossible values: \fRauto, process, container]
+\fIPossible values:\fR
+.RS 14
+.IP \(bu 2
+auto
+.IP \(bu 2
+process
+.IP \(bu 2
+container
+.RE
 .TP
-\fB\-s\fR, \fB\-\-signal\fR \fI<SIG>\fR [default: sigkill]
-SIG is a signal name
+\fB\-s\fR, \fB\-\-signal\fR \fI<SIGNAL>\fR [default: SIGKILL]
+The signal to send, such as SIGTERM, TERM or 15
+.TP
+\fB\-\-graceful\fR
+Send a SIGTERM first, and a SIGKILL to what is still running after the timeout. On Windows, only containers can finish their work first
+.TP
+\fB\-\-timeout\fR \fI<SECONDS>\fR
+How long to wait until everything has stopped, or 0 to not check it [default: 5, or 1 for signals such as SIGHUP]
 .TP
 \fB\-\-dry\-run\fR
-Perform a dry run without killing any processes or containers
+Show what would be killed, without killing it
 .TP
 \fB\-\-no\-fail\fR
-Exit successfully even if no matching process or container is found
+Don\*(Aqt treat it as a failure if nothing uses a port
+.TP
+\fB\-\-json\fR
+Print the results as JSON
 .TP
 \fB\-v\fR, \fB\-\-verbose\fR
-Increase logging verbosity
+Show what killport does. Repeat it for more details
 .TP
 \fB\-q\fR, \fB\-\-quiet\fR
-Decrease logging verbosity
+Don\*(Aqt show warnings. Repeat it to hide errors, too
 .TP
 \fB\-h\fR, \fB\-\-help\fR
 Print help
@@ -37,7 +57,21 @@ Print help
 \fB\-V\fR, \fB\-\-version\fR
 Print version
 .TP
-<\fIports\fR>
-The list of port numbers to kill processes or containers on
+[\fIPORT\fR]
+A port, a range such as 3000\-3010, or the name of a service, such as http
 .SH VERSION
-v2.0.0
+v2.1.0
+.SH "EXIT STATUS"
+.nf
+  0  It worked
+  1  Something went wrong, or something still uses a port
+  2  Nothing uses one of the ports, or a whole range of them
+.fi
+.SH "EXAMPLES"
+.nf
+  killport 3000               Kill what listens on port 3000
+  killport 3000\-3010 :8080    Kill what listens on any of these ports
+  killport https              Kill what listens on the port of HTTPS
+  killport \-\-graceful 3000    Let it finish its work first, if that doesn't take too long
+  killport \-\-list             List all ports that are in use
+.fi
