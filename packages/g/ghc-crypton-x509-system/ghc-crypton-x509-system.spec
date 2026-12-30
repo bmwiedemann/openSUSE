@@ -18,8 +18,9 @@
 
 %global pkg_name crypton-x509-system
 %bcond_with ghc_prof
+%bcond_with tests
 Name:           ghc-%pkg_name
-Version:        1.10.2
+Version:        1.10.3
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Handle per-operating-system X.509 accessors and storage
@@ -46,6 +47,14 @@ BuildRequires:  ghc-crypton-x509-store-prof
 BuildRequires:  ghc-directory-prof
 BuildRequires:  ghc-filepath-prof
 BuildRequires:  ghc-mtl-prof
+%endif
+%if %{with tests}
+BuildRequires:  ghc-tasty-devel
+BuildRequires:  ghc-tasty-hunit-devel
+%if %{with ghc_prof}
+BuildRequires:  ghc-tasty-hunit-prof
+BuildRequires:  ghc-tasty-prof
+%endif
 %endif
 
 %description
@@ -90,6 +99,9 @@ This package provides the Haskell %{pkg_name} profiling library.
 
 %install
 %ghc_lib_install
+
+%check
+%cabal_test
 
 %post devel
 %ghc_pkg_recache

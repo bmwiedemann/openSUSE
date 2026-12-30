@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Fri Dec 25 05:50:37 UTC 2026 - Peter Simons <psimons@suse.com>
+
+- Update crypton-x509-system to version 1.10.3.
+  ## 1.10.3
+
+  * Add getCachedSystemCertificateStore
+    [#65](https://github.com/kazu-yamamoto/crypton-certificate/pull/65)
+
+-------------------------------------------------------------------
 Thu Nov 19 21:31:39 UTC 2026 - Peter Simons <psimons@suse.com>
 
 - Update crypton-x509-system to version 1.10.2.
