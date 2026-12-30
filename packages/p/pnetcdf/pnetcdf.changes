@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Thu Dec 17 09:18:16 UTC 2026 - Nicolas Morey <nicolas.morey@suse.com>
+
+- Update MPI implementation
+  - Remove obsolete:
+    - openmpi4
+    - mvapich2
+  - Add newer versions:
+    - openmpi6
+    - mvapich5
+
+-------------------------------------------------------------------
 Thu Mar 19 07:13:13 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
 
 - Disable tests on x86_64 for openmpi5 flavour as weird stuck jobs

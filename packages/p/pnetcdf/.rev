@@ -7,4 +7,18 @@
     <comment>submit deleted package.</comment>
     <requestid>1341628</requestid>
   </revision>
+  <revision rev="2" vrev="2">
+    <srcmd5>3b121bd9fc87c6f530ef6eceef2300a0</srcmd5>
+    <version>1.14.1</version>
+    <time>1798645645</time>
+    <user>anag_factory</user>
+    <comment>- Update MPI implementation
+  - Remove obsolete:
+    - openmpi4
+    - mvapich2
+  - Add newer versions:
+    - openmpi6
+    - mvapich5</comment>
+    <requestid>1409258</requestid>
+  </revision>
 </revisionlist>

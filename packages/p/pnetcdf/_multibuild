@@ -1,6 +1,6 @@
 <multibuild>
-  <package>mvapich2</package>
+  <package>mvapich5</package>
   <package>mpich</package>
-  <package>openmpi4</package>
   <package>openmpi5</package>
+  <package>openmpi6</package>
 </multibuild>

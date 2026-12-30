@@ -33,7 +33,7 @@ ExcludeArch:    s390 s390x i586
 %define mpi_flavor %{flavor}
 %endif
 
-%if "%{flavor}" == "openmpi5"
+%if "%{flavor}" == "openmpi5"  || "%{flavor}" == "openmpi6"
 ExcludeArch:    %{ix86} %{arm}
 # Odd test failures on x86_64 when running tests
 %ifarch %{x86_64}
@@ -219,7 +219,7 @@ popd
 
 find %{buildroot} -name '*.la' -delete
 
-%if "%{flavor}" == "openmpi4"
+%if "%{flavor}" == "openmpi5"
 # rpm macro for version checking
 mkdir -p %{buildroot}%{_rpmmacrodir}
 cat > %{buildroot}%{_rpmmacrodir}/macros.pnetcdf <<EOF
@@ -245,7 +245,7 @@ source %{_bindir}/mpivars.sh
 %postun -n %{lib_name}
 /sbin/ldconfig -N %{_libdir}
 
-%if "%{flavor}" == "openmpi4"
+%if "%{flavor}" == "openmpi5"
 %files -n %{pname}-devel-data
 %{_rpmmacrodir}/macros.pnetcdf
 %endif
