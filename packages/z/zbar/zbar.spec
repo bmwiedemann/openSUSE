@@ -28,7 +28,6 @@ URL:            https://github.com/mchehab/zbar
 Source0:        https://github.com/mchehab/zbar/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        zbar-tests-run
 Source98:       baselibs.conf
-BuildRequires:  GraphicsMagick-devel
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  libjpeg-devel
@@ -36,6 +35,7 @@ BuildRequires:  meson
 BuildRequires:  pkgconfig >= 0.9.0
 BuildRequires:  xmlto
 BuildRequires:  xvfb-run
+BuildRequires:  pkgconfig(GraphicsMagickWand)
 BuildRequires:  pkgconfig(dbus-1)
 BuildRequires:  pkgconfig(libv4l2)
 BuildRequires:  pkgconfig(python3)
@@ -86,6 +86,7 @@ Requires:       %{name} = %{version}-%{release}
 Requires:       bash
 Requires:       coreutils
 Requires:       grep
+# spec-cleaner: keep Requires: perl (--perl explodes it into perl(module) requires)
 Requires:       perl
 Requires:       python3
 Requires:       sed
@@ -108,7 +109,7 @@ the installed tools and library.
 %meson_build
 
 %check
-xvfb-run -a /usr/bin/meson test -C %{_vpath_builddir} --print-errorlogs
+xvfb-run -a %{_bindir}/meson test -C %{_vpath_builddir} --print-errorlogs
 
 %install
 %meson_install
@@ -124,7 +125,6 @@ install -d "$t/bin" "$t/examples"
 for b in test_decode test_convert test_cpp_img test_jpeg; do
 	install -m 0755 "$td/test/$b" "$t/bin/"
 done
-strip --strip-unneeded "$t"/bin/*
 cp -a examples/*.png examples/sha1sum "$t/examples/"
 install -m 0755 "$td/test/test_examples.sh" "$t/test_examples.sh"
 grep -q '^DIR=' "$t/test_examples.sh" || { echo "DIR= not in test_examples.sh" >&2; exit 1; }

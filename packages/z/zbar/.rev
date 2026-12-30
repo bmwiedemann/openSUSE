@@ -274,4 +274,13 @@
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1408812</requestid>
   </revision>
+  <revision rev="27" vrev="4">
+    <srcmd5>6375e4b4fdd571021091c565f8bfd70a</srcmd5>
+    <version>0.23.95</version>
+    <time>1798645594</time>
+    <user>anag_factory</user>
+    <comment>Drop manual strip of zbar-tests binaries; spec-cleaner GraphicsMagickWand trim.
+- Promised follow-up to sr#1405443, accepted into Application:Geo.</comment>
+    <requestid>1408963</requestid>
+  </revision>
 </revisionlist>

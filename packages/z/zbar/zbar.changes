@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sat Dec 26 21:18:36 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Drop the manual strip of the zbar-tests binaries in %install;
+  rpm strips binaries in the build root automatically and
+  produces the debuginfo package
+- spec-cleaner: drop BuildRequires GraphicsMagick-devel in
+  favour of pkgconfig(GraphicsMagickWand), the only
+  GraphicsMagick pkg-config module meson probes, and use the
+  bindir macro for meson in %check
+
+-------------------------------------------------------------------
 Sat Dec 12 06:37:44 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Add the zbar-tests subpackage with the upstream meson test
