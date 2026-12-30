@@ -20,7 +20,7 @@
 %bcond_with ghc_prof
 %bcond_with tests
 Name:           %pkg_name
-Version:        2.0
+Version:        2.0.3
 Release:        0
 %global pkgver %pkg_name-%{version}
 Summary:        Terminal interface for the hledger accounting system
