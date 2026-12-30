@@ -28,7 +28,7 @@ Summary:        Configurable GPL-licensed FTP server software
 # We only accept updates for "STABLE" Versions
 License:        GPL-2.0-or-later
 Group:          Productivity/Networking/Ftp/Servers
-Version:        1.3.9e
+Version:        1.3.9g
 Release:        0
 URL:            http://www.proftpd.org/
 Source0:        %{name}-%{version}.tar.xz

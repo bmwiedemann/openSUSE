@@ -1,4 +1,34 @@
 -------------------------------------------------------------------
+Tue Dec 29 15:09:48 UTC 2026 - chris@computersalat.de
+
+- Update to 1.3.9g
+  * https://github.com/proftpd/proftpd/blob/v1.3.9g/NEWS
+  * not listed CVEs in NEWS file
+    - Fix for CVE-2026-156314 (gh#2575): NULL pointer dereference in
+       mod_sftp key exchange can crash the SFTP session process.
+    - Fix for CVE-2026-156312 (gh#2571): NULL pointer dereference in
+       mod_sftp publickey authentication can crash the SFTP session
+       process.
+    - Fix for CVE-2026-149063 (no gh#): mod_ifsession vhost switch via
+       HOST or TLS SNI can bypass per-vhost login restrictions.
+    - Fix for CVE-2026-145555 (gh#2532): Repeated HOST commands can
+       reset TimeoutLogin and keep sessions open.
+    - Fix for CVE-2026-145554 (gh#2530): Direct OPTS_MLST command can
+       bypass dir_check() and leak file owner, group, and mode.
+    - Fix for CVE-2026-145553 (gh#2531): Overlong usernames on BSD can
+       skip authoritative PAM AuthOrder checks.
+    - Fix for CVE-2026-145552 (gh#2535): Stale chroot_path after a
+       refused anonymous login can escape DefaultRoot confinement.
+- Update to 1.3.9f
+    - Fix for CVE-2026-143862 (gh#2442): Rejected passwordless login
+       can leave the session marked authenticated.
+    - Fix for CVE-2026-119364 (gh#2374): SITE COPY via symlink can
+       bypass Limit WRITE restrictions.
+- rebase patches
+  * CVE-2026-35025.patch
+  * proftpd_no-BuildDate.patch
+
+-------------------------------------------------------------------
 Fri Nov 27 13:41:47 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Run the upstream C API tests in %check on Tumbleweed and newer
