@@ -1,4 +1,24 @@
 -------------------------------------------------------------------
+Wed Dec 30 11:39:35 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12.2
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12.2
+  - Changes that may need action:
+    - mcstransd: exits with an error status when it fails.
+  - Other user-visible changes:
+    - mcstransd: starts if an Include line matches no file, and handles base
+      classifications, modifiers, white space and several domains of
+      setrans.conf as documented.
+  - Security/hardening changes:
+    - mcstransd: clients that do not read their responses or stay connected
+      can no longer block others.
+  - Notable bug fixes:
+    - mcstrans: start when an Include matches no file
+    - mcstrans: close the oldest client when the client table is full
+    - mcstrans: do not wait for a client that does not read its responses
+    - mcstrans: translate a range with every Domain of setrans.conf
+
+-------------------------------------------------------------------
 Wed Dec 16 08:42:58 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 3.12.1
