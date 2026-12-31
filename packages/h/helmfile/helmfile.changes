@@ -1,4 +1,111 @@
 -------------------------------------------------------------------
+Thu Dec 31 09:44:05 UTC 2026 - Manfred Hollstein <manfred.h@gmx.net>
+
+- Update to version 1.10.0:
+  * fix: return the error from HttpFileExists for unreachable URLs
+    by @waterdoog in #2961
+  * build(deps): bump github.com/aws/aws-sdk-go-v2/config from
+    1.33.26 to 1.33.27 by @dependabot[bot] in #2962
+  * fix: keep relative --kubeconfig and KUBECONFIG paths working
+    with -f by @Cayan in #2963
+  * docs: point agent guides at go.mod and CI for tool versions
+    by @Cayan in #2964
+  * build(deps): bump golang.org/x/term from 0.48.0 to 0.49.0 by
+    @dependabot[bot] in #2969
+  * fix: honor a release's verify and keyring when pulling OCI
+    charts by @AnshulDesai in #2970
+  * build(deps): bump github.com/mattn/go-runewidth from 0.0.31 to
+    0.0.33 by @dependabot[bot] in #2972
+  * build(deps): bump github.com/hashicorp/hcl/v2 from 2.25.0 to
+    2.26.0 by @dependabot[bot] in #2971
+  * build(deps): bump github.com/aws/aws-sdk-go-v2/service/s3 from
+    1.117.1 to 1.118.1 by @dependabot[bot] in #2968
+  * build(deps): bump go.opentelemetry.io/proto/otlp from 1.11.1
+    to 1.12.0 by @dependabot[bot] in #2966
+  * build(deps): bump github.com/aws/aws-sdk-go-v2/config from
+    1.33.27 to 1.33.30 by @dependabot[bot] in #2967
+  * feat(build): add --skip-charts to print the state without
+    pulling charts by @josephgardner in #2974
+  * fix: add the missing slash to remote sources without an @
+    selector by @amdadulbari in #2973
+  * build(deps): bump github.com/helmfile/chartify from 0.31.0
+    to 0.32.0 by @dependabot[bot] in #2978
+  * build(deps): bump github.com/aws/aws-sdk-go-v2/service/s3
+    from 1.118.1 to 1.119.0 by @dependabot[bot] in #2976
+  * build(deps): bump github.com/go-test/deep from 1.1.2 to 1.2.0
+    by @dependabot[bot] in #2975
+  * build(deps): bump github.com/aws/aws-sdk-go-v2/config from
+    1.33.30 to 1.34.1 by @dependabot[bot] in #2977
+  * fix: guard results shared across concurrently processed
+    helmfiles in diff, lint and unittest by @amdadulbari in #2979
+  * fix: --include-needs should only include direct dependencies by
+    @yxxhero in #2485
+  * fix: keep acronym flags such as --plain-http when filtering helm
+    dependency args by @amdadulbari in #2981
+  * fix: keep the values of space-separated args passed to helm
+    dependency build by @amdadulbari in #2980
+  * fix: cache the parse error of an .hcl secret decrypted by
+    helm-secrets < 4 by @amdadulbari in #2982
+  * build(deps): bump github.com/aws/aws-sdk-go-v2/service/s3 from
+    1.119.0 to 1.119.1 by @dependabot[bot] in #2984
+  * build(deps): bump github.com/zclconf/go-cty from 1.20.0 to
+    1.20.1 by @dependabot[bot] in #2983
+  * build(deps): bump github.com/helmfile/vals from 0.53.0 to
+    0.54.0 by @nervo in #2986
+  * docs: describe authentication against remote secret storage by
+    @nervo in #2987
+  * fix: skip unittest for a release whose unitTests path is
+    invalid by @amdadulbari in #2985
+  * build(deps): bump github.com/aws/aws-sdk-go-v2/config from
+    1.34.1 to 1.34.2 by @dependabot[bot] in #2989
+  * fix: keep quoted values with spaces in helm args by
+    @pcbeingused33 in #2992
+  * fix: honor --deleteWait and --deleteTimeout in helmfile destroy
+    by @amdadulbari in #2991
+  * build(deps): bump github.com/aws/aws-sdk-go-v2/service/s3 from
+    1.119.1 to 1.119.2 by @dependabot[bot] in #2988
+  * fix: remove partially extracted OCI chart when helm pull fails
+    by @iDhruv03 in #2990
+  * fix: return an error instead of panicking on an empty
+    --state-values-set key by @lbarrosby in #3000
+  * build(deps): bump github.com/mattn/go-runewidth from 0.0.33 to
+    0.0.34 by @dependabot[bot] in #3001
+  * fix: load HCL environment secrets in the listed order by
+    @amdadulbari in #2999
+  * fix: find local charts written without "./" in helmfile.d by
+    @Neaj-Morshad-101 in #2998
+  * fix: do not pass chart download flags to helm test by @Bungic
+    in #2996
+  * fix: do not cache a failed GET response for HTTP remote files
+    by @Neaj-Morshad-101 in #2993
+  * fix: keep absolute paths of local charts in release dependencies
+    by @amdadulbari in #2994
+  * fix: report errors of build --embed-values by @Bungic in #2995
+  * fix: do not fail exec when the command leaves its input unread
+    by @sarankumar1325 in #2997
+  * fix: pass kubeVersion to helm lint by @omarmohelal in #3005
+  * fix: update dependencies of local charts in helmfile.d by
+    @omarmohelal in #3004
+  * fix: pick the locked version from the chart's own repository
+    by @pcbeingused33 in #3003
+  * fix: do not panic when .hcl values files define no value by
+    @omarmohelal in #3008
+  * fix: download each s3:: object of a directory, not only the
+    first by @omarmohelal in #3007
+  * fix: make sync and apply honor --enforce-needs-are-installed
+    by @ynaamane in #3006
+  * build(deps): bump github.com/aws/aws-sdk-go-v2/config from
+    1.34.2 to 1.34.3 by @dependabot[bot] in #3011
+  * fix: pass empty string values of set and setString to helm by
+    @a-kash-singh in #3009
+  * build(deps): bump github.com/aws/aws-sdk-go-v2/service/s3 from
+    1.119.2 to 1.119.3 by @dependabot[bot] in #3010
+  * fix: release the lock when a reinstall fails to uninstall by
+    @pcbeingused33 in #3002
+  * fix: keep list elements set by both --state-values-set-string
+    and --state-values-set by @ynaamane in #3012
+
+-------------------------------------------------------------------
 Mon Dec 14 11:39:06 UTC 2026 - Jan Baier <jbaier@suse.com>
 
 - Update to version 1.9.0:
