@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Wed Dec 30 22:18:13 UTC 2026 - Michael Vetter <mvetter@suse.com>
+
+- Update to 0.8.0:
+  * Add local backup storage for MediaWiki edits
+  * Add support for git-based OBS packaging
+  * Improve project description
+  * Parallelize project scanning
+  * Display contribution years in report templates
+  * Track first and last contribution years across VCS backends
+  * Disable interactive prompts in VCS commands
+  * Modernize GitHub Actions build workflow
+  * Update manpage with option defaults and fix typos
+
+-------------------------------------------------------------------
 Thu Jan 26 09:14:15 UTC 2023 - Michael Vetter <mvetter@suse.com>
 
 - Update to 0.7.1:
