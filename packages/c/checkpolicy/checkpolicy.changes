@@ -1,4 +1,58 @@
 -------------------------------------------------------------------
+Wed Dec 30 11:39:35 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12.2
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12.2
+  - Changes that may need action:
+    - checkpolicy, checkmodule: an optional block in the else branch of
+      another optional block is refused. Its rules took effect whether or not
+      that else branch applied. Rewrite such policy, and recompile, repackage
+      and reinstall modules that were built from it: existing binary modules
+      keep these rules.
+    - checkpolicy, checkmodule, secilc: an allowxperm/allowx rule whose set of
+      extended permissions is empty is refused. The rule used to be dropped,
+      which allowed every ioctl or netlink message instead of none.
+    - checkpolicy, checkmodule, libsepol: type bounds that form a loop or have
+      more than three types above a type, the limit of the kernel, are
+      refused, also when a binary policy or module is read.
+    - checkpolicy, checkmodule, libsepol: neverallow rules are checked more
+      completely, so violations that were accepted are now reported: for a
+      type that is written after -self in a target set, as in { lib_t -self
+      key_t }, and for the other targets of a rule whose target set has self.
+    - checkpolicy, checkmodule, libsepol: conflicting type transitions are
+      found in any order of the rules and in either branch of a conditional. A
+      type that is allowed more under a boolean than the type that bounds it
+      is refused also if the parent has a dontaudit or other rule for that
+      access there.
+    - checkpolicy, checkmodule, libsepol: a permissive or neveraudit statement
+      in an optional block has no effect if the block is disabled, and an
+      optional block that requires a role or a user is disabled if no enabled
+      block declares it. Types that were permissive, and rules that were in
+      the policy, only because of this are no longer.
+    - checkpolicy, checkmodule: added a warning for type sets that only
+      exclude types, such as { -foo }, which are empty and do not mean ~foo.
+      With -E it is an error.
+  - Other user-visible changes:
+    - checkpolicy, checkmodule: -U is applied to a binary policy or module,
+      whose value is otherwise kept.
+  - Other bug fixes:
+    - checkpolicy, checkmodule, libsepol: permissive and neveraudit
+      statements, ranges of users, and required roles and users honor disabled
+      optional blocks.
+    - checkpolicy, checkmodule: bounds of a type that is named by an alias,
+      defaults of booleans that are declared after a require statement, nlmsg
+      ranges and named type transitions for self are compiled as written.
+  - Notable bug fixes:
+    - checkpolicy: put the bounds of a type that is named by an alias on the
+      type
+    - checkpolicy: keep the default of a boolean that is declared after its
+      require
+    - checkpolicy: keep the middle of an nlmsg range that covers several
+      blocks
+    - checkpolicy: accept a named transition for self and the source type
+    - checkpolicy: apply -U to a binary policy
+
+-------------------------------------------------------------------
 Wed Dec 16 08:42:58 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 3.12.1
