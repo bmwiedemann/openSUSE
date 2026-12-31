@@ -1,4 +1,36 @@
 -------------------------------------------------------------------
+Wed Dec 30 16:09:57 UTC 2026 - Andreas Schwab <schwab@suse.de>
+
+- Update to opensbi 1.10
+  General:
+  - Bound MPXY channel access to owning domain
+  - Extended hart protection abstraction to allow ID configuration
+  - Allowed platforms to override local TLB operations
+  - Introduced domain initialization order
+  - Added thread safety analysis support
+  - Added fixed 128-byte header for firmware binaries
+  - Added domain notifier infrastructure
+  - Added RISC-V Worlds ISA extension support
+  - Used cached CPU DT information for faster look-up and parsing
+  - Made HART to domain assignment atomic
+  - Extended domain switches to preserve hypervisor and VS state
+  - Added mailbox channel reference count
+  - Added support for growing heaps
+  - Upgraded LibFDT sources to v1.8.1 release
+
+  Platforms:
+  - Added Metanoia MT2824 platform support
+  - Added SpacemiT K3 platform support
+  - Added Anlogic DR1V90 platform support
+
+  Drivers:
+  - Added RPMI MPXY driver for logging service group (EXPERIMENTAL)
+  - Extended RISC-V IMSIC driver for M-mode MSI handling
+  - Extended RISC-V APLIC driver for M-mode wired interrupt handling
+  - Added MPXY RPMI domain bridge driver support
+  - Added Bouffalo Lab BL808 UART driver
+
+-------------------------------------------------------------------
 Wed Jul  1 12:58:33 UTC 2026 - Andreas Schwab <schwab@suse.de>
 
 - Update to opensbi 1.9
