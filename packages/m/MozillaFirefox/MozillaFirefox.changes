@@ -1,4 +1,36 @@
 -------------------------------------------------------------------
+Wed Dec 23 07:10:08 UTC 2026 - Wolfgang Rosenauer <wr@rosenauer.org>
+
+- Mozilla Firefox 162.0.2
+  * Fixed some right-to-left text, such as Hebrew and Arabic, appearing
+    with its letters reversed on sites such as X and YouTube. (bmo#2104849)
+  * Fixed incoming WebRTC calls failing to connect in some web-based
+    phone systems. (bmo#2106541)
+  * Fixed tabs crashing on some websites that use certain SVG text
+    effects. (bmo#2103866)
+  * Fixed Firefox crashing when deleting a large number of history
+    entries in the Library window. (bmo#1851430)
+  * Fixed some websites showing a blank page after a link was
+    followed. (bmo#2104051)
+  * Streaming uploads with the Fetch API are temporarily disabled
+    because some uploads could arrive empty. (bmo#2106544)
+- Mozilla Firefox 162.0.1
+  * Fixed Firefox sometimes freezing for up to 30 seconds after
+    starting on Windows, most often on the first start after an
+    update. (bmo#2095840)
+  * Fixed the screen sharing prompt listing every open tab, making it
+    hard to find and choose a window or screen to share. (bmo#2081915)
+  * Fixed MitID chip security keys, used for Denmark's national
+    digital ID, not being detected on Linux. (bmo#2093140)
+  * Fixed the macOS Now Playing widget showing "--:--" instead of the
+    playback position and duration after seeking in videos on sites
+    such as YouTube. (bmo#2099154)
+  MFSA 2026-142
+  * CVE-2026-151049 (bmo#2100554)
+    Invalid pointer in the Layout: Generated Content, Lists, and
+    Counters component
+
+-------------------------------------------------------------------
 Thu Dec 10 07:03:43 UTC 2026 - Wolfgang Rosenauer <wr@rosenauer.org>
 
 - Mozilla Firefox 162.0

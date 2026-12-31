@@ -8724,4 +8724,12 @@
   * CVE-2026-147066 (bmo#2086297)</comment>
     <requestid>1405113</requestid>
   </revision>
+  <revision rev="510" vrev="1">
+    <srcmd5>0551f63b6d4ee984cd79f6b0cd1b5611</srcmd5>
+    <version>162.0.2</version>
+    <time>1798730976</time>
+    <user>anag_factory</user>
+    <comment>Automatic submission by obs-autosubmit</comment>
+    <requestid>1409327</requestid>
+  </revision>
 </revisionlist>
