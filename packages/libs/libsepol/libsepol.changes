@@ -1,4 +1,87 @@
 -------------------------------------------------------------------
+Wed Dec 30 11:39:35 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12.2
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12.2
+  - Changes that may need action:
+    - checkpolicy, checkmodule, libsepol: type bounds that form a loop or have
+      more than three types above a type, the limit of the kernel, are
+      refused, also when a binary policy or module is read.
+    - checkpolicy, checkmodule, libsepol: neverallow rules are checked more
+      completely, so violations that were accepted are now reported: for a
+      type that is written after -self in a target set, as in { lib_t -self
+      key_t }, and for the other targets of a rule whose target set has self.
+    - checkpolicy, checkmodule, libsepol: conflicting type transitions are
+      found in any order of the rules and in either branch of a conditional. A
+      type that is allowed more under a boolean than the type that bounds it
+      is refused also if the parent has a dontaudit or other rule for that
+      access there.
+    - checkpolicy, checkmodule, libsepol: a permissive or neveraudit statement
+      in an optional block has no effect if the block is disabled, and an
+      optional block that requires a role or a user is disabled if no enabled
+      block declares it. Types that were permissive, and rules that were in
+      the policy, only because of this are no longer.
+    - semodule_link, libsepol: a role attribute that two modules declare is
+      refused, as a type attribute already is. Declare it in one module and
+      require it in the other.
+    - secilc, semodule: CIL policy with any of the following is refused. Most
+      of it was compiled without a message, into a policy that could not be
+      loaded or that differed from the source:
+      - conflicting userlevel or userrange statements for a user, or a default
+        level outside of the range of the user
+      - a context with categories outside of the range of its user, unless its
+        role is object_r
+      - the same type rule under two different booleanif conditions
+      - fsuse rules with different behaviors for one filesystem
+      - a filecon for any file type beside one for a single file type and the
+        same path, also if their contexts are the same
+      - constraints that compare levels in a policy without MLS, that have l1
+        on the right side, or that use dom, domby or incomp against a name
+      - a permissionx range with its ends swapped, an empty string where a
+        name is needed, or a netifcon for "*" or "?" alone
+      - a macro or block that "in after" adds to a macro, a tunable after a
+        nested tunableif, or a declaration in an optional block of a macro
+        that has the name of a parameter of the macro
+      - more than 65535 types and attributes
+  - Other user-visible changes:
+    - libsepol: neverallowxperm rules are no longer reported as violated if an
+      allowxperm rule outside of the conditional already limits the access.
+    - libsepol: added a warning for a type that is allowed extended
+      permissions that the type that bounds it is not.
+  - Other fixes for regressions in 3.12:
+    - libsepol/cil: compile policies of more than about 524,000 statements.
+  - Other bug fixes:
+    - checkpolicy, checkmodule, libsepol: permissive and neveraudit
+      statements, ranges of users, and required roles and users honor disabled
+      optional blocks.
+    - libsepol: many fixes for the conversion of modules to CIL (semodule -i
+      of .pp files, checkpolicy -C, checkmodule -C). Among others, the types
+      of a role that excludes a type were lost, the wrong branch of a disabled
+      optional block was written, and similar module names could give
+      conflicting names in CIL.
+    - libsepol, libsepol/cil: many fixes for policy.conf output (checkpolicy
+      -F, secil2conf) and for the CIL trees that secil2tree writes.
+    - libsepol/cil: context rules that differ only in their categories, and
+      genfscon rules that differ only in the file type, are no longer taken
+      for duplicates.
+    - libsepol/cil: genfscon and netifcon patterns are ordered so that the
+      most specific one is used.
+    - libsepol/cil: fixes for templates in inherited blocks, in-statements for
+      disabled optionals, macro arguments, copied classes, deny rules and
+      tunables.
+  - Security/hardening changes:
+    - libsepol: refuse type bounds that loop when a policy is read, which
+      exhausted the stack, and fix several memory errors after failed
+      allocations.
+  - Notable bug fixes:
+    - libsepol: refuse type bounds that loop or are too deep
+    - libsepol: let an allowxperm outside a conditional satisfy
+      neverallowxperm
+    - libsepol: do not generate the same CIL names for different modules
+    - libsepol/cil: do not refuse a policy for the number of its statements
+    - libsepol: do not merge separate category ranges in context strings
+
+-------------------------------------------------------------------
 Wed Dec 16 08:42:58 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 3.12.1
