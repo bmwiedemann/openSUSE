@@ -111,4 +111,14 @@
           - the timing tests run only when AUTHOR_TESTING is set</comment>
     <requestid>1409250</requestid>
   </revision>
+  <revision rev="10" vrev="2">
+    <srcmd5>7024ad42c5bf34f1e08f3395fc4d3171</srcmd5>
+    <version>1.30.0</version>
+    <time>1798736322</time>
+    <user>anag_factory</user>
+    <comment>Add bsc references
+CVE-2026-120614 [bsc#1297874]
+CVE-2026-120617 [bsc#1297872]</comment>
+    <requestid>1409454</requestid>
+  </revision>
 </revisionlist>

@@ -35,9 +35,9 @@ Sun Dec 20 18:41:26 UTC 2026 - Tina Müller <timueller+perl@suse.de>
             CPAN Security Group, with thanks to Robert Rothenberg.
           - CVE-2026-120614: checking whether a value is all token characters
             no longer takes quadratic time; as a side effect, a value ending
-            in a newline is no longer taken as a token
+            in a newline is no longer taken as a token [bsc#1297874]
           - CVE-2026-120617: parsing parameters no longer takes time quadratic
-            in the number of parameters
+            in the number of parameters [bsc#1297872]
           - CVE-2026-120618: parsing a header with more than one boundary
             parameter, or both plain and RFC 2231 forms of it, now warns; the
             last, or the RFC 2231 form, is still used
