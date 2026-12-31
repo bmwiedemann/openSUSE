@@ -15,9 +15,9 @@
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
-%define lib_name %{name}14
+%define lib_name %{name}15
 Name:           libkiwix
-Version:        14.2.1
+Version:        15.0.0
 Release:        0
 Summary:        Common code base for all Kiwix ports
 License:        GPL-3.0-or-later

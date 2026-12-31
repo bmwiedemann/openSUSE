@@ -1,4 +1,51 @@
 -------------------------------------------------------------------
+Wed Dec 30 20:37:49 UTC 2026 - Jaime Marquínez Ferrándiz <jaime.marquinez.ferrandiz@fastmail.net>
+
+- Update to version 15.0.0:
+  * Library/OPDS:
+   - OPDS is the only library file format, `library.xml` support is dropped
+   - Multiple links and illustrations per book in OPDS
+   - New `/catalog/v3` OPDS endpoint
+   - Remove pre-v2 `/catalog` endpoints
+   - Support book title ID `kiwix:titleid`
+   - Support book popularity `kiwix:popularity`
+   - Sort catalog search results: title matches first, then by popularity
+   - ZIM checksums in OPDS
+   - Expose the flavour filter in catalog endpoints
+   - Escape acquisition link hrefs
+   - Fix exact-match category indexing and query parsing
+   - Prevent unsigned overflow in catalog pagination
+   - Library::sort() faster, non-blocking and stable
+   - Remove read-only books, origId and downloadId
+ * Server:
+   - Byte ranges starting beyond 2GB are served correctly
+   - Escape untrusted book metadata in HTML
+   - Use SVG icons in place of PNG
+   - Set document lang and dir from the UI language (RTL support)
+   - Viewer tab title updated dynamically
+   - Store language filter in localStorage
+   - Stop decoding the whole filters cookie
+   - Dated letter-suffix ZIM names as permalink aliases
+   - Spinner while loading full-text search
+   - Fix text selection in library cards
+   - File sizes in SI (base-1000) units
+   - Fix weak ETag parsing
+   - Fix network interface enumeration with multiple IPs
+   - Rollback magnet link hack
+   - Show the book favicon/illustration in the Kiwix server viewer top frame
+ * Other:
+   - ABI break: PIMPL Book, Book::Illustration, SearchRenderer and Server
+   - Remove deprecated methods and redundant Manager fields
+   - Remove aria2c related code
+   - Send a Kiwix User-Agent and let applications set it
+   - Fix stripSuffix() and computeRelativePath() edge cases
+   - New translations
+ * Compilation/CI:
+   - CI updates
+   - Daily CI check for unknown CMS language codes
+   - Tests fixes and improvements
+
+-------------------------------------------------------------------
 Tue Sep 15 21:38:29 UTC 2026 - Jaime Marquínez Ferrándiz <jaime.marquinez.ferrandiz@fastmail.net>
 
 - Initial version of the package for libkiwix
