@@ -1949,4 +1949,32 @@ Tons of changes, just the peak of the ice berg:
     <comment>CVE-2026-146564 (bsc#1297780), CVE-2026-146563 (bsc#1297781), CVE-2026-146562 (bsc#1297782), CVE-2026-146560 (bsc#1297783), CVE-2026-146559 (bsc#1297784), CVE-2026-110271 (bsc#1297767), CVE-2026-110274 (bsc#1297768), CVE-2026-110276 (bsc#1297769), CVE-2026-110277 (bsc#1297770), CVE-2026-136273 (bsc#1297785), CVE-2026-160284 (bsc#1297786), CVE-2026-160285 (bsc#1297787): update perl-Mojolicious to 9.560.0</comment>
     <requestid>1409224</requestid>
   </revision>
+  <revision rev="194" vrev="1">
+    <srcmd5>d0182b49f7ba011ea0a046b4afcea085</srcmd5>
+    <version>9.570.0</version>
+    <time>1798736323</time>
+    <user>anag_factory</user>
+    <comment>- updated to 9.570.0 (9.57)
+   see /usr/share/doc/packages/perl-Mojolicious/Changes
+  9.57  2026-12-27
+    - Added EXPERIMENTAL accept, write_chunk_p, write_p and write_sse_p methods to Mojolicious::Controller.
+    - Added EXPERIMENTAL continue event and accept, has_message, receive_p and send_p methods to
+      Mojo::Transaction::WebSocket.
+    - Improved performance of Mojo::Promise by not using the event loop for settled promises nobody is waiting for.
+    - Fixed a bug in Mojo::Content where pipelined data was silently dropped if max_leftover_size had been exceeded, so
+      the remaining data could be mistaken for other requests. The connection is now closed after the current response.
+      (dex4er)
+    - Fixed a bug in Mojo::IOLoop::Server where TLS handshake timeouts caused a &quot;Handle is closed&quot; warning.
+    - Fixed a bug in Mojo::IOLoop::Stream where aborted connections were not handled like connection resets, which could
+      cause a busy loop on Windows.
+    - Fixed a bug in Mojo::UserAgent where WebSocket messages sent together with the handshake response were lost when
+      using the websocket_p method.
+    - Fixed a bug in Mojo::Content where the write_sse method ignored the drain callback if there was no event.
+    - Fixed a bug in Mojolicious::Plugin::DefaultHelpers where the reply-&gt;exception helper would try to render a response
+      for connections that have already been closed, and did not close established WebSocket connections and connections
+      with a partially written response.
+    - Fixed a bug in Mojolicious::Renderer where content that had already been written could be mislabeled as gzip
+      compressed.</comment>
+    <requestid>1409455</requestid>
+  </revision>
 </revisionlist>
