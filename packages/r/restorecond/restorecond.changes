@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Wed Dec 30 11:39:35 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12.2
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12.2
+  - Other user-visible changes:
+    - restorecond: uses new file contexts after they have changed, and notices
+      when restorecond.conf is replaced by a rename.
+  - Other fixes for regressions in 3.12:
+    - setfiles, restorecon, restorecond: work under a seccomp filter that
+      refuses openat2(2), as in some containers.
+  - Security/hardening changes:
+    - restorecond: refuses paths with "." or ".." components, so that a home
+      directory from a directory service cannot have other files relabeled.
+  - Notable bug fixes:
+    - restorecond: refuse paths with a "." or ".." component
+    - restorecond: follow changes to the file contexts
+    - restorecond: reload the list of files when it is replaced by a rename
+    - libselinux, restorecond: use the older lookup when openat2() is not
+      permitted
+
+-------------------------------------------------------------------
 Wed Dec 16 08:42:58 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 3.12.1
