@@ -30,7 +30,7 @@
 %bcond_with mono
 %define skip_python2 1
 Name:           xapian-bindings
-Version:        1.4.32
+Version:        2.2.1
 Release:        0
 Summary:        Bindings for xapian
 License:        GPL-2.0-only
@@ -46,7 +46,6 @@ BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  java-devel
 BuildRequires:  libtool
-BuildRequires:  libuuid-devel
 BuildRequires:  libxapian-devel = %{version}
 BuildRequires:  pkgconfig
 BuildRequires:  python-rpm-macros
@@ -177,7 +176,6 @@ mv python3 python%{$python_bin_suffix}
 }
 mv python3_plain python3
 %configure        \
-    --without-python \
     --without-python3 \
 %if %{with php}
     --with-php \
@@ -214,6 +212,7 @@ popd
 # packaged twice
 rm -r %{?buildroot}/%{_docdir}/%{name}/python3/examples
 mv %{?buildroot}/%{_docdir}/%{name}/python{3,%{$python_bin_suffix}}
+chmod -x %{?buildroot}/%{_docdir}/%{name}/python%{$python_bin_suffix}/docs/examples/*.py
 d=%{?buildroot}/%{$python_sitearch}
 find $d -name '*.pyc' -delete
 $python -m compileall $d
@@ -222,7 +221,7 @@ $python -O -m compileall $d
 }
 
 %files %{python_files xapian}
-%doc AUTHORS ChangeLog HACKING NEWS README TODO
+%doc AUTHORS HACKING NEWS README TODO
 %license COPYING
 %dir %{_defaultdocdir}/%{name}
 %doc %{_defaultdocdir}/%{name}/python%{python_bin_suffix}/
@@ -230,7 +229,7 @@ $python -O -m compileall $d
 
 %if %{with php}
 %files -n %{phppkg}-xapian
-%doc AUTHORS ChangeLog HACKING NEWS README TODO
+%doc AUTHORS HACKING NEWS README TODO
 %license COPYING
 %dir %{_defaultdocdir}/%{name}
 %doc %{_defaultdocdir}/%{name}/php/
@@ -238,7 +237,7 @@ $python -O -m compileall $d
 %endif
 
 %files -n ruby-xapian
-%doc AUTHORS ChangeLog HACKING NEWS README TODO
+%doc AUTHORS HACKING NEWS README TODO
 %license COPYING
 %dir %{_defaultdocdir}/%{name}
 %doc %{_defaultdocdir}/%{name}/ruby/
@@ -246,7 +245,7 @@ $python -O -m compileall $d
 %{_libdir}/ruby/site_ruby/%{rb_ver}/xapian.rb
 
 %files -n tcl8-xapian
-%doc AUTHORS ChangeLog HACKING NEWS README TODO
+%doc AUTHORS HACKING NEWS README TODO
 %license COPYING
 %dir %{_defaultdocdir}/%{name}
 %doc %{_defaultdocdir}/%{name}/tcl8/
@@ -254,7 +253,7 @@ $python -O -m compileall $d
 
 %if %{with mono}
 %files -n xapian-csharp
-%doc AUTHORS ChangeLog HACKING NEWS README TODO
+%doc AUTHORS HACKING NEWS README TODO
 %license COPYING
 %dir %{_defaultdocdir}/%{name}
 %doc %{_defaultdocdir}/%{name}/csharp/

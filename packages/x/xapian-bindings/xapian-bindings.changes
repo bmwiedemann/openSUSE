@@ -1,4 +1,40 @@
 -------------------------------------------------------------------
+Mon Dec 28 19:17:21 UTC 2026 - Matthias Fehring <buschmann23@opensuse.org>
+
+- Update to version 2.2.1
+  * Lua:
+    + Add test coverage for handling of strings with embedded zero
+      bytes.
+  * Perl:
+    + Add test coverage for handling of strings with embedded zero
+      bytes.
+  * Ruby:
+    + Add test coverage for handling of strings with embedded zero
+      bytes.
+    + Add test coverage for exception handling.
+    + Document how Xapian C++ exceptions are wrapped for Ruby.
+
+-------------------------------------------------------------------
+Mon Dec  7 07:03:48 UTC 2026 - Matthias Fehring <buschmann23@opensuse.org>
+
+- Update to version 2.2.0
+  * for a complete list of changes see either at
+    https://xapian.org/docs/xapian-bindings-2.2.0/NEWS or in
+    /usr/share/doc/packages/*-xapian/NEWS
+
+-------------------------------------------------------------------
+Thu Nov 19 13:09:44 UTC 2026 - Matthias Fehring <buschmann23@opensuse.org>
+
+- Update to version 2.1.0
+  * for a complete list of changes see either at
+    https://xapian.org/docs/xapian-bindings-2.1.0/NEWS or in
+    /usr/share/doc/packages/*-xapian/NEWS
+- remove libuuid-devel from BuildRequires as this will already be
+  pulled in by libxapian-devel
+- remove ancient huge ChangeLog file from the docs, the NEWS file
+  contains all relevant changes
+
+-------------------------------------------------------------------
 Fri Oct  2 07:15:44 UTC 2026 - Matthias Fehring <buschmann23@opensuse.org>
 
 - Update to version 1.4.32

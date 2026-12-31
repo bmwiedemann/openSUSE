@@ -1,99 +1,47 @@
-Index: xapian-bindings-1.4.20/configure
-===================================================================
---- xapian-bindings-1.4.20.orig/configure
-+++ xapian-bindings-1.4.20/configure
-@@ -18076,19 +18076,6 @@ printf "%s\n" "$as_me: WARNING: Couldn't
- 	fi
-       fi
-     fi
--    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for python2 sphinx module" >&5
--printf %s "checking for python2 sphinx module... " >&6; }
--    if $PYTHON2 -c 'import sphinx;print(repr(sphinx.main))' >&5 2>&5 ; then
--      { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: yes" >&5
--printf "%s\n" "yes" >&6; }
--    else
--      { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
--printf "%s\n" "no" >&6; }
--      if test yes = "$with_python" ; then
--	as_fn_error $? "Couldn't import sphinx module and call sphinx.main() for Python2 - try package python-sphinx" "$LINENO" 5
--      fi
--      PYTHON2=
--    fi
-     if test -n "$PYTHON2" ; then
-                   { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for $PYTHON2_INC/Python.h" >&5
- printf %s "checking for $PYTHON2_INC/Python.h... " >&6; }
-@@ -18263,16 +18250,6 @@ printf "%s\n" "$version (too old)" >&6;
+---
+ configure           |   10 ----------
+ configure.ac        |    7 -------
+ python3/Makefile.am |    4 +---
+ 3 files changed, 1 insertion(+), 20 deletions(-)
+
+--- a/configure	2026-08-14 00:22:13.000000000 +0200
++++ b/configure	2026-11-19 13:28:36.314851218 +0100
+@@ -21675,16 +21675,6 @@ printf "%s\n" "$version (too old, only 3
        PYTHON3_INC=`$PYTHON3 -c 'import os,sysconfig;print(sysconfig.get_path("include").replace(os.sep,"/"))' 2>/dev/null`
  
  
 -      { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for python3 sphinx module" >&5
 -printf %s "checking for python3 sphinx module... " >&6; }
 -      if $PYTHON3 -c 'import sphinx' >&5 2>&5 ; then
--	{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: yes" >&5
+-        { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: yes" >&5
 -printf "%s\n" "yes" >&6; }
 -      else
--	{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no (try installing package python3-sphinx" >&5
+-        { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no (try installing package python3-sphinx" >&5
 -printf "%s\n" "no (try installing package python3-sphinx" >&6; }
--	python3_ok=no
+-        python3_ok=no
 -      fi
      fi
      if test yes = "$python3_ok" ; then
                    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for $PYTHON3_INC/Python.h" >&5
-Index: xapian-bindings-1.4.20/configure.ac
-===================================================================
---- xapian-bindings-1.4.20.orig/configure.ac
-+++ xapian-bindings-1.4.20/configure.ac
-@@ -353,16 +353,6 @@ if test no != "$with_python" ; then
- 	fi
-       fi
-     fi
--    AC_MSG_CHECKING([for python2 sphinx module])
--    if $PYTHON2 -c 'import sphinx;print(repr(sphinx.main))' >&5 2>&5 ; then
--      AC_MSG_RESULT([yes])
--    else
--      AC_MSG_RESULT([no])
--      if test yes = "$with_python" ; then
--	AC_MSG_ERROR([Couldn't import sphinx module and call sphinx.main() for Python2 - try package python-sphinx])
--      fi
--      PYTHON2=
--    fi
-     if test -n "$PYTHON2" ; then
-       dnl Check that Python.h is there, which is a good way to check that
-       dnl the appropriate python-dev package has been installed.
-@@ -434,13 +424,6 @@ if test no != "$with_python3" ; then
+--- a/configure.ac	2026-08-14 00:21:18.000000000 +0200
++++ b/configure.ac	2026-11-19 13:29:27.395074296 +0100
+@@ -289,13 +289,6 @@ if test no != "$with_python3" ; then
        PYTHON3_INC=`$PYTHON3 -c 'import os,sysconfig;print(sysconfig.get_path("include").replace(os.sep,"/"))' 2>/dev/null`
        AC_SUBST(PYTHON3_INC)
  
 -      AC_MSG_CHECKING([for python3 sphinx module])
 -      if $PYTHON3 -c 'import sphinx' >&5 2>&5 ; then
--	AC_MSG_RESULT([yes])
+-        AC_MSG_RESULT([yes])
 -      else
--	AC_MSG_RESULT([no (try installing package python3-sphinx])
--	python3_ok=no
+-        AC_MSG_RESULT([no (try installing package python3-sphinx])
+-        python3_ok=no
 -      fi
      fi
      if test yes = "$python3_ok" ; then
        dnl Check that Python.h is there, which is a good way to check that
-Index: xapian-bindings-1.4.20/python/Makefile.am
-===================================================================
---- xapian-bindings-1.4.20.orig/python/Makefile.am
-+++ xapian-bindings-1.4.20/python/Makefile.am
-@@ -151,9 +151,7 @@ sphinxdocs = docs/html/index.html
- 
- install-data-local:
- 	$(mkinstalldirs) '$(DESTDIR)$(docdir)/python'
--	cp -R -p `test -r docs/html || echo '$(srcdir)/'`docs/html '$(DESTDIR)$(docdir)/python'
--
--all-local: $(sphinxdocs)
-+	cp -R -p `test -r docs/index.rst || echo '$(srcdir)/'`docs '$(DESTDIR)$(docdir)/python'
- 
- $(sphinxdocs): xapian/__init__.py xapian/_xapian$(PYTHON2_SO) docs/conf.py $(RST_DOCS) $(dist_exampledata_DATA)
- ## We need to run Sphinx for the right version of Python here, so we can't
-Index: xapian-bindings-1.4.20/python3/Makefile.am
-===================================================================
---- xapian-bindings-1.4.20.orig/python3/Makefile.am
-+++ xapian-bindings-1.4.20/python3/Makefile.am
-@@ -160,9 +160,7 @@ sphinxdocs = docs/html/index.html
+--- a/python3/Makefile.am	2026-08-14 00:21:18.000000000 +0200
++++ b/python3/Makefile.am	2026-11-19 13:30:39.202483090 +0100
+@@ -149,9 +149,7 @@ sphinxdocs = docs/html/index.html
  
  install-data-local:
  	$(mkinstalldirs) '$(DESTDIR)$(docdir)/python3'
