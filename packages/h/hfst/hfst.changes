@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Thu Dec 17 19:36:20 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the hfst-tests subpackage with the upstream command line
+  functional testsuite for the hfst tools.
+  Run /usr/libexec/hfst-tests/run to test the installed tools
+  (/usr/lib/hfst-tests/run on Leap 15).
+
+-------------------------------------------------------------------
 Sun Sep 13 12:01:33 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to release 3.17.3

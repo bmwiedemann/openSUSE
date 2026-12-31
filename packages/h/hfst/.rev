@@ -111,4 +111,12 @@
     <comment>- Update to release 3.17.3</comment>
     <requestid>1377794</requestid>
   </revision>
+  <revision rev="15" vrev="2">
+    <srcmd5>c8f210ce5434c44ce99df1d7d737468b</srcmd5>
+    <version>3.17.3</version>
+    <time>1798736356</time>
+    <user>anag_factory</user>
+    <comment>- Add the hfst-tests subpackage</comment>
+    <requestid>1409528</requestid>
+  </revision>
 </revisionlist>
