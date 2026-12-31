@@ -25,6 +25,7 @@ License:        BSD-3-Clause
 Group:          Productivity/Multimedia/Other
 URL:            https://gitlab.freedesktop.org/gstreamer/orc
 Source:         https://gstreamer.freedesktop.org/src/orc/%{name}-%{version}.tar.xz
+Source1:        orc-tests.run
 Source99:       baselibs.conf
 Patch0:         relax-tests.patch
 BuildRequires:  fdupes
@@ -64,6 +65,20 @@ assembly language that represents many of the features available in SIMD
 architectures, including saturated addition and subtraction, and many
 arithmetic operations.
 
+%package tests
+Summary:        Upstream testsuite for orc
+Requires:       coreutils
+Requires:       liborc-0_4-0 = %{version}-%{release}
+Requires:       sed
+
+%description tests
+The upstream test suite for the orc library and its compiler. Run it against
+the installed package with:
+
+  /usr/libexec/orc-tests/run
+
+It prints "SUMMARY: pass=N fail=N skip=N".
+
 %prep
 %autosetup -p1
 
@@ -80,6 +95,24 @@ arithmetic operations.
 rm %{buildroot}%{_bindir}/orc-bugreport
 rm %{buildroot}%{_libdir}/pkgconfig/orc-test-0.4.pc
 %fdupes -s %{buildroot}%{_datadir}/doc/orc
+
+install -d %{buildroot}%{_libexecdir}/orc-tests/bin
+for t in test_accsadubl test-schro exec_opcodes_sys exec_parse \
+         perf_opcodes_sys perf_parse memcpy_speed abi test-limits test_parse; do
+  f=%{_vpath_builddir}/testsuite/$t
+  test -x "$f" || { echo "missing test binary $t" >&2; exit 1; }
+  install -m 0755 "$f" %{buildroot}%{_libexecdir}/orc-tests/bin/$t
+done
+for t in orc_test test2 test3; do
+  f=%{_vpath_builddir}/testsuite/orcc/$t
+  test -x "$f" || { echo "missing test binary $t" >&2; exit 1; }
+  install -m 0755 "$f" %{buildroot}%{_libexecdir}/orc-tests/bin/$t
+done
+install -m 0644 testsuite/test.orc %{buildroot}%{_libexecdir}/orc-tests/test.orc
+install -m 0755 %{SOURCE1} %{buildroot}%{_libexecdir}/orc-tests/run
+grep -q '@LIBDIR@' %{buildroot}%{_libexecdir}/orc-tests/run || \
+  { echo '@LIBDIR@ missing from orc-tests run' >&2; exit 1; }
+sed -i 's|@LIBDIR@|%{_libdir}|' %{buildroot}%{_libexecdir}/orc-tests/run
 
 %check
 # Disable testsuite for almost all arches, it's only stable on x86_64
@@ -100,5 +133,8 @@ rm %{buildroot}%{_libdir}/pkgconfig/orc-test-0.4.pc
 
 %files -n liborc-0_4-0
 %{_libdir}/liborc*-0.4.so.*
+
+%files tests
+%{_libexecdir}/orc-tests/
 
 %changelog
