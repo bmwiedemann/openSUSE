@@ -18,7 +18,7 @@
 
 Name:           libfdata
 %define lname	libfdata1
-Version:        20261226
+Version:        20261231
 Release:        0
 Summary:        Library to provide generic file data functions
 License:        LGPL-3.0-or-later
