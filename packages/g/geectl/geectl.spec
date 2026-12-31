@@ -17,7 +17,7 @@
 
 
 Name:           geectl
-Version:        0.5.7
+Version:        0.5.11
 Release:        0
 Summary:        CLI for openSUSE packaging workflows
 License:        Apache-2.0
