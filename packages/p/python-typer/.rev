@@ -696,4 +696,21 @@
   * Fix ignored Pydantic constraints on Decimal parameters.</comment>
     <requestid>1409291</requestid>
   </revision>
+  <revision rev="46" vrev="1">
+    <srcmd5>aa237fdbce435f072e991e1435955575</srcmd5>
+    <version>0.35.0</version>
+    <time>1798731002</time>
+    <user>anag_factory</user>
+    <comment>- Update to 0.35.0
+  * Add min_length, max_length and pattern for CLI parameters.
+
+- Update to 0.34.0
+  *  Add gt and lt for CLI parameters.
+
+- Update to 0.33.0
+  * Add ge and le for CLI parameters and deprecate min and max.
+  * Support repeated CLI options with fixed-length tuples.
+  * Fix numeric range validation and clamping with custom parsers.</comment>
+    <requestid>1409557</requestid>
+  </revision>
 </revisionlist>
