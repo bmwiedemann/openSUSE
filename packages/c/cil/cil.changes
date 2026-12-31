@@ -1,4 +1,48 @@
 -------------------------------------------------------------------
+Wed Dec 30 11:39:35 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12.2
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12.2
+  - Changes that may need action:
+    - checkpolicy, checkmodule, secilc: an allowxperm/allowx rule whose set of
+      extended permissions is empty is refused. The rule used to be dropped,
+      which allowed every ioctl or netlink message instead of none.
+    - secilc, semodule: CIL policy with any of the following is refused. Most
+      of it was compiled without a message, into a policy that could not be
+      loaded or that differed from the source:
+      - conflicting userlevel or userrange statements for a user, or a default
+        level outside of the range of the user
+      - a context with categories outside of the range of its user, unless its
+        role is object_r
+      - the same type rule under two different booleanif conditions
+      - fsuse rules with different behaviors for one filesystem
+      - a filecon for any file type beside one for a single file type and the
+        same path, also if their contexts are the same
+      - constraints that compare levels in a policy without MLS, that have l1
+        on the right side, or that use dom, domby or incomp against a name
+      - a permissionx range with its ends swapped, an empty string where a
+        name is needed, or a netifcon for "*" or "?" alone
+      - a macro or block that "in after" adds to a macro, a tunable after a
+        nested tunableif, or a declaration in an optional block of a macro
+        that has the name of a parameter of the macro
+      - more than 65535 types and attributes
+    - secil2conf, secil2tree: exit with an error if an input file cannot be
+      read.
+  - Other user-visible changes:
+    - secilc, secilcheck: read CIL from a pipe, which was taken for an empty
+      file.
+    - secilcheck: warns of a neverallow rule on an attribute without types.
+  - Other fixes for regressions in 3.12:
+    - libsepol/cil: compile policies of more than about 524,000 statements.
+  - Other bug fixes:
+    - libsepol, libsepol/cil: many fixes for policy.conf output (checkpolicy
+      -F, secil2conf) and for the CIL trees that secil2tree writes.
+  - Notable bug fixes:
+    - secilc: read CIL input to the end of the file
+    - secilcheck: warn of a neverallow on an attribute without types
+    - secilc: secil2conf, secil2tree: fail when an input file cannot be read
+
+-------------------------------------------------------------------
 Wed Dec 16 08:42:58 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 3.12.1
