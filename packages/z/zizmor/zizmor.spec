@@ -17,7 +17,7 @@
 
 
 Name:           zizmor
-Version:        1.33.1
+Version:        1.34.0
 Release:        0
 Summary:        A static analysis tool for GitHub Actions
 License:        MIT
