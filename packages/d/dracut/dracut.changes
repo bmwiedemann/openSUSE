@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Wed Dec 30 12:44:28 UTC 2026 - antonio.feijoo@suse.com
+
+- Update to version 112+suse.107.g11577e6:
+  * fix(virtiofs): depend on the initqueue module
+  * docs(dracut.cmdline): document the virtfs module
+  * fix(fips-crypto-policies): run hook after the root overlay is mounted
+  * fix(dracut-systemd): do not wait for a gpt-auto root if root= is known
+  * feat(udev-rules): add 61-block-hwdb.rules
+  * fix(integrity): accept hexadecimal EVM_ACTIVATION_BITS again
+  * fix(integrity): read the last config line without trailing newline
+  * fix(systemd-networkd): quote the NTP servers in the dhcpopts file
+  * fix: restore the grouping of conditions changed for SC2166
+  * fix(dracut): abort on failed modalias cache generation
+  * fix(systemd-sysctl): install programs that are set in sysctl configs
+  * fix(virtfs): honour rootflags= and ro/rw
+  * feat(virtfs): support rootfstype=9p root=<tag>
+  * fix(virtiofs): wait for the root tag before mounting
+  * fix(pkcs11): depend on the hwdb module
+  * fix(kernel-modules): include thunderbolt for USB4/Thunderbolt storage
+  * fix(dracut-install): copy the R(UN)PATH suffix with its known length
+  * fix(dracut-install): do not read freed memory when expanding R(UN)PATH
+  * fix(hwdb): do not warn in strict hostonly mode if explicitly requested
+
+-------------------------------------------------------------------
 Mon Dec 21 14:53:45 UTC 2026 - antonio.feijoo@suse.com
 
 - Update to version 112+suse.88.g3c2caff:
