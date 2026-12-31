@@ -116,7 +116,7 @@ Patch38:        freerdp-CVE-2026-26965.patch
 Patch39:        freerdp-fix-use-nsc_process_message.patch
 # PATCH-FIX-UPSTREAM freerdp-CVE-2026-31806.patch bsc#1259653 yfjiang@suse.com -- fix improper validation of server messages
 Patch40:        freerdp-CVE-2026-31806.patch
-# PATCH-FIX-UPSTREAM freerdp-CVE-2026-31883_31885.patch bsc#1259679 bsc#1259686 yfjiang@suse.com -- fix array bounds check in IMA-ADPCM and MS-ADPCM audio decoders
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-31883_31885.patch bsc#1259679 bsc#1259686 bsc#1259680 yfjiang@suse.com -- fix array bounds check in IMA-ADPCM and MS-ADPCM audio decoders
 Patch41:        freerdp-CVE-2026-31883_31885.patch
 # PATCH-FIX-UPSTREAM freerdp-CVE-2026-25941.patch bsc#1258919 yfjiang@suse.com -- [channels,rdpgfx] check available stream length
 Patch42:        freerdp-CVE-2026-25941.patch
@@ -132,6 +132,88 @@ Patch47:        freerdp-CVE-2026-25997.patch
 Patch49:        freerdp-CVE-2026-26986.patch
 # # PATCH-FIX-UPSTREAM freerdp-CVE-2026-27015.patch bsc#1258987 yfjiang@suse.com -- [utils,smartcard] check stream length on padding
 Patch50:        freerdp-CVE-2026-27015.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-29774.patch bsc#1259689 yfjiang@suse.com -- [codec,h264] validate rectangles before use
+Patch51:        freerdp-CVE-2026-29774.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-29775.patch bsc#1259684 yfjiang@suse.com -- [cache,bitmap] overallocate bitmap cache
+Patch52:        freerdp-CVE-2026-29775.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-29776.patch bsc#1259692 yfjiang@suse.com -- [core,orders] improve input validation
+Patch53:        freerdp-CVE-2026-29776.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-31897.patch bsc#1259693 yfjiang@suse.com -- [codec,planar] add early length check to avoid oob read
+Patch54:        freerdp-CVE-2026-31897.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-64624.patch bsc#1273124 mgorse@suse.com -- [client,common] deprecate cli parsing in RDP files.
+Patch55:        freerdp-CVE-2026-64624.patch
+# PATCH-FIX-UPSTREAM freerdp-winpr-crt-add-functions-to-test-string.patch bsc#1273248 mgorse@suse.com -- add functions to test strings.
+Patch56:        freerdp-winpr-crt-add-functions-to-test-string.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-67289.patch bsc#1273248 mgorse@suse.com -- [core,redirection] check redirection values for validity.
+Patch57:        freerdp-CVE-2026-67289.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-67289-2.patch bsc#1273248 mgorse@suse.com -- [core,redirection] relax checks.
+Patch58:        freerdp-CVE-2026-67289-2.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-67293.patch bsc#1273315 mgorse@suse.com -- [crypto,tls] restrict subdomain depth in case of wildcards.
+Patch59:        freerdp-CVE-2026-67293.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-67290.patch bsc#1273324 mgorse@suse.com -- [channels,tsmf] add missing length checks.
+Patch60:        freerdp-CVE-2026-67290.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-67291.patch bsc#1273326 mgorse@suse.com -- [cache,glyph] tighten bounds checks.
+Patch61:        freerdp-CVE-2026-67291.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-67299.patch bsc#1273409 mgorse@suse.com -- [core,message] fix update_message_WindowIcon.
+Patch62:        freerdp-CVE-2026-67299.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-68580.patch bsc#1273410 mgorse@suse.com -- [channels,audin] limit FramesPerPacket.
+Patch63:        freerdp-CVE-2026-68580.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-68580-2.patch bsc#1273410 mgorse@suse.com -- [channels,audin] tighten parameter checks.
+Patch64:        freerdp-CVE-2026-68580-2.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-67301.patch bsc#1273416 mgorse@suse.com -- [core,message] fix PolygonSC and PolygonCB async updates.
+Patch65:        freerdp-CVE-2026-67301.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-67295.patch bsc#1273450 mgorse@suse.com -- [channels,drive] ensure paths always ends with separator.
+Patch66:        freerdp-CVE-2026-67295.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-55191.patch bsc#1276371 mgorse@suse.com -- [codec,h264] fix buffer bounds checks.
+Patch67:        freerdp-CVE-2026-55191.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-55192-1.patch bsc#1276334 mgorse@suse.com -- [codec,h264] ensure decoded frame size matches expectations.
+Patch68:        freerdp-CVE-2026-55192-1.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-55192-2.patch bsc#1276334 mgorse@suse.com -- [core,gateway] ensure buffer size for current write.
+Patch69:        freerdp-CVE-2026-55192-2.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-55192-3.patch bsc#1276334 mgorse@suse.com -- [core,gateway] rpc header max fragment size checks.
+Patch70:        freerdp-CVE-2026-55192-3.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-63652.patch bsc#1276364 mgorse@suse.com -- [channels,rdpsnd] fix free of RdpsndServerContext::client_formats.
+Patch71:        freerdp-CVE-2026-63652.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-55193.patch bsc#1276372 mgorse@suse.com -- [core,gateway] rpc header max fragment size checks.
+Patch72:        freerdp-CVE-2026-55193.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-55194.patch bsc#1276373 mgorse@suse.com -- [core,gateway] ensure buffer size for current write.
+Patch73:        freerdp-CVE-2026-55194.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-55564.patch bsc#1276374 mgorse@suse.com -- [cache,glyph] tighten bounds checks.
+Patch74:        freerdp-CVE-2026-55564.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-55648.patch bsc#1276375 mgorse@suse.com -- [codec,color] fix source bounds checks.
+Patch75:        freerdp-CVE-2026-55648.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-63117.patch bsc#1276376 mgorse@suse.com -- [channels,rdpsnd] tighten server side format checks.
+Patch76:        freerdp-CVE-2026-63117.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-91960-1.patch bsc#1280965 mgorse@suse.com -- [core,gateway] limit websocket request size.
+Patch77:        freerdp-CVE-2026-91960-1.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-91960-2.patch bsc#1280965 mgorse@suse.com -- [winpr,utils] abort Stream_Capacity checks early.
+Patch78:        freerdp-CVE-2026-91960-2.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-91960-3.patch bsc#1280965 mgorse@suse.com -- [core,gateway] fix missing length check.
+Patch79:        freerdp-CVE-2026-91960-3.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-85089.patch bsc#1278712 mgorse@suse.com -- [core,info] write zero to info data padding.
+Patch80:        freerdp-CVE-2026-85089.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-91946.patch bsc#1280877 mgorse@suse.com -- [winpr,utils] initialize wStream buffer with zero.
+Patch81:        freerdp-CVE-2026-91946.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-91947.patch bsc#1280878 mgorse@suse.com -- [core,server] lock dynamic channel list while parsing.
+Patch82:        freerdp-CVE-2026-91947.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-91953-1.patch bsc#1280887 bsc#1280959 mgorse@suse.com -- [core,nego] fix capacity checks.
+Patch83:        freerdp-CVE-2026-91953-1.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-91953-2.patch bsc#1280887 bsc#1280959 mgorse@suse.com -- [core,nego] fix leak in case of failure
+Patch84:        freerdp-CVE-2026-91953-2.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-91953-3.patch bsc#1280887 bsc#1280959 mgorse@suse.com -- [core,nego] fix resource leak.
+Patch85:        freerdp-CVE-2026-91953-3.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-91954.patch bsc#1280888 mgorse@suse.com -- [codec,nsc] add missing NULL check.
+Patch86:        freerdp-CVE-2026-91954.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-91956.patch bsc#1280891 mgorse@suse.com -- [channel,urbdrc] check func_get_ep_desc for validity.
+Patch87:        freerdp-CVE-2026-91956.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-91963.patch bsc#1280961 mgorse@suse.com -- [urbdrc] Fix completion framing for transfer requests.
+Patch88:        freerdp-CVE-2026-91963.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-109242.patch bsc#1285115 mgorse@suse.com -- [memory] prefer winpr_aligned_calloc.
+Patch89:        freerdp-CVE-2026-109242.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-110837.patch bsc#1285661 mgorse@suse.com -- [codec,dsp] fix mp3 buffer use.
+Patch90:        freerdp-CVE-2026-110837.patch
+# PATCH-FIX-UPSTREAM freerdp-CVE-2026-111880.patch bsc#1286028 mgorse@suse.com -- [winpr,sspi] fix ntlm_computeMicValue input validation.
+Patch91:        freerdp-CVE-2026-111880.patch
 
 BuildRequires:  cmake >= 2.8
 BuildRequires:  cups-devel

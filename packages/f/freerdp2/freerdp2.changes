@@ -1,4 +1,134 @@
 -------------------------------------------------------------------
+Wed Dec 30 14:09:15 UTC 2026 - Mike Gorse <mgorse@suse.com>
+
+- CVE-2026-64624: Arbitrary code execution via malicious RDP files
+  (bsc#1273124)
+  * freerdp-CVE-2026-64624.patch
+- Add freerdp-winpr-crt-add-functions-to-test-string.patch: add
+  functions to test strings.
+- CVE-2026-67289: unsanitized control characters in redirection
+  server hostnames can allow HTTP proxy header and request injection
+  (bsc#1273248)
+  * freerdp-CVE-2026-67289.patch
+  * freerdp-CVE-2026-67289-2.patch
+- CVE-2026-67293: improper wildcard certificate hostname validation
+  for multi-label subdomains can lead to weakened server
+  authentication (bsc#1273315)
+  * freerdp-CVE-2026-67293.patch
+- CVE-2026-67290: parsing media types without validating input
+  buffer lengths can trigger an out-of-bounds heap read
+  (bsc#1273324)
+  * freerdp-CVE-2026-67290.patch
+- CVE-2026-67291: unvalidated size declarations in glyph fragment
+  updates can cause an out-of-bounds heap read (bsc#1273326)
+  * freerdp-CVE-2026-67291.patch
+- CVE-2026-67299: crafted RAIL Window Alternate Secondary Order with
+  WINDOW_ORDER_ICON can trigger use-after-free (bsc#1273409)
+  * freerdp-CVE-2026-67299.patch
+- CVE-2026-68580: crafted FramesPerPacket value can result in
+  heap-based buffer overflow (bsc#1273410)
+  * freerdp-CVE-2026-68580.patch
+  * freerdp-CVE-2026-68580-2.patch
+- CVE-2026-67301: incorrect memory offsets in async updates can
+  trigger an out-of-bounds heap read (bsc#1273416)
+  * freerdp-CVE-2026-67301.patch
+- CVE-2026-67295: incomplete directory path validation during drive
+  redirection can allow arbitrary file reading, writing, and
+  deletion in sibling directories (bsc#1273450)
+  * freerdp-CVE-2026-67295.patch
+- CVE-2026-55191: Integer overflow in FreeRDP AVC444 allocation
+  leads to heap buffer overflow (bsc#1276371)
+  * freerdp-CVE-2026-55191.patch
+- CVE-2026-55192: Out-of-bounds read leads to memory disclosure or
+  client crash (bsc#1276334)
+  * freerdp-CVE-2026-55192-1.patch
+  * freerdp-CVE-2026-55192-2.patch
+  * freerdp-CVE-2026-55192-3.patch
+- CVE-2026-63652: Denial of Service and heap corruption via
+  malformed RDP audio PDU (bsc#1276364)
+  * freerdp-CVE-2026-63652.patch
+- CVE-2026-55193: heap buffer overflow in FreeRDP TS Gateway RPC
+  bind handling (bsc#1276372)
+  * freerdp-CVE-2026-55193.patch
+- CVE-2026-55194: heap buffer overflow in FreeRDP TS Gateway RPC
+  reassembly (rpc_client_recv_fragment) (bsc#1276373)
+  * freerdp-CVE-2026-55194.patch
+- CVE-2026-55564: Off-by-one out-of-bounds read in FreeRDP
+  glyph_cache_get (bsc#1276374)
+  * freerdp-CVE-2026-55564.patch
+- CVE-2026-55648: Integer overflow in FreeRDP icon data handling
+  leads to out-of-bounds read (bsc#1276375)
+  * freerdp-CVE-2026-55648.patch
+- CVE-2026-63117: Division by zero in FreeRDP server
+  rdpsnd_server_select_format causes SIGFPE crash (bsc#1276376)
+  * freerdp-CVE-2026-63117.patch
+- CVE-2026-91960:  integer overflow in WinPR's
+  `Stream_EnsureRemainingCapacity` function when processing a
+  malicious RD Gateway peer's crafted WebSocket Ping frame
+  (bsc#1280965)
+  * freerdp-CVE-2026-91960-1.patch
+  * freerdp-CVE-2026-91960-2.patch
+  * freerdp-CVE-2026-91960-3.patch
+- CVE-2026-85089: Information disclosure via uninitialized heap
+  memory in Save Session Info PDU (bsc#1278712)
+  * freerdp-CVE-2026-85089.patch
+- CVE-2026-91946: disclosure in the rDPGFX server's ResetGraphics
+  PDU serializer due to failure to initialize padding bytes in the
+  fixed 340-byte wire format (bsc#1280877)
+  * freerdp-CVE-2026-91946.patch
+- CVE-2026-91947: use-after-free in the DRDYNVC parser due to
+  dereferencing of a channel pointer after synchronization lock is
+  released (bsc#1280878)
+  * freerdp-CVE-2026-91947.patch
+- CVE-2026-91953: heap buffer overflow in
+  `nego_send_negotiation_request()` due to failure to validate the
+  `LB_LOAD_BALANCE_INFO` field length before writing to a fixed
+  512-byte buffer (bsc#1280887)
+- CVE-2026-91964: heap-based buffer overflow in
+  `nego_send_negotiation_request` when processing Server
+  Redirection PDU messages with attacker-controlled `LoadBalanceInfo`
+  fields (bsc#1280959)
+  * freerdp-CVE-2026-91953-1.patch
+  * freerdp-CVE-2026-91953-2.patch
+  * freerdp-CVE-2026-91953-3.patch
+- CVE-2026-91954: NULL pointer dereference in `gdi_surface_bits`
+  when processing Surface Bits commands with NSCodec codec ID
+  (bsc#1280888)
+  * freerdp-CVE-2026-91954.patch
+- CVE-2026-91956: out-of-bounds read in the URBDRC channel's
+  `func_get_ep_desc` function due to indexing of interface arrays
+  by position instead of protocol field `InterfaceNumber`
+  (bsc#1280891)
+  * freerdp-CVE-2026-91956.patch
+- CVE-2026-91963: uninitialized heap memory disclosure in the urbdrc
+  USB redirection channel (bsc#1280961)
+  * freerdp-CVE-2026-91963.patch
+- CVE-2026-109242: uninitialized heap tile buffer allocation can
+  cause heap memory disclosure or client process crash (bsc#1285115)
+  * freerdp-CVE-2026-109242.patch
+- CVE-2026-110837: heap buffer overflow in MP3 audio decoding can
+  cause memory corruption and client process crash (bsc#1285661)
+  * freerdp-CVE-2026-110837.patch
+- CVE-2026-111880: Denial of Service via heap out-of-bounds write in
+  NTLM authentication (bsc#1286028)
+  * freerdp-CVE-2026-111880.patch
+
+-------------------------------------------------------------------
+Wed Dec 30 13:59:40 UTC 2026 - Mike Gorse <mgorse@suse.com>
+
+- Add patches to fix CVE issues:
+  + freerdp-CVE-2026-29774.patch (bsc#1259689, CVE-2026-29774)
+  + freerdp-CVE-2026-29775.patch (bsc#1259684, CVE-2026-29775)
+  + freerdp-CVE-2026-29776.patch (bsc#1259692, CVE-2026-29776)
+  + freerdp-CVE-2026-31897.patch (bsc#1259693, CVE-2026-31897)
+
+-------------------------------------------------------------------
+Tue Dec 15 12:07:05 UTC 2026 - Guillaume GARDET <guillaume.gardet@opensuse.org>
+
+- Update freerdp-CVE-2026-27951.patch to fix broken build on
+  aarch64 (size_t offset needs to be initialized to 0)
+
+-------------------------------------------------------------------
 Mon Nov 23 13:45:30 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
 
 - Enable the upstream unit tests on Tumbleweed and newer: build with
