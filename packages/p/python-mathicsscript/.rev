@@ -24,4 +24,19 @@
     <comment></comment>
     <requestid>1354206</requestid>
   </revision>
+  <revision rev="4" vrev="2">
+    <srcmd5>7b2714338014b7dd7692999ed6a2211c</srcmd5>
+    <version>10.0.0</version>
+    <time>1798736366</time>
+    <user>anag_factory</user>
+    <comment>- Update tarball: upstream renamed the repository
+  to Mathics3-Frontend-CLI: the GitHub tarball now unpacks into
+  Mathics3-Frontend-CLI-&lt;version&gt;, so adapt the %autosetup directory
+  and update Source0 to the new repository URL.
+- Add BuildRequires: python-setuptools to fix builds.
+- Also add BuildRequires: libblas3 and libcblas3 to avoid build
+  conflict with libulm(c)blas3.
+</comment>
+    <requestid>1409543</requestid>
+  </revision>
 </revisionlist>

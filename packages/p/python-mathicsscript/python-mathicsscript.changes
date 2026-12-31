@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Thu Dec 31 11:12:29 UTC 2026 - Ana Guerrero <ana.guerrero@suse.com>
+
+- Update tarball: upstream renamed the repository
+  to Mathics3-Frontend-CLI: the GitHub tarball now unpacks into
+  Mathics3-Frontend-CLI-<version>, so adapt the %autosetup directory
+  and update Source0 to the new repository URL.
+
+-------------------------------------------------------------------
+Thu Dec 17 02:44:40 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
+
+- Add BuildRequires: python-setuptools to fix builds.
+- Also add BuildRequires: libblas3 and libcblas3 to avoid build
+  conflict with libulm(c)blas3.
+
+-------------------------------------------------------------------
 Fri May 15 12:26:25 UTC 2026 - Atri Bhattacharya <badshah400@gmail.com>
 
 - Update to version 10.0.0:

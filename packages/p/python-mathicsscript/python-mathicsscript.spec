@@ -25,17 +25,23 @@
 %bcond_with test
 %endif
 %define modname mathicsscript
+%define reponame Mathics3-Frontend-CLI
 Name:           python-mathicsscript%{psuffix}
 Version:        10.0.0
 Release:        0
 Summary:        A command line interface to Mathics
 License:        GPL-3.0-or-later
 URL:            https://mathics.org/
-Source0:        https://github.com/Mathics3/mathicsscript/archive/refs/tags/%{version}.tar.gz#/%{modname}-%{version}.tar.gz
+Source0:        https://github.com/Mathics3/%{reponame}/archive/refs/tags/%{version}.tar.gz#/%{modname}-%{version}.tar.gz
 BuildRequires:  %{python_module Mathics >= 10.0.0}
 BuildRequires:  %{python_module pip}
+BuildRequires:  %{python_module setuptools}
 BuildRequires:  %{python_module wheel}
 BuildRequires:  fdupes
+# To avoid conflict between lib(c)blas3 and libulm(c)blas
+BuildRequires:  libblas3
+BuildRequires:  libcblas3
+#
 BuildRequires:  python-rpm-macros
 Requires:       python-Mathics >= 10.0.0
 Requires:       python-Mathics-Scanner >= 10.0.0
@@ -68,7 +74,7 @@ BuildArch:      noarch
 Mathicsscript is a feature-rich command line interface to Mathics.
 
 %prep
-%autosetup -n Mathics3-script-%{version}
+%autosetup -n %{reponame}-%{version}
 
 %build
 %if %{without test}
