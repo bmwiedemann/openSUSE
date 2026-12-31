@@ -30,11 +30,10 @@
 %global psuffix %{nil}
 %endif
 Name:           coreutils%{?psuffix}
-Version:        9.12
+Version:        9.13
 Release:        0
 Summary:        GNU Core Utilities
 License:        GPL-3.0-or-later
-Group:          System/Base
 URL:            https://www.gnu.org/software/coreutils/
 Source0:        https://ftp.gnu.org/gnu/coreutils/coreutils-%{version}.tar.xz
 Source1:        https://ftp.gnu.org/gnu/coreutils/coreutils-%{version}.tar.xz.sig
@@ -64,20 +63,18 @@ Patch501:       coreutils-test_without_valgrind.patch
 Patch810:       coreutils-skip-tests-rm-ext3-perf.patch
 Patch900:       coreutils-tests-workaround-make-fdleak.patch
 Patch902:       coreutils-tests-df-sync-fix-strace.patch
-# Post-release upstream patch to revert env(1) behavior, i.e., only quote when
-# outputting to terminals.
-Patch910:       coreutils-9.12-env-quote-fix.patch
 
 BuildRequires:  automake
-BuildRequires:  gmp-devel
 BuildRequires:  hostname
-BuildRequires:  libacl-devel
-BuildRequires:  libattr-devel
-BuildRequires:  libcap-devel
-BuildRequires:  libselinux-devel
 BuildRequires:  makeinfo
 BuildRequires:  perl
+BuildRequires:  pkgconfig
 BuildRequires:  xz
+BuildRequires:  pkgconfig(gmp)
+BuildRequires:  pkgconfig(libacl)
+BuildRequires:  pkgconfig(libattr)
+BuildRequires:  pkgconfig(libcap)
+BuildRequires:  pkgconfig(libselinux)
 %if "%{name}" == "coreutils-systemd"
 BuildRequires:  pkgconfig(libsystemd)
 %endif
@@ -110,8 +107,8 @@ Provides:       coreutils = %{version}-%{release}
 %endif
 %endif
 %if "%{name}" == "coreutils-systemd"
-Provides:       coreutils:%{_bindir}/who
 Requires:       coreutils = %{version}
+Provides:       coreutils:%{_bindir}/who
 %endif
 
 # ================================================
@@ -131,7 +128,6 @@ the GNU fileutils, sh-utils, and textutils packages.
 
 %package doc
 Summary:        Documentation for the GNU Core Utilities
-Group:          Documentation/Man
 Supplements:    (coreutils and patterns-base-documentation)
 Supplements:    (coreutils-single and patterns-base-documentation)
 Provides:       coreutils:%{_infodir}/coreutils.info.gz
@@ -142,18 +138,6 @@ This package contains the documentation for the GNU Core Utilities.
 
 # ================================================
 
-%package systemd-doc
-Summary:        Documentation for the package coreutils-systemd
-Group:          Documentation/Man
-Supplements:    (coreutils-systemd and patterns-base-documentation)
-BuildArch:      noarch
-
-%description systemd-doc
-This package contains the man pages for the GNU Core Utilities,
-package coreutils-systemd:
-  pinky uptime users who
-
-# ================================================
 %lang_package
 
 %prep
@@ -183,8 +167,6 @@ package coreutils-systemd:
 %patch -P 810
 %patch -P 900
 %patch -P 902
-
-%patch -P 910
 
 # ================================================
 %build
@@ -222,6 +204,12 @@ ln -v lib/parse-datetime.{c,y} .
 # qemu emulation supports only 28 RT signals
 echo 'exit 77' > tests/env/env-signal-handler.sh
 %endif
+#
+# Skip gnulib test test-servent.
+# We don't have /etc/services in the sandbox.
+# https://lists.gnu.org/r/bug-gnulib/2026-12/msg00121.html
+echo "int main() { return 77; }" > gnulib-tests/test-servent.c
+#
 %if "%{name}" == "coreutils-testsuite"
   # Make our multi-byte test for sort executable
   chmod a+x tests/misc/sort-mb-tests.sh
@@ -298,7 +286,6 @@ install -vm 644 man/{pinky,uptime,users,who}.1 %{buildroot}%{_mandir}/man1
 
 %elif "%{name}" == "coreutils-systemd"
 %license COPYING
-%doc NEWS README THANKS
 %{_bindir}/pinky
 %{_bindir}/uptime
 %{_bindir}/users
@@ -308,8 +295,8 @@ install -vm 644 man/{pinky,uptime,users,who}.1 %{buildroot}%{_mandir}/man1
 %exclude %{_mandir}/man1/users.1%{?ext_man}
 %exclude %{_mandir}/man1/who.1%{?ext_man}
 
-# systemd-doc
 %files doc
+%doc NEWS README THANKS
 %{_mandir}/man1/pinky.1%{?ext_man}
 %{_mandir}/man1/uptime.1%{?ext_man}
 %{_mandir}/man1/users.1%{?ext_man}

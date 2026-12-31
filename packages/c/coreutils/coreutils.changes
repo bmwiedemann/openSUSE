@@ -1,4 +1,556 @@
 -------------------------------------------------------------------
+Fri Dec 25 16:37:23 UTC 2026 - Bernhard Voelker <mail@bernhard-voelker.de>
+
+- Update to 9.13:
+  Bug fixes
+  * 'basenc --base32hex' no longer decodes BASE32 only characters "WXYZ".
+    [bug introduced with the basenc program in coreutils-8.31]
+  * 'basenc --z85 --ignore-garbage' now correctly ignores NUL bytes.
+    [bug introduced with the basenc program in coreutils-8.31]
+  * 'cat -n' with -v, -e, -t, or -A no longer writes beyond the end of its
+    internal buffer when processing more than 10 billion lines.
+    [bug introduced in coreutils-9.1]
+  * 'chcon' now emits the entire file name in error messages when setting the
+    security context fails instead of the basename.
+    [bug introduced with the chcon program in coreutils-6.9.90]
+  * 'chcon' avoids a race between getting and setting security contexts of a file
+    when only a partial context is specified.
+    [bug introduced with the chcon program in coreutils-6.9.90]
+  * 'chmod -P' without -R now correctly ignores the -P option.
+    Previously it used a symbolic link's mode, which could grant unintended
+    permissions on the target.
+    [bug introduced with the -P option in coreutils-9.5]
+  * 'chmod -h' on systems that support changing symlink permissions,
+    now ensures operations are restricted to the symlink.  Previously
+    without -R, or with -v or -c, the target's mode was incorrectly inspected.
+    [bugs introduced with the -h option in coreutils-9.5]
+  * 'chmod -R' and 'chmod -h' no longer silently skip permission changes on
+    files and directories on Linux kernels before 6.6 when /proc is unavailable.
+    If built on older systems with glibc < 2.39 these operations now retry
+    after checking that the file is not a symlink, but otherwise
+    these operations now diagnose the unsupported changes and exit with failure.
+    [bug introduced in coreutils-9.5]
+  * 'chmod -R --dereference --preserve-root' no longer silently skips the
+    entry following a symbolic link to '/' encountered during traversal.
+    [bug introduced in coreutils-9.5]
+  * 'chown -v' and 'chgrp -v' no longer emit uninitialized user and group IDs
+    when operating on dangling symbolic links.
+    [bug introduced in coreutils-5.3.0]
+  * 'chown' and 'chgrp', with -h or with -R (without -H or -L), no longer
+    silently ignore ENOTSUP errors for files other than symbolic links.
+    Previously on file systems that do not support changing ownership,
+    nothing was changed or diagnosed and the exit status indicated success.
+    [bug introduced in coreutils-5.3.0]
+  * 'chroot --userspec=USER' now prefers the primary group from inside the chroot.
+    If a numeric UID is known only outside the chroot, supplementary groups are
+    cleared unless --groups is given.  Previously, chroot could assign groups
+    belonging to an unrelated user or read freed memory during group lookup.
+    [bugs introduced in coreutils-8.23]
+  * 'cksum' now detects GNU and BSD reversed formats for each checksum file.
+    Previously mixing these formats across files could reject valid checksums
+    or incorrectly interpret a space as part of a file name.
+    This also applies to the md5sum, sha*sum, and b2sum utilities.
+    [bug introduced in coreutils-8.14]
+  * 'cksum --check' now accepts 16- and 32-bit hexadecimal BLAKE2b checksums,
+    and untagged BLAKE2b base64 checksums whose characters before the padding
+    are all hexadecimal digits.  Previously these could be rejected as
+    improperly formatted due to confusion between hex and base64 encodings.
+    [bugs introduced in coreutils-9.10]
+  * 'cksum --check' now rejects length suffixes on fixed-length algorithm tags,
+    such as SHA256-8.  Previously these caused only part of the digest to be
+    checked, and could cause subsequent full-length untagged checksums to be
+    skipped as improperly formatted, without failing unless --strict was used.
+    This also affects md5sum and sha*sum in single-binary builds.
+    [bug introduced in coreutils-9.0]
+  * 'cksum --check -a sha2' now verifies all lines in a checksum file that
+    mixes SHA2 digest lengths.  Previously only lines with the same length
+    as the first tagged line were verified, with other lines being treated
+    as invalid, and thus, without --strict, not impacting the exit status.
+    [bug introduced in coreutils-9.9]
+  * 'cp' when preserving mode, and 'mv' across file systems now clear destination
+    POSIX ACLs when the source lacks the corresponding access or default ACL.
+    Previously, existing or inherited entries could grant unintended access.
+    [bug introduced in coreutils-9.2]
+  * 'cp --preserve=xattr' and 'mv' now refer to the destination file name in error
+    and warning messages when setting an extended attribute fails.  Previously,
+    they would mistakenly print the extended attribute name in its place.
+    [bug introduced with extended attribute support in coreutils-7.1]
+  * 'cp --verbose --parents' now quotes the names of the parent directories that
+    it creates and their sources.
+    [This bug was present in "the beginning".]
+  * 'cp -p --parents' now clears special mode bits on the parent directories it
+    creates when their ownership cannot be preserved, as is done for 'cp -p -R'.
+    [This bug was present in "the beginning".]
+  * 'cp', 'mv', and 'install' no longer loop indefinitely when creating a
+    numbered backup in an unreadable directory if the guessed backup name
+    already exists.  They now diagnose the failure and leave the files intact.
+    [bug introduced in coreutils-8.28]
+  * 'cp --backup' and 'install --backup' no longer have a race where they
+    might fail to backup a destination file that had just replaced a directory.
+    Similarly 'cp -r --backup DIR/. FILE' no longer removes FILE without backing
+    it up.  These cases are now diagnosed, as they are without --backup.
+    [bug introduced in coreutils-9.5]
+  * 'cp', 'mv', and 'install' no longer exit successfully when they fail to create
+    a hole in the destination file.
+    [bug introduced in coreutils-9.8]
+  * 'csplit' now ensures it doesn't overwrite the input file with generated
+    output.
+    [This bug was present in "the beginning".]
+  * 'csplit' now quotes the whole repeat count when diagnosing an invalid one.
+    Previously the closing '}' was output after the closing quote.
+    [bug introduced in coreutils-8.25]
+  * 'csplit' no longer fails with a "memory exhausted" error when reading from a
+    pipe or other source that returns short reads, or when reading a long line
+    that requires multiple reads.
+    [This bug was present in "the beginning".]
+  * 'cut', 'expand', 'fold', 'join', 'numfmt', 'unexpand', and 'uniq', no longer
+    consider the \u0085 (next line) character a separator on non-GLIBC platforms.
+    [bug introduced in coreutils-9.11]
+  * 'cut', 'expand', 'fold', and 'unexpand', no longer treat a multi-byte
+    character as separate bytes when a read() from a pipe or terminal returns
+    only part of the character.
+    [bug introduced in coreutils-9.11]
+  * 'cut -w', and 'cut -d' in some multi-byte locales, no longer delay output
+    of an already read line until more input arrives, when fewer than 4 bytes
+    follow the last selected field.
+    [bug introduced in coreutils-9.12]
+  * 'date -u MMDDhhmm' no longer uses the local time zone's UTC offset when
+    setting the date and time.
+    [bug introduced in coreutils-9.11]
+  * 'dd seek=N' no longer replaces the first N bytes of the file with a hole when
+    N is measured in bytes, i.e., when N ends with a 'B' suffix or
+    oflag=seek_bytes, and when N is smaller than the output block size.
+    [bug introduced with oflag=seek_bytes in coreutils-8.16]
+  * 'df' no longer opens non-directory operands.  Previously, it would open and
+    subsequently close them, which may lead to unintended behavior when the
+    operand is a device or a symbolic link to a device.
+    [bug introduced in coreutils-7.3]
+  * 'dircolors --csh' now escapes '!' characters in its output.  Previously, csh
+    would perform history substitution on the output when evaluated, which would
+    fail or execute arbitrary commands depending on the contents of the database
+    file.
+    [This bug was present in "the beginning".]
+  * 'dircolors' now escapes a trailing backslash, and a '^' that does not
+    introduce a control character, in the keywords and colors it reads from its
+    database.  Previously such a database entry generated an LS_COLORS value
+    that ls either rejected, disabling all coloring, or read as including the
+    entry that followed.
+    [This bug was present in "the beginning".]
+  * 'expand' and 'unexpand' now diagnose repeated or conflicting '/' and '+'
+    tab specifiers even when one has a value of 0.  Previously, both
+    -t '/0,/5' and -t /0 -t +5 were accepted.
+    [bug introduced in coreutils-8.27]
+  * 'factor' no longer treats inputs requiring the use of arbitrary-precision
+    integers followed by a non-numeric suffix as zero if the suffix includes
+    non-space characters, or the number itself when followed by spaces.
+    [bugs introduced in coreutils-9.8]
+  * 'factor' no longer infinite loops with certain large numbers, e.g.,
+    146077762747232966952776282887314548659.
+    [bugs introduced in coreutils-8.20]
+  * 'fold' no longer prematurely wraps lines with a wide character towards
+    the start of a line, followed by multiple backspaces.  Also backspaces
+    after a tab character are accounted for correctly.
+    [bugs introduced in coreutils-9.8]
+  * 'head --bytes=-N' no longer elides BUFSIZ fewer bytes from a pipe when
+    N exceeds 1 MiB and is a multiple of BUFSIZ.
+    [bugs introduced in coreutils-9.6]
+  * 'head --bytes=-N' no longer fails with a write error when N exceeds 1 MiB
+    and the input is a pipe slightly smaller than N.
+    [bugs introduced in coreutils-5.0.1]
+  * 'install --strip' sets the umask to the initial umask specified by the user
+    before invoking 'strip' instead of using a umask of zero.
+    [This bug was present in "the beginning".]
+  * 'install -D --strip' now runs the strip program based in the initial working
+    directory, even when the source and destination are absolute paths.
+    Previously, it would run the strip program from the parent directory of the
+    destination file, which could execute the incorrect program if $PATH allowed
+    the current directory, or if --strip-program specified a relative path.
+    [bug introduced in coreutils-6.2]
+  * 'install' now avoids races when setting the default SELinux context if leading
+    path components for an install file are replaced with symlinks.
+    [bug introduced in coreutils-6.12]
+  * 'install' no longer follows symbolic links in the last component of
+    destination files when setting their permissions.  Previously, a newly
+    created file could be replaced with a symbolic link by the owner of
+    its parent directory to change the permissions of the file it
+    referenced.
+    [This bug was present in "the beginning".]
+  * 'install' now exits with an error when given the maximum value represented by
+    uid_t and gid_t to the --owner and --group options, respectively.  Previously,
+    it would accept them but leave the ownership of created files unchanged.
+    [This bug was present in "the beginning".]
+  * 'install --compare' no longer skips copying if it encounters a read error
+    while comparing files, or if the files report the same size but the source
+    reaches end of file before the destination.
+    [bug introduced with the --compare option in coreutils-7.1]
+  * 'install -C' no longer follows a symbolic link, or blocks opening a FIFO,
+    that replaces the destination file while it is being compared.
+    Previously, the owner of the destination directory could use this race
+    to block install indefinitely, or to have it compare an arbitrary file.
+    [bug introduced with the --compare option in coreutils-7.1]
+  * 'ln' now avoids races that could lose backup data in unlikely circumstances,
+    on systems providing support for atomic rename.
+    [This bug was present in "the beginning".]
+  * 'ln -sr' with a relative target operand now uses an absolute path or reports
+    failure if it cannot generate a path relative to the link's directory.
+    Previously it could create a link pointing to the wrong file.
+    [bug introduced with the --relative feature in coreutils-8.16]
+  * 'ln -srf' no longer replaces files with a symbolic link to itself when the
+    target and link are the same and reside in a directory that is not the current
+    working directory.  E.g., 'ln -srf d/f d/f' now fails like 'ln -sf d/f d/f'
+    does.
+    [bug introduced in coreutils-8.31]
+  * 'ls' no longer omits ACL indicators or capability coloring for subsequent
+    files on the same file system after an unsupported security context
+    lookup on a file without an ACL.
+    [bug introduced in coreutils-9.6]
+  * 'ls' now correctly measures width for names with unescaped invalid
+    or non-printable characters.  I.e., ls -N --show-control-chars
+    with any of -C, -x, -m, and --sort=width.
+    [bug introduced in coreutils-9.5]
+  * 'ls --color' now interprets '^?' in LS_COLORS as a single DEL byte.
+    Previously, it appended a literal '?' after the DEL.
+    [bug introduced with --color in fileutils-3.13]
+  * 'mkfifo' and 'mknod' no longer have a race when setting the mode specified by
+    --mode.  Previously, they used lchmod, which follows symbolic links in the
+    leading path components, to ensure the mode was properly set in the presence
+    of default ACLs.
+    [bug introduced in coreutils-8.22]
+  * 'mktemp' no longer has a race when removing files or directories it creates
+    when it fails to write to standard output.  Previously, it would follow
+    leading path components if they were replaced with symlinks.
+    [bug introduced in coreutils-8.1]
+  * 'mv -Z' no longer blocks when setting the SELinux security context of a
+    just-moved FIFO.
+    [bug introduced with SELinux support in coreutils-8.22]
+  * 'mv --exchange A B' now emits a more meaningful error message when file B does
+    not exist.  Previously, it would print the error message as if errno were set
+    to -1, e.g., "Unknown error -1" on glibc.
+    [bug introduced with the --exchange option in coreutils-9.5]
+  * 'nl -d ""' no longer mistakenly treats empty lines as headers.
+    [bugs introduced in coreutils-9.11]
+  * 'nl -d C' now works when a longer --section-delimiter was given earlier
+    on the command line.  Previously the new delimiter was written through
+    the earlier argument, which could corrupt following command line arguments.
+    [bug introduced in coreutils-9.0]
+  * 'numfmt' no longer accepts the locale's grouping character after the decimal
+    point.  Previously each byte of such a grouping character was counted as a
+    fractional digit, so that for example in the en_US locale, '0.9,9M' was
+    silently converted to 99000 rather than being diagnosed as invalid.
+    [bug introduced in coreutils-9.9]
+  * 'numfmt --to=si' now fails for values that round up to 1000Q or more,
+    like it does for larger values.  Previously it output "1.0(error)"
+    and exited successfully.
+    [This bug was present in "the beginning".]
+  * 'numfmt -d', 'numfmt --suffix' and 'paste -d' no longer have buffer overflows,
+    where a decoded multi-byte character can exceed the locale's max char length.
+    GLIBC <= 2.44 has such an invalid behavior with CP1255 and CP1258 encodings.
+    [bug introduced in numfmt in coreutils-9.9 and paste in coreutils-9.10]
+  * 'od' now exits gracefully when offsets overflow integer limits.
+    [This bug was present in "the beginning".]
+  * 'od' now continues to process inputs upon read error.
+    Previously it would stop after the block being read, and then output
+    a block of uninitialized or previously output data.
+    [bug introduced in coreutils-9.4]
+  * 'od --strings=0' with '-N' no longer loops forever, outputting empty
+    strings, once the -N limit is reached.
+    [bug introduced in coreutils-9.8]
+  * 'pr' no longer reads past its internal buffer and crashes when it reads more
+    than INT_MAX bytes of column data for a single page.
+    [This bug was present in "the beginning".]
+  * 'pr' no longer loops infinitely when the first character of each line in a row
+    is wider than a column.  E.g., previously, "yes $'\t' | head -n 56 | pr -W 7"
+    would loop infinitely instead of printing an empty page.
+    [This bug was present in "the beginning".]
+  * 'pr -n' now exits gracefully when the line number width overflows internal
+    accounting limits.  Previously, with -e and a very wide -n, the input
+    position could wrap negative and a following tab would be expanded past
+    the end of a heap buffer.
+    [This bug was present in "the beginning".]
+  * 'printf "%d\n" "'C"' now correctly decodes character C in multi-byte locales
+    where a single byte can decode to a wide character.  Also locales that
+    may have byte 0x5C (ASCII backslash) as part of a multi-byte character
+    are handled correctly in format and %b processing.
+    E.g. the zh_CN.GBK locale has both of these characteristics.
+    [These bugs were present in "the beginning".]
+  * 'printf "%d\c" x' now returns with a non-zero exit status.  Previously,
+    the '\c' escape character swallowed any previous error and made the tool
+    always exit with 0.
+    [This bug was present in "the beginning".]
+  * 'ptx' no longer fails with a "regular expression has a match of length zero"
+    diagnostic when an end of sentence or end of line separator starts a
+    context, as happens with 'ptx -G' on input containing a blank line.
+    [bug introduced in coreutils-8.29]
+  * 'realpath' without -s, or 'readlink' with -e,-f,-m no longer
+    loop infinitely when resolving a symbolic link which
+    resolves to a path beginning with the symbolic link itself.
+    [bug introduced in coreutils-9.0]
+  * 'seq' no longer outputs the same number indefinitely when the increment
+    is too small to change the floating point value of FIRST.
+    For example with 'seq -w 1e40 1e40' or 'seq 1 1e-40 1'.
+    [This bug was present in "the beginning".]
+  * 'seq' no longer treats operands using the decimal point of the current locale
+    like "0,5", or hexadecimal operands with an upper case exponent like "0x1P-1",
+    as integers.  Previously 'seq 1,5 3' would output 2 and 3, and with
+    coreutils-8.32 or later 'seq 0 0,5 2' would output 0 indefinitely.
+    Also negative operands like "-,5" are no longer treated as options.
+    [bugs introduced in coreutils-8.24 and coreutils-8.31]
+  * 'seq' now uses its general output format when a negative decimal exponent
+    would make the precision exceed INT_MAX.  Previously this could produce
+    an incorrect precision or cause integer overflow with -w.
+    [bug introduced in coreutils-6.10]
+  * 'shred --force' no longer has races when opening non-writable files.
+    Previously, upon failing to open a writable file descriptor, it would
+    change its permissions before reopening it, following symbolic links in the
+    leading path components each time.
+    [This bug was present in "the beginning".]
+  * 'shred --remove' no longer has races when renaming or unlinking files.
+    Previously, symbolic links in the leading path components were followed each
+    time the file was renamed and/or unlinked.
+    [This bug was present in "the beginning".]
+  * 'sort --compress-program=PROG' no longer treats an unset PATH environment
+    variable as equivalent to a PATH environment variable defined to an empty
+    string.  On typical platforms, that would result in PROG being executed from
+    the current working directory, if it existed, when PATH was not defined in the
+    environment.
+    [bug introduced in coreutils-9.9]
+  * 'sort -m --compress-program=PROG -o FILE' no longer hangs when given
+    the same input file more than once.
+    [bug introduced in coreutils-8.8]
+  * 'sort' with multiple threads no longer has a data race, where a thread
+    could use lines that another thread had not yet completely stored.
+    This could theoretically result in invalid memory access or incorrect
+    output on systems with weakly ordered memory, like aarch64.
+    [bug introduced in coreutils-8.8]
+  * 'split --hex-suffixes=FROM' now generates consecutive suffixes when FROM
+    contains any of the digits a to f.  Previously it read beyond the suffix
+    alphabet, giving arbitrary and repeated file names, thus losing output.
+    [bug introduced with the --hex-suffixes option in coreutils-8.28]
+  * 'split --number=l/N' no longer creates more than N output files,
+    truncating them if they exist, or loops infinitely when used with
+    --elide-empty-files, when the input is smaller than N bytes and ends
+    with a newline.
+    [bug introduced in coreutils-9.2]
+  * 'split --number=r/N --filter' no longer stops reading as soon as any one of
+    the filters stops accepting input.  Now it continues until all filters stop
+    accepting input or the entire input is processed.
+    [bug introduced with --filter option in coreutils-8.13]
+  * 'split --bytes N --filter' no longer skips a whole chunk of input when a
+    filter exits without reading all of a chunk ending at an internal buffer
+    boundary.
+    [bug introduced in coreutils-8.28]
+  * 'split -n N' no longer shortens subsequent chunks by one byte after a filter
+    exits before it finishes reading all of its input.
+    [bug introduced in coreutils-9.2]
+  * 'split --number=r/N' no longer appends data to an output file that was
+    replaced between open(2) calls when the number of output files is larger than
+    its file descriptor limit.
+    [bug introduced with the --number option in coreutils-8.8]
+  * 'stty' again rejects empty speed arguments, a lone decimal point, and
+    speeds that overflow during parsing or rounding.
+    Previously such arguments could set the speed to 0.
+    [bug introduced in coreutils-9.8]
+  * 'stty' no longer treats the maximum value representable by the speed_t type as
+    an invalid baud rate.  Previously, attempting to set the baud rate to this
+    value would mistakenly fail on platforms that support it, e.g., GNU/Linux and
+    GNU/Hurd with glibc-2.42 or newer.
+    [bug introduced with arbitrary baud rate support in coreutils-9.8]
+  * 'stty' consistently supports restoring the last specified speed.
+    Previously on GNU/Linux and GNU/Hurd with glibc-2.42 or newer,
+    and restoring a saved speed after a specified but different speed,
+    it would have failed if the control flag encoding was different.
+    [This bug was present in "the beginning".]
+  * 'sync' and 'truncate' now ensure that opened file descriptors do not
+    become standard input, output, or error. Previously, a system call
+    failure could be written to a file, for example, if a system call failed.
+    [sync bug introduced in coreutils-8.24, and truncate in coreutils-7.0]
+  * 'tac' no longer silently drops data from files that report a size smaller than
+    their contents, or the edge case of seekable files that return short reads.
+    [bug introduced in coreutils-8.24]
+  * 'tac' no longer reports "memory exhausted" for some combinations of
+    input files containing long lines.
+    [bug introduced in coreutils-5.3.0]
+  * 'tac -s SEP' with a multi-byte SEP no longer reads past the end of an internal
+    buffer.  Previously, it could result in incorrect output or a crash when given
+    multiple inputs.
+    [This bug was present in "the beginning".]
+  * 'tail -f F' now correctly detect truncation and file replacement.
+    Previously -f could miss file truncation, and when polling,
+    -F could miss file replacement.
+    [bug introduced in coreutils-9.9]
+  * 'tail --follow' no longer ignores an overflow of the inotify event queue,
+    and now reverts to polling in that case.  Previously tail could fail
+    to notice new data, or that a file followed by name was replaced,
+    if events arrived faster than tail could process them.
+    [bug introduced with inotify support added in coreutils-7.5]
+  * 'tail -F' no longer fails with "error reading inotify event" when a separate
+    file with a longer name is created, removed, or renamed in the directory
+    of a followed file.
+    [bug introduced with inotify support added in coreutils-7.5]
+  * 'tee' no longer infinite loops when the reader of a full non-blocking output
+    pipe exits.
+    [bug introduced in coreutils-9.2]
+  * 'test' and '[' now treat both operands of three-argument '-a' and '-o'
+    expressions as strings, even when they look like operators.
+    For example, 'test -n -a -x' now succeeds, as in Bash.
+    [This bug was present in "the beginning".]
+  * 'timeout --signal=ALRM -k' again honors the -k option.
+    Similarly 'timeout --signal=CHLD' no longer reports "No child processes",
+    or hangs as it has done since coreutils-8.27, once the command exits.
+    [bugs introduced in coreutils-8.14]
+  * 'timeout --verbose' no longer loops when writing a diagnostic
+    generates a SIGPIPE or SIGXFSZ signal.
+    [bug introduced in coreutils-9.10]
+  * 'touch F' no longer opens a writable file descriptor to F when neither
+    --no-create nor --no-dereference is used, until it knows that F does not
+    exist.  Previously, when F was a FIFO and another process had it open for
+    reading, a 'touch' invocation would result in the process reaching EOF.
+    [bug introduced in fileutils-4.0e]
+  * 'truncate --reference=R' now avoids opening R when it is a FIFO.  Previously,
+    it briefly opened it for reading, causing another process that opened it for
+    writing to receive a SIGPIPE signal.
+    [bug introduced in coreutils-8.17]
+  * 'unexpand' no longer overflows a heap buffer on non-GLIBC platforms,
+    given whitespace characters whose display width is negative.  E.g.,
+    this edge case can occur with \u0085 (next line) characters on musl.
+    [bug introduced in coreutils-9.11]
+  * 'unexpand -a' no longer corrupts a multi-byte blank character that ends on a
+    tab stop by replacing only its first byte with a tab.
+    [bug introduced in coreutils-9.11]
+  * 'wc' no longer miscounts characters or words when a multi-byte character
+    spans input buffers.  E.g. this could affect character counts
+    in GB18030 locales, and word counts in UTF-8 locales.
+    [bug introduced in coreutils-9.5]
+  * 'wc -c' no longer miscounts bytes when stdin has a nonzero offset
+    into a seekable file whose size is a multiple of the page size.
+    [bug introduced in coreutils-8.24]
+  * 'who -r' now reports the current and previous run levels correctly on Solaris.
+    [This bug was present in "the beginning".]
+  * Utilities that accept user supplied date formatting;
+    'date', 'du', 'dir', 'vdir', 'ls', and 'pr' no longer have buffer overflows
+    when processing padding or recursive formats in gnulib's strftime replacement.
+    [bugs introduced in coreutils-8.32 and coreutils-9.9]
+  * When configured with both --disable-bold-man-page-references and
+    --disable-manual-url, 'chroot', 'head', 'shred', 'sort', 'split', and 'tail'
+    no longer use an uninitialized va_list when printing --help.  Previously, they
+    would likely crash due to this undefined behavior.
+    [bug introduced in coreutils-9.10]
+  * On GNU/Linux, when configured with --enable-single-binary=symlinks,
+    the comm value listed in /proc/self/comm is now set to the last
+    component of argv[0] rather than argv[0] itself.  Previously, when
+    programs were invoked using their file name, the comm value would
+    contain path components.
+    [bug introduced with multi-call binary support in coreutils-8.23]
+  * The multi-call binary now recognizes login-shell names such as '-false'.
+    Previously, when an account's shell was 'false' linked to the multi-call
+    binary, an authenticated caller could pass arguments to the login shell
+    and run commands as that account.
+    The binary also rejects program-selection options when invoked under an
+    unknown name, as can happen when a login tool supplies its own name.
+    [bug introduced with multi-call binary support in coreutils-8.23]
+  New Features
+  * The multi-call binary now accepts 'coreutils PROGRAM [ARG]...'
+    to explicitly invoke PROGRAM.  Also the multi-call binary accepts
+    the '--list' option to list the built-in programs, one per line.
+  * 'env' and 'printenv' now support the --quoting-style option
+    to control the format of printed environment variables.
+  * 'timeout' now accepts -q,--quiet to suppress its diagnostics.  This supports
+    more robust operation in edge cases where standard error might stall.
+  * 'tr' accepts the undocumented -u option to operate in unbuffered mode,
+    for compatibility with FreeBSD and macOS tr(1).
+  Changes in behavior
+  * Problematic locales, or specifically LC_CTYPE character sets
+    that cannot be supported robustly, are now ignored and revert to "C".
+    'numfmt', 'sort', and 'wc' will diagnose this with --debug.  Avoided
+    legacy charsets include SJIS, JOHAB, TCVN5712-1, BIG5-HKSCS, CP1255, CP1258.
+  * command --help output will no longer be marked up with bold or hyperlinks
+    when output is not a tty.  E.g. paged --help output will no longer
+    contain URLs to the full online manual.
+  * 'cp -i' and 'mv -i' no longer fail merely because the user declines
+    to overwrite a file.  This also applies when 'mv' prompts without -i.
+    This restores the behavior before coreutils-9.2 and conforms to POSIX.1-2024.
+  * 'env' and 'printenv' now quote printed environment variables only when
+    outputting to a terminal.  The previous release enabled this for all
+    outputs by default, requiring setting QUOTING_STYLE=literal to disable.
+  * 'fold' when processing backspace characters will no longer account for the
+    whole width of a previous character, unless the --characters option is used.
+    This aligns with POSIX and terminal behavior.
+  * 'split' now uses the last specified -d,--numeric-suffixes, or
+    -x,--hex-suffixes option to set the suffix start value, resetting it to zero
+    if that option omits FROM.  Previously, an omitted FROM retained any
+    previously specified start value.
+  * 'stty -g' now saves input and output speeds explicitly on systems
+    that store them separately from the control flags, such as BSD,
+    or on GNU/Linux with non-standard speeds.
+  Improvements
+  * 'basenc --base58' encoding speed is 20x faster when built without libgmp.
+  * 'cat' uses a simple copy for inputs with a defined size of up to 4 KiB.
+    This avoids large buffer allocations, e.g. with Linux sysctl reads.
+  * 'chmod' now operates more robustly in the presence of replaced files,
+    on newer systems like glibc >= 2.39 on Linux >= 6.6, or FreeBSD >= 13.1.
+    This ensures modes are always read and updated on the same file, and that the
+    -v and --preserve-root options operate more robustly with concurrent renames.
+  * 'cksum', 'md5sum', 'sha*sum', 'b2sum', 'sum', 'pwd', 'shred', and 'wc'
+    when outputting to tty, use shell quoting when required,
+    to more robustly escape presented directory and file names,
+    honoring $QUOTING_STYLE to adjust or disable quoting.
+  * 'cut -c' is up to 10x faster in UTF-8 locales, and
+    'cut -f -w' is up to 10x faster in uni-byte locales.
+  * 'mv -Z' no longer performs an extra fstatat call for each directory entry
+    located under a moved directory.
+  * 'od' allocates half the memory when -v,--output-duplicates is specified.
+  * 'od --strings' exits promptly upon receiving a write error,
+    which is significant when processing many or large input files.
+  * 'tail' ensures prompt output when inotify is not being used, and when
+    initial reads finish, but subsequent reads might block, which was seen
+    e.g. with fifos on NetBSD 10.
+  * 'tail -F' is more responsive to changes when following many file names,
+    when using inotify.
+  * 'tail -F' now uses inotify on FreeBSD 15.0 and later.
+  * 'tail -n+...' and 'tail -c+...', i.e., when tailing based from the start
+    of a file, now limit output to the original file contents if appending
+    output to the same file.  This is consistent with the existing bounded
+    operation when tailing based from the end of a file.
+  * 'tee' improves throughput up to 1.6x by using more appropriate buffer sizes.
+  * 'timeout' no longer leaves commands running, even with --kill-after,
+    in the unusual case where they turn 'timeout' into their tracer
+    using ptrace with the PTRACE_TRACEME option.
+  * 'wc -m' counts ASCII up to 14x faster, and UTF-8 up to 7x faster.
+  * Commands that support hardware acceleration like 'cksum' and 'wc',
+    have stricter validation of the $GLIBC_TUNABLES environment variable
+    that is now more aligned with GLIBC's handling.
+  * Various commands quote more arbitrary strings in error messages for clarity.
+  Build-related
+  * gzip-compressed tarballs are no longer distributed,
+    instead being replaced with zstandard-compressed tarballs.
+  * The configure option '--disable-libsmack' is consolidated to
+    '--without-libsmack'.  The option '--disable-libsmack' is now deprecated.
+  * All --enable-single-binary modes require the installed dispatcher name
+    to end in 'coreutils' (before any platform executable suffix).
+- coreutils-9.12-env-quote-fix.patch: Remove now-upstream patch.
+- coreutils.spec (%check): Skip failing test 'gnulib-tests/test-servent'.
+- coreutils.keyring: Auto-update from upstream.
+- coreutils-disable_tests.patch:
+- coreutils-i18n.patch: Adjust for recent upstream changes.
+  In src/pr.c (getoptarg): Avoid shadowing new upstream NUM variable.
+- coreutils-remove_hostname_documentation.patch:
+- coreutils-remove_kill_documentation.patch:
+- coreutils-skip-gnulib-test-tls.patch:
+- coreutils-tests-shorten-extreme-factor-tests.patch:
+  Refresh other patches.
+
+-------------------------------------------------------------------
+Wed Nov  4 16:47:58 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
+
+- Move NEWS, README and THANKS from coreutils-systemd into
+  coreutils-systemd-doc, so the small main package no longer ships
+  the bulk of its size as documentation
+- Drop the systemd-doc subpackage definition, which never produced
+  a package: its man pages ship in coreutils-systemd-doc
+- Apply spec-cleaner in full mode: drop Group tags, convert
+  library BuildRequires to pkgconfig() form, reorder tags
+
+-------------------------------------------------------------------
 Tue Sep 22 06:22:22 UTC 2026 - Bernhard Voelker <mail@bernhard-voelker.de>
 
 - coreutils-9.12-env-quote-fix.patch: Add post-release upstream patch

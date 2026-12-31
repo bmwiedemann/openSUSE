@@ -1512,4 +1512,12 @@ then, coreutils doesn't need this patch from the kernel v4.10-rc1. (forwarded re
     <comment>1</comment>
     <requestid>1379719</requestid>
   </revision>
+  <revision rev="177" vrev="1">
+    <srcmd5>0d7b9654e27d9fb11ba4ea760212e898</srcmd5>
+    <version>9.13</version>
+    <time>1798727574</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1409326</requestid>
+  </revision>
 </revisionlist>

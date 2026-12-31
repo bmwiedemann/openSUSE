@@ -4,7 +4,7 @@ Date: Wed, 30 Aug 2023 17:19:58 +0200
 Subject: [PATCH] coreutils-i18n.patch
 
 ---
- src/pr.c                    |  443 ++++++++++++++++++++++--
+ src/pr.c                    |  439 ++++++++++++++++++++++--
  src/sort.c                  |  791 +++++++++++++++++++++++++++++++++++++++++---
  tests/Coreutils.pm          |    3 
  tests/i18n/sort.sh          |   29 +
@@ -12,8 +12,8 @@ Subject: [PATCH] coreutils-i18n.patch
  tests/misc/sort-mb-tests.sh |   45 ++
  tests/pr/pr-tests.pl        |   49 ++
  tests/sort/sort-merge.pl    |   42 ++
- tests/sort/sort.pl          |   40 ++
- 9 files changed, 1350 insertions(+), 94 deletions(-)
+ tests/sort/sort.pl          |   41 ++
+ 9 files changed, 1349 insertions(+), 92 deletions(-)
 
 Index: src/pr.c
 ===================================================================
@@ -68,7 +68,7 @@ Index: src/pr.c
  typedef struct COLUMN COLUMN;
  
 -static int char_to_clump (char c);
-+/* Funtion pointers to switch functions for single byte locale or for
++/* Function pointers to switch functions for single byte locale or for
 +   multibyte locale. If multibyte functions do not exist in your sysytem,
 +   these pointers always point the function for single byte locale. */
 +static void (*print_char) (char c);
@@ -101,15 +101,6 @@ Index: src/pr.c
  static void cleanup (void);
  static void print_sep_string (void);
  static void separator_string (char const *optarg_S);
-@@ -452,7 +495,7 @@ static COLUMN *column_vector;
-    we store the leftmost columns contiguously in buff.
-    To print a line from buff, get the index of the first character
-    from line_vector[i], and print up to line_vector[i + 1]. */
--static char *buff;
-+static unsigned char *buff;
- 
- /* Index of the position in buff where the next character
-    will be stored. */
 @@ -556,7 +599,7 @@ static int chars_per_column;
  static bool untabify_input = false;
  
@@ -247,23 +238,24 @@ Index: src/pr.c
 +getoptarg (char *arg, char switch_char, char *character, int *character_length,
 +           int *character_width, int *number)
  {
-   if (!*arg)
-     {
-@@ -1176,7 +1261,41 @@ getoptarg (char *arg, char switch_char,
+   char const *num = arg;
+ 
+@@ -1178,7 +1263,42 @@ getoptarg (char *arg, char switch_char,
      }
  
-   if (!c_isdigit (*arg))
--    *character = *arg++;
+   if (!c_isdigit (*num))
+-    *character = *num++;
 +    {
 +#ifdef HAVE_MBRTOWC
 +      if (MB_CUR_MAX > 1)        /* for multibyte locale. */
 +        {
++          char const *mb_num = arg;
 +          wchar_t wc;
 +          size_t mblength;
 +          int width;
 +          mbstate_t state = {'\0'};
 +
-+          mblength = mbrtowc (&wc, arg, strnlen(arg, MB_LEN_MAX), &state);
++          mblength = mbrtowc (&wc, mb_num, strnlen(mb_num, MB_LEN_MAX), &state);
 +
 +          if (mblength == (size_t)-1 || mblength == (size_t)-2)
 +            {
@@ -277,22 +269,22 @@ Index: src/pr.c
 +              *character_width = (width < 0) ? 0 : width;
 +            }
 +
-+          strncpy (character, arg, *character_length);
-+          arg += *character_length;
++          strncpy (character, mb_num, *character_length);
++          mb_num += *character_length;
 +        }
 +      else                        /* for single byte locale. */
 +#endif
 +        {
-+          *character = *arg++;
++          *character = *num++;
 +          *character_length = 1;
 +          *character_width = 1;
 +        }
 +    }
 +
-   if (*arg)
+   if (*num)
      {
        long int tmp_long;
-@@ -1205,6 +1324,11 @@ static void
+@@ -1207,6 +1327,11 @@ static void
  init_parameters (int number_of_files)
  {
    int chars_used_by_number = 0;
@@ -304,7 +296,7 @@ Index: src/pr.c
  
    lines_per_body = lines_per_page - lines_per_header - lines_per_footer;
    if (lines_per_body <= 0)
-@@ -1242,7 +1366,7 @@ init_parameters (int number_of_files)
+@@ -1244,7 +1369,7 @@ init_parameters (int number_of_files)
            else
              col_sep_string = column_separator;
  
@@ -313,21 +305,20 @@ Index: src/pr.c
            use_col_separator = true;
          }
        /* It's rather pointless to define a TAB separator with column
-@@ -1274,11 +1398,11 @@ init_parameters (int number_of_files)
+@@ -1276,10 +1401,10 @@ init_parameters (int number_of_files)
               + TAB_WIDTH (chars_per_input_tab, chars_per_number);   */
  
        /* Estimate chars_per_text without any margin and keep it constant. */
--      if (number_separator == '\t')
-+      if (number_separator[0] == '\t')
-         number_width = (chars_per_number
-                         + TAB_WIDTH (chars_per_default_tab, chars_per_number));
-       else
--        number_width = chars_per_number + 1;
-+        number_width = chars_per_number + number_separator_width;
+-      int separator_width = (number_separator == '\t'
++      int separator_width = (number_separator[0] == '\t'
+                              ? TAB_WIDTH (chars_per_default_tab,
+                                           chars_per_number)
+-                             : 1);
++                             : number_separator_width);
+       if (ckd_add (&number_width, chars_per_number, separator_width))
+         integer_overflow ();
  
-       /* The number is part of the column width unless we are
-          printing files in parallel. */
-@@ -1287,7 +1411,7 @@ init_parameters (int number_of_files)
+@@ -1290,7 +1415,7 @@ init_parameters (int number_of_files)
      }
  
    int sep_chars, useful_chars;
@@ -336,7 +327,7 @@ Index: src/pr.c
      sep_chars = INT_MAX;
    if (ckd_sub (&useful_chars, chars_per_line - chars_used_by_number,
                 sep_chars))
-@@ -1310,7 +1434,7 @@ init_parameters (int number_of_files)
+@@ -1313,7 +1438,7 @@ init_parameters (int number_of_files)
       We've to use 8 as the lower limit, if we use chars_per_default_tab = 8
       to expand a tab which is not an input_tab-char. */
    free (clump_buff);
@@ -345,7 +336,7 @@ Index: src/pr.c
  }
  
  /* Open the necessary files,
-@@ -1416,7 +1540,7 @@ init_funcs (void)
+@@ -1419,7 +1544,7 @@ init_funcs (void)
  
    /* Enlarge p->start_position of first column to use the same form of
       padding_not_printed with all columns. */
@@ -354,7 +345,7 @@ Index: src/pr.c
  
    /* This loop takes care of all but the rightmost column. */
  
-@@ -1450,7 +1574,7 @@ init_funcs (void)
+@@ -1453,7 +1578,7 @@ init_funcs (void)
          }
        else
          {
@@ -363,7 +354,7 @@ Index: src/pr.c
            h_next = h + chars_per_column;
          }
      }
-@@ -1750,9 +1874,9 @@ static void
+@@ -1756,9 +1881,9 @@ static void
  align_column (COLUMN *p)
  {
    padding_not_printed = p->start_position;
@@ -375,7 +366,7 @@ Index: src/pr.c
        padding_not_printed = ANYWHERE;
      }
  
-@@ -2029,13 +2153,13 @@ store_char (char c)
+@@ -2035,13 +2160,13 @@ store_char (char c)
        /* May be too generous. */
        buff = xpalloc (buff, &buff_allocated, 1, -1, sizeof *buff);
      }
@@ -391,7 +382,7 @@ Index: src/pr.c
    char *s;
    int num_width;
  
-@@ -2052,22 +2176,24 @@ add_line_number (COLUMN *p)
+@@ -2058,22 +2183,24 @@ add_line_number (COLUMN *p)
        /* Tabification is assumed for multiple columns, also for n-separators,
           but 'default n-separator = TAB' hasn't been given priority over
           equal column_width also specified by POSIX. */
@@ -420,7 +411,7 @@ Index: src/pr.c
          output_position = POS_AFTER_TAB (chars_per_output_tab,
                            output_position);
      }
-@@ -2226,7 +2352,7 @@ print_white_space (void)
+@@ -2233,7 +2360,7 @@ print_white_space (void)
    while (goal - h_old > 1
           && (h_new = POS_AFTER_TAB (chars_per_output_tab, h_old)) <= goal)
      {
@@ -429,7 +420,7 @@ Index: src/pr.c
        h_old = h_new;
      }
    while (++h_old <= goal)
-@@ -2246,6 +2372,7 @@ print_sep_string (void)
+@@ -2253,6 +2380,7 @@ print_sep_string (void)
  {
    char const *s = col_sep_string;
    int l = col_sep_length;
@@ -437,7 +428,7 @@ Index: src/pr.c
  
    if (separators_not_printed <= 0)
      {
-@@ -2257,6 +2384,7 @@ print_sep_string (void)
+@@ -2264,6 +2392,7 @@ print_sep_string (void)
      {
        for (; separators_not_printed > 0; --separators_not_printed)
          {
@@ -445,7 +436,7 @@ Index: src/pr.c
            while (l-- > 0)
              {
                /* 3 types of sep_strings: spaces only, spaces and chars,
-@@ -2270,12 +2398,15 @@ print_sep_string (void)
+@@ -2277,12 +2406,15 @@ print_sep_string (void)
                  }
                else
                  {
@@ -462,7 +453,7 @@ Index: src/pr.c
            /* sep_string ends with some spaces */
            if (spaces_not_printed > 0)
              print_white_space ();
-@@ -2306,7 +2437,7 @@ print_clump (COLUMN *p, int n, char *clu
+@@ -2313,7 +2445,7 @@ print_clump (COLUMN *p, int n, char *clu
     required number of tabs and spaces. */
  
  static void
@@ -471,7 +462,7 @@ Index: src/pr.c
  {
    if (tabify_output)
      {
-@@ -2330,6 +2461,74 @@ print_char (char c)
+@@ -2337,6 +2469,75 @@ print_char (char c)
    putchar (c);
  }
  
@@ -511,6 +502,7 @@ Index: src/pr.c
 +
 +            case 0:
 +              mblength = 1;
++              FALLTHROUGH;
 +
 +            default:
 +              if (wc == L' ')
@@ -546,7 +538,7 @@ Index: src/pr.c
  /* Skip to page PAGE before printing.
     PAGE may be larger than total number of pages. */
  
-@@ -2506,9 +2705,9 @@ read_line (COLUMN *p)
+@@ -2515,9 +2716,9 @@ read_line (COLUMN *p)
            align_empty_cols = false;
          }
  
@@ -558,25 +550,7 @@ Index: src/pr.c
            padding_not_printed = ANYWHERE;
          }
  
-@@ -2577,7 +2776,7 @@ print_stored (COLUMN *p)
-   COLUMN *q;
- 
-   int line = p->current_line++;
--  char *first = &buff[line_vector[line]];
-+  unsigned char *first = &buff[line_vector[line]];
-   /* FIXME
-      UMR: Uninitialized memory read:
-      * This is occurring while in:
-@@ -2589,7 +2788,7 @@ print_stored (COLUMN *p)
-      xmalloc        [xmalloc.c:94]
-      init_store_cols [pr.c:1648]
-      */
--  char *last = &buff[line_vector[line + 1]];
-+  unsigned char *last = &buff[line_vector[line + 1]];
- 
-   pad_vertically = true;
- 
-@@ -2609,9 +2808,9 @@ print_stored (COLUMN *p)
+@@ -2608,9 +2809,9 @@ print_stored (COLUMN *p)
          }
      }
  
@@ -588,7 +562,7 @@ Index: src/pr.c
        padding_not_printed = ANYWHERE;
      }
  
-@@ -2624,8 +2823,8 @@ print_stored (COLUMN *p)
+@@ -2625,8 +2826,8 @@ print_stored (COLUMN *p)
    if (spaces_not_printed == 0)
      {
        output_position = p->start_position + end_vector[line];
@@ -599,7 +573,7 @@ Index: src/pr.c
      }
  
    return true;
-@@ -2644,7 +2843,7 @@ print_stored (COLUMN *p)
+@@ -2645,7 +2846,7 @@ print_stored (COLUMN *p)
     number of characters is 1.) */
  
  static int
@@ -608,7 +582,7 @@ Index: src/pr.c
  {
    unsigned char uc = c;
    char *s = clump_buff;
-@@ -2653,10 +2852,10 @@ char_to_clump (char c)
+@@ -2654,10 +2855,10 @@ char_to_clump (char c)
    int chars;
    int chars_per_c = 8;
  
@@ -621,7 +595,7 @@ Index: src/pr.c
      {
        width = TAB_WIDTH (chars_per_c, input_position);
  
-@@ -2740,6 +2939,164 @@ char_to_clump (char c)
+@@ -2741,6 +2942,164 @@ char_to_clump (char c)
    return chars;
  }
  
@@ -680,7 +654,7 @@ Index: src/pr.c
 +
 +        case 0:
 +          mblength = 1;
-+                /* Fall through */
++          FALLTHROUGH;
 +
 +        default:
 +          if (memcmp (mbc, input_tab_char, mblength) == 0)
@@ -806,7 +780,7 @@ Index: src/sort.c
  #include "system.h"
  #include "argmatch.h"
  #include "assure.h"
-@@ -149,14 +158,39 @@ static int thousands_sep;
+@@ -150,14 +159,39 @@ static int thousands_sep;
  /* We currently ignore multi-byte grouping chars.  */
  static bool thousands_sep_ignored;
  
@@ -847,7 +821,7 @@ Index: src/sort.c
  /* The kind of blanks for '-b' to skip in various options. */
  enum blanktype { bl_start, bl_end, bl_both };
  
-@@ -343,13 +377,11 @@ static bool stable;
+@@ -350,13 +384,11 @@ static bool stable;
  /* An int value outside char range.  */
  enum { NON_CHAR = CHAR_MAX + 1 };
  
@@ -864,7 +838,7 @@ Index: src/sort.c
  
  /* Flag to remove consecutive duplicate lines from the output.
     Only the last of a sequence of equal lines will be output. */
-@@ -385,6 +417,46 @@ struct tempnode
+@@ -392,6 +424,46 @@ struct tempnode
  static struct tempnode *volatile temphead;
  static struct tempnode *volatile *temptail = &temphead;
  
@@ -911,7 +885,7 @@ Index: src/sort.c
  /* Clean up any remaining temporary files.  */
  
  static void
-@@ -1392,7 +1464,7 @@ zaptemp (char const *name)
+@@ -1402,7 +1474,7 @@ zaptemp (char const *name)
    free (node);
  }
  
@@ -920,7 +894,7 @@ Index: src/sort.c
  
  static int
  struct_month_cmp (void const *m1, void const *m2)
-@@ -1407,7 +1479,7 @@ struct_month_cmp (void const *m1, void c
+@@ -1417,7 +1489,7 @@ struct_month_cmp (void const *m1, void c
  /* Initialize the character class tables. */
  
  static void
@@ -929,7 +903,7 @@ Index: src/sort.c
  {
    for (size_t i = 0; i < UCHAR_LIM; ++i)
      {
-@@ -1417,7 +1489,7 @@ inittables (void)
+@@ -1427,7 +1499,7 @@ inittables (void)
        fold_toupper[i] = toupper (i);
      }
  
@@ -938,7 +912,7 @@ Index: src/sort.c
    /* If we're not in the "C" locale, read different names for months.  */
    if (hard_LC_TIME)
      {
-@@ -1497,6 +1569,84 @@ specify_nmerge (int oi, char c, char con
+@@ -1507,6 +1579,84 @@ specify_nmerge (int oi, char c, char con
      xstrtol_fatal (e, oi, c, long_options, s);
  }
  
@@ -1023,7 +997,7 @@ Index: src/sort.c
  /* Specify the amount of main memory to use when sorting.  */
  static void
  specify_sort_size (int oi, char c, char const *s)
-@@ -1860,7 +2010,7 @@ maybe_growbuf (struct buffer *buf, struc
+@@ -1870,7 +2020,7 @@ maybe_growbuf (struct buffer *buf, struc
     by KEY in LINE. */
  
  static char *
@@ -1032,7 +1006,7 @@ Index: src/sort.c
  {
    char *ptr = line->text, *lim = ptr + line->length - 1;
    size_t sword = key->sword;
-@@ -1869,10 +2019,10 @@ begfield (struct line const *line, struc
+@@ -1879,10 +2029,10 @@ begfield (struct line const *line, struc
    /* The leading field separator itself is included in a field when -t
       is absent.  */
  
@@ -1045,7 +1019,7 @@ Index: src/sort.c
          ptr = sep ? sep : lim;
          if (ptr < lim)
            ++ptr;
-@@ -1902,12 +2052,71 @@ begfield (struct line const *line, struc
+@@ -1912,12 +2062,71 @@ begfield (struct line const *line, struc
    return ptr;
  }
  
@@ -1118,7 +1092,7 @@ Index: src/sort.c
  {
    char *ptr = line->text, *lim = ptr + line->length - 1;
    size_t eword = key->eword, echar = key->echar;
-@@ -1922,10 +2131,10 @@ limfield (struct line const *line, struc
+@@ -1932,10 +2141,10 @@ limfield (struct line const *line, struc
       'beginning' is the first character following the delimiting TAB.
       Otherwise, leave PTR pointing at the first 'blank' character after
       the preceding field.  */
@@ -1131,7 +1105,7 @@ Index: src/sort.c
          ptr = sep ? sep : lim;
          if (ptr < lim && (eword || echar))
            ++ptr;
-@@ -1971,10 +2180,10 @@ limfield (struct line const *line, struc
+@@ -1981,10 +2190,10 @@ limfield (struct line const *line, struc
       */
  
    /* Make LIM point to the end of (one byte past) the current field.  */
@@ -1144,7 +1118,7 @@ Index: src/sort.c
        if (newlim)
          lim = newlim;
      }
-@@ -2009,6 +2218,130 @@ limfield (struct line const *line, struc
+@@ -2019,6 +2228,130 @@ limfield (struct line const *line, struc
    return ptr;
  }
  
@@ -1275,7 +1249,7 @@ Index: src/sort.c
  /* Fill BUF reading from FP, moving buf->left bytes from the end
     of buf->buf to the beginning first.  If EOF is reached and the
     file wasn't terminated by a newline, supply one.  Set up BUF's line
-@@ -2096,8 +2429,22 @@ fillbuf (struct buffer *buf, FILE *fp, c
+@@ -2106,8 +2439,22 @@ fillbuf (struct buffer *buf, FILE *fp, c
                    else
                      {
                        if (key->skipsblanks)
@@ -1300,7 +1274,7 @@ Index: src/sort.c
                        line->keybeg = line_start;
                      }
                  }
-@@ -2237,12 +2584,10 @@ find_unit_order (char const *number)
+@@ -2247,12 +2594,10 @@ find_unit_order (char const *number)
  
  ATTRIBUTE_PURE
  static int
@@ -1316,7 +1290,7 @@ Index: src/sort.c
  
    int diff = find_unit_order (a) - find_unit_order (b);
    return (diff ? diff : strnumcmp (a, b, decimal_point, thousands_sep));
-@@ -2254,7 +2599,7 @@ human_numcompare (char const *a, char co
+@@ -2264,7 +2609,7 @@ human_numcompare (char const *a, char co
  
  ATTRIBUTE_PURE
  static int
@@ -1325,7 +1299,7 @@ Index: src/sort.c
  {
    while (blanks[to_uchar (*a)])
      a++;
-@@ -2264,6 +2609,25 @@ numcompare (char const *a, char const *b
+@@ -2274,6 +2619,25 @@ numcompare (char const *a, char const *b
    return strnumcmp (a, b, decimal_point, thousands_sep);
  }
  
@@ -1351,7 +1325,7 @@ Index: src/sort.c
  static int
  nan_compare (long double a, long double b)
  {
-@@ -2305,7 +2669,7 @@ general_numcompare (char const *sa, char
+@@ -2315,7 +2679,7 @@ general_numcompare (char const *sa, char
     Return 0 if the name in S is not recognized.  */
  
  static int
@@ -1360,7 +1334,7 @@ Index: src/sort.c
  {
    size_t lo = 0;
    size_t hi = MONTHS_PER_YEAR;
-@@ -2652,15 +3016,14 @@ debug_key (struct line const *line, stru
+@@ -2662,15 +3026,14 @@ debug_key (struct line const *line, stru
            char saved = *lim;
            *lim = '\0';
  
@@ -1378,7 +1352,7 @@ Index: src/sort.c
            else if (key->general_numeric)
              ignore_value (strtold (beg, &tighter_lim));
            else if (key->numeric || key->human_numeric)
-@@ -2805,7 +3168,7 @@ key_warnings (struct keyfield const *gke
+@@ -2815,7 +3178,7 @@ key_warnings (struct keyfield const *gke
        /* Warn about significant leading blanks.  */
        bool implicit_skip = key_numeric (key) || key->month;
        bool line_offset = key->eword == 0 && key->echar != 0; /* -k1.x,1.y  */
@@ -1387,7 +1361,7 @@ Index: src/sort.c
            && ((!key->skipsblanks && !implicit_skip)
                || (!key->skipsblanks && key->schar)
                || (!key->skipeblanks && key->echar)))
-@@ -2853,9 +3216,9 @@ key_warnings (struct keyfield const *gke
+@@ -2863,9 +3226,9 @@ key_warnings (struct keyfield const *gke
    bool number_locale_warned = false;
    if (basic_numeric_field_span)
      {
@@ -1400,7 +1374,7 @@ Index: src/sort.c
          {
            error (0, 0,
                   _("field separator %s is treated as a "
-@@ -2866,9 +3229,9 @@ key_warnings (struct keyfield const *gke
+@@ -2876,9 +3239,9 @@ key_warnings (struct keyfield const *gke
      }
    if (basic_numeric_field_span || general_numeric_field_span)
      {
@@ -1413,7 +1387,7 @@ Index: src/sort.c
          {
            error (0, 0,
                   _("field separator %s is treated as a "
-@@ -2876,19 +3239,19 @@ key_warnings (struct keyfield const *gke
+@@ -2886,19 +3249,19 @@ key_warnings (struct keyfield const *gke
                   quote (((char []) {decimal_point, 0})));
            number_locale_warned = true;
          }
@@ -1437,7 +1411,7 @@ Index: src/sort.c
          }
      }
  
-@@ -2940,11 +3303,87 @@ diff_reversed (int diff, bool reversed)
+@@ -2950,11 +3313,87 @@ diff_reversed (int diff, bool reversed)
    return reversed ? _GL_CMP (0, diff) : diff;
  }
  
@@ -1526,7 +1500,7 @@ Index: src/sort.c
  {
    struct keyfield *key = keylist;
  
-@@ -3025,7 +3464,7 @@ keycompare (struct line const *a, struct
+@@ -3035,7 +3474,7 @@ keycompare (struct line const *a, struct
            else if (key->human_numeric)
              diff = human_numcompare (ta, tb);
            else if (key->month)
@@ -1535,7 +1509,7 @@ Index: src/sort.c
            else if (key->random)
              diff = compare_random (ta, tlena, tb, tlenb);
            else if (key->version)
-@@ -3135,6 +3574,211 @@ keycompare (struct line const *a, struct
+@@ -3145,6 +3584,211 @@ keycompare (struct line const *a, struct
    return diff_reversed (diff, key->reverse);
  }
  
@@ -1747,7 +1721,7 @@ Index: src/sort.c
  /* Compare two lines A and B, returning negative, zero, or positive
     depending on whether A compares less than, equal to, or greater than B. */
  
-@@ -3162,7 +3806,7 @@ compare (struct line const *a, struct li
+@@ -3172,7 +3816,7 @@ compare (struct line const *a, struct li
      diff = - NONZERO (blen);
    else if (blen == 0)
      diff = 1;
@@ -1756,7 +1730,7 @@ Index: src/sort.c
      {
        /* xmemcoll0 is a performance enhancement as
           it will not unconditionally write '\0' after the
-@@ -4547,6 +5191,7 @@ set_ordering (char const *s, struct keyf
+@@ -4578,6 +5222,7 @@ set_ordering (char const *s, struct keyf
            break;
          case 'f':
            key->translate = fold_toupper;
@@ -1764,7 +1738,7 @@ Index: src/sort.c
            break;
          case 'g':
            key->general_numeric = true;
-@@ -4626,7 +5271,7 @@ main (int argc, char **argv)
+@@ -4657,7 +5302,7 @@ main (int argc, char **argv)
    initialize_exit_failure (SORT_FAILURE);
  
    hard_LC_COLLATE = hard_locale (LC_COLLATE);
@@ -1773,7 +1747,7 @@ Index: src/sort.c
    hard_LC_TIME = hard_locale (LC_TIME);
  #endif
  
-@@ -4649,6 +5294,29 @@ main (int argc, char **argv)
+@@ -4680,6 +5325,29 @@ main (int argc, char **argv)
        thousands_sep = NON_CHAR;
    }
  
@@ -1803,7 +1777,7 @@ Index: src/sort.c
    inittables ();
  
    {
-@@ -4894,13 +5562,34 @@ main (int argc, char **argv)
+@@ -4925,13 +5593,34 @@ main (int argc, char **argv)
  
          case 't':
            {
@@ -1842,7 +1816,7 @@ Index: src/sort.c
                  else
                    {
                      /* Provoke with 'sort -txx'.  Complain about
-@@ -4911,9 +5600,11 @@ main (int argc, char **argv)
+@@ -4942,9 +5631,11 @@ main (int argc, char **argv)
                             quote (optarg));
                    }
                }
@@ -1860,7 +1834,7 @@ Index: tests/Coreutils.pm
 ===================================================================
 --- tests/Coreutils.pm.orig
 +++ tests/Coreutils.pm
-@@ -273,6 +273,9 @@ sub run_tests ($$$$$)
+@@ -290,6 +290,9 @@ sub run_tests ($$$$$)
        # Yes, this is an arbitrary limit.  If it causes trouble,
        # consider removing it.
        my $max = 30;
@@ -1908,7 +1882,7 @@ Index: tests/local.mk
 ===================================================================
 --- tests/local.mk.orig
 +++ tests/local.mk
-@@ -456,6 +456,8 @@ all_tests =					\
+@@ -503,6 +503,8 @@ all_tests =					\
    tests/sort/sort-field-limit.sh		\
    tests/sort/sort-files0-from.pl		\
    tests/sort/sort-float.sh			\
@@ -1987,7 +1961,7 @@ Index: tests/pr/pr-tests.pl
  my @tv = (
  
  # -b option is no longer an official option. But it's still working to
-@@ -515,8 +524,48 @@ push @Tests,
+@@ -531,8 +540,48 @@ push @Tests,
      {IN=>"x\tx\tx\tx\tx\nx\tx\tx\tx\tx\n"},
       {OUT=>"x\tx\tx\tx\tx\tx\tx\tx\tx\tx\n"} ];
  
@@ -2117,7 +2091,7 @@ Index: tests/sort/sort.pl
  # Since each test is run with a file name and with redirected stdin,
  # the name in the diagnostic is either the file name or "-".
  # Normalize each diagnostic to use '-'.
-@@ -439,6 +444,38 @@ foreach my $t (@Tests)
+@@ -480,6 +485,38 @@ foreach my $t (@Tests)
        }
    }
  
@@ -2156,11 +2130,12 @@ Index: tests/sort/sort.pl
  @Tests = triple_test \@Tests;
  
  # Remember that triple_test creates from each test with exactly one "IN"
-@@ -448,6 +485,7 @@ foreach my $t (@Tests)
- # Remove the IN_PIPE version of the "output-is-input" test above.
- # The others aren't susceptible because they have three inputs each.
- @Tests = grep {$_->[0] ne 'output-is-input.p'} @Tests;
-+@Tests = grep {$_->[0] ne 'output-is-input-mb.p'} @Tests;
+@@ -491,6 +528,8 @@ foreach my $t (@Tests)
+ # Likewise, the IN_PIPE version of "dash-dash-t" has no file named -t=.
+ @Tests = grep {$_->[0] ne 'output-is-input.p'
+                && $_->[0] ne 'dash-dash-t.p'} @Tests;
++@Tests = grep {$_->[0] ne 'output-is-input-mb.p'
++               && $_->[0] ne 'dash-dash-t-mb.p'} @Tests;
  
  my $save_temps = $ENV{DEBUG};
  my $verbose = $ENV{VERBOSE};
