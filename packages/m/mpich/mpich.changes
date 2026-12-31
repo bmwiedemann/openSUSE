@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec 16 13:33:27 UTC 2026 - Nicolas Morey <nicolas.morey@suse.com>
+
+- Merge mpich(-ucx) and mpich-ofi packages
+  - Multiple CH4 netmods can be build in a single package removing the need to build
+    mpich multiple times.
+  - Runtime selection is done through:
+    MPIR_CVAR_CH4_NETMOD=ofi or MPIR_CVAR_CH4_NETMOD=ucx
+
+-------------------------------------------------------------------
 Tue Nov 10 08:07:24 UTC 2026 - Nicolas Morey <nicolas.morey@suse.com>
 
 - Update to v5.0.2

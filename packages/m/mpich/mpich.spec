@@ -25,39 +25,11 @@
 
 %define pname mpich
 
-%if "%{flavor}" == ""
-ExclusiveArch:  do_not_build
-%endif
-
-%if "%{flavor}" == "ucx"
-%define build_flavor ucx
-%endif
-%if "%{flavor}" == "ucx-testsuite"
-%define build_flavor ucx
+%if "%{flavor}" == "testsuite"
 %define testsuite 1
 %endif
 
-%if "%{flavor}" == "ofi"
-%define build_flavor ofi
-%endif
-%if "%{flavor}" == "ofi-testsuite"
-%define build_flavor ofi
-%define testsuite 1
-%endif
-
-%if "%{build_flavor}" != "ucx"
-%define pack_suff %{?build_flavor:-%{build_flavor}}
-%endif
-
-%if "%{build_flavor}" == "ucx"
-%ifarch %ix86 %arm
-# UCX is not available on 32b system so silently fallback
-# on ch4:ofi
-%define build_flavor ofi
-%endif
-%endif
-
-%define module_name mpich%{?pack_suff}
+%define module_name mpich
 %define p_prefix /usr/%_lib/mpi/gcc/%{module_name}
 %define p_bindir  %{p_prefix}/bin
 %define p_datadir %{p_prefix}/share
@@ -67,7 +39,7 @@ ExclusiveArch:  do_not_build
 %define p_libexecdir %{p_prefix}/%{_lib}
 %define p_sysconfdir %{p_prefix}/%{_sysconfdir}
 %define _moduledir /usr/share/modules/gnu-%{module_name}
-%define package_name %{pname}%{?pack_suff}
+%define package_name %{pname}
 
 Name:           %{package_name}%{?testsuite:-testsuite}
 Version:        5.0.2
@@ -107,18 +79,14 @@ BuildRequires:  python3-devel
 BuildRequires:  hwloc-devel >= 2.0
 ExcludeArch:    %ix86
 
-%if "%{build_flavor}" == "ofi"
 BuildRequires:  libfabric-devel
-%endif
-
-%if "%{build_flavor}" == "ucx"
 BuildRequires:  libucm-devel >= 1.7.0
 BuildRequires:  libucp-devel >= 1.7.0
 BuildRequires:  libucs-devel >= 1.7.0
 BuildRequires:  libuct-devel >= 1.7.0
 # UCX is only available for 64b archs
 ExcludeArch:    %ix86 %arm
-%endif
+
 Provides:       mpi
 BuildRequires:  Modules
 BuildRequires:  gcc-c++
@@ -218,18 +186,13 @@ autoreconf -fi
     --disable-rpath      \
     --disable-wrapper-rpath      \
     --with-hwloc \
-%if "%{build_flavor}" == "ofi"
-   --with-ofi \
-   --with-device=ch4:ofi \
-%endif
-%if "%{build_flavor}" == "ucx"
-   --with-ucx \
-   --with-device=ch4:ucx \
-%endif
-	CFLAGS="%optflags -fPIC"			\
-	CXXLAGS="%optflags -fPIC"			\
-	MPICHLIB_CFLAGS="%{optflags}"			\
-	MPICHLIB_CXXFLAGS="%{optflags}"
+    --with-ofi \
+    --with-ucx \
+    --with-device=ch4:ucx,ofi \
+    CFLAGS="%optflags -fPIC"			\
+    CXXLAGS="%optflags -fPIC"			\
+    MPICHLIB_CFLAGS="%{optflags}"			\
+    MPICHLIB_CXXFLAGS="%{optflags}"
 
 %if 0%{?testsuite}
 %install
@@ -318,7 +281,7 @@ find %{buildroot} -type f -name "*.la" -exec rm -f {} ';'
 # Always register. We might be already registered in the case of an udate
 # but mpi-selector handles it fine
 /usr/bin/mpi-selector \
-        --register %{name}%{?pack_suff} \
+        --register %{name} \
         --source-dir %{p_bindir} \
         --yes
 
@@ -326,9 +289,9 @@ find %{buildroot} -type f -name "*.la" -exec rm -f {} ';'
 /sbin/ldconfig
 # Only unregister when uninstalling
 if [ "$1" = "0" ]; then
-	/usr/bin/mpi-selector --unregister %{name}%{?pack_suff} --yes
+	/usr/bin/mpi-selector --unregister %{name} --yes
 	# Deregister the default if we are uninstalling it
-	if [ "$(/usr/bin/mpi-selector --system --query)" = "%{name}%{?pack_suff}" ]; then
+	if [ "$(/usr/bin/mpi-selector --system --query)" = "%{name}" ]; then
 		/usr/bin/mpi-selector --system --unset --yes
 	fi
 fi

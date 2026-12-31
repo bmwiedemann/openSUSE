@@ -468,4 +468,16 @@
   - Fix libmpi_abi.so version-info not being applied</comment>
     <requestid>1397030</requestid>
   </revision>
+  <revision rev="45" vrev="2">
+    <srcmd5>d7a0bc368f5de73584766f87299348a4</srcmd5>
+    <version>5.0.2</version>
+    <time>1798736368</time>
+    <user>anag_factory</user>
+    <comment>- Merge mpich(-ucx) and mpich-ofi packages
+  - Multiple CH4 netmods can be build in a single package removing the need to build
+    mpich multiple times.
+  - Runtime selection is done through:
+    MPIR_CVAR_CH4_NETMOD=ofi or MPIR_CVAR_CH4_NETMOD=ucx</comment>
+    <requestid>1409546</requestid>
+  </revision>
 </revisionlist>
