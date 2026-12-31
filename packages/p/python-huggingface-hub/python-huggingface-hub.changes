@@ -1,4 +1,25 @@
 -------------------------------------------------------------------
+Thu Dec 31 05:30:19 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 2.9.0:
+  * Xet V2 repos: upload large files by Xet hash
+    without computing SHA256 locally; copy files
+    from buckets to repos server-side with
+    copy_files, hf cp, HfFileSystem.cp_file
+  * Auth profiles: --profile/HF_PROFILE picks a
+    stored agent token, hf auth switch activates
+    one; logout revokes browser-login tokens
+  * Sandbox: --scheduling-timeout and
+    --start-timeout; queue time no longer counts
+    as startup
+  * SafeTensorsInfo gains total_file_size; warn on
+    skipped files in hf download; cache and CLI
+    fixes
+  * Many more fixes; see upstream's release notes
+- No new runtime dependencies or console scripts, so the
+  existing packaging still applies
+
+-------------------------------------------------------------------
 Fri Dec 18 07:04:54 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to 2.8.0:
