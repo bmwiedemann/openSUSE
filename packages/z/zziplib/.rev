@@ -367,4 +367,12 @@
     <comment></comment>
     <requestid>1294790</requestid>
   </revision>
+  <revision rev="48" vrev="1">
+    <srcmd5>956add1e3fad0a509fe09d4b7ee82399</srcmd5>
+    <version>0.13.81</version>
+    <time>1798731000</time>
+    <user>anag_factory</user>
+    <comment>Release 0.13.81 with CVE fixes: CVE-2026-111141, bsc#1285739, CVE-2026-111142, bsc#1285740</comment>
+    <requestid>1409458</requestid>
+  </revision>
 </revisionlist>

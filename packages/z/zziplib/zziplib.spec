@@ -1,7 +1,7 @@
 #
 # spec file for package zziplib
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -18,7 +18,7 @@
 
 %define lname   libzzip-0-13
 Name:           zziplib
-Version:        0.13.80
+Version:        0.13.81
 Release:        0
 Summary:        ZIP Compression Library
 License:        LGPL-2.1-or-later
@@ -93,5 +93,6 @@ rm -rf %{buildroot}%{_libdir}/cmake
 %{_datadir}/aclocal/*.m4
 %{_mandir}/man3/__zzip_*.3%{?ext_man}
 %{_mandir}/man3/zzip_*.3%{?ext_man}
+%{_mandir}/man3/posix_write.3%{?ext_man}
 
 %changelog
