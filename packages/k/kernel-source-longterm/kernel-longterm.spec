@@ -18,8 +18,8 @@
 
 
 %define srcversion 6.18
-%define patchversion 6.18.68
-%define git_commit bbaf350d89ade5a69f79c9dc88be4cea853b8514
+%define patchversion 6.18.71
+%define git_commit 389077a1ec535527bb524ffd743a90af4e03792e
 %define variant -longterm%{nil}
 %define compress_modules zstd
 %define compress_vmlinux xz
@@ -40,9 +40,9 @@
 %(chmod +x %_sourcedir/{guards,apply-patches,check-for-config-changes,group-source-files.pl,split-modules,modversions,kabi.pl,arch-symbols,check-module-license,splitflist,mergedep,moddep,modflist,kernel-subpackage-build})
 
 Name:           kernel-longterm
-Version:        6.18.68
+Version:        6.18.71
 %if 0%{?is_kotd}
-Release:        <RELEASE>.gbbaf350
+Release:        <RELEASE>.g389077a
 %else
 Release:        0
 %endif
