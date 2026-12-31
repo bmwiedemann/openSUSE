@@ -306,4 +306,31 @@ Factory, SLE15-SP7:GA, and SLFO:Main.</comment>
     <comment>Automatic submission by obs-autosubmit</comment>
     <requestid>1379905</requestid>
   </revision>
+  <revision rev="32" vrev="1">
+    <srcmd5>8bcebc849c746dff0d1180484b3170e3</srcmd5>
+    <version>1.48.2</version>
+    <time>1798736313</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 1.48.2:
+  * Version 1.48.2.
+  * tests/test-ip-filter.sh: Fix IPv4-only tests in this script
+  * ip: Fix insecure IPv4 loopback rule matching [CVE-2026-156659]
+    bsc#1297160
+  * tests/functions.sh.in: Simplify testing of IPv6 loopback, add IPv4
+  * tests/test-ip-filter.sh: Comment out broken sub-test
+  * xor: Ensure tail call recursion
+  * vddk: Replace DEPRECATED with NOTICE in heading
+  * vddk: Point to the plugin's new upstream repository
+  * tests/test-sh-errors.sh: Replace qemu-io with nbdsh
+  * tests/test-sh-errors.sh: Replace egrep with grep -E
+  * docs: Register CVE-2026-130888 for previously fixed qcow2dec issue
+  * tests/test-retry-request-mirror: Skip test if curl not available
+  * golang: Don't leak string when calling Error() or Debug()
+  * qcow2dec: Fix buffer size in zstd decoding
+  * vddk: Deprecate this plugin
+  * curl: Require libcurl &gt;= 7.61.0
+  * server: Flush stdout before printing custom dump_plugin fields
+  * tests/test-sparse-random-blocksize.sh: Further reduce maximum block size</comment>
+    <requestid>1409448</requestid>
+  </revision>
 </revisionlist>
