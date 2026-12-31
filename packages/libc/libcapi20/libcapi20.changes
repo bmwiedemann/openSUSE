@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sat Dec 19 15:18:03 UTC 2026 - Dominique Leuenberger <dimstar@opensuse.org>
+
+- Add libcapi20-vendor-kernel-capi-headers.patch: Linux kernel 6.13
+  removed the legacy ISDN/CAPI subsystem and its uAPI headers
+  (<linux/capi.h> and <linux/kernelcapi.h>). Vendor the headers in
+  compat/linux/ and include -I$srcdir/compat in CPPFLAGS to allow
+  libcapi20 to continue building.
+
+-------------------------------------------------------------------
 Thu Sep 30 10:25:58 UTC 2021 - Jan Engelhardt <jengelh@inai.de>
 
 - Add baselibs.conf (previously provided through i4l-base,

@@ -1,7 +1,7 @@
 #
 # spec file for package libcapi20
 #
-# Copyright (c) 2021 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 # Copyright (C) 2020 B1 Systems GmbH, Vohburg, Germany
 #
 # All modifications and additions to the file contributed by third parties
@@ -30,6 +30,7 @@ License:        LGPL-2.1-or-later
 Group:          Hardware/ISDN
 Source:         libcapi20-3.27.tar.xz
 Source9:        baselibs.conf
+Patch0:         libcapi20-vendor-kernel-capi-headers.patch
 URL:            https://github.com/leggewie-DM/libcapi20
 
 %description
@@ -60,7 +61,8 @@ This package provides files needed for development of CAPI-aware
 software.
 
 %prep
-%autosetup
+%autosetup -p1
+touch configure
 
 %build
 %global _lto_cflags %{_lto_cflags} -ffat-lto-objects
