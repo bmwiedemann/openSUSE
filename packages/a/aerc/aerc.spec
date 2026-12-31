@@ -18,7 +18,7 @@
 
 
 Name:           aerc
-Version:        0.22.0
+Version:        0.22.1
 Release:        0
 Summary:        An email client for terminals
 License:        GPL-3.0-or-later
@@ -83,6 +83,7 @@ LC_ALL=C.UTF-8 ./filters/test.sh
 %{_mandir}/man5/aerc-imap.5.gz
 %{_mandir}/man5/aerc-jmap.5.gz
 %{_mandir}/man5/aerc-maildir.5.gz
+%{_mandir}/man5/aerc-mbox.5.gz
 %{_mandir}/man5/aerc-sendmail.5.gz
 %{_mandir}/man5/aerc-notmuch.5.gz
 %{_mandir}/man5/aerc-smtp.5.gz

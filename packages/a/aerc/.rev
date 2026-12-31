@@ -264,4 +264,528 @@
 </comment>
     <requestid>1368586</requestid>
   </revision>
+  <revision rev="19" vrev="1">
+    <srcmd5>e4c301150a7fed5c5e63ae024fe60753</srcmd5>
+    <version>0.22.1</version>
+    <time>1798736330</time>
+    <user>anag_factory</user>
+    <comment>- Update to upstream version 0.22.1
+  * Hooks are now also searched in
+    ${XDG_CONFIG_HOME:-~/.config}/aerc/hooks,
+    ~/.local/libexec/aerc/hooks,
+    ${XDG_DATA_HOME:-~/.local/share}/aerc/hooks,
+    $PREFIX/libexec/aerc/hooks, $PREFIX/share/aerc/hooks,
+    /usr/libexec/aerc/hooks, /usr/share/aerc/hooks.
+  * Clean up hook execution documentation.
+  * The COLUMNS shell variable is now consistently available for use in
+    filters. This was a regression in 0.22.0.
+  * Allow any character in the name of a notmuch profile.
+  * Messages are displayed immediately when manually checking a maildir
+    mailbox.
+  * Fix wrap filter when LANG or LC_ALL are unset. Previously it
+    would error out.
+  * Folders are no longer created in aerc's current working directory
+    when using copy-to or :archive.
+  * New messages are detected again on macOS without reopening the folder.
+  * Flag changes through :flag et. al. are now correctly reflected in
+    the UI again for non-IMAP backends.
+  * Messages in the notmuch backend now update immediately when they
+    are read or when their tags change, instead of keeping their previous
+    appearance until aerc is restarted.
+  * Repeated reconnection failures will no longer cause aerc to start
+    spinning the CPU.
+  * Flag changes are now correctly reflected with IMAP servers that omit
+    the UID in STORE responses, such as Microsoft Exchange.
+  * Fix a crash of the notmuch backend when the database is modified
+    while building threads.
+  * Unread messages are now be marked as such correctly again with the
+    IMAP backend and enabled header cache.
+  * Fix file change notifications on macOS with FSEvents.
+  * Save attachments with slashes in their names without truncation.
+  * A hard maximum of one day is now enforced for reconnection attempt
+    delay, setting reconnect-maxwait to a higher value thus has no effect.
+- Update to upstream version 0.22.0
+  * :reload is now invoked when SIGHUP is received by the aerc process.
+  * Add support for Labels when using imap.
+  * A custom directory can now be specified for temporary files.
+  * New :toggle-sidebar command to hide/show the sidebar.
+  * New [viewer].html-inline-images option to replace &lt;img src=&quot;cid:...&quot;&gt; tags
+    in text/html parts with their related image/* part data encoded in base64.
+    For this to work with sixel compatible terminals, you need to update your
+    filters with &quot;text/html= ! html -sixel&quot; and install img2sixe`.
+  * Diffstat summary lines before patches are now highlighted similar to
+    git diff --stat.
+  * Trailing whitespace in diff addition, deletion and context lines are now
+    highlighted with a red background by default, similar to git's
+    diff.wsErrorHighlight option set to all. Configurable with
+    [viewer].diff_whitespace styleset option.
+  * The editor and the message viewer can now be centered on screen using a
+    fixed width.
+  * New styleset objects available to customize special headers in the message
+    viewer.
+  * :menu commands within a message view can be supplied with the links
+    extracted from the message using the -l flag.
+  * New :repeat command.
+  * :toggle-folder command to toggle directory tree expand/collapse state.
+  * Added `-u` and `-U` to the mark command to mark messages based on
+    read-status.
+  * In addition of &lt;Enter&gt;, &lt;C-y&gt; now validates completion choices.
+  * Add folder-map support for the notmuch backend.
+  * Show a keyhint popup with available keybinding continuations when a
+    multi-key binding prefix is pressed.
+  * New [general].inherit-host-tty-features config option enabling advanced
+    keyboard protocol negotiation, hyperlink support (OSC 8), clipboard
+    integration (OSC 52), inline image display, and color queries (OSC 10/11)
+    for embedded terminal child processes.
+  * Added -l switch to reply for replying to a mailing list address.
+  * Fixed occasional data loss in export result of export-mbox.
+  * Crash when switching accounts quickly after sending a reply with
+    archive-on-reply enabled.
+  * Quick terminal outputs (e.g. from pipe command) will no longer disappear on
+    a mouse event. They will only disappear on a keypress as described in the
+    status bar.
+  * carddav-query now correctly parses vCard contacts with folded lines and
+    parameterized properties.
+  * Mouse works again in the message viewer when the switcher is not shown.
+  * Fixed sorting flagged and read messages to the top for JMAP.
+  * When centered-layout-width is on and the window is too small, the msgviewer,
+    the composer and the reviewer are now properly shown.
+  * Fix missing body in the editor when using :recall.
+  * Crash when threading maildir messages with references that create empty
+    dummy containers in the root set.
+  * Temporary files for messages being composed now reside in the system's
+    proper state home directory.
+  * :flag and :delete on multiple messages now stop on the first error on
+    notmuch accounts.
+  * The notmuch maildir-store option has been replaced by enable-maildir
+    (default: true). The maildir root is always obtained from the notmuch
+    database configuration.
+  * The notmuch source URL no longer accepts an explicit database path or config
+    query parameter. Database and configuration are now discovered
+    automatically. An optional profile name can be specified as the URL
+    hostname.
+  * Bundled stylesets now highlight diff whitespace.
+  * The notmuch maildir-store option and explicit database paths in the source
+    URL now emit deprecation warnings.
+  * The [general].enable-osc8 config option has been superseded by
+    [general].inherit-host-tty-features.
+- Update to upstream version 0.21.0
+  * If supported by the terminal, links from a message can now be copied
+    to the system clipboard with the :copy-link command of the message
+    viewer.
+  * More extensive automatic configuration when using :new-accoount.
+  * New :version command shows the version of the running instance of
+    aerc in the statusbar.
+  * The :new-account wizard now includes an extensive auto-detection
+    mechanism which handles most mailserver configurations.
+  * Add option to request full DSN for SMTP sent messages.
+  * Support for number block enter to act as &lt;Cr&gt; in mappings.
+  * It is now possible to toggle notmuch and JMAP tags.
+  * Stylesets can be chained-up in styleset-name config parameter using
+    comma-separated format.
+  * A .HasNew flag indicating whether the account has received new
+    messages to be used in the templates.
+  * A tab-title-terminal setting for customizing the title of tabs in
+    which the terminal widget is run.
+  * Add the -u option to :next-folder and :prev-folder commands to cycle
+    between folders that contain unseen messages.
+  * Support for marking multiple messages based on filters.
+  * Forward with a different account than the current one with
+    &quot;:forward-x &lt;account&gt;&quot;.
+  * Readonly support for GMail labels.
+  * Always use X-GM-EXT-1 extension if negotiated with GMail.
+  * Support :modify-labels command for GMail and Proton.
+  * Parsed links in HTML message parts now do not include trailing HTML
+    tags.
+  * Fixed an unguarded concurrent map access leading to crashes.
+  * IMAP servers without IDLE support do not timeout while polling.
+  * Some contacts provided by Gmail were ignored when tab-completing
+    email addresses.
+  * Fix an error when starting aerc through a mailto: link when the
+    new_message template runs a signature command.
+  * Threads now sorted by the greatest message according to the sort
+    criteria and not by the message with the greatest UID.
+  * Maildir backend now builds the therads according to the various
+    config options such as sort-thread-siblings,
+    reverse-msglist-order, threading-by-subject and
+    reverse-thread-order.
+  * :unsubscribe now follows RFC 8058.
+  * The account wizard now always shows the correct path for the account
+    configuration.
+  * The default IMAP connection timeout has been increased to 90 seconds.
+  * &quot;:search -x &lt;flag&gt;&quot; now requires lower-case flag values consistently
+    with &quot;:flag -x &lt;flag&gt;&quot;.
+  * Thread siblings will now be ordered by subject if
+    &quot;[ui].sort-thread-siblings = false&quot; and
+    &quot;[ui].threading-by-subject = true&quot;.
+  * The &lt;account&gt;.folders-sort now supports patterns for folder names.
+  * Results of filtering when fuzzy-complete is enabled list exact
+    matches first.
+  * The JWZ library used for threading is now vendored.
+- Added skip-autoconfig-test.patch to skip autoconfig tests that are likely
+  failing due to a missing internet connection.
+- Update to upstream version 0.20.1
+  * Fixed: :sign and :encrypt descriptions overflow the review screen.
+  * Fixed: some messages are hidden when using client side threading.
+- Update to upstream version 0.20.0
+  * copy-to now supports multiple destination folders.
+  * All commands that involve composing messages (:compose, :reply, :recall,
+    :unsubscribe and :forward) now have a new -s flag to skip opening the text
+    editor and go directly to the review screen. Previously, this flag was
+    restricted to calendar invitations response commands (:accept,
+    :accept-tentative and :decline).
+  * copy-to-replied now properly works without having copy-to also set.
+  * copy-to-replied creates empty messages when copy-to is also set.
+  * The address-book completion popovers now again appear under the field being
+    completed.
+  * The new-message bell is now rung again for threaded directories as well.
+  * The &quot;default&quot; styleset status line background has been reset to the default
+    color (light or dark, depending on your terminal color scheme) in order to
+    make error, warning or success messages more readable.
+  * Key bindings in the compose review screen are now displayed in the order in
+    which they are defined in the [compose::review] section of binds.conf.
+  * It is now possible to explicitly hide key bindings from the compose review
+    screen by using a special &quot; # -&quot; annotation.
+- Update to upstream version 0.19.0
+  * New :redraw command to force a repaint of the screen.
+  * New head and tail templates functions for strings.
+  * New {{.AccountFrom}} template variable.
+  * Replying to all will include the Sender in Cc.
+  * Add -b flag to the :view command to open messages in a background tab.
+  * AERC_ACCOUNT and AERC_FOLDER are now available in the signature command
+    environment.
+  * Filters will receive the actual COLUMNS and LINES values.
+  * The :forward command now sets the forwarded flag.
+  * Forwarded messages can now be searched for and filtered in notmuch and
+    maildir.
+  * Forwarded messages can be styled differently in the message list.
+  * Forwarded messages can be identified with the {{.IsForwarded}} template.
+  * The :flag command now sets/unsets/toggle the forwarded tag.
+  * The notmuch backend now honors the forwarded flag, setting the &quot;passed&quot; tag.
+  * The maildir backend now honors the forwarded/passed flag.
+  * Auto-switch projects based on the message subject for the :patch command.
+  * New :echo command that prints its arguments with templates resolved.
+  * New use-envelope-from option in accounts.conf.
+  * Command completion now displays descriptions next to completion items.
+  * New completion_description style object in style sets used for rendering
+    completion item descriptions.
+  * :import-mbox can now import data from an URL.
+  * Dynamic message list style can now match on multiple email headers.
+  * The JMAP backend now supports full thread fetching and caching
+    (limited within a single mailbox).
+  * :expand-folder and :collapse-folder can now act on a non selected folder.
+  * Filters commands can now provide their own paging by prefixing them with a
+    &quot;!&quot; character. Doing so will disable the configured [viewer].pager and
+    connect them directly to the terminal.
+  * Reply to addresses in From and Reply-To headers with &quot;:reply -f&quot;.
+  * Fixed builtin calendar filter showing empty attendee list.
+  * Terminal-based pinentry programs (e.g. pinentry-curses) now work properly.
+  * Notmuch searches which explicitly contain tags from exclude-tags now return
+    messages.
+  * Invitations now honor the -a flag for :send.
+  * Remove unwanted less than symbol from In-Reply-To header when Message-ID
+    uses folding.
+  * Aliases are now taken into account correctly when replying to own messages
+    such as from the Sent folder or via a mailing list.
+  * Some SMTP servers do not strip Bcc headers. aerc now removes them before
+    sending emails to avoid leaking private information. A new strip-bcc = false
+    option can be used in accounts.conf to revert to previous behaviour
+    (preserve Bcc headers in outgoing messages).
+  * There should no longer be any duplicates in recipient lists when replying.
+  * GPG signatures and encrypted parts now use CRLF line endings as required by
+    RFC 5322.
+  * Template function quote only prefixes with a space if at quote depth 1.
+  * Templates passed to the :reply command using the `-T` flag can now make use
+    of {{.OriginalText}}.
+  * The location of the command history file has changed to
+    ${XDG_STATE_HOME:-$HOME/.local/state}/aerc/history.
+  * Tab completions for text fields are run asynchronously. In-flight requests
+    are cancelled when new input arrives.
+  * Path completion now uses the normal filtering mechanism, respecting case
+    sensitivity and the fuzzy completion option.
+  * The html filter is now enabled by default, making w3m a weak runtime
+    dependency. If it is not installed, viewing HTML emails will fail with an
+    explicit error.
+  * The default text/html filter will now run w3m in interactive mode.
+  * The builtin html and html-unsafe filters can now take additional arguments
+    that will be passed to w3m. This can be used to enable inline images when
+    viewing text/html parts (e.g.: text/html = ! html-unsafe -sixel).
+  * The templates exec commands is now executed with the filters exec $PATH
+    similar to filter commands.
+  * The default quoted_reply template now converts text/html parts to plain text
+    before quoting them.
+- Update to upstream version 0.18.2
+  * Fixed builtin calendar filter error with non-GNU Awk.
+  * Fixed detection of unicode width measurements on tmux 3.4.
+  * Fixed dropping of events during large pastes.
+  * Fixed Home and End key decoding for the st terminal.
+- Update to upstream version 0.18.1
+  * Fixed startup error if &quot;log-file&quot; directory does not exist.
+  * Aerc is now less pedantic about invalid headers for the maildir and notmuch
+    backends.
+  * Error when trying to configure smtp-domain with STARTTLS enabled.
+  * smtp-domain is now properly taken into account for TLS connections.
+- Update license to GPL-3.0-or-later -- See mailing list
+  https://lists.sr.ht/~sircmpwn/aerc/%3CCKGCI4U5ATJ4.SFCCWY4TB0M7@marty%3E
+- Update to upstream version 0.18.0
+  * Add [ui].msglist-scroll-offset option to set a scroll offset for the
+    message list.
+  * Add new :align command to align the selected message at the top, center, or
+    bottom of the message list.
+  * Inline image previews when no filter is defined for image/* and the terminal
+    supports it.
+  * Add :bounce command to reintroduce messages into the transport system.
+  * Message counts are available in statusline templates.
+  * Execute IPC commands verbatim by providing the command and its args as a
+    single argument in the shell.
+  * Virtually any key binding can now be configured in binds.conf, including
+    Shift+Alt+Control modifier combinations.
+  * Configure default message list :split or :vsplit on startup with
+    message-list-split in aerc.conf.
+  * Create notmuch named queries with the :query command.
+  * Specify a &quot;:q&quot; alias for quit.
+  * The :detach command now understands globs similar to :attach.
+  * Match filters on filename via &quot;.filename,~&lt;regexp&gt; =&quot;.
+  * Tell aerc how to handle file-based operations on multi-file notmuch messages
+    with the account config option multi-file-strategy and the -m flag to
+    :archive, :copy, :delete, and :move.
+  * Add [ui].dialog-{position,width,height} to set the position, width and
+    height of popover dialogs.
+  * New pgp-self-encrypt option in accounts.conf.
+  * Add --no-ipc flag to run &quot;aerc mailto:...&quot;, &quot;aerc mbox:...&quot;, and
+    &quot;aerc :&lt;command...&gt;&quot; within the current aerc instance and prevent listening
+    for IPC calls from other aerc instances.
+  * Add config options disable-ipc-mailto and disable-ipc-mbox to make
+    mailto:... and mbox:... commands always run in a new aerc instance.
+  * Set global options in accounts.conf by placing them at the top of the file.
+  * Silently close the terminal tab after piping a message to a command with
+    &quot;:pipe -s &lt;cmd&gt;&quot;.
+  * New tag-modified hook for notmuch and JMAP accounts.
+  * New flag-changed hook.
+  * Add Notmuch search term completions to :query.
+  * Add Notmuch completions for :cf, :filter and :search.
+  * Add imaps+insecure to the available protocols, for connections that should
+    ignore issues with certificate verification.
+  * Add [ui].select-last-message option to position cursor at the bottom of the
+    view.
+  * Propagate terminal bell from the built-in terminal.
+  * Added AERC_FOLDER_ROLE to hooks that have AERC_FOLDER.
+  * Added {{.AccountBackend}} to templates.
+  * Added AERC_ACCOUNT_BACKEND to hooks with AERC_ACCOUNT.
+  * Per folder key bindings can now be defined for the message viewer.
+  * Allow using existing directory name with &quot;:query -f&quot;.
+  * Allow specifying the folder to delete with :rmdir.
+  * The address book is now used for :cc, :bcc and :forward.
+  * Allow fallback to threading by subject with [ui].threading-by-subject.
+  * Calendar responses now ignore case.
+  * Allow account- and folder-specific binds to coexist.
+  * Fixed crash when running :send with a :preview tab focused.
+  * Deadlock when running &quot;aerc mailto:foo@bar.com&quot; without another instance of
+    aerc already running.
+  * Prevent a freeze for large-scale deletions with IMAP.
+  * Mime-Version is no longer inserted in signed text parts headers. MTAs
+    normalizing header case will not corrupt signatures anymore.
+  * Restore previous behaviour of the new message bell which was broken in the
+    last two releases for at least some setups.
+  * The default [ui] settings and the &quot;default&quot; styleset have changed
+    extensively. A no-color theme can be restored with the &quot;monochrome&quot;
+    styleset.
+  * The default &quot;colorize&quot; theme has been changed to use the base terminal
+    colors.
+  * The [viewer] section of stylesets now preserve default values as documented
+    in aerc-stylesets(7) unless explicitly overridden.
+  * Add Message-ID to the variables of [hooks].mail-received.
+  * The TrayInfo template variable now includes a visual mark mode indicator.
+  * The disable-ipc option in aerc.conf completely disables IPC.
+  * Improved readability of the builtin calendar filter.
+  * :open commands now preserve the original filename.
+  * Unparsable accounts are skipped, instead of aerc exiting with an error.
+  * Built-in descriptions for the default keybinds shown on the review screen
+    will be deprecated in a future release. Descriptions can be added to those
+    keybinds with inline comments in binds.conf.
+- Set locale to UTF-8 when testing filters
+- Build without date to improve reproducibility
+- Enable and run tests
+- Use full URL for package source (for tarball verification
+  purposes).
+- Use _service file to collect vendored sources in separate
+  vendor.tar.zstd file.
+- Set HOME to working dir to allow cache generation.
+- Empty %check section as recommended by rpmlint.
+- Update to upstream version 0.17.0
+  * New flagged criteria for :sort.
+  * New :send-keys command to control embedded terminals.
+  * Account aliases now support fnmatch-style wild cards.
+  * New :suspend command bound to &lt;C-z&gt; by default.
+  * Disable parent context bindings by declaring them empty.
+  * Toggle folding with &quot;:fold -t&quot;.
+  * mail-deleted hook that triggers when a message is removed/moved from a
+    folder.
+  * mail-added hook that triggers when a message is added to a folder.
+  * Improved command completion.
+  * Customize key to trigger completion with $complete in binds.conf.
+  * Setting complete-min-chars=manual in aerc.conf now disables automatic
+    completion, leaving only manually triggered completion.
+  * .ThreadUnread is now available in templates.
+  * Allow binding commands to Alt+&lt;number&gt; keys.
+  * AERC_ACCOUNT and AERC_ADDRESS_BOOK_CMD are now defined in the editor's
+    environment when composing a message.
+  * Reply with a different account than the current one with &quot;:reply -A
+    &lt;account&gt;&quot;.
+  * New [ui].tab-title-viewer setting to configure the message viewer tab title.
+  * The {{.Subject}} template is evaluated to the new option
+    [ui].empty-subject if the subject is empty.
+  * Change to a folder of another account with &quot;:cf -a &lt;account&gt; &lt;folder&gt;&quot;.
+  * Patch management with :patch.
+  * Add file path to messages in templates as {{.Filename}}.
+  * New :menu command to invoke other ex-commands based on a shell command
+    output.
+  * CLI flags to override paths to config files.
+  * Automatically attach signing key with pgp-attach-key in accounts.conf.
+  * Copy messages across accounts with &quot;:cp -a &lt;account&gt; &lt;folder&gt;&quot;.
+  * Move messages across accounts with &quot;:mv -a &lt;account&gt; &lt;folder&gt;&quot;.
+  * Support the draft flag.
+  * Thread arrow prefixes are now fully configurable.
+  * colorize support for wild cards &quot;?&quot; and &quot;*&quot;.
+  * Selection of headers in composer after &quot;:compose -e&quot; followed by &quot;:edit -E&quot;.
+  * Don't lose child messages of non-queried parents in notmuch threads
+  * Notmuch folders defined by the query &quot;*&quot; handle search, filter, and unread
+    counts correctly.
+  * :open commands are now executed with &quot;sh -c&quot;.
+  * &quot;:pipe&quot; commands are now executed with &quot;sh -c&quot;.
+  * Message viewer tab titles will now show &quot;(no subject)&quot; if there is no
+    subject in the viewed email.
+  * Signature placement is now controlled via the {{.Signature}} template
+    variable and not hard coded.
+- Update to upstream version 0.16.0
+  * JMAP support.
+  * The new account wizard now supports all source and outgoing backends.
+  * Edit email headers directly in the text editor with &quot;[compose].edit-headers&quot;
+    in aerc.conf or with the &quot;-e&quot; flag for all compose related commands (e.g.
+    &quot;:compose&quot;, &quot;:forward&quot;, &quot;:recall&quot;, etc.).
+  * Use &quot;:save -A&quot; to save all the named parts, not just attachments.
+  * The &quot;&lt;Backspace&gt;&quot; key can now be bound.
+  * &quot;colorize&quot; can style diff chunk function names with &quot;diff_chunk_func&quot;.
+  * Warn before sending emails with an empty subject with
+    &quot;empty-subject-warning&quot; in aerc.conf.
+  * IMAP now uses the delimiter advertised by the server.
+  * carddav-query utility to use for &quot;address-book-cmd&quot;.
+  * Folder name mapping with &quot;folder-map&quot; in accounts.conf.
+  * Use &quot;:open -d&quot; to automatically delete temporary files.
+  * Remove headers from the compose window with &quot;:header -d &lt;name&gt;&quot;.
+  * &quot;:attach -r &lt;name&gt; &lt;cmd&gt;&quot; to pipe the attachments from a command.
+  * New &quot;msglist_gutter&quot; and `msglist_pill` styles for message list scrollbar.
+  * New &quot;%f&quot; placeholder to &quot;file-picker-cmd&quot; which expands to a location of a
+    temporary file from which selected files will be read instead of the
+    standard output.
+  * Save drafts in custom folders with &quot;:postpone -t &lt;folder&gt;&quot;.
+  * View &quot;thread-context&quot; in notmuch backends with &quot;:toggle-thread-context&quot;.
+  * &quot;:archive&quot; now works on servers using a different delimiter.
+  * &quot;:save -a&quot; now works with multiple attachments with the same filename.
+  * &quot;:open&quot; uses the attachment extension for temporary files, if possible.
+  * Fixed memory leak when using notmuch with threading.
+  * Names formatted like &quot;Last Name, First Name&quot; are better supported in
+    templates
+  * Composing an email is now aborted if the text editor exits with an error
+    (e.g. with &quot;vim&quot;, abort an email with &quot;:cq&quot;).
+  * Aerc builtin filters path (usually &quot;/usr/libexec/aerc/filters&quot;) is now
+    prepended to the default system &quot;PATH&quot; to avoid conflicts with installed
+    distro binaries which have the same name as aerc builtin filters (e.g.
+    &quot;/usr/bin/colorize&quot;).
+  * &quot;:export-mbox&quot; only exports marked messages, if any. Otherwise it exports
+    everything, as usual.
+  * The local hostname is no longer exposed in outgoing &quot;Message-Id&quot; headers by
+    default. Legacy behaviour can be restored by setting &quot;send-with-hostname
+    = true&quot; in accounts.conf.
+  * Aerc now has a default style for most UI elements. The &quot;default&quot; styleset is
+    now empty. Existing stylesets will only override the default attributes if
+    they are set explicitly. To reset the default style and preserve existing
+    stylesets appearance, these two lines must be inserted at the beginning:
+    *.default=true
+    *.normal=true
+- Update fix-script-interpreter.patch to patch the shebang of carddav-query
+- Add dante and w3m to Recommends due to html filters.
+- Trim rhetorics from descriptions.
+- Update to upstream version 0.15.2
+  * Extra messages disappearing when deleting on maildir.
+  * &quot;colorize&quot; and &quot;wrap&quot; filters option parsing on ARM.
+- Update to upstream version 0.15.1
+  * Fix embedded terminal partial refreshes.
+  * Fix maildir message updates after &quot;mbsync&quot;.
+- Update to upstream version 0.15.0
+  * New column-based message list format with &quot;index-columns&quot;.
+  * Add a &quot;msglist_answered&quot; style for answered messages.
+  * Compose &quot;Format=Flowed&quot; messages with &quot;format-flowed=true&quot; in aerc.conf.
+  * Add a trimSignature function to the templating engine.
+  * Change local domain name for SMTP with &quot;smtp-domain=example.com&quot; in
+    aerc.conf
+  * New column-based status line format with &quot;status-columns&quot;.
+  * Inline user-defined styles can be inserted in UI templates via the
+    {{.Style &quot;name&quot; string}} function.
+  * Add the ability to run arbitrary commands over the socket. This can be
+    disabled using the disable-ipc setting.
+  * Allow configuring URL handlers via &quot;x-scheme-handler/&lt;scheme&gt; [openers]&quot; in
+    aerc.conf.
+  * Allow basic shell globbing in [openers] MIME types.
+  * Dynamic &quot;msglist_*&quot; styling based on email header values in stylesets.
+  * Add &quot;mail-received&quot;, &quot;aerc-startup&quot;, and &quot;aerc-shutdown&quot; hooks.
+  * Search/filter by flags with the &quot;-H&quot; flag.
+  * The built-in colorize filter theme is now configured in styleset files into
+    the [viewer] section.
+  * The standard Usenet signature delimiter &quot;-- &quot; is now prepended to
+    &quot;signature-file&quot; and &quot;signature-cmd&quot; if not already present.
+  * All aerc(1) commands now interpret aerc-templates(7) markup.
+  * running commands (like mailto: or mbox:) no longer prints a success message
+  * The built-in colorize filter now emits OSC 8 to mark URLs and emails. Set
+    &quot;[general].enable-osc8 = true&quot; in aerc.conf to enable it.
+  * [ui].index-format setting has been replaced by index-columns.
+  * [statusline].render-format has been replaced by status-columns.
+  * Removed support for [ui:subject...] contextual sections in aerc.conf.
+  * [triggers] setting has been replaced by [hooks].
+  * smtp-starttls setting in accounts.conf has been removed. All smtp://
+    transports now assume STARTTLS and will fail if the server does not support
+    it. To disable STARTTLS, use smtp+insecure://.
+- Remove &quot;filters-install-location.patch: merged into upstream
+- Remove &quot;fix-english-typos.patch&quot;: merged into upstream
+- Fix ppc64 build
+- Add group tag
+- Add support for systems without a libexec directory
+- Initial package creation with version 0.14.0
+  * View common email envelope headers with &quot;:envelope&quot;.
+  * Notmuch accounts now support maildir operations: &quot;:copy&quot;, &quot;:move&quot;, &quot;:mkdir&quot;,
+    &quot;:rmdir&quot;, &quot;:archive&quot; and the &quot;copy-to&quot; option.
+  * Display messages from bottom to top with [ui].reverse-msglist-order=true in
+    aerc.conf.
+  * Display threads from bottom to top with [ui].reverse-thread-order=true in
+    aerc.conf.
+  * Style search results in the message list with msglist_result.*.
+  * Preview messages with their attachments before sending with &quot;:preview&quot;.
+  * Filter commands now have AERC_FORMAT, AERC_SUBJECT and AERC_FROM
+    defined in their environment.
+  * Override the subject prefix for replies pattern with subject-re-pattern in
+    accounts.conf.
+  * Search/filter by absolute and relative date ranges with the &quot;-d&quot; flag.
+  * LIST-STATUS and ORDEREDSUBJECT threading extensions support for imap.
+  * Built-in wrap filter that does not mess up nested quotes and lists.
+  * Write multipart/alternative messages with &quot;:multipart&quot; and commands defined
+    in the new [multipart-converters] section of aerc.conf.
+  * Close the message viewer before opening the composer with &quot;:reply -c&quot;.
+  * Attachment indicator in message list flags (by default a, but can be
+    changed via [ui].icon-attachment in aerc.conf).
+  * Open file picker menu with &quot;:attach -m&quot;. The menu must be generated by an
+    external command configured via [compose].file-picker-cmd in aerc.conf.
+  * Sample stylesets are now installed in $PREFIX/share/aerc/stylesets.
+  * The built-in colorize filter now has different themes.
+  * pgp-provider now defaults to auto. It will use the system gpg unless
+    the internal keyring exists and contains at least one key.
+  * Calling &quot;:split&quot; or &quot;:vsplit&quot; without specifying a size, now attempts to use
+    the terminal size to determine a useful split-size.
+  * &quot;:pipe -m git am -3&quot; on patch series when Message-Id headers have not been
+    generated by &quot;git send-email&quot;.
+  * Overflowing text in header editors while composing can now be scrolled
+    horizontally.
+  * Removed broken &quot;:set&quot; command.
+</comment>
+    <requestid>1409472</requestid>
+  </revision>
 </revisionlist>
