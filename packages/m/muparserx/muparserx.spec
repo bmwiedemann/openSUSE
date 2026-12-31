@@ -1,7 +1,7 @@
 #
 # spec file for package muparserx
 #
-# Copyright (c) 2023 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 # Copyright (c) 2015 Angelos Tzotsos <tzotsos@opensuse.org>.
 #
 # All modifications and additions to the file contributed by third parties
@@ -22,9 +22,9 @@
 %define psuffix -doc-src
 %endif
 
-%define libbase 4_0_12
+%define libbase 4_0_14
 Name:           muparserx
-Version:        4.0.12
+Version:        4.0.14
 Release:        0
 Summary:        A C++ Library for Parsing Expressions
 License:        BSD-2-Clause

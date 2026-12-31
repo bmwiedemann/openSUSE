@@ -39,4 +39,12 @@
     <comment>- Support building with cmake 4.0</comment>
     <requestid>1270045</requestid>
   </revision>
+  <revision rev="6" vrev="1">
+    <srcmd5>e644e40dc61dc17316d33b0dd72cbacf</srcmd5>
+    <version>4.0.14</version>
+    <time>1798736348</time>
+    <user>anag_factory</user>
+    <comment>- Update to release 4.0.14</comment>
+    <requestid>1409526</requestid>
+  </revision>
 </revisionlist>
