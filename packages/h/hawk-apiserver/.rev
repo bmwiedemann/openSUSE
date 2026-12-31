@@ -179,4 +179,41 @@
     <comment>1</comment>
     <requestid>1400025</requestid>
   </revision>
+  <revision rev="23" vrev="1">
+    <srcmd5>53eba08cb2ec75c7b41fd09332870d01</srcmd5>
+    <version>1.0.2+git.1798627808.ade4261</version>
+    <time>1798736370</time>
+    <user>anag_factory</user>
+    <comment>- Version 1.0.2+git.1798112402.eafc4f0 (bsc#1297072):
+  * Harden the privileged PAM helper and validate account policy.
+  * Install a dedicated PAM configuration for hawk-apiserver.
+- Version 1.0.1+git.1796909266.7649ab2:
+  * Test: new e2e tests 
+- Version 1.0.0+git.1796752864.99feadd:
+  * Dev: replace _wish_ with _want_ in confirmation dialogs
+  * Test: make tests working in parallel
+- Version 1.0.0+git.1796285312.a09a48b:
+  * Dev: add mcp-api
+- Version 0.9.10+git.1795857678.5df234a:
+  * Fix: /cib/lib promoted/unpromoted icons
+- Version 0.9.7+git.1795680366.41be009:
+  * ver0.9.7: Dev: add e2e_test from hawk
+  * ver0.9.6: Dev: implement Wizards in batch mode
+  * ver0.9.5: Dev: rename Stonith -&gt; FENCING in /cib/live/wizards
+  * ver0.9.4: Dev: implement /cib/live/commands menu
+  * ver0.9.3: Dev: enable the rpm compiling w/o hawk
+  * ver0.9.2: Dev: build and install the original hawk_chkpwd helper
+  * ver0.9.1: Dev: remove obsolete JSON configuration option
+  * ver0.9.0: Fix: serve Edit Configuration data and actions without Rails
+  *           Dev: match native login page to Ruby layout
+  *           Dev: separate Go authentication from Rails 
+
+- Version 1.0.2+git.1798627808.ade4261:
+  * Move the privileged authentication helper to /usr/libexec and
+    integrate system permissions policy handling using %set_permissions
+    and %verify_permissions (bsc#1297072).
+  * Add an MCP entry for the Virtual IP wizard.
+  * Prompt for Hawk credentials in the MCP Inspector launcher.</comment>
+    <requestid>1409394</requestid>
+  </revision>
 </revisionlist>
