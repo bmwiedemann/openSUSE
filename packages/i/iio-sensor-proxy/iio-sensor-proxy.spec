@@ -24,9 +24,17 @@ License:        GPL-3.0-only
 Group:          System/Monitoring
 URL:            https://gitlab.freedesktop.org/hadess/iio-sensor-proxy
 Source0:        %{url}/-/archive/%{version}/%{name}-%{version}.tar.bz2
+BuildRequires:  glibc-locale
 BuildRequires:  gtk-doc
+BuildRequires:  libumockdev-preload0
 BuildRequires:  meson
 BuildRequires:  pkgconfig
+BuildRequires:  python3-dbus-python
+BuildRequires:  python3-dbusmock
+BuildRequires:  python3-gobject
+BuildRequires:  python3-psutil
+BuildRequires:  typelib-1_0-UMockdev-1_0
+BuildRequires:  umockdev
 BuildRequires:  pkgconfig(glib-2.0) >= 2.76
 BuildRequires:  pkgconfig(gobject-2.0)
 BuildRequires:  pkgconfig(gudev-1.0) >= 237
@@ -52,7 +60,7 @@ This package contains the documentation for %{name}.
 %autosetup -p1
 
 %build
-%meson -Dtests=false \
+%meson -Dtests=true \
        -Dgtk_doc=true \
        -Dgeoclue-user=srvGeoClue \
        -Dssc-support=disabled \
@@ -61,6 +69,15 @@ This package contains the documentation for %{name}.
 
 %install
 %meson_install
+
+%check
+%ifarch s390x
+# The recorded input-accel ioctl data is little-endian, so the test
+# cannot work on big-endian.
+%meson_test --exclude Tests.test_input_accel
+%else
+%meson_test
+%endif
 
 %pre
 %service_add_pre iio-sensor-proxy.service

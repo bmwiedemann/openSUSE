@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Wed Dec  2 11:09:37 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Enable the upstream integration test suite: build with tests=true
+  and run it with %check/%meson_test. Add libumockdev-preload0,
+  typelib-1_0-UMockdev-1_0, umockdev, dbusmock, glibc-locale,
+  and the python3 test dependencies.
+- Skip Tests.test_input_accel on s390x. Its recorded ioctl data is
+  little-endian, so the test cannot work on big-endian.
+
+-------------------------------------------------------------------
 Wed Mar  4 09:05:50 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 3.9:
