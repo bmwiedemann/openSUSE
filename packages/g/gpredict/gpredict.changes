@@ -1,4 +1,28 @@
 -------------------------------------------------------------------
+Thu Dec 31 05:31:01 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to version 2.8:
+  * Added Alpha-5 NORAD catalog numbers in TLE data and
+    applied the minimum elevation to real-time views
+  * Improved pass predictions for inclined geosynchronous
+    satellites and passes ending after the time limit
+  * Fixed freezes when a satellite peaks just below the
+    horizon and in dual-rig VFO mode, and incorrect
+    maximum elevation in pass predictions
+  * Fixed out-of-bounds accesses in TLE name parsing and
+    in rotctld reply handling
+  * Fixed epoch years before 2000, ground-station
+    coordinates losing digits, and the main window
+    growing at each start under Wayland
+  * Fixed transponders without unique names overwriting
+    each other; keep tracking while a module is hidden
+  * Updated all translations
+- Switch from intltool to plain GNU gettext upstream: drop
+  the intltool and perl(XML::Parser) build dependencies
+  and require gettext-tools >= 0.21 instead
+  * Run the new upstream test suite in %check
+
+-------------------------------------------------------------------
 Mon Nov  2 13:22:58 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
 
 - Update to version 2.7:

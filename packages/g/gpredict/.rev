@@ -134,4 +134,12 @@ is unchanged from 2.5.2 (0 errors, 0 badness).</comment>
     <comment>Update gpredict to 2.7</comment>
     <requestid>1394840</requestid>
   </revision>
+  <revision rev="12" vrev="1">
+    <srcmd5>7d1f9ab9d4d20ae79072ca70fd7b827e</srcmd5>
+    <version>2.8</version>
+    <time>1798736340</time>
+    <user>anag_factory</user>
+    <comment>Update gpredict to 2.8: Alpha-5 TLE support, pass-prediction and freeze fixes, intltool replaced by GNU gettext.</comment>
+    <requestid>1409497</requestid>
+  </revision>
 </revisionlist>
