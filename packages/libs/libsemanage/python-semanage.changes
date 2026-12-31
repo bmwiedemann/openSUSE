@@ -1,4 +1,23 @@
 -------------------------------------------------------------------
+Wed Dec 30 11:39:35 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12.2
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12.2
+  - Changes that may need action:
+    - libsemanage: added the function semanage_fcontext_set_subs() with the
+      symbol version LIBSEMANAGE_3.12.2. The semanage command and the seobject
+      Python module of this release need it, so update them together with
+      libsemanage and its Python bindings.
+  - Notable bug fixes:
+    - libsemanage: return the bytes of a node address by their length in the
+      bindings
+    - libsemanage: do not free the strings of a module record in the bindings
+    - libsemanage: return a negative result of a compare in the Python
+      bindings
+- Add BuildRequires pkgconfig(libpcre2-8), libsemanage now links with
+  libpcre2-8
+
+-------------------------------------------------------------------
 Wed Dec 16 08:42:58 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 3.12.1

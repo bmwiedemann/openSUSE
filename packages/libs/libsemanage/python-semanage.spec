@@ -20,11 +20,11 @@
 %define soversion 2
 %define libname libsemanage%{soversion}
 
-%define libsepol_ver     3.12.1
-%define libselinux_ver   3.12.1
+%define libsepol_ver     3.12.2
+%define libselinux_ver   3.12.2
 %{?!python_module:%define python_module() python-%{**} python3-%{**}}
 Name:           python-semanage
-Version:        3.12.1
+Version:        3.12.2
 Release:        0
 Summary:        Python bindings for SELinux's policy management library
 License:        LGPL-2.1-only
@@ -46,6 +46,7 @@ BuildRequires:  libselinux-devel >= %{libselinux_ver}
 BuildRequires:  libsepol-devel >= %{libsepol_ver}
 BuildRequires:  python-rpm-macros
 BuildRequires:  swig
+BuildRequires:  pkgconfig(libpcre2-8)
 # Ensure same version
 Requires:       %{libname} = %{version}
 %python_subpackages

@@ -1,4 +1,83 @@
 -------------------------------------------------------------------
+Wed Dec 30 11:39:35 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12.2
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12.2
+  - Fixes security vulnerabilities in libsemanage: GHSA-qmqf-p8h3-ggg7,
+    GHSA-hx2f-92c8-vq37
+  - Changes that may need action:
+    - genhomedircon no longer takes these directories for home directories or
+      for parents of home directories, and prints a warning for most of them:
+      - a parent directory inside of a tree that the policy labels, e.g.
+        /var/www/html
+      - the home directory of a user, because the home directory of another
+        account is inside of it
+      - the home of a login that is itself a parent of home directories, such
+        as /home
+      - the home of a member of a mapped group, if the policy has a file
+        context for it, as for service accounts
+      If a site relies on such a parent directory, name it with HOME= in
+      /etc/default/useradd or make it equivalent to /home with "semanage
+      fcontext -a -e /home DIR".
+    - semodule, semanage: removing or disabling the last enabled module is now
+      an error. It was ignored and reported as success.
+    - semanage.conf: the programs of [verify linked] sections are run again
+      when the policy is linked, and the commit fails if one of them fails.
+    - semanage.conf: when policy-version is lowered, the installed policies of
+      higher versions are removed, as one of them would have been loaded
+      instead of the new policy. The commit is refused if there is one in
+      /usr/lib/selinux.
+    - libsemanage: links with libpcre2-8, which is a new build dependency.
+    - libsemanage: added the function semanage_fcontext_set_subs() with the
+      symbol version LIBSEMANAGE_3.12.2. The semanage command and the seobject
+      Python module of this release need it, so update them together with
+      libsemanage and its Python bindings.
+  - Other user-visible changes:
+    - semanage, libsemanage: a change of a file context equivalence is part of
+      the transaction. It is no longer applied if the commit fails, and no
+      longer lost if two commands run at the same time.
+    - libsemanage: if a commit fails, the installed policy, file contexts and
+      seusers files are put back, and not only the module store.
+    - libsemanage: a change of an SELinux user is refused if it leaves a login
+      mapping with a range that the user does not have. It was accepted, and
+      the next rebuild of the policy failed.
+    - libsemanage: login mapping audit records are sent when the change is
+      committed, with its result, and not when it is requested.
+    - libsemanage: setsebool -P and semanage boolean no longer reset other
+      booleans that were changed while they ran.
+    - semodule --refresh: notices changes of handle-unknown, expand-check,
+      multiple-decls and optimize-policy in semanage.conf. The first --refresh
+      with the new library links the policy once more.
+  - Other fixes for regressions in 3.12:
+    - libsemanage, semanage: work with a store that has a local record for
+      port 0, and can delete it.
+    - libsemanage: do not use the parent of the target of an equivalence for a
+      single home directory as a parent of home directories.
+    - libsemanage: do not hang if a module compiler writes its output while it
+      reads its input.
+    - libsemanage: several fixes for ro-store-root.
+    - libsemanage: fix the build with musl.
+  - Other bug fixes:
+    - libsemanage: genhomedircon reads /etc/login.defs, /etc/default/useradd
+      and /etc/shells as other programs do, uses all members of a mapped
+      group, matches file contexts as libselinux does, and does not fail if a
+      name service is unavailable.
+    - libsemanage: records and numbers that could not be read back, or that
+      were silently cut off, are refused.
+  - Security/hardening changes:
+    - genhomedircon: an account from a directory service with a home directory
+      such as /home, or below a directory that the policy labels as a tree, no
+      longer changes the labels of the files of others there.
+  - Notable bug fixes:
+    - libsemanage: put the installed files back when a commit fails
+    - libsemanage: run the [verify linked] programs again
+    - libsemanage: do not block on the input of a module compiler
+    - libsemanage, semanage: keep a store with a port 0 record usable
+    - libsemanage: genhomedircon: don't fail if an NSS service is unavailable
+- Add BuildRequires pkgconfig(libpcre2-8), libsemanage now links with
+  libpcre2-8
+
+-------------------------------------------------------------------
 Wed Dec 16 08:42:58 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 3.12.1

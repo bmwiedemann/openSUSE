@@ -20,7 +20,7 @@
 %define libname libsemanage%{soversion}
 
 Name:           libsemanage
-Version:        3.12.1
+Version:        3.12.2
 Release:        0
 Summary:        SELinux policy management library
 License:        LGPL-2.1-or-later
@@ -43,6 +43,7 @@ BuildRequires:  libselinux-devel
 BuildRequires:  libsepol-devel
 BuildRequires:  pkgconfig
 BuildRequires:  python-rpm-macros
+BuildRequires:  pkgconfig(libpcre2-8)
 
 %description
 libsemanage is the policy management library. Using libsepol and
