@@ -7,4 +7,12 @@
     <comment></comment>
     <requestid>1380174</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>d451e75cdf0b94ba6e297447fd667a6a</srcmd5>
+    <version>4.0.0</version>
+    <time>1798736353</time>
+    <user>anag_factory</user>
+    <comment>Update to version 4.0.0 . Requires https://build.opensuse.org/request/show/1409524 .</comment>
+    <requestid>1409525</requestid>
+  </revision>
 </revisionlist>

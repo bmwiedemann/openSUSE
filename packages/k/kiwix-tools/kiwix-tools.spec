@@ -17,7 +17,7 @@
 
 
 Name:           kiwix-tools
-Version:        3.8.2
+Version:        4.0.0
 Release:        0
 Summary:        Command line Kiwix tools
 License:        GPL-3.0-or-later
@@ -25,7 +25,7 @@ URL:            https://github.com/kiwix/kiwix-tools
 Source:         https://mirror.download.kiwix.org/release/kiwix-tools/kiwix-tools-%{version}.tar.xz
 BuildRequires:  meson
 BuildRequires:  pkgconfig(docopt)
-BuildRequires:  pkgconfig(libkiwix)
+BuildRequires:  pkgconfig(libkiwix) >= 15
 BuildRequires:  pkgconfig(libzim)
 
 %description
