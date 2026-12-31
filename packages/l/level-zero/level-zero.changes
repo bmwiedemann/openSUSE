@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Fri Dec 25 13:20:57 UTC 2026 - redfire <rf@redfire.dev>
+
+- Update to version 1.37.0 (oneAPI Level Zero Specification v1.22.20):
+  * Add validation layer Timing Checker for host-side API timing
+  * Pass unmodified std::string parameters by const reference
+  * Do not free tracer context in DllMain during process termination
+  * Remove leading ./ from install DESTINATION paths
+
+-------------------------------------------------------------------
 Tue Nov 17 23:16:59 UTC 2026 - Alessandro de Oliveira Faria <cabelo@opensuse.org>
 
 - oneAPI Level Zero API Headers generated from:
