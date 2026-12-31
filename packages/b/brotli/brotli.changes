@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec 22 13:42:00 UTC 2026 - Zoltan Balogh <zbalogh@suse.com>
+
+- Add the brotli-tests subpackage with the upstream roundtrip
+  and compatibility tests. Run /usr/libexec/brotli-tests/run to
+  test the installed brotli command line tool.
+
+-------------------------------------------------------------------
 Wed Oct 21 20:47:44 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Update to release 1.2.1

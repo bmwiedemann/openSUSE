@@ -26,6 +26,7 @@ License:        MIT
 Group:          Productivity/Archiving/Compression
 URL:            https://github.com/google/brotli
 Source:         https://github.com/google/brotli/archive/v%version.tar.gz
+Source1:        brotli-tests-run.sh
 Source99:       baselibs.conf
 Patch1:         0001-disable-BROTLI_MODEL-macro-for-LoongArch64.patch
 BuildRequires:  cmake >= 2.8.6
@@ -98,11 +99,28 @@ Brotli general purpose lossless compression algorithm.
 The specification of the Brotli Compressed Data Format is defined in
 RFC 7932.
 
+%package tests
+Summary:        Upstream testsuite for brotli
+Group:          Productivity/Archiving/Compression
+BuildArch:      noarch
+Requires:       %name = %version-%release
+Requires:       coreutils
+Requires:       diffutils
+Requires:       sed
+
+%description tests
+The upstream functional tests for brotli. They run the installed brotli
+command line tool through a compression and decompression roundtrip and
+check that the command line tool can still read the older compressed
+format samples shipped with the source.
+
+Run %_libexecdir/brotli-tests/run to execute the tests.
+
 %prep
 %autosetup -p1
 
 %build
-export CFLAGS="%{optflags} -DBROTLI_ENCODER_CLEANUP_ON_OOM"
+export CFLAGS="%optflags -DBROTLI_ENCODER_CLEANUP_ON_OOM"
 %cmake
 %cmake_build
 
@@ -111,6 +129,21 @@ export CFLAGS="%{optflags} -DBROTLI_ENCODER_CLEANUP_ON_OOM"
 mkdir -p "%buildroot/%_mandir/man1" "%buildroot/%_mandir/man3"
 install -pm0644 docs/*.1 "%buildroot/%_mandir/man1/"
 install -pm0644 docs/*.3 "%buildroot/%_mandir/man3/"
+
+testsdir="%buildroot/%_libexecdir/brotli-tests"
+install -d "$testsdir/data"
+install -pm0755 %SOURCE1 "$testsdir/run"
+sed -i 's|@BROTLI@|%_bindir/brotli|' "$testsdir/run"
+if grep -q '@BROTLI@' "$testsdir/run"; then
+    echo "brotli path placeholder was not substituted" >&2
+    exit 1
+fi
+install -pm0644 c/enc/encode.c "$testsdir/data/encode.c.txt"
+install -pm0644 c/common/dictionary.h "$testsdir/data/dictionary.h.txt"
+install -pm0644 c/dec/decode.c "$testsdir/data/decode.c.txt"
+install -pm0644 tests/testdata/empty.compressed "$testsdir/data/empty.compressed"
+install -pm0644 tests/testdata/ukkonooa "$testsdir/data/ukkonooa"
+install -pm0644 tests/testdata/ukkonooa.compressed "$testsdir/data/ukkonooa.compressed"
 
 %check
 %ctest
@@ -140,5 +173,8 @@ install -pm0644 docs/*.3 "%buildroot/%_mandir/man3/"
 %_libdir/libbrotlienc.so
 %_libdir/pkgconfig/*.pc
 %_mandir/man3/*.3*
+
+%files tests
+%_libexecdir/brotli-tests/
 
 %changelog

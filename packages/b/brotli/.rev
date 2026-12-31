@@ -129,4 +129,12 @@
     <comment>- Update to release 1.2.1</comment>
     <requestid>1386990</requestid>
   </revision>
+  <revision rev="17" vrev="2">
+    <srcmd5>53f5d4959f46fdc060a049df7f107071</srcmd5>
+    <version>1.2.1</version>
+    <time>1798730972</time>
+    <user>anag_factory</user>
+    <comment>- Add the brotli-tests subpackage</comment>
+    <requestid>1409294</requestid>
+  </revision>
 </revisionlist>
