@@ -161,4 +161,12 @@
     <comment>Forward Application:Geo/geotiff test suite + license fix (SR 1384965); branch green.</comment>
     <requestid>1384969</requestid>
   </revision>
+  <revision rev="19" vrev="1">
+    <srcmd5>454e77551137a732415a7aa6d94f58aa</srcmd5>
+    <version>1.7.5</version>
+    <time>1798736344</time>
+    <user>anag_factory</user>
+    <comment>Update geotiff to 1.7.5: fixes CVE-2026-149141, CVE-2026-149142, CVE-2026-138214, CVE-2026-138215.</comment>
+    <requestid>1409507</requestid>
+  </revision>
 </revisionlist>

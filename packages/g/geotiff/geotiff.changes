@@ -1,4 +1,27 @@
 -------------------------------------------------------------------
+Thu Dec 31 05:31:18 UTC 2026 - Martin Pluskal <mpluskal@suse.com>
+
+- Update to 1.7.5:
+  * CVE-2026-149141: heap out-of-bounds read in
+    GTIFNewWithMethodsEx() via crafted GeoKeyDirectory
+    tag (boo#1294404)
+  * CVE-2026-149142: stack buffer overflow in GTIFWriteKeys()
+    with more than 100 GeoKeys (boo#1294405)
+  * CVE-2026-138214: buffer overflow in geotifcp via crafted
+    strip/tile geometry (boo#1292293)
+  * CVE-2026-138215: out-of-bounds write in
+    GTIFProj4ToLatLong() (boo#1292294)
+  * Address further security issues (#145, #155, #157, #158,
+    #166) in ReadKey(), GTIFKeySet() and GTIFWriteKeys():
+    overflows, out-of-bounds accesses, double/invalid free
+  * libtiff >= 4.5.0 now required (floor encoded); geotifcp
+    resynchronized with upstream libtiff's tiffcp
+  * Correct EPSG codes for Polish CS2000 zones 7 and 8
+  * Drop testlistgeo-proj-version-robust.patch: upstream now
+    makes testlistgeo robust to PROJ 9.8 and 9.9.1 changes
+    itself
+
+-------------------------------------------------------------------
 Thu Oct 15 07:19:59 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
 
 - Use the valid SPDX form LicenseRef-SUSE-Public-Domain in

@@ -20,18 +20,17 @@
 %define sover   5
 %define libname lib%{name}%{sover}
 Name:           geotiff
-Version:        1.7.4
+Version:        1.7.5
 Release:        0
 Summary:        Library to handle georeferenced TIFF
 License:        MIT AND LicenseRef-SUSE-Public-Domain
 URL:            https://github.com/OSGeo/libgeotiff
 Source0:        https://github.com/OSGeo/libgeotiff/releases/download/%{version}/libgeotiff-%{version}.tar.gz
-Patch0:         testlistgeo-proj-version-robust.patch
 BuildRequires:  pkgconfig
 # The test suite needs the PROJ database (proj.db) at check time
 BuildRequires:  proj
 BuildRequires:  pkgconfig(libjpeg)
-BuildRequires:  pkgconfig(libtiff-4)
+BuildRequires:  pkgconfig(libtiff-4) >= 4.5.0
 BuildRequires:  pkgconfig(proj) >= 6.0
 BuildRequires:  pkgconfig(zlib)
 
