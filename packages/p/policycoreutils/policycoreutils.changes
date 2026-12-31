@@ -1,4 +1,174 @@
 -------------------------------------------------------------------
+Wed Dec 30 11:39:35 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12.2
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12.2
+  - Fixes security vulnerabilities in newrole: GHSA-w9m3-884p-c9p5,
+    GHSA-vv5q-gphv-32rv
+  - Fixes security vulnerabilities in sepolgen: GHSA-jmcr-w29p-cf7g
+  - Fixes security vulnerabilities in audit2allow, sepolicy:
+    GHSA-2rmg-wgrg-qgvj
+  - Changes that may need action:
+    - semodule_link, libsepol: a role attribute that two modules declare is
+      refused, as a type attribute already is. Declare it in one module and
+      require it in the other.
+    - secilc, semodule: CIL policy with any of the following is refused. Most
+      of it was compiled without a message, into a policy that could not be
+      loaded or that differed from the source:
+      - conflicting userlevel or userrange statements for a user, or a default
+        level outside of the range of the user
+      - a context with categories outside of the range of its user, unless its
+        role is object_r
+      - the same type rule under two different booleanif conditions
+      - fsuse rules with different behaviors for one filesystem
+      - a filecon for any file type beside one for a single file type and the
+        same path, also if their contexts are the same
+      - constraints that compare levels in a policy without MLS, that have l1
+        on the right side, or that use dom, domby or incomp against a name
+      - a permissionx range with its ends swapped, an empty string where a
+        name is needed, or a netifcon for "*" or "?" alone
+      - a macro or block that "in after" adds to a macro, a tunable after a
+        nested tunableif, or a declaration in an optional block of a macro
+        that has the name of a parameter of the macro
+      - more than 65535 types and attributes
+    - The digests that restorecon -D and setfiles -D store now depend on the
+      order of the file context entries and on <<none>> entries. Most of the
+      stored digests no longer match, so the first run with -D after the
+      upgrade checks all files again.
+    - setfiles -r: a root directory that cannot be resolved is now a fatal
+      error.
+    - setfiles, restorecon, fixfiles: a directory excluded with -e or in
+      fixfiles_exclude_dirs is now also excluded if its name leads through
+      symbolic links, contains "//" or, in fixfiles_exclude_dirs, contains
+      blanks or globbing characters. Only links of root or of the caller that
+      no other user can replace are followed; a warning is printed for others.
+    - newrole: if standard input is not a terminal, the command is started
+      without a controlling terminal, so that /dev/tty is not available to it.
+      newrole now refuses a terminal that is not open for both reading and
+      writing, or whose name is not a plain path in /dev.
+    - fixfiles: exits with the status of setfiles or restorecon in all modes.
+      It exited with 0 after a failure in most of them.
+    - restorecon -c: counts the files of all pathnames, not only of the last
+      one.
+    - semodule_package: fails if an input file is a pipe with data. It was
+      taken for an empty file and left out of the package.
+    - semodule: refuses a priority (-X) that is not a number from 1 to 999.
+      Values such as 65636 or 4O0 were taken for another priority.
+    - semodule, semanage: removing or disabling the last enabled module is now
+      an error. It was ignored and reported as success.
+    - setfiles, restorecon: control characters in file names are printed as a
+      backslash and three octal digits, also in the system log.
+    - sestatus: prints "unknown" values on the standard output again.
+    - audit2allow -d: only reads audit records from the kernel log, and no
+      longer lines with "avc:" that programs have written there themselves.
+    - libsemanage: added the function semanage_fcontext_set_subs() with the
+      symbol version LIBSEMANAGE_3.12.2. The semanage command and the seobject
+      Python module of this release need it, so update them together with
+      libsemanage and its Python bindings.
+    - newrole, run_init, load_policy: DESTDIR is no longer compiled into the
+      directory of the message catalogs.
+  - Other user-visible changes:
+    - semanage boolean: added -d/--delete again, to remove the local
+      customization of one boolean.
+    - semanage import: all lines are parsed before anything is changed, and if
+      the import fails later, the customizations that it has deleted are put
+      back.
+    - semanage import: login mappings can name SELinux users that are added by
+      the same import, "boolean -D" resets the active values, and the changes
+      are written to the audit log.
+    - semanage export: also writes <<none>> file contexts and the SELinux user
+      of a file context, quotes login names with blanks, and writes the stored
+      value of a boolean and not one that was only set for the time being.
+    - semanage user -m: keeps the level and the prefix if they are not given.
+      They were set to s0 and "user".
+    - semanage: -m changes the local record if there is one, so that what was
+      customized before is kept.
+    - semanage fcontext: -d deletes the record that the options name if a path
+      has both a file context and an equivalence. File contexts for a path
+      that has an equivalence, and equivalences with white space or with a "*"
+      that is not a whole path component, are refused, as they had no effect
+      or broke later commands.
+    - semanage boolean -S: no longer changes the booleans of the running
+      policy when another store is given.
+    - semanage, libsemanage: a change of a file context equivalence is part of
+      the transaction. It is no longer applied if the commit fails, and no
+      longer lost if two commands run at the same time.
+    - semodule --refresh: notices changes of handle-unknown, expand-check,
+      multiple-decls and optimize-policy in semanage.conf. The first --refresh
+      with the new library links the policy once more.
+    - semodule: can be interrupted while it waits for the lock of the policy
+      store (regression in 3.12).
+    - fixfiles: -N and -B, and the bind mounts of -M, honor
+      fixfiles_exclude_dirs.
+    - fixfiles: a full relabel uses the file contexts of both /etc/selinux and
+      /usr/lib/selinux, as restorecon does.
+    - fixfiles -M: shows which file system is being relabeled. The progress is
+      shown as a percentage for each file system, as it is by setfiles and
+      "restorecon -x" for the root of a mount.
+    - setfiles: an empty string as the spec_file stands for the default file
+      contexts, as restorecon uses them.
+    - setfiles, restorecon -x: label all files of an overlayfs mount, not only
+      the directories, if its layers are on different file systems.
+    - setfiles, restorecon: "*" and ".*" no longer match "." and "..", which
+      relabeled the parent directory.
+    - newrole: restores the label of the terminal when a signal ends it.
+    - open_init_pty: passes the end of its input on to the program, restores
+      the terminal when a signal ends the program, and can be run with its
+      output redirected.
+    - chcat: names that stand for several categories, users and files with
+      more than 25 categories and files above s0 are handled.
+    - audit2allow, sepolgen: know the newer file permissions and the messages
+      of newer kernels, see rules in conditional blocks and access that
+      interfaces grant through attributes, and only suggest an interface that
+      adds write access to a denied read if no other one matches.
+    - sepolicy generate: a single port above 1023 that has no type gets a type
+      of its own, as a lower one does, instead of access to all unreserved
+      ports.
+    - sepolicy gui, system-config-selinux: ask before SELinux is disabled,
+      schedule a relabel when it is enabled, do not change the policy type
+      without a relabel, revert only the selected boolean, and show errors
+      that were hidden.
+    - dbus, system-config-selinux: work if the configuration file is only in
+      /usr/lib/selinux.
+    - Extended many manual pages, among them restorecon(8) and setfiles(8) on
+      digests, newrole(1) and securetty_types(5) on terminals, sandbox(8),
+      seunshare(8), semanage-import(8) and selinux_status_open(3).
+  - Other fixes for regressions in 3.12:
+    - setfiles -r: accepts a root directory that is a relative path or
+      contains a symbolic link, "//" or "/./".
+    - setfiles, restorecon, restorecond: work under a seccomp filter that
+      refuses openat2(2), as in some containers.
+    - libsemanage, semanage: work with a store that has a local record for
+      port 0, and can delete it.
+    - semanage: refuse equivalences with "*" that libselinux does not accept
+      (bsc#1297098).
+  - Other bug fixes:
+    - semodule_unpackage: creates or empties the file for the file contexts if
+      the package has none.
+  - Security/hardening changes:
+    - newrole: the name of the terminal and the contexts in audit records
+      cannot be used to forge fields, and a command run by "newrole -l" cannot
+      use a terminal that was neither checked nor relabeled.
+    - unsetfiles -r, restorecon_xattr, selinux.chcon() in the Python bindings:
+      a user who can change a tree that is being processed can no longer
+      redirect them to files outside of it with a symbolic link.
+    - restorecon: customizable types are honored if the process runs low on
+      file descriptors, and an interrupted run does not leave a digest that
+      hides files which still have to be relabeled.
+    - audit2allow -R -M, sepolicy interface -c: build in a private directory,
+      so that files that others have placed in the current directory are not
+      used.
+    - audit2allow, sepolgen: names taken from audit messages cannot turn off
+      comments in the generated policy.
+  - Notable bug fixes:
+    - python/semanage: reject an equivalence with a '*' that is not a whole
+      component (bsc#1297098)
+    - policycoreutils: honor fixfiles_exclude_dirs for fixfiles -N and -B
+    - semanage: import: put back what was deleted when the import fails
+    - setfiles: do not let a wildcard match . and ..
+    - semodule: let a signal end the wait for the lock of the store
+
+-------------------------------------------------------------------
 Wed Dec 16 08:42:58 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 3.12.1

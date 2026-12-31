@@ -30,12 +30,12 @@
 %endif
 
 %define libaudit_ver     2.2
-%define libsepol_ver     3.12.1
-%define libsemanage_ver  3.12.1
-%define libselinux_ver   3.12.1
+%define libsepol_ver     3.12.2
+%define libsemanage_ver  3.12.2
+%define libselinux_ver   3.12.2
 %define setools_ver      4.1.1
 Name:           policycoreutils
-Version:        3.12.1
+Version:        3.12.2
 Release:        0
 Summary:        SELinux policy core utilities
 License:        GPL-2.0-or-later

@@ -805,4 +805,12 @@ sepolgen: Add back attributes flag to fix exception crash from Dan Walsh.
     <comment>1</comment>
     <requestid>1406468</requestid>
   </revision>
+  <revision rev="96" vrev="1">
+    <srcmd5>87773555f90a1279aafeb1b843f36216</srcmd5>
+    <version>3.12.2</version>
+    <time>1798727573</time>
+    <user>anag_factory</user>
+    <comment>1</comment>
+    <requestid>1409424</requestid>
+  </revision>
 </revisionlist>
