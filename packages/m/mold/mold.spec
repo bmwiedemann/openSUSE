@@ -39,7 +39,7 @@ BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  pkgconfig(zlib)
 Suggests:       update-alternatives
 # Clang needs the LLVM linker plugin for -flto
-Requires:       (llvm-gold if clang)
+Recommends:     (llvm-gold if clang)
 OrderWithRequires(pre): update-alternatives
 
 %description
