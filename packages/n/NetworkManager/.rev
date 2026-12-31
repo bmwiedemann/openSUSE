@@ -2674,4 +2674,15 @@ New stable release</comment>
   (bsc#1284486, glfd#NetworkManager/NetworkManager!2579).</comment>
     <requestid>1397276</requestid>
   </revision>
+  <revision rev="298" vrev="3">
+    <srcmd5>b12656bb1f3c47fbcbe647b771474725</srcmd5>
+    <version>1.58.1</version>
+    <time>1798730996</time>
+    <user>anag_factory</user>
+    <comment>- Use &quot;BuildRequires: cross-bpf-gcc15&quot; if the project is using GCC
+  13, for example SLFO:Main. Otherwise the build fails due to GCC
+  13's BPF backend rejects functions with &gt;5 arguments, even when
+  marked __always_inline.</comment>
+    <requestid>1409389</requestid>
+  </revision>
 </revisionlist>

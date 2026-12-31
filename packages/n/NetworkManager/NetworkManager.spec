@@ -153,7 +153,13 @@ BuildRequires:  pkgconfig(audit)
 %endif
 %if %{with bpf}
 BuildRequires:  pkgconfig(libbpf) >= 1.3.0
+# GCC 13's BPF backend rejects functions with >5 arguments, even
+# when marked __always_inline. cross-bpf-gcc15 (GCC 14+) allows them.
+%if 0%{?gcc_version} >= 14
 BuildRequires:  cross-bpf-gcc%{?gcc_version}
+%else
+BuildRequires:  cross-bpf-gcc15
+%endif
 %endif
 ## Required for tests
 %if %{with TESTS}

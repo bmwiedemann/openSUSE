@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec 25 01:18:42 UTC 2026 - SongChuan Kang <songchuan.kang@suse.com>
+
+- Use "BuildRequires: cross-bpf-gcc15" if the project is using GCC
+  13, for example SLFO:Main. Otherwise the build fails due to GCC
+  13's BPF backend rejects functions with >5 arguments, even when
+  marked __always_inline.
+
+-------------------------------------------------------------------
 Fri Nov 13 07:01:14 UTC 2026 - Jonathan Kang <songchuan.kang@suse.com>
 
 - Add NetworkManager-restrict-dhcp-cleanup-to-ovs.patch:
