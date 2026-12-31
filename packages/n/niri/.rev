@@ -256,4 +256,421 @@
     <comment>1</comment>
     <requestid>1394804</requestid>
   </revision>
+  <revision rev="20" vrev="1">
+    <srcmd5>725a1b561ef2028679551a8832434b74</srcmd5>
+    <version>26.12</version>
+    <time>1798736308</time>
+    <user>anag_factory</user>
+    <comment>- Update to version v26.12:
+  * wiki: Add some missing new stuff mentions
+  * Remove automatic normalization from workspace open-on-output
+  * layout: Update interactively moved tile when output size changes
+  * Update niri.spec.rpkg
+  * CI: update action-gh-release version
+  * Bump serde to 1.0.230
+  * wiki: Update Since/Until next release
+  * Bump version to 26.12
+  * default-config: Change commented-out PTT bind
+  * Add Wants=oo7-daemon.service (#4957)
+  * Fix typo
+  * wiki: Update dynamic cast target portal screenshot
+  * winit: Correct FIXME comment
+  * wiki: Move around text on Key Bindings a bit
+  * Reset view offset when adding a column to empty workspace unconditionally
+  * Update Smithay (libd-i 0.4, winit tablet)
+  * flake: update lock
+  * flake: provide a eudev provider
+  * flake: remove duplication; move to systemdLibs
+  * README: Update list of compositors
+  * Clean up renderer cache periodically
+  * Add wp_pointer_warp_v1 protocol support (#4878)
+  * Add focus-panel-next/previous actions
+  * wiki: Recommend a release bind to switch layout
+  * default-config: Recommend a niri bind to switch layout
+  * Add send-notification flag to screenshot actions
+  * Remove extra space in comment
+  * Update Smithay (drm-lease None)
+  * Add a -restricted Wayland socket
+  * ipc: Allow only absolute XDG_RUNTIME_DIR
+  * wiki: Add xx-hotkey-v1 video
+  * wiki: Document xx-hotkey-v1
+  * feat: implement xx-hotkey-v1 (#4145)
+  * Disallow non-keyboard keys from GlobalShortcuts
+  * nix: use `libdisplay-info` 0.4
+  * clear unmap snapshot on subsurface commit (#4918)
+  * Update Smithay (fix cursor unbound mem write)
+  * Add icons and desktop file to cargo-rpm/deb and wiki
+  * utils: use niri icons for screenshot, move preview to hints
+  * rpkg: install icon and desktop file
+  * nix: install icon and desktop file
+  * nix: switch to tarball release
+  * resources: add icon and desktop file
+  * Use libdisplay-info fork supporting 0.4 (#4916)
+  * Document Global Shortcuts
+  * wiki: Make &quot;Since: next release&quot; more prominent
+  * actions: add option to disable animation when switching workspaces
+  * mapped: Avoid extra frame callback if only setting Suspended
+  * mapped: Avoid unnecessary second server state clone
+  * Signal Suspended XDG toplevel state to invisible windows
+  * Clear primary scanout output if surface not presented
+  * Stop ongoing key repeat if repeat rate changed
+  * Update Smithay and add serverside key repeat
+  * Don't warp the cursor to an output it's already on
+  * Add missing implied output queue_redraws()
+  * Update Smithay (layer opposite anchor fix)
+  * Remove destroyed layer surface from mapped if couldn't find output
+  * Add grab-mouse-when-focused window rule
+  * spawning: Drop app- prefix from scope names
+  * spawning: Verify the expected number of args and envs
+  * Implement a spawnserver; use async-process instead of double-forking
+  * winit: Clear with black rather than transparent
+  * input: Rename start_key_repeat() =&gt; start_bind_repeat()
+  * Add 1 ms of allowance to offscreen-fps throttle
+  * winit: Simulate powering off monitors
+  * tty: Reset buffer ages on failed frame queue
+  * Don't fail the lock when we couldn't redraw
+  * Clarify unconditional update_render_elements()
+  * Avoid redraws when tty is inactive
+  * Queue estimated VBlank even when monitors are inactive
+  * tty: Drop vblank_frame in more render error cases
+  * Move estimated vblank from Tty to Niri
+  * Add niri msg action force-send-frame-callbacks
+  * Add offscreen-fps window rule and disable 1 FPS frame callbacks
+  * Restore 1 FPS frame callbacks when monitors are inactive
+  * Add comment on the 1 second frame callback timer
+  * Add comment about another place that needs 1 second timer
+  * solid_color: Set UnderlyingStorage to enable direct scanout
+  * Upgrade Smithay (SolidColor scanout, selection avoid rebroadcast)
+  * Redraw output when IME popup repositions/dismisses
+  * Support popups on lock surfaces
+  * Show the input method's layer surfaces on the lock screen
+  * default-config: Update the binds section
+  * default-config: Add &quot;// on&quot; to border
+  * layout: Restrict view gesture unless it's far enough
+  * layout: Compute view pos higher up
+  * Add move-column-to-new-workspace-below/above actions
+  * Add move-window-to-new-workspace-below/above actions
+  * Fix MoveColumnToWorkspace on a floating window ignoring target and activate
+  * input: Extract resolve_move_to_workspace_reference()
+  * layout: Extract Monitor::add_or_reuse_empty_workspace_at()
+  * docs: document focus-window-previous with filters
+  * actions: add scope and filter support for focus-window-previous
+  * Accept xdg-activation tokens from touch input
+  * Ignore the power key press that wakes the system up
+  * Support focus-follows-mouse for tablets
+  * Extract out pointer-specific parts of handle_focus_follows_mouse()
+  * Bump MSRV to 1.88
+  * Add workaround for redrawing invisible screencasted windows
+  * Globally silence too_many_arguments
+  * Fix/silence new clippy warnings
+  * Update Smithay (MSRV 1.88, xdg-deco v2, more negative guards)
+  * layout: Make size override rules apply to maximized and fullscreen
+  * Add fullscreen/maximized size overrides tests
+  * window-rule: allow multiple open-on-output
+  * refactor(ui): simplify modifier formatting in hotkey overlay
+  * hotkey_overlay: refactor parametrized binds
+  * ipc: add --focus flag to window/column moves within workspace
+  * screencast: Add support for PipeWireStreamAddedV2
+  * layout/scrolling: Add center snap to view gesture
+  * layout/scrolling: Allow view gesture to go past all windows
+  * layout/scrolling: Extract Column::width_px_to_proportion()
+  * layout/tests: Add various moving column sizing tests
+  * layout/tests: Add preset_column_width_matches_for_new_window
+  * layout/tests: Set default_column_width
+  * tty: Revoke leased connector on disconnect
+  * Add drm-lease output config option
+  * Add kind=&quot;hide&quot; to block-out-from
+  * ci: cache FreeBsd artifacts
+  * Add &quot;focus&quot; property to focus-follows-mouse, to allow for only focussing outputs.
+  * Fix typos
+  * Fix a typo in event stream docs
+  * tty: Be more robust against unexpected redraw states
+  * Use unadjusted clock for baba-is-float
+  * Skip non-background layer surfaces under a fullscreen window
+  * Deny popup grabs for layers below the fullscreen window
+  * Handle render_above_top_layer() in is_layout_obscured_under()
+  * Add focus-on-type-in-overview layer rule
+  * input: Extract ShouldInterceptResult helpers
+  * config: invalidate prop if file goes missing
+  * layer_shell: Drop keyboard focus when surface switches to None
+  * tests: Add layer keyboard interactivity toggle tests
+  * image_copy_capture: Put Argb format first for toplevels
+  * Rework ext-image-copy cursor capture
+  * Correct dnd icon output overlap computation
+  * niri: Keep track of outputs overlapping pointer
+  * Report ext-image-copy sessions as casts from the second frame (#4774)
+  * Update DankMaterialShell to Dux Modular Shell
+  * wiki: Document g-c-c requirement for global shortcuts
+  * input: Forward not-allowed bound keys when locked
+  * freedesktop_a11y: Fix overeager disappearance monitor
+  * Implement the org.gnome.Shell accelerator methods to implement the GlobalShortcuts protocol.
+  * Propagate the InputTime to do_action.
+  * config/binds: Try XF86-prefixed key names
+  * feat: add set/unset fullscreen/maximized-to-edges actions
+  * Use stationary view pos for scrolling tile pos IPC
+  * wiki: Clarify workspaces forgetting monitor on open
+  * Restrict tile_pos_in_workspace_view to tiles in view
+  * ipc: Provide a value for tile_pos_in_workspace_view in scrolling layout
+  * Add CastKind::ExtImageCopyCaptureCursor
+  * Support is-window-cast-target rule for ext-image-copy casts
+  * niri: skip frame callback when monitors are inactive
+  * Render ext-image-copy windows as ScreenCapture target
+  * ipc: report toplevel ext-image-copy screencast
+  * handlers: implement cursor session for toplevel image copy
+  * handlers: implement ext-image-copy for toplevel
+  * Add MappedId::specific() and find_mapped_output_by_id()
+  * Extract capture_dmabuf_constraints()
+  * Remove format check from capture_buffer()
+  * Deduplicate CaptureBuffer and extract shared method
+  * Remove format arg from render_to_shm()
+  * niri: extract damage tracker helper
+  * window: add `capture_bbox` method
+  * Update Smithay
+  * ipc: add change-vt action for corresponding internal action
+  * input: Pass through all keyboard release-only binds by default
+  * config/binds: Extract Trigger::is_scroll()
+  * input: Add pass-through property to binds
+  * input: Flatten if-else chain in should_intercept_key()
+  * input: Handle hardcoded overview binds though make_binds_iter()
+  * input: Commit MRU on ForwardAndHandle
+  * config: watch xkb config file for change
+  * config: return result when expand path instead of option
+  * config: make expand home path util generic over span type
+  * backend/winit: Hide host cursor in nested sessions by default
+  * backend/winit: Release held keys on lost focus
+  * input: Search for binds with modified, raw, and raw_ascii
+  * input: Extract find() closure in find_bind()
+  * input: Check modified for hardcoded binds instead of raw
+  * input: Use Option&lt;Keysym&gt; for modified
+  * input: Pass Modifiers instead of ModifiersState
+  * input: Rename raw arg to key
+  * input: Add Tracy span to find_bind()
+  * tests/binds: Add more layouts tests
+  * tests/binds: Add two more layouts tests
+  * tests/binds: Add some more layouts tests
+  * tests/binds: Add more not-currently-working layouts tests
+  * input: Refactor screenshot binds to work like others
+  * Make generic-modifier-only binds press-order-independent
+  * input: avoid unnecessary Bind and Action clones
+  * wiki: document press and release bindings
+  * input: add press and release bind tests
+  * tests/binds: Print events before any ops too
+  * input: support release actions on tablet stylus buttons
+  * input: support release actions on mouse buttons
+  * input: add find_pointer_bind()
+  * input: support press and release bind actions
+  * input: use an enum for the keyboard intercept result
+  * binds: allow bare modifier keys and Mod as bind triggers
+  * config: Simplify and reconcile binds parsing
+  * tests: Make keyboard enter print order-indepentent
+  * config: Fix panic on a bind key with a null byte
+  * render: Skip unsupported framebuffer effects
+  * Redraw important hotkeys when hide-not-bound changes
+  * ci: modernize GH pages workflow
+  * Add variable-refresh-rate &quot;fullscreen-only&quot; window rule
+  * Add serde defaults to optional IPC fields (#4698)
+  * CONTRIBUTING: clarify that the LLM policy applies to test code too
+  * Render IME popups at full opacity
+  * feat: allow customising the color of the fullscreen backdrop
+  * wiki: Remove extra space
+  * niri-session: import login environment without the deprecated systemd call
+  * input: Update keyboard LEDs on config reloads
+  * ipc: Add TouchpadToggled to the event stream
+  * Add new types to Mutter.ServiceChannel
+  * Update Smithay (fcitx5+wtype, proximity out pressure 0, input arc stuff)
+  * wiki: Remove &quot;based on Quickshell&quot;
+  * feat: use the new virtual keyboard/pointer implementations from smithay
+  * ci: correct `setup-uv` action tag
+  * ci: update `astral-sh/setup-uv` action
+  * fix 32 bit musl build: expected `i64`, found `i32`
+  * input: Set repeat: false for hardcoded VT switch and suspend
+  * input: Stop key repeat on VT switch and suspend
+  * fix(niri): Skip fallback frame callbacks without active monitors or outputs
+  * default-config: Add XF86TouchpadToggle bind
+  * Allow ToggleTouchpad when locked and during screenshot
+  * Add toggle-touchpad action
+  * input: Prevent scrolling the overview in screenshot UI or lock
+  * Return and check overview in contents_under()
+  * Fix comment
+  * input: Prevent Mod+MMB gesture in screenshot UI and lock
+  * Cancel pointing grabs when the screen is locked
+  * Extract cancel_pointing_grabs()
+  * Consolidate lock confirmation to continue_to_locking()
+  * input: Prevent swipe gestures in screenshot UI and lock
+  * default-config: Bind Alt+F4 to close-window
+  * input: Track horizontal scroll bindings separately from vertical scroll bindings
+  * input: Use else if for clarity
+  * Take window geometry into account for IME unconstraining
+  * Allow input-method popups to overflow the window
+  * README: Add new talk &quot;How to test a Wayland compositor?&quot;
+  * CI: Update FreeBSD version
+  * Update Smithay
+  * github: Add a template for blank issues
+  * tty: Add CTM fallback to set approximate gamma
+  * tty: Move legacy gamma into GammaProps
+  * tty: Cache GAMMA_LUT_SIZE value
+  * tty: Fix wrong green/blue variable names
+  * Document tablet stylus button bindings
+  * input: Remove bindings_suppress_keys() test
+  * tests/binds: Add some us,ru layout tests
+  * tests/binds: Add some more edge cases
+  * tests/binds: Interleave extra LALT to match input test
+  * tests/binds: Add inhibitor tests
+  * Add client-server binds tests
+  * Update Smithay (fix dGPU context regression, fix screenshots regression, no unmapped frame callbacks)
+  * Support multiple open-on-output fallbacks for named workspaces (#4618)
+  * Default winit output scale to window scale
+  * winit: Don't update logical output size
+  * pw_utils: Clarify the screencast cadence time base
+  * pw_utils: Preserve the screencast frame cadence
+  * pw_utils: Add Tracy spans to ShmMapping
+  * pw_utils: retain SHM mappings for buffer lifetime
+  * pw_utils: borrow SHM buffers when rendering and clearing
+  * Update LLM policy, amend issue and PR templates
+  * config: add fixme on `includes`
+  * docs: add docs for custom shader path
+  * config: allow specifying `custom-shader` by path
+  * config: extract expand home path helper
+  * Compute exclusive layer-shell focus in render order
+  * Support multiple monitors in portal screenshot
+  * Build png with opt-level 3 in debug
+  * Fix portal screenshot with fractional scale
+  * nix: add build.rs to src
+  * wiki: Move pinch-sensitivity down
+  * feat: add configurable pinch sensitivity
+  * portals: add oo7 as secret portal
+  * feat(input): Signal scroll stop events for continuous sources
+  * Disallow quit when locked by default
+  * wiki: Mention how to keep default applications
+  * wiki: Add warning about running niri from TTY
+  * wiki: Add edge cases to design principles
+  * wiki: Add kernel tracing remount &amp; paranoid cmd for profiling
+  * niri-session: Pass -l to the $SHELL
+  * Add a test for virtual pointer overflow
+  * tty: Use saturating math in calculate_mode_cvt()
+  * virtual_pointer: Use saturating math for the v120 value
+  * utils/region: Use saturating math for rect extremities
+  * wiki/IPC: Document --print-request and raw-request
+  * ipc: Read only one line in raw-request
+  * msg: handle EventStream specially in raw-request
+  * msg: add --print-request flag and raw-request subcommand
+  * feat: show client in cast ipc for ext-image-copy-capture
+  * ci: only publish docs and wiki on official repo
+  * dbus: Reacquire replaced interface names
+  * dbus: Extract request_name()
+  * wiki: Add missing Since
+  * debug: Add disable-pipewire-dmabuf
+  * backend/winit: Add GBM device for screencasting
+  * backend/winit: Cache render node
+  * backend: Use DeviceFd for GBM allocation
+  * Make gbm optional for PW casts
+  * pw_utils: Add debug_span to start_cast
+  * feat: implement ext-image-copy-capture for outputs and cursors
+  * pw_utils: Add debug msg about shm ready
+  * pw_utils: Use early return in modifier fixation
+  * pw_utils: Extract on_{add,remove}_buffer() allowing rustfmt to run
+  * pw_utils: support render and clean to shm buffer
+  * pw_utils: pass sharing type when marking buffers as good
+  * pw_utils: support add and remove shm buffer
+  * pw_utils: support negotiating to SHM sharing after connect
+  * pw_utils: support sending SHM sharing as fallback when first negotiating
+  * pw_utils: change type of `dma_negotiation` to `Option&lt;DmaNegotiation&gt;`
+  * pw_utils: change early return to match in modifier negotiation
+  * pw_utils: create a struct called DmaNegotiation
+  * Fix screencopy buffers when buffer-size != shm-pool-size (#4566)
+  * Set csscolorparser to major-only
+  * render_to_shm: follow the buffer's stride and pool offset
+  * CI: Inline freebsd patches and update to pw 0.10.1
+  * Fix: handle axis updates in tablet tip events (#4521)
+  * Upgrade dependencies
+  * Update tracy-client for Tracy v0.14.0
+  * Update Smithay
+  * Fix new warnings
+  * Properly shutdown Tracy in on-demand mode
+  * feat(config): add on-xdg-activate window rule
+  * niri-session: fix shellcheck warnings
+  * feat: add focus-on-xdg-activate window rule
+  * docs: update NixOS Flake link to epireyn/niri-flake (#4404)
+  * fix: use active_window instead of top window
+  * Update Smithay (frame callback fix, late-bound enter fix, unrelated unlock fix)
+  * Fix deadlock when opening screenshot UI and having a tablet
+  * Add disable-10bit-output debug flag
+  * tty: Remove explicit opaque color formats
+  * Queue redraw on popup subsurface commit
+  * Only warp pointer in remove_constraint() if it's still on the surface
+  * Stop squaring windowed fullscreen corners with clip-to-geometry
+  * layout: Match view animation when moving between workspaces
+  * layout: Animate column/tile movement between workspaces
+  * layout: Add animate_move_from_with_config()
+  * layout/monitor: Add idx_of_ws() and has_ws() helpers
+  * layout/scrolling: Add active_column()
+  * layout/workspace: Make scolling() and floating() accessible
+  * layout: Remove leftover recomputation
+  * layout/scrolling: Add Column ID
+  * layout/scrolling: Add animate_move_from()
+  * layout/scrolling: Extract columns_with_render_positions()
+  * layout: Remove remove_active_tile()
+  * layout: Replace move_column_to_workspace_up/down with move_column_to_workspace
+  * layout: Replace move_to_workspace_up/down with move_to_workspace
+  * layout/scrolling: Handle move y anim offsets
+  * layout/scrolling: Rename animate_move_from() to animate_move_x_from()
+  * layout/scrolling: Add move_y_animation
+  * wiki: Document touch and tablet interactive move gesture
+  * Implement Move, Resize and TouchOverviewGrab for tablet tools
+  * Refactor TouchOverviewGrab to process on frame event
+  * Merge TouchResizeGrab into ResizeGrab
+  * Bring back old ClickGrab location-preserving behavior
+  * Upgrade dependencies
+  * Update Smithay + bump MSRV to 1.87
+  * Update Smithay to Dispatch2 refactor
+  * Skip refresh_pointer_contents() during tablet tool use
+  * CI: Patch libdisplay-info version for FreeBSD
+  * nix: pin libdisplay-info_0_3
+  * nix: bump inputs
+  * fix 32bit build: use portable-atomic
+  * freedesktop_a11y: Name keyboard structs as such
+  * Implement org.freedesktop.a11y.PointerLocator
+  * CI: Update FreeBSD pipewire-rs patch to 0.10.0
+  * fix: color format for copy in multigpu setup
+  * Upgrade pipewire to 0.10.0
+  * pw_utils: Set pts to -1 in spa_meta_header
+  * nix: bump inputs
+  * nix: remove `rust-overlay` input
+  * Upgrade accesskit_unix to 0.22
+  * wiki: Update dynamic cast target description
+  * wiki: Add instructions for working around JetBrains Idea crash when opening the settings window under Wayland.
+  * Use `RUSTFLAGS` instead of `CARGO_BUILD_RUSTFLAGS` in dev shell
+  * Add comment to updating kb focus in confirm MRU
+  * fix: warp mouse when switching between recent windows
+  * input: add tablet stylus button triggers and binds (#3745)
+  * Remove deprecated keep-max-bpc-unchanged debug flag
+  * wiki: Clarify max-bpc docs
+  * feat: add 10-bit framebuffer pixel format
+  * feat: add per output max-bpc config and ipc action
+  * Fix clippy lints
+  * Add XF86AudioPause media key mapping
+  * nix: add systemd units to the right location
+  * Optimize and move .png files from LFS into repo
+  * Fix typo in issue type name
+  * Assign issue with type instead of label
+  * Prevent leaving an orphaned shell process when using niri-session
+  * Allow spawn and spawn-sh while in the screenshot UI
+  * Move existing screenshot selection when holding Mod
+  * Clamp pointer to output inside screenshot_ui
+  * input: Extract mod_down upwards
+  * input: Filter allowed_during_screenshot() for non-kb binds
+  * Add map-to-focused-window tablet setting
+  * input/tablet: Use f64 for the target rectangle
+  * layout: Change active_tile_visual_rectangle() to window
+  * fix: link to hyprland scrolling layout docs
+  * render: fix blur on OpenGL ES 2.0 GPUs
+  * Revert &quot;Stop including broken LFS files in source tarball&quot;
+  * wiki/security: Add a lock screen section
+  * wiki/security: Mention X11
+  * Add additional video reference
+  * wiki: Document the security model
+  * wiki/releasing: Add updating wayland.app step
+</comment>
+    <requestid>1409405</requestid>
+  </revision>
 </revisionlist>

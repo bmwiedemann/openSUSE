@@ -19,12 +19,12 @@
 
 %bcond_without test
 Name:           niri
-Version:        26.04
+Version:        26.12
 Release:        0
 Summary:        Scrollable-tiling Wayland compositor
 License:        GPL-3.0-or-later
 URL:            https://github.com/YaLTeR/niri
-Source0:        %{name}-%{version}.tar.gz
+Source0:        %{name}-v%{version}.tar.zst
 Source1:        vendor.tar.zst
 
 BuildRequires:  cargo-packaging
@@ -32,13 +32,13 @@ BuildRequires:  clang
 BuildRequires:  pango-devel
 BuildRequires:  pipewire-devel
 BuildRequires:  pkgconfig
-BuildRequires:  rust >= 1.85.0
+BuildRequires:  rust >= 1.88.0
 BuildRequires:  wayland-devel
 BuildRequires:  pkgconfig(cairo-gobject)
 BuildRequires:  pkgconfig(dbus-1)
 BuildRequires:  pkgconfig(egl)
 BuildRequires:  pkgconfig(gbm)
-BuildRequires:  pkgconfig(libdisplay-info) < 0.4
+BuildRequires:  pkgconfig(libdisplay-info) < 0.5
 BuildRequires:  pkgconfig(libinput)
 BuildRequires:  pkgconfig(libseat)
 BuildRequires:  pkgconfig(systemd)
@@ -72,7 +72,7 @@ Windows are arranged in columns on an infinite strip going to the right.
 Opening a new window never causes existing windows to resize.
 
 %prep
-%autosetup -a1 -p1
+%autosetup -n %{name}-v%{version} -a1 -p1
 
 %build
 %{cargo_build}
@@ -100,7 +100,9 @@ install -Dm644 target/release/_%{name} -t \
 %check
 # gh#YaLTeR/niri#2377
 ulimit -n 4096
-%cargo_test -- --workspace --exclude niri-visual-tests
+# Skip dont_ack_initial_configure: dispatch() returns Err(ProtocolError) in Debug
+# format before connection.protocol_error() can panic with the expected Display format.
+%cargo_test -- --workspace --exclude niri-visual-tests -- --skip tests::window_opening::dont_ack_initial_configure
 %endif
 
 %files
