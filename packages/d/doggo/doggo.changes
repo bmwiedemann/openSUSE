@@ -1,4 +1,30 @@
 -------------------------------------------------------------------
+Wed Dec 30 09:56:58 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
+
+- Update to version 1.5.1:
+  * Bug fixes
+    - 3adedbb: fix(app): reject a nameserver with no host (#287)
+    - 4d4816c: fix(app): reject invalid DNS class values (#285)
+    - 9e2b3fc: fix(cli): apply --reverse to Globalping lookups
+      (#286)
+    - 82a09fd: fix(cli): convert IDN names for authoritative
+      lookups (#277)
+    - 112a869: fix(cli): reject boolean options with an invalid
+      value (#289)
+    - 237420a: fix(config): load ~/.config/doggo/config.toml on
+      macOS and Windows (#280)
+    - 377a6d1: fix(darwin): collect search domains from
+      supplemental scutil resolvers (#290)
+    - a278907: fix(doh): preserve query parameters on GET fallback
+      (#284)
+    - e92e570: fix(resolvers): send a client cookie with --cookie
+      (#278)
+    - e13172b: fix(resolvers): show status for empty DNS replies
+      (#282)
+    - 74adba1: fix(web): reject invalid ecs values in lookup
+      requests (#288)
+
+-------------------------------------------------------------------
 Mon Dec 14 05:44:54 UTC 2026 - Johannes Kastl <opensuse_buildservice@ojkastl.de>
 
 - Update to version 1.5.0:
