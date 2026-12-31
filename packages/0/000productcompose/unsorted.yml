@@ -1731,6 +1731,7 @@ unsorted:
   - brotli 
   - brotli-java 
   - brotli-java-javadoc 
+  - brotli-tests 
   - brotli4j 
   - brotli4j-javadoc 
   - browserpass-native 
@@ -8309,7 +8310,9 @@ unsorted:
   - hfst-devel 
   - hfst-ospell 
   - hfst-ospell-devel 
+  - hfst-tests 
   - hfsutils 
+  - hh 
   - hibiscus 
   - hicolor-icon-theme-devel 
   - hid-tmff2 
@@ -14281,7 +14284,7 @@ unsorted:
   - libkioarchive6-devel 
   - libkissfft-float131 
   - libkiwix-devel 
-  - libkiwix14 
+  - libkiwix15 
   - libkkc-devel 
   - libkkc2 
   - libkleo-devel 
@@ -14839,7 +14842,7 @@ unsorted:
   - libmumps5_3_5-openmpi6-compat 
   - libmunge2 
   - libmuparser2_3_5 
-  - libmuparserx4_0_12 
+  - libmuparserx4_0_14 
   - libmupdf28_7 
   - libmupen64plus-devel 
   - libmupen64plus2 
@@ -19411,8 +19414,6 @@ unsorted:
   - mpibash-examples 
   - mpich 
   - mpich-devel 
-  - mpich-ofi 
-  - mpich-ofi-devel 
   - mpitests 
   - mpitests-mpich 
   - mpitests-mvapich4 
@@ -21002,6 +21003,7 @@ unsorted:
   - oras-zsh-completion 
   - orc 
   - orc-doc 
+  - orc-tests 
   - orcania-devel 
   - orkhon-fonts 
   - oro 

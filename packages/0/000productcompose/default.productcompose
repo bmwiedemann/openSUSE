@@ -5448,7 +5448,7 @@ packagesets:
    - libfyaml0 # reason: opensuse_microos:patterns-microos-base-packagekit
    - libgbm1 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libgcab-1_0-0 # reason: opensuse_microos_desktop:expansion
-   - libgcc_s1 # reason: opensuse_microos:patterns-base-hardware
+   - libgcc_s1 # reason: opensuse_microos:MicroOS-release
    - libgck-2-2 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libgcr-4-4 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libgcrypt20 # reason: opensuse_microos:patterns-base-hardware
@@ -6334,7 +6334,7 @@ packagesets:
    - libcrypt1 # reason: opensuse_aeon:suse-module-tools-scriptlets
    - libeconf0 # reason: opensuse_aeon:suse-module-tools-scriptlets
    - libfdisk1 # reason: opensuse_aeon:suse-module-tools-scriptlets
-   - libgcc_s1 # reason: opensuse_aeon:suse-module-tools-scriptlets
+   - libgcc_s1 # reason: opensuse_aeon:Aeon-release
    - libgcrypt20 # reason: opensuse_aeon:suse-module-tools-scriptlets
    - libgmp10 # reason: opensuse_aeon:Aeon-release
    - libgpg-error0 # reason: opensuse_aeon:suse-module-tools-scriptlets
@@ -7197,7 +7197,7 @@ packagesets:
    - libfwupd3 # reason: opensuse_kalpa:patterns-kalpa-base
    - libfyaml0 # reason: opensuse_kalpa:patterns-kalpa-base
    - libgbm1 # reason: opensuse_kalpa:patterns-kalpa-base
-   - libgcc_s1 # reason: opensuse_kalpa:patterns-kalpa-base
+   - libgcc_s1 # reason: opensuse_kalpa:Kalpa-release
    - libgck-2-2 # reason: opensuse_kalpa:patterns-kalpa-base
    - libgcr-4-4 # reason: opensuse_kalpa:patterns-kalpa-base
    - libgcrypt20 # reason: opensuse_kalpa:patterns-kalpa-base
