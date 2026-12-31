@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Wed Dec 30 15:51:57 UTC 2026 - Axel Braun <axel.braun@gmx.de>
+
+- version 2.5.6
+  * Do not auto exit when a client is just connected
+  * fix minor issues found by AI tool
+
+-------------------------------------------------------------------
 Tue Dec 22 11:09:55 UTC 2026 - Dirk Müller <dmueller@suse.com>
 
 - move license to %%license
