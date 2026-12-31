@@ -1,4 +1,62 @@
 -------------------------------------------------------------------
+Wed Dec 30 21:08:53 UTC 2026 - Jaime Marquínez Ferrándiz <jaime.marquinez.ferrandiz@fastmail.net>
+
+- Update to 2.6.0:
+  * General:
+    - FIX: Crash at startup with the Windows 11 style
+    - FIX: Window disappearing when opening the first local ZIM file
+    - FIX: Glitch with the first tab when launching with a ZIM file
+    - FIX: Host portal registration and console warnings on Linux
+    - FIX: Oversized UI
+    - FIX: Open external links in the browser only on user click
+    - FIX: Do not start the application to display help or version
+    - FIX: Extension added to the name of a saved file
+    - FIX: Report an error when a file couldn't be saved
+    - FIX: Close the empty tab left behind by a download
+    - FIX: Bring the window to the foreground when opening a ZIM file from the file manager
+    - FIX: Print the help and version to the console on Windows
+    - FIX: Crash at startup in the tab bar with some widget styles
+    - FIX: Start the Text-to-Speech engine only when needed
+    - FIX: Wrong Text-to-Speech language for many ZIM files
+    - FIX: Slow navigation between articles with many local ZIM files
+    - FIX: Line under the selected "Settings" tab
+    - FIX: Update the privacy policy URL
+    - FIX: WebGL support in the AppImage
+    - NEW: Dark theme
+    - NEW: Support the Fetch API in ZIM content, with Qt 6.6+
+    - NEW: Camera access from ZIM content with user consent
+    - NEW: Better screen reader accessibility
+    - NEW: Reopen tabs from the previous session by default
+    - NEW: Warn about a low file descriptor limit on Linux
+  * Search(es):
+    - FIX: Pass clicks outside of the suggestions on to the widget below
+    - FIX: Suggestions list blinking while typing
+  * Library:
+    - FIX: Do not open the ZIM files of all bookmarks at startup
+    - FIX: Close all tabs of a deleted book
+    - FIX: Add ZIM files still being copied to the monitored directory
+    - FIX: Open online files at startup if there is no valid local ZIM file
+    - FIX: Clean up after downloads which can't be restored
+    - FIX: Recover downloads interrupted by a crash or power outage
+    - FIX: Report errors that interrupt a download
+    - FIX: Consistent file size and download speed format
+    - FIX: Division by zero in the download progress
+    - FIX: Timeout for requests to the online catalog
+    - FIX: Report failures to load the online catalog
+    - NEW: Downloads based on libtorrent instead of aria2c
+    - NEW: Use the /catalog/v3 OPDS feeds
+    - NEW: Use opds.library.kiwix.org for the online catalog
+    - NEW: Local library stored in library.opds instead of library.xml
+    - NEW: Proper User-Agent for requests to Kiwix servers
+    - NEW: Cache the online catalog and thumbnails on disk
+    - NEW: Rename "Online Files" to "Explore" and "Local Files" to "Library"
+  * Compilation, CI, CD:
+    - FIX: Desktop entry name and AppStream metadata for Flathub publishing
+    - NEW: Require Qt6, remove Qt5 support
+    - NEW: Require libkiwix 15
+    - NEW: Windows 2025 and up-to-date container images in the CI
+
+-------------------------------------------------------------------
 Sat Sep 19 10:37:20 UTC 2026 - Jaime Marquínez Ferrándiz <jaime.marquinez.ferrandiz@fastmail.net>
 
 - Initial version of the package for kiwix-desktop

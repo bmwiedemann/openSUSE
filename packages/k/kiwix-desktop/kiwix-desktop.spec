@@ -17,23 +17,25 @@
 
 %define app_id org.kiwix.desktop
 Name:           kiwix-desktop
-Version:        2.5.1
+Version:        2.6.0
 Release:        0
 Summary:        Offline reader for Web content
 # FIXME: Select a correct license from https://github.com/openSUSE/spec-cleaner#spdx-licenses
 License:        GPL-3.0-or-later
 URL:            https://github.com/kiwix/kiwix-desktop
 Source0:        https://mirror.download.kiwix.org/release/kiwix-desktop/kiwix-desktop-%{version}.tar.gz
+BuildRequires:  libboost_charconv-devel
 BuildRequires:  pkgconfig(Qt6Concurrent)
 BuildRequires:  pkgconfig(Qt6Core)
 BuildRequires:  pkgconfig(Qt6Gui)
 BuildRequires:  pkgconfig(Qt6Network)
+BuildRequires:  pkgconfig(Qt6OpenGLWidgets)
 BuildRequires:  pkgconfig(Qt6PrintSupport)
 BuildRequires:  pkgconfig(Qt6WebChannel)
 BuildRequires:  pkgconfig(Qt6WebEngineWidgets)
 BuildRequires:  pkgconfig(Qt6Widgets)
-BuildRequires:  pkgconfig(libkiwix)
-Requires:       aria2
+BuildRequires:  pkgconfig(libkiwix) >= 15
+BuildRequires:  pkgconfig(libtorrent-rasterbar)
 
 %description
 Kiwix is an offline reader for Web content, primarily designed to make

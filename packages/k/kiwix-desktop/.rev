@@ -7,4 +7,12 @@
     <comment>I would like to submit this new package to Factory</comment>
     <requestid>1380336</requestid>
   </revision>
+  <revision rev="2" vrev="1">
+    <srcmd5>90720ee0c2f1bb951a6e1c415d091a30</srcmd5>
+    <version>2.6.0</version>
+    <time>1798736354</time>
+    <user>anag_factory</user>
+    <comment>Update to version 2.6.0 . Requires https://build.opensuse.org/request/show/1409524 .</comment>
+    <requestid>1409527</requestid>
+  </revision>
 </revisionlist>
