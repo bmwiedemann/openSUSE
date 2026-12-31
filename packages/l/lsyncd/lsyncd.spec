@@ -1,7 +1,7 @@
 #
 # spec file for package lsyncd
 #
-# Copyright (c) 2024 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -37,7 +37,8 @@ BuildRequires:  asciidoc
 BuildRequires:  cmake >= 3.5
 BuildRequires:  gcc-c++
 BuildRequires:  pkgconfig
-BuildRequires:  pkgconfig(lua) >= 5.2
+# Bundled cmake/FindLua.cmake only knows Lua up to 5.4
+BuildRequires:  pkgconfig(lua5.4) >= 5.2
 BuildRequires:  pkgconfig(systemd)
 Requires:       logrotate
 Requires:       rsync >= 3.1

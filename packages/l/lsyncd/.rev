@@ -161,4 +161,12 @@ License: GPLv2 or any later GPL version.</comment>
     <comment></comment>
     <requestid>1157366</requestid>
   </revision>
+  <revision rev="21" vrev="3">
+    <srcmd5>7ca9bc19da58845f94021d20fde5f50d</srcmd5>
+    <version>2.3.1</version>
+    <time>1798736365</time>
+    <user>anag_factory</user>
+    <comment>Build against Lua 5.4: the bundled cmake/FindLua.cmake only knows Lua versions up to 5.4, while the default Lua in Tumbleweed is now 5.5. (forwarded request 1407612 from mcepl)</comment>
+    <requestid>1409535</requestid>
+  </revision>
 </revisionlist>
