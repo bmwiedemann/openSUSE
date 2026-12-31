@@ -1,4 +1,48 @@
 -------------------------------------------------------------------
+Thu Dec 24 08:02:02 UTC 2026 - opensuse-releaseteam@opensuse.org
+
+- Update to version 20261224.b5866f35:
+  * check_source: fix RuntimeError and decline message
+
+-------------------------------------------------------------------
+Thu Dec 17 21:26:02 UTC 2026 - opensuse-releaseteam@opensuse.org
+
+- Update to version 20261217.a104bccd:
+  * cleanup_rings: wrap long xpath line in check_image_bdeps
+  * cleanup_rings: ignore false-positive duplicate binaries from multibuild flavors
+  * cleanup_rings: track productcompose DVD dependencies from product repository
+
+-------------------------------------------------------------------
+Thu Dec 17 15:08:30 UTC 2026 - opensuse-releaseteam@opensuse.org
+
+- Update to version 20261217.1618ef68:
+  * check_source.py: Clarify missing changelog entry message
+
+-------------------------------------------------------------------
+Tue Dec 15 14:53:47 UTC 2026 - opensuse-releaseteam@opensuse.org
+
+- Update to version 20261215.053d96b9:
+  * gocd/rabbit-openqa.py: discover media and handle publish events for product repository
+
+-------------------------------------------------------------------
+Tue Dec 15 13:32:43 UTC 2026 - opensuse-releaseteam@opensuse.org
+
+- Update to version 20261215.34a1b107:
+  * gocd: Drop all Leap Micro pipelines except 6.2 post-GA
+
+-------------------------------------------------------------------
+Mon Dec 14 10:27:44 UTC 2026 - opensuse-releaseteam@opensuse.org
+
+- Update to version 20261214.27e81b60:
+  * gocd: enable 16.2 pipeline
+
+-------------------------------------------------------------------
+Tue Dec 08 14:34:44 UTC 2026 - opensuse-releaseteam@opensuse.org
+
+- Update to version 20261208.66a4f040:
+  * gocd: Drop openSUSE:Step:15 and openSUSE:Backports:SLE-15-SP7
+
+-------------------------------------------------------------------
 Fri Nov 27 15:17:27 UTC 2026 - opensuse-releaseteam@opensuse.org
 
 - Update to version 20261127.ce686a53:
