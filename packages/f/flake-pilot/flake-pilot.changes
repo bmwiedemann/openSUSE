@@ -1,4 +1,108 @@
 -------------------------------------------------------------------
+Tue Dec 22 15:24:11 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Bump version: 3.2.32 → 3.2.33
+
+-------------------------------------------------------------------
+Tue Dec 22 15:14:48 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Cleanup error reporting
+
+  Add a new report_error method which shows errors
+  in BoxStyle if there is a terminal associated with
+  the call. Use this error reporting style throughout
+  the pilots and flake-ctl.
+
+-------------------------------------------------------------------
+Sun Dec 20 19:03:25 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Bump version: 3.2.31 → 3.2.32
+
+-------------------------------------------------------------------
+Sat Dec 19 18:53:03 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Fix flake-ctl podman images in user mode
+
+  When the user's podman storage hasn't been created yet,
+  flake-ctl podman images failed with an error message on
+  the missing storage files. It now prints No image(s)found,
+  the same as for an empty storage as the error message
+  is not helpful and there is actually no error.
+
+-------------------------------------------------------------------
+Fri Dec 18 16:22:11 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Bump version: 3.2.30 → 3.2.31
+
+-------------------------------------------------------------------
+Fri Dec 18 16:07:17 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Add flake-ctl podman images command
+
+  List all container images from the storage associated
+  with the caller
+
+-------------------------------------------------------------------
+Fri Dec 18 15:56:54 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Add container image sanity check in podman-pilot
+
+  Error messages from podman are sometimes not clearly indicators
+  for the real problem. This is partially the case because flake-pilot
+  uses its own storage to manage the containers to prevent any
+  conflict with the system default storage. However, error messages
+  from podman for e.g. missing containers are not easy to diagnose.
+  podman-pilot now checks that a flake's container images are in its
+  podman storage before it runs podman create. If an image can't be
+  found or pulled, the pilot stops with a clear error that describes
+  the storage it searched.
+
+-------------------------------------------------------------------
+Mon Dec 14 16:10:11 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Drop host dependencies provisioning podman-pilot
+
+  Provisioning host dependencies through a /systemfiles script
+  and/or /removed file in the container is a security risk and
+  a feature no longer in use. The script shipped by the container
+  ran on the host and decided which host files were copied into
+  a container as root.
+
+  The files a container listed in its /removed file were copied
+  from the host into the container instance as root. Like the
+  systemfiles provisioning this is host provisioning controlled by
+  a file in the container and is no longer in use. Runtime
+  dependencies are expected to be provided as a container.
+
+  The implementation was also fragile and slow if a lot of data
+  had to be synced. Runtime dependencies are expected to be available
+  as a container, such that a fat container can be built from the
+  base optional layer and runtime containers. For SUSE, which used
+  this feature in the past, all data exists as containers.
+
+  Drop the implementation along with the %ignore_sync_error pilot
+  option and --check_host_dependencies option of flake-ctl and
+  update the docs accordingly.
+
+-------------------------------------------------------------------
+Mon Dec 14 15:49:09 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Add completion for flake-pilot appstores
+
+  In flake-pilot we offer pre-built firecracker images and
+  containers. For this location an auto completion is handy
+
+  Assisted-by: Claude:claude-opus-4-6
+
+-------------------------------------------------------------------
+Mon Dec 14 15:30:16 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
+
+- Show release value in user guide main page
+
+  So far only major.minor was shown in the index page.
+  Make sure the release value is also part of this information
+
+-------------------------------------------------------------------
 Thu Dec 10 12:42:20 CET 2026 - Marcus Schäfer <marcus.schaefer@gmail.com>
 
 - Bump version: 3.2.29 → 3.2.30

@@ -19,7 +19,7 @@
 
 
 Name:           flake-pilot
-Version:        3.2.30
+Version:        3.2.33
 Release:        0
 Summary:        Launcher for flake applications
 License:        MIT
@@ -302,6 +302,7 @@ fi
 %{_bindir}/podman-pilot
 /usr/sbin/flake-registry
 %doc %{_mandir}/man8/flake-ctl-podman-export.8.gz
+%doc %{_mandir}/man8/flake-ctl-podman-images.8.gz
 %doc %{_mandir}/man8/flake-ctl-podman-load.8.gz
 %doc %{_mandir}/man8/flake-ctl-podman-build.8.gz
 %doc %{_mandir}/man8/flake-ctl-podman-pull.8.gz
