@@ -2720,7 +2720,7 @@ packagesets:
    - libstorage-ng-lang # reason: dvd:patterns-media-rest_cd_core
    - libstorage-ng-ruby # reason: dvd:patterns-media-rest_cd_core
    - libstorage-ng1 # reason: dvd:patterns-media-rest_cd_core
-   - libsubid6 # reason: dvd:patterns-gnome-gnome
+   - libsubid7 # reason: dvd:patterns-gnome-gnome
    - libsuitesparseconfig7 # reason: dvd:patterns-gnome-gnome
    - libsunpinyin3 # reason: dvd:openSUSE-release
    - libsvrcore0 # reason: dvd:patterns-media-rest_dvd
@@ -5742,7 +5742,7 @@ packagesets:
    - libstdc++6 # reason: opensuse_microos:patterns-base-hardware
    - libstemmer1d # reason: opensuse_microos:patterns-microos-base-packagekit
    - libstoken1 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
-   - libsubid6 # reason: opensuse_microos:patterns-containers-runtime_podman
+   - libsubid7 # reason: opensuse_microos:patterns-containers-runtime_podman
    - libswresample6 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libswscale9 # reason: opensuse_microos_desktop:patterns-microos-desktop-kde
    - libsystemd0 # reason: opensuse_microos:patterns-base-hardware
@@ -7469,7 +7469,7 @@ packagesets:
    - libstdc++6 # reason: opensuse_kalpa:patterns-kalpa-base
    - libstemmer1d # reason: opensuse_kalpa:patterns-kalpa-base
    - libstoken1 # reason: opensuse_kalpa:patterns-kalpa-base
-   - libsubid6 # reason: opensuse_kalpa:patterns-kalpa-base
+   - libsubid7 # reason: opensuse_kalpa:patterns-kalpa-base
    - libswresample6 # reason: opensuse_kalpa:patterns-kalpa-base
    - libswscale9 # reason: opensuse_kalpa:patterns-kalpa-base
    - libsystemd0 # reason: opensuse_kalpa:patterns-kalpa-base
