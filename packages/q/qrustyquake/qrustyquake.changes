@@ -1,4 +1,64 @@
 -------------------------------------------------------------------
+Wed Dec 30 15:25:23 UTC 2026 - Michael Pujos <pujos.michael@gmail.com>
+
+- Update to 1.1.0
+  * Gamepads
+    - Finer aim: small pushes of the look stick turn slower, a full push is as
+      fast as before ("Look precision", jlookexp, 1 brings back the old feel)
+    - Aim assist, on by default: the look stick slows down near monsters
+      and the view is pulled towards them ("Aim slowdown" and "Aim pull",
+      0 turns them off). It never affects the mouse, and only works in games
+      run locally
+    - Turn 180 button, X by default. It takes the place of that button's bind,
+      set it to -1 to get the bind back. The new turn command does any other
+      angle, like turn 90
+    - A and B are Enter and Escape in menus by default, whatever they are
+      bound to in the game
+    - Walking speed no longer depends on the framerate above 72 FPS,
+      and the view doesn't jump after closing a menu
+  * New features
+    - Smooth zoom from Ironwail: F11, togglezoom or +zoom, with zoom_fov and
+      zoom_speed. It no longer resets your fov and sensitivity (#189)
+    - scr_showhints shows secrets, monsters, keys, exits, buttons and items
+      through walls, with names and distances. Very much a cheat.
+      scr_showhints 1 is just the secrets, 127 is everything
+    - Key sequences: bind #qqq "load quick" loads when you press Q three times
+      in a row, bind #fly fly when you type the word
+    - The console shows at startup and slides up over the first demo,
+      like in the original, and the disc icon is back while loading.
+      cl_minloadtime makes loading take longer, if you miss that (#186)
+    - r_maxparticles changes the particle limit without a restart
+  * Saved games
+    - Loading a save brings back the exact state of the game.
+      Before, small bits of timing and other details were lost
+    - Saving is 3 to 4 times faster, which gets rid of most of the hitch
+      when a mod saves by itself on a big map
+    - Saves from v1.0.3 still work
+  * Maps and mods
+    - Items and monsters no longer fall through the floor or fly out of
+      the level when a door or a train overlaps them. This could make a level
+      impossible to finish if it happened to a key.
+      sv_gameplayfix_fallthrough 0 brings back the original behavior
+    - Fixed players getting stuck after a door closed on them
+    - Fixed crashes and errors in a number of mods, including one when
+      coming back to life after falling into a void pit in Copper maps
+    - Dedicated servers no longer crash on Quake 64 maps and some modern ones
+    - Mods that open the menu at startup don't cover the game or demo started
+      from the command line with it anymore (#187)
+  * Graphics
+    - Translucent models look right in front of water, glass and fog
+    - The water surface no longer disappears for a frame when you cross it
+    - Fixed walls with missing or stretched edges at the side of the screen
+      on some maps
+    - Moving parts set into each other, like a button in a pedestal, meet in
+      a clean line instead of a jagged one
+    - The console version text no longer gets stretched on ultrawide screens (#188)
+  * Platforms
+    - sound no longer crackles with PipeWire when the CPU is busy
+    - version and the console background now show which commit and platform
+      a build is for. Please include that in bug reports!
+
+-------------------------------------------------------------------
 Sat Dec  5 16:08:27 UTC 2026 - Michael Pujos <pujos.michael@gmail.com>
 
 - Update to 1.0.3
