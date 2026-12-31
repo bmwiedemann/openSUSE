@@ -17,7 +17,7 @@
 
 
 Name:           xapian-core
-Version:        2.2.0
+Version:        2.2.1
 Release:        0
 Summary:        The Xapian Probabilistic Information Retrieval Library
 License:        GPL-2.0-only

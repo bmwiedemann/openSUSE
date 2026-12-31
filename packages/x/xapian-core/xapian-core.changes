@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Mon Dec 28 19:03:19 UTC 2026 - Matthias Fehring <buschmann23@opensuse.org>
+
+- update to version 2.2.1
+  * matcher: fix regression in OrPostList::check() introduced by
+    changes in 2.2.0.
+  * remote backend: eliminate some copying of data when when
+    decoding remote protocol messages.
+  * portability:
+    + adjust bitfield so MSVC should pack it like other compilers
+      do
+    + avoid using reserved identifiers _Compare and
+      _RandomAccessIterator for template parameter names.
+
+-------------------------------------------------------------------
 Mon Dec  7 06:45:32 UTC 2026 - Matthias Fehring <buschmann23@opensuse.org>
 
 - update to version 2.2.0
