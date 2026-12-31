@@ -1,4 +1,26 @@
 -------------------------------------------------------------------
+Wed Dec 30 11:39:35 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12.2
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12.2
+  - Changes for applications that use libselinux:
+    - The Python function selinux.install() only relabels what it has moved,
+      not the whole destination directory.
+  - Security/hardening changes:
+    - unsetfiles -r, restorecon_xattr, selinux.chcon() in the Python bindings:
+      a user who can change a tree that is being processed can no longer
+      redirect them to files outside of it with a symbolic link.
+  - Notable bug fixes:
+    - libselinux: keep Python chcon(recursive=True) inside the tree it is
+      given
+    - libselinux: python: install() relabels what it moved, not the directory
+    - libselinux: give realpath_not_final() a buffer of its own in the
+      bindings
+    - libselinux: audit2why: free the constraint text when it is not returned
+- Rebase swig4_moduleimport.patch to the changed context in
+  selinuxswig_python.i
+
+-------------------------------------------------------------------
 Wed Dec 16 08:42:58 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 3.12.1

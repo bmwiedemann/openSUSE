@@ -1,4 +1,91 @@
 -------------------------------------------------------------------
+Wed Dec 30 11:39:35 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12.2
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12.2
+  - Fixes security vulnerabilities in libselinux: GHSA-76qm-w862-7rmr,
+    GHSA-w8r5-q6qw-c68f
+  - Changes that may need action:
+    - The digests that restorecon -D and setfiles -D store now depend on the
+      order of the file context entries and on <<none>> entries. Most of the
+      stored digests no longer match, so the first run with -D after the
+      upgrade checks all files again.
+    - Regenerate file_contexts.bin files with sefcontext_compile, or rebuild
+      the policy with "semodule -B". Files compiled by earlier releases can
+      still be read, but may miss a match for some expressions, and files
+      compiled by libselinux 3.8 to 3.11 lose the speed of precompiled
+      expressions.
+    - getseuserbyname(3), getseuser(3): fail instead of using the default
+      mapping if seusers, the group database or the logins directory cannot be
+      read. A user who has no entry of their own can then be unable to log in,
+      e.g. while a network service that provides groups is unavailable. Login
+      programs need permission to search the logins directory.
+    - getdefaultcon: exits with 0 on success and 4 on failure. It was the
+      other way round for a failed lookup.
+    - /etc/selinux/config: SELINUX= is accepted with blanks before it and in
+      lower case, as SELINUXTYPE= is. Such a line was ignored and the system
+      came up in permissive mode; it now comes up in the mode that the line
+      names.
+  - Other user-visible changes:
+    - setfiles, restorecon -x: label all files of an overlayfs mount, not only
+      the directories, if its layers are on different file systems.
+    - libselinux: file context lookups that differ from those of 3.7 and
+      earlier are corrected: the last of several entries for a literal path is
+      used, a later entry overrides a matching <<none>> entry, and expressions
+      with an optional separator or an alternation at the start are always
+      found.
+    - Extended many manual pages, among them restorecon(8) and setfiles(8) on
+      digests, newrole(1) and securetty_types(5) on terminals, sandbox(8),
+      seunshare(8), semanage-import(8) and selinux_status_open(3).
+  - Changes for applications that use libselinux:
+    - selinux_set_mapping(3): the documentation no longer advises to call the
+      function again from a policy load callback. It is not thread-safe and
+      should be called once, during startup.
+    - selinux_check_access(3), selinux_check_passwd_access(3): allow unknown
+      classes and permissions in permissive mode, also if the policy has
+      deny_unknown set, as the kernel does.
+    - string_to_security_class(3): sets errno to EINVAL only if the policy
+      does not define the class, and otherwise to the error of the lookup.
+    - selinux_raw_context_to_color(3): fails with ENOENT if mcstransd is not
+      running, as documented. It returned the context as the color.
+    - context_new(3): refuses a context that ends after its role.
+    - matchpathcon(3): fails for a path that may exist but cannot be resolved.
+    - selinux_restorecon_xattr(3): does not follow symbolic links. Call
+      realpath(3) first if they should be resolved.
+    - selinux_status_updated(3): repeats callbacks that have failed, and
+      reports each change of the enforcing mode, whatever the mode of the AVC
+      is.
+    - Translations of mcstransd are kept for at most a second, so that
+      long-running programs notice a change.
+    - get_ordered_context_list(3), get_default_context(3) and related
+      functions: fail if a context cannot be checked for another reason than
+      the context, instead of leaving it out or returning the failsafe
+      context.
+  - Other fixes for regressions in 3.12:
+    - setfiles, restorecon, restorecond: work under a seccomp filter that
+      refuses openat2(2), as in some containers.
+    - libselinux: fix a crash at the exit of programs with several threads.
+  - Other bug fixes:
+    - avcstat: reads the statistics of all CPUs.
+    - matchpathcon -V -f: verifies against the given file.
+  - Security/hardening changes:
+    - restorecon: customizable types are honored if the process runs low on
+      file descriptors, and an interrupted run does not leave a digest that
+      hides files which still have to be relabeled.
+    - libselinux: user names that look like a group entry ("%name") or like
+      __default__ do not match these entries of seusers.
+    - libselinux: errors in class lookups and at program start are not taken
+      for an unknown class or for a system without SELinux.
+  - Notable bug fixes:
+    - libselinux: stop sharing PCRE2 contexts between threads
+    - libselinux: use the last of the entries for a literal path in a file
+    - libselinux: let a later entry override a matching <<none>> regex
+    - libselinux: Allow unknown permissions in permissive mode
+    - libselinux: read an indented or lower-case SELINUX= line
+- Rebase swig4_moduleimport.patch to the changed context in
+  selinuxswig_python.i
+
+-------------------------------------------------------------------
 Wed Dec 16 08:42:58 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 3.12.1

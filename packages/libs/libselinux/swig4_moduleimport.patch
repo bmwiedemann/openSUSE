@@ -1,5 +1,4 @@
 diff --git a/libselinux/src/selinuxswig_python.i b/libselinux/src/selinuxswig_python.i
-index e3f98a49..3cf737e8 100644
 --- a/libselinux/src/selinuxswig_python.i
 +++ b/libselinux/src/selinuxswig_python.i
 @@ -6,7 +6,7 @@
@@ -8,6 +7,6 @@ index e3f98a49..3cf737e8 100644
  
 -%module selinux
 +%module(moduleimport="import $module") selinux
- %{
- 	#include "selinux/selinux.h"
- %}
+ %begin %{
+ 	/* For O_PATH. The same value as in pyconfig.h, which may define it. */
+ 	#ifndef _GNU_SOURCE

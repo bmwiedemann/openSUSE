@@ -16,9 +16,9 @@
 #
 
 
-%define libsepol_ver 3.12.1
+%define libsepol_ver 3.12.2
 Name:           libselinux
-Version:        3.12.1
+Version:        3.12.2
 Release:        0
 Summary:        SELinux runtime library and utilities
 License:        LicenseRef-SUSE-Public-Domain

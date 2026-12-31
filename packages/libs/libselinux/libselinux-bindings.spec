@@ -18,10 +18,10 @@
 
 %{?sle15_python_module_pythons}
 %define python_subpackage_only 1
-%define libsepol_ver 3.12.1
+%define libsepol_ver 3.12.2
 %define upname libselinux
 Name:           libselinux-bindings
-Version:        3.12.1
+Version:        3.12.2
 Release:        0
 Summary:        SELinux runtime library and utilities
 License:        LicenseRef-SUSE-Public-Domain
