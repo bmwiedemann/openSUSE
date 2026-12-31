@@ -1,4 +1,17 @@
 -------------------------------------------------------------------
+Wed Dec 23 18:50:52 UTC 2026 - Scott Bradnick <scott.bradnick@suse.com>
+
+- Update to version 22.2:
+  * update the release notes
+  * never treat untrusted strings as HTML or script, part 2
+  * never treat untrusted strings as HTML or script
+  * include the window borders and header border in the window geometry
+  * update the release notes
+  * request the 'size-constraints' metadata
+  * send the resize counter with the pointer events
+  * snap window sizes to the application's resize increments
+
+-------------------------------------------------------------------
 Tue Dec 01 17:43:58 UTC 2026 - Scott Bradnick <scott.bradnick@suse.com>
 
 - Update to version 22.1:
