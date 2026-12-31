@@ -442,9 +442,6 @@ unsorted:
   - addrwatch 
   - ade-devel 
   - adinatha-fonts 
-  - adios-openmpi4 
-  - adios-openmpi4-devel 
-  - adios-openmpi4-devel-static 
   - adios-openmpi5 
   - adios-openmpi5-devel 
   - adios-openmpi5-devel-static 
@@ -2073,6 +2070,7 @@ unsorted:
   - cargo-packaging 
   - cargo-vendor-filterer 
   - cargo1.100 
+  - cargo1.101 
   - cargo1.84 
   - cargo1.85 
   - cargo1.86 
@@ -5287,6 +5285,7 @@ unsorted:
   - geotiff-devel 
   - gerbera 
   - gerbera-apache 
+  - gerbera-container-icons 
   - gerbera-nginx 
   - gerbv 
   - gerbv-devel 
@@ -10990,6 +10989,7 @@ unsorted:
   - lha 
   - lhasa-devel 
   - lib2geom-devel 
+  - lib2geom-tests 
   - lib3270-5_5 
   - lib3270-5_5-lang 
   - lib3270-devel 
@@ -13559,6 +13559,7 @@ unsorted:
   - libglvnd-32bit 
   - libglvnd-devel 
   - libglvnd-devel-32bit 
+  - libglvnd-tests 
   - libglycin-2-0-32bit 
   - libglycin-devel 
   - libglycin-gtk4-devel 
@@ -14173,8 +14174,8 @@ unsorted:
   - libjansson-devel 
   - libjansson-tests 
   - libjasper-devel 
-  - libjasper7 
-  - libjasper7-32bit 
+  - libjasper8 
+  - libjasper8-32bit 
   - libjavamapscript 
   - libjaylink 
   - libjaylink-devel 
@@ -14893,7 +14894,6 @@ unsorted:
   - libnet9 
   - libnetcdf22 
   - libnetcdf22-32bit 
-  - libnetcdf22-openmpi4 
   - libnetcdf22-openmpi5 
   - libnetcdf_c++4-1 
   - libnetcdf_c++4-devel 
@@ -15410,9 +15410,9 @@ unsorted:
   - libpmi0 
   - libpmix2 
   - libpnetcdf4-mpich 
-  - libpnetcdf4-mvapich2 
-  - libpnetcdf4-openmpi4 
+  - libpnetcdf4-mvapich5 
   - libpnetcdf4-openmpi5 
+  - libpnetcdf4-openmpi6 
   - libpng12-0 
   - libpng12-0-32bit 
   - libpng12-compat-devel 
@@ -16464,57 +16464,57 @@ unsorted:
   - libsuitesparse_mongoose-doc 
   - libsuitesparse_mongoose3 
   - libsundials_arkode6 
-  - libsundials_arkode6-mvapich2 
-  - libsundials_arkode6-openmpi4 
+  - libsundials_arkode6-mvapich5 
   - libsundials_arkode6-openmpi5 
+  - libsundials_arkode6-openmpi6 
   - libsundials_core7 
-  - libsundials_core7-mvapich2 
-  - libsundials_core7-openmpi4 
+  - libsundials_core7-mvapich5 
   - libsundials_core7-openmpi5 
+  - libsundials_core7-openmpi6 
   - libsundials_cvode7 
-  - libsundials_cvode7-mvapich2 
-  - libsundials_cvode7-openmpi4 
+  - libsundials_cvode7-mvapich5 
   - libsundials_cvode7-openmpi5 
+  - libsundials_cvode7-openmpi6 
   - libsundials_cvodes7 
-  - libsundials_cvodes7-mvapich2 
-  - libsundials_cvodes7-openmpi4 
+  - libsundials_cvodes7-mvapich5 
   - libsundials_cvodes7-openmpi5 
+  - libsundials_cvodes7-openmpi6 
   - libsundials_ida7 
-  - libsundials_ida7-mvapich2 
-  - libsundials_ida7-openmpi4 
+  - libsundials_ida7-mvapich5 
   - libsundials_ida7-openmpi5 
+  - libsundials_ida7-openmpi6 
   - libsundials_idas6 
-  - libsundials_idas6-mvapich2 
-  - libsundials_idas6-openmpi4 
+  - libsundials_idas6-mvapich5 
   - libsundials_idas6-openmpi5 
+  - libsundials_idas6-openmpi6 
   - libsundials_kinsol7 
-  - libsundials_kinsol7-mvapich2 
-  - libsundials_kinsol7-openmpi4 
+  - libsundials_kinsol7-mvapich5 
   - libsundials_kinsol7-openmpi5 
+  - libsundials_kinsol7-openmpi6 
   - libsundials_nvec7 
-  - libsundials_nvec7-mvapich2 
-  - libsundials_nvec7-openmpi4 
+  - libsundials_nvec7-mvapich5 
   - libsundials_nvec7-openmpi5 
+  - libsundials_nvec7-openmpi6 
   - libsundials_sundomeigestarnoldi1 
-  - libsundials_sundomeigestarnoldi1-mvapich2 
-  - libsundials_sundomeigestarnoldi1-openmpi4 
+  - libsundials_sundomeigestarnoldi1-mvapich5 
   - libsundials_sundomeigestarnoldi1-openmpi5 
+  - libsundials_sundomeigestarnoldi1-openmpi6 
   - libsundials_sundomeigestpower1 
-  - libsundials_sundomeigestpower1-mvapich2 
-  - libsundials_sundomeigestpower1-openmpi4 
+  - libsundials_sundomeigestpower1-mvapich5 
   - libsundials_sundomeigestpower1-openmpi5 
+  - libsundials_sundomeigestpower1-openmpi6 
   - libsundials_sunlinsol5 
-  - libsundials_sunlinsol5-mvapich2 
-  - libsundials_sunlinsol5-openmpi4 
+  - libsundials_sunlinsol5-mvapich5 
   - libsundials_sunlinsol5-openmpi5 
+  - libsundials_sunlinsol5-openmpi6 
   - libsundials_sunmatrix5 
-  - libsundials_sunmatrix5-mvapich2 
-  - libsundials_sunmatrix5-openmpi4 
+  - libsundials_sunmatrix5-mvapich5 
   - libsundials_sunmatrix5-openmpi5 
+  - libsundials_sunmatrix5-openmpi6 
   - libsundials_sunnonlin4 
-  - libsundials_sunnonlin4-mvapich2 
-  - libsundials_sunnonlin4-openmpi4 
+  - libsundials_sunnonlin4-mvapich5 
   - libsundials_sunnonlin4-openmpi5 
+  - libsundials_sunnonlin4-openmpi6 
   - libsuperlu7 
   - libsuperlu7-32bit 
   - libsurgescript0_6_1 
@@ -16688,7 +16688,7 @@ unsorted:
   - libtorrent-rasterbar-devel 
   - libtorrent-rasterbar-doc 
   - libtorrent-rasterbar2_1 
-  - libtorrent61 
+  - libtorrent63 
   - libtoxcore2 
   - libtpl-extensions3 
   - libtpm2-totp0 
@@ -19564,14 +19564,6 @@ unsorted:
   - mutt-doc 
   - mutt-lang 
   - mutter-devel 
-  - mvapich2 
-  - mvapich2-devel 
-  - mvapich2-devel-static 
-  - mvapich2-doc 
-  - mvapich2-psm2 
-  - mvapich2-psm2-devel 
-  - mvapich2-psm2-devel-static 
-  - mvapich2-psm2-doc 
   - mvapich4 
   - mvapich4-devel 
   - mvapich4-doc 
@@ -19935,9 +19927,6 @@ unsorted:
   - netcdf-devel 
   - netcdf-devel-data 
   - netcdf-devel-static 
-  - netcdf-openmpi4 
-  - netcdf-openmpi4-devel 
-  - netcdf-openmpi4-devel-static 
   - netcdf-openmpi5 
   - netcdf-openmpi5-devel 
   - netcdf-openmpi5-devel-static 
@@ -23439,15 +23428,15 @@ unsorted:
   - pnetcdf-mpich 
   - pnetcdf-mpich-devel 
   - pnetcdf-mpich-devel-static 
-  - pnetcdf-mvapich2 
-  - pnetcdf-mvapich2-devel 
-  - pnetcdf-mvapich2-devel-static 
-  - pnetcdf-openmpi4 
-  - pnetcdf-openmpi4-devel 
-  - pnetcdf-openmpi4-devel-static 
+  - pnetcdf-mvapich5 
+  - pnetcdf-mvapich5-devel 
+  - pnetcdf-mvapich5-devel-static 
   - pnetcdf-openmpi5 
   - pnetcdf-openmpi5-devel 
   - pnetcdf-openmpi5-devel-static 
+  - pnetcdf-openmpi6 
+  - pnetcdf-openmpi6-devel 
+  - pnetcdf-openmpi6-devel-static 
   - png++-devel 
   - pngcheck 
   - pngcrush 
@@ -34407,6 +34396,8 @@ unsorted:
   - rust-stakeholder 
   - rust1.100 
   - rust1.100-src 
+  - rust1.101 
+  - rust1.101-src 
   - rust1.84 
   - rust1.84-src 
   - rust1.85 
@@ -35404,9 +35395,9 @@ unsorted:
   - sundials-devel 
   - sundials-doc 
   - sundials-examples-doc 
-  - sundials-mvapich2-devel 
-  - sundials-openmpi4-devel 
+  - sundials-mvapich5-devel 
   - sundials-openmpi5-devel 
+  - sundials-openmpi6-devel 
   - sunpinyin-devel 
   - sunpinyin-tools 
   - sunwait 
@@ -47432,6 +47423,7 @@ unsorted:
   - wf-shell-devel 
   - wfview 
   - wg-info 
+  - wget-tests 
   - wget2 
   - wget2-devel 
   - wgetpaste 
