@@ -40,4 +40,48 @@
   * Bound EDID imports, reserve pkexec exit codes, shellcheck in CI</comment>
     <requestid>1401794</requestid>
   </revision>
+  <revision rev="4" vrev="1">
+    <srcmd5>ea11e8c7090ccb34d09894731dcf2fed</srcmd5>
+    <version>0.2.0</version>
+    <time>1798727581</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 0.2.0:
+  * Set v0.2.0 release checksum in drmcru-bin PKGBUILD
+  * Add persistent default frontend config and GUI/TUI toggle
+  * Rewrite README concisely and add GUI screenshot
+  * Improve GUI drag reorder, narrow-window layout, and Hyprland mode switching
+  * Harden installer and export paths, split GUI modules, and fix timings
+  * Fix shellcheck SC2034, root-level firmware snapshots, and boot store permissions
+  * Overhaul GUI editor UX: double-click rows, Copy/Paste Modeline, Manual Locks, Scanout latency, and Undo/Redo
+  * Seed Add Detailed Resolution editor from selected monitor timing
+  * Bump MSRV to Rust 1.95 for gpui-pre 0.3.14
+  * Phase 4: GUI close guards, desktop integration, AUR packaging, CI, and docs
+  * Follow the boot loader Omarchy starts instead of a switch state
+  * Install EDID overrides on Omarchy's systemd-boot
+  * feat(gui): add interactive editors, live timing diagram, and portal dialogs
+  * wip: extract src/app and add GPUI desktop shell (Phases 1-2)
+  * Address review feedback on PRs #13-#17
+  * Scroll dialogs by rendered rows instead of logical lines
+  * Show a result dialog when an apply is cancelled
+  * Let the topmost hitbox win z-level ties
+  * Allow quitting the TUI while a system action is running
+  * Clear stale change history when importing an EDID
+  * Reject EDID import when no monitor is selected
+  * Map CTA-861-H extended VICs 193-219
+  * Model established 1024x768 @ 87 Hz as interlaced
+  * Document vertical total calculator clock rescaling
+  * Report mode polling failures from the final read
+  * Share one Lua string escaper that handles control characters
+  * Use runtime refresh tolerance in doctor mode checks
+  * Fix Hyprland monitor rule normalization and empty fields
+  * Report Hyprland query failures instead of missing monitors
+  * Test rollback of a directory that replaced a boot file
+  * Isolate Limine load_config from installer variables
+  * Verify initramfs firmware against a staged snapshot
+  * Match limine-entry-tool cmdline cleanup when verifying entries
+  * Update serde_json to 1.0.157 and serde to 1.0.230
+  * Check dependencies with cargo-deny in CI and release builds
+  * Update GitHub URLs and maintainer email from ssupt to luoshuu</comment>
+    <requestid>1409442</requestid>
+  </revision>
 </revisionlist>

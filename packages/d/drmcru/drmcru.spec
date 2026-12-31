@@ -20,7 +20,7 @@
 %endif
 
 Name:           drmcru
-Version:        0.1.7
+Version:        0.2.0
 Release:        0
 Summary:        Linux DRM/KMS custom resolution utility
 License:        GPL-3.0-or-later
@@ -30,6 +30,11 @@ Source0:        %{name}-%{version}.tar.xz
 Source1:        vendor-drmcru.tar.zst
 BuildRequires:  cargo
 BuildRequires:  cargo-packaging
+BuildRequires:  pkgconfig
+BuildRequires:  pkgconfig(fontconfig)
+BuildRequires:  pkgconfig(xcb)
+BuildRequires:  pkgconfig(xkbcommon)
+BuildRequires:  pkgconfig(xkbcommon-x11)
 BuildRequires:  rust >= 1.87
 ExclusiveArch:  %{x86_64} %{aarch64} %{rust_tier1_arches}
 
