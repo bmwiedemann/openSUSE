@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec 30 13:19:23 UTC 2026 - Matthias Gerstner <matthias.gerstner@suse.com>
+
+- Update to version 1699_20261230:
+  * profiles: add hawk-apiserver_chkpwd (bsc#1297072)
+
+-------------------------------------------------------------------
 Sun Oct 18 21:57:25 UTC 2026 - Tomáš Chvátal <tomas.chvatal@gmail.com>
 
 - Ship chkstat.8 man page as a symlink to permctl.8; the chkstat

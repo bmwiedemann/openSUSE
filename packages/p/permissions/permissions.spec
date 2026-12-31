@@ -18,7 +18,7 @@
 
 Name:           permissions
 # NOTE: the version prefix is synced with %%suse_version currently
-Version:        1699_20260917
+Version:        1699_20261230
 Release:        0
 Summary:        SUSE Linux Default Permissions
 # Maintained in github by the security team.
@@ -131,9 +131,9 @@ Tool to check and set file permissions.
 
 %package -n permissions-zypp-plugin
 Summary:        A zypper commit plugin for calling permctl
-Requires:       libzypp(plugin:commit) = 1
 Requires:       permissions = %{version}
 Requires:       python3-zypp-plugin
+Requires:       libzypp(plugin:commit) = 1
 BuildArch:      noarch
 
 %description -n permissions-zypp-plugin

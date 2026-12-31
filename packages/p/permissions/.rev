@@ -1778,4 +1778,13 @@ https://lists.opensuse.org/archives/list/packaging@lists.opensuse.org/message/5F
     <comment>Supersedes 1386384 - the changelog entry is cleaned up per the review comment: it now describes the final state of the submission only (chkstat.8 man page symlink, Group tags removed, pkgconfig() BuildRequires for libacl, libcap and tclap, test suite requirements delimited with # SECTION markers). Builds green on the server, source_validator clean. (forwarded request 1386493 from scarabeus_iv)</comment>
     <requestid>1394665</requestid>
   </revision>
+  <revision rev="182" vrev="1">
+    <srcmd5>4792f9480cb96b46ddad1c55132409cd</srcmd5>
+    <version>1699_20261230</version>
+    <time>1798736302</time>
+    <user>anag_factory</user>
+    <comment>- Update to version 1699_20261230:
+  * profiles: add hawk-apiserver_chkpwd (bsc#1297072)</comment>
+    <requestid>1409426</requestid>
+  </revision>
 </revisionlist>
