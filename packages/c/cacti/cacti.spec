@@ -21,7 +21,7 @@
 %define cacti_dir %{datadir}/cacti
 
 Name:           cacti
-Version:        1.2.31+git1862.369dd97f
+Version:        1.2.31+git2159.ac2d63d3
 %global base_version %(echo %{version} | sed 's/+[^+]*//')
 %global next_base_version %(echo %{base_version} | awk -F. -v OFS=. '{$NF++; print}')
 Release:        0
@@ -97,6 +97,7 @@ find locales -type f -name "*.sh" -delete
 # fix env interpreter lines
 find . -type f -name "*.pl" -exec sed -i 's|%{_bindir}/env perl|%{_bindir}/perl|g' {} +
 find . -type f -name "*.sh" -exec sed -i 's|%{_bindir}/env bash|%{_bindir}/bash|g' {} +
+find . -type f -name '*.php' -exec sed -i 's|%{_bindir}/env php|%{_bindir}/php|g' '{}' +
 if [ -f include/vendor/cldr-to-gettext-plural-rules/bin/export-plural-rules ]; then
   sed -i 's|%{_bindir}/env php|%{_bindir}/php|g' include/vendor/cldr-to-gettext-plural-rules/bin/export-plural-rules
 fi
