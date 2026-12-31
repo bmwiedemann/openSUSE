@@ -59,17 +59,6 @@
 %bcond_with    x265
 %bcond_with    xvid
 
-# Add the ability to build without the ABI break work-around patch.
-# This is needed for any program that was linked against
-# libav_* libraries compiled outside of openSUSE, expecting symbols
-# from these libs to be set at their stock upstream major library version
-# that work-around-abi-break.patch alters, otherwise resulting in a link
-# failure on launch (e.g. "version `LIBAVFORMAT_62' not found").
-# This is particularly the case for JavaFX programs using the
-# javafx.scene.media.MediaPlayer class (see #boo1282855)
-#
-%bcond_without work_around_abi_break
-
 # Then we enable them one by one for various targets
 #
 %if 0%{?BUILD_ORIG}
@@ -580,10 +569,6 @@ This subpackage contains the headers for FFmpeg libswscale.
 %prep
 %autosetup -p1 -a6 -n ffmpeg-%version
 
-%if %{without work_around_abi_break}
-%patch -P 5 -p1 -R
-%endif
-
 %build
 %ifarch %ix86 %x86_64 %arm
 %define _lto_cflags %nil
@@ -759,8 +744,6 @@ for i in %extratools; do
 	%make_build "tools/$i"
 done
 
-%if %{with work_around_abi_break}
-
 >machine_report.txt >user_report.txt
 for i in lib*/lib*.so.*; do
 	echo "===> $i" >>user_report.txt
@@ -775,7 +758,6 @@ if [ -s machine_report.txt ]; then
 	exit 1
 fi
 
-%endif
 %endif
 
 %install

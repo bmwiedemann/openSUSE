@@ -193,4 +193,12 @@
     <comment>- Fix a build error when BUILD_ORIG=1 is in effect</comment>
     <requestid>1408109</requestid>
   </revision>
+  <revision rev="25" vrev="7">
+    <srcmd5>a6482fb776f1ba78957eeaaacd3705d9</srcmd5>
+    <version>8.1.3</version>
+    <time>1798730970</time>
+    <user>anag_factory</user>
+    <comment>- Delete obsolete work_around_abi_break bcond. [boo#1282855]</comment>
+    <requestid>1409285</requestid>
+  </revision>
 </revisionlist>

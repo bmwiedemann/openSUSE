@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec 29 20:28:19 UTC 2026 - Jan Engelhardt <ej@inai.de>
+
+- Delete obsolete work_around_abi_break bcond. [boo#1282855]
+
+-------------------------------------------------------------------
 Tue Dec 22 19:56:01 UTC 2026 - Jan Engelhardt <jengelh@inai.de>
 
 - Fix a build error when BUILD_ORIG=1 is in effect
