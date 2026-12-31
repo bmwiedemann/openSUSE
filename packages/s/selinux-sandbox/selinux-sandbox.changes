@@ -1,4 +1,45 @@
 -------------------------------------------------------------------
+Wed Dec 30 11:39:35 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
+
+- Update to version 3.12.2
+  https://github.com/SELinuxProject/selinux/releases/tag/v3.12.2
+  - Fixes security vulnerabilities in sandbox: GHSA-p99p-w48r-xp88,
+    GHSA-8wjj-hxp5-5cg9, GHSA-hf2p-vhvp-mvgx, GHSA-vx6p-69pw-x35w
+  - Fixes security vulnerabilities in seunshare: GHSA-gjvj-wjjr-vm43,
+    GHSA-3g32-vp5p-2h72
+  - Changes that may need action:
+    - sandbox: exits with 128 plus the signal number if a signal ended the
+      command.
+  - Other user-visible changes:
+    - sandbox: -Y implies -X. "sandbox -Y" alone used the wrong type and
+      exited at once with the policy of some distributions.
+    - sandbox -X: in a Wayland session, programs are directed to the X server
+      of the sandbox (regression in 3.12).
+    - sandbox, seunshare: the sandbox has a /proc of its own PID namespace,
+      where the policy allows to mount it. Ctrl-C ends the sandbox again, and
+      SIGTERM, SIGQUIT and SIGHUP end it with all its processes.
+    - Extended many manual pages, among them restorecon(8) and setfiles(8) on
+      digests, newrole(1) and securetty_types(5) on terminals, sandbox(8),
+      seunshare(8), semanage-import(8) and selinux_status_open(3).
+  - Security/hardening changes:
+    - sandbox, seunshare: hardened against programs in the sandbox. A program
+      can no longer answer the question whether to save a file, have files
+      copied into a later sandbox through a symbolic link that it left in a
+      -H, -T or -R directory, open the temporary directories to other users,
+      or change the permissions of a file that is saved. With -M, -X or -Y,
+      its processes end with the sandbox. -W and -P only mount sockets.
+  - Notable bug fixes:
+    - sandbox: have -Y imply -X
+    - sandbox: direct the clients of -X to the sandbox X server in a Wayland
+      session
+    - sandbox/seunshare: give the sandbox a /proc of its PID namespace
+    - sandbox/seunshare: end the sandbox on SIGTERM, SIGQUIT and SIGHUP
+- Rebase sandbox_seunshare_move_usr_bin.patch to the changed context in
+  sandbox
+- Rebase man_correct_package_name.patch to the changed context in
+  sandbox.8
+
+-------------------------------------------------------------------
 Wed Dec 16 08:42:58 UTC 2026 - Cathy Hu <cathy.hu@suse.com>
 
 - Update to version 3.12.1

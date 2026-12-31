@@ -1,8 +1,7 @@
 diff --git a/sandbox/sandbox b/sandbox/sandbox
-index 680c3dc8..fcfe30b0 100644
 --- a/sandbox/sandbox
 +++ b/sandbox/sandbox
-@@ -37,7 +37,7 @@ from tempfile import mkdtemp
+@@ -39,7 +39,7 @@
  import pwd
  import sepolicy
  
@@ -10,4 +9,4 @@ index 680c3dc8..fcfe30b0 100644
 +SEUNSHARE = "/usr/bin/seunshare"
  SANDBOXSH = "/usr/share/sandbox/sandboxX.sh"
  PROGNAME = "selinux-sandbox"
- try:
+ # PyPy has no os.O_PATH.
