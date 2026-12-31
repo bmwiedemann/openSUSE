@@ -1,4 +1,49 @@
 -------------------------------------------------------------------
+Thu Dec 31 09:28:50 UTC 2026 - Ana Guerrero Lopez <ana.guerrero@suse.com>
+
+- Fix %files path of the wixl man page: %{man_ext} is undefined,
+  RPM looked for a file named wixl.1%{man_ext}, and the build
+  failed; use %{?ext_man}.
+- Declare the new wixl PE test fixture, the build otherwise flags it
+  as a prebuilt binary.
+
+-------------------------------------------------------------------
+Wed Dec 30 16:49:31 UTC 2026 - Bjørn Lie <bjorn.lie@gmail.com>
+
+- Update to version 0.107:
+  * wixl: add WixUI_FeatureTree and WixUI_InstallDir dialog sets, with
+    WiX-compatible UI sequencing, licensing and bitmap overrides
+  * wixl: support reproducible builds, Package/@Languages, Property/@Hidden,
+    arm64, Package/@Platform, DefaultLanguage and Property/@Secure
+  * wixl: add CopyFile, RemoveFile, ServiceConfig and FirewallException support
+  * wixl: add the VBScriptCall property, Error and inline Script custom actions,
+    and allow script custom actions to source from a Property
+  * wixl: read File Version and Language from the PE version resource
+  * wixl: improve WiX compatibility for CPack input, fragments, includes,
+    preprocessing, short names, MajorUpgrade, external cabinets,
+    MultiStringValue registry values, case-insensitive enum values, Publish row
+    ordering, sequence placement and summary information
+  * write an ANSI code page in the summary information so that Windows Installer
+    can open packages built with Codepage=65001
+  * libmsi: fix string table and code page handling, query error reporting,
+    summary information timestamps, 0-byte streams, table row ordering,
+    temporary rows and embedded streams
+  * packaging: build a Windows MSI release artifact with the FeatureTree UI
+  * packaging: include wixl, wixl-heat and the libmsi introspection data in the
+    Windows package
+  * msiextract: build for Windows
+  * wixl-heat: add --require and --include, accept trailing path separators and
+    <?ignore?> instructions
+  * build: require Meson 1.4 and GLib 2.68, add MinGW cross introspection
+    support and fix compiler warnings
+  * wixl: add a man page documenting architectures
+  * tests: extend wixl and libmsi coverage, make negated output checks fail and
+    add a PE version fuzzing harness
+  * wxi: update for current Fedora MinGW packages
+  * Updated translations.
+- Update version dependencies according to meson.build.
+
+-------------------------------------------------------------------
 Thu Mar 20 08:03:35 UTC 2025 - Bjørn Lie <bjorn.lie@gmail.com>
 
 - Update to version 0.106:

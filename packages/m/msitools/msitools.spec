@@ -1,7 +1,7 @@
 #
 # spec file for package msitools
 #
-# Copyright (c) 2025 SUSE LLC
+# Copyright (c) 2026 SUSE LLC and contributors
 #
 # All modifications and additions to the file contributed by third parties
 # remain the property of their copyright owners, unless otherwise agreed
@@ -19,7 +19,7 @@
 %define sover 1_0-0
 
 Name:           msitools
-Version:        0.106
+Version:        0.107
 Release:        0
 Summary:        Tools to inspect and build Windows Installer (.MSI) files
 License:        GPL-2.0-or-later
@@ -27,13 +27,14 @@ URL:            https://wiki.gnome.org/msitools
 Source:         https://download.gnome.org/sources/msitools/%{version}/%{name}-%{version}.tar.xz
 # PATCH-FIX-OPENSUSE msitools-set-explicit-bash.patch -- Set bash to be the explicit interpreter
 Patch0:         msitools-set-explicit-bash.patch
+# Source-Binary-Exception: msitools-0.107.tar.xz:msitools-0.107/tests/data/wixl/Versioned.dll -- test-data: PE fixture read by the wixl tests
 
 BuildRequires:  bison
 BuildRequires:  intltool
 BuildRequires:  meson
 BuildRequires:  pkgconfig
-BuildRequires:  pkgconfig(gio-2.0) >= 2.14
-BuildRequires:  pkgconfig(gobject-2.0)
+BuildRequires:  pkgconfig(gio-2.0) >= 2.68
+BuildRequires:  pkgconfig(gobject-2.0) >= 2.68
 BuildRequires:  pkgconfig(gobject-introspection-1.0) >= 0.9.4
 BuildRequires:  pkgconfig(libgcab-1.0) >= 0.1.10
 BuildRequires:  pkgconfig(libgsf-1)
@@ -108,6 +109,7 @@ cross-compiled Windows applications.
 %{_bindir}/msiinfo
 %{_bindir}/wixl
 %{_bindir}/wixl-heat
+%{_mandir}/man1/wixl.1%{?ext_man}
 %{_datadir}/bash-completion/completions/msitools
 %{_datadir}/wixl-%{version}/
 
